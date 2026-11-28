@@ -1,21 +1,21 @@
 # EdgeStat Daily Summary — 2026-11-28
 
-## 🏥 Model Health: 64.9/100 [OK]
+## 🏥 Model Health: 58.2/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 99.9/100
-  - 🟡 Hit Rate Trend: 67.2/100
-  - 🔴 Brier Trend: 28.0/100
+  - 🟢 Calibration Freshness: 100.0/100
+  - 🔴 Hit Rate Trend: 47.3/100
+  - 🔴 Brier Trend: 10.3/100
   - 🟢 Pipeline Audit: 100.0/100
-  - 🟡 Data Health: 79.2/100
+  - 🟢 Data Health: 83.3/100
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.605)
-- **Total games on board:** 49
-- **Strong home favorites:** 25 | **Strong road dogs:** 9
+- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.594)
+- **Total games on board:** 52
+- **Strong home favorites:** 22 | **Strong road dogs:** 9
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 9 model-only projections excluded (NHL 4, LOL 3, NBA 2).
+- No best bet today: a best bet needs a real sportsbook price — 12 model-only projections excluded (NHL 4, LOL 3, NBA 2, NCAAF 2, NCAAB 1).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -29,16 +29,16 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 5 desk verdict NO EDGE; NHL: 13 desk verdict UNPROVEN; WNBA: 1 not pre-game; MLS: 2 not pre-game; EPL: 1 not pre-game; UCL: 9 not pre-game; NFL: 11 desk verdict UNPROVEN; NCAAF: 11 no validated model probability (not from the game-lines desk); NCAAB: 12 not pre-game; CWS: 1 not pre-game
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 5 desk verdict NO EDGE; NHL: 12 desk verdict UNPROVEN; WNBA: 1 not pre-game; MLS: 3 started or no start time; EPL: 2 not pre-game; UCL: 9 not pre-game; NFL: 11 desk verdict UNPROVEN; NCAAF: 10 not pre-game; NCAAB: 1 no validated model probability (not from the game-lines desk); CWS: 1 not pre-game
 
 ## 🔥/❄️ Heat / Cold Signals
 - Hot teams: **6** | Cold teams: **9** | Over-heavy: 0 | Under-heavy: 29
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (123)
-- RESIDUAL_DIVERGENCE: **10**
+## ⚠️ Anomaly Detector (118)
+- RESIDUAL_DIVERGENCE: **11**
 - STREAK_MISMATCH: **2**
-- STEAM_MOVE: **111**
+- STEAM_MOVE: **105**
   - Orlando Magic (NBA): Orlando Magic UNDERPERFORMING expected margin by 7.7pts in recent games -- model bias may persist
   - Charlotte Hornets (NBA): Charlotte Hornets on L5 streak but model still favors them (70%) -- may be overvalued
   - Charlotte Hornets (NBA): Charlotte Hornets OUTPERFORMING expected margin by 7.1pts in recent games -- model bias may persist
@@ -48,12 +48,12 @@
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (14 games with 2+ signals) — research, not picks
-  - New Orleans Pelicans @ LA Clippers : 5 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, HEAT_COLD)
-  - Denver Nuggets @ Utah Jazz : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
-  - Pittsburgh Penguins @ Buffalo Sabres : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Inter Miami CF @ Columbus Crew : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
-  - Golden State Warriors @ Portland Trail Blazers : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
+## 🎯 Signal stacking (13 games with 2+ signals) — research, not picks
+  - Montreal Canadiens @ Vegas Golden Knights : 5 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Brooklyn Nets @ Charlotte Hornets : 4 signals (HEAT_COLD, ANOMALY, ANOMALY, ANOMALY)
+  - Toronto Maple Leafs @ Pittsburgh Penguins : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
+  - San Jose Sharks @ Colorado Avalanche : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Orlando Magic @ Washington Wizards : 2 signals (HEAT_COLD, ANOMALY)
 
 ## 🏀 NBA Player Heat (6 HOT / 3 COLD)
   - 🔥 **Tyler Herro** (MIL): L5 29.8/5.2/5.4 vs season 21.8/4.4/4.4 [PTS +8.0]
@@ -72,12 +72,18 @@
   - model favourite **Yaroslav Amosov** (30-1-0) vs Ian Machado Garry
   - model favourite **Luke Riley** (14-0-0) vs Gabriel Santos
 
-## 📈 Streaks (9) — record facts, not picks
-- [NBA] Minnesota Timberwolves on W3 L10 4-1
-- [NBA] Dallas Mavericks on W4 L10 4-1
-- [NBA] Utah Jazz on L3 L10 2-3
-- [NBA] LA Clippers on L5 L10 0-5
-- [NBA] New Orleans Pelicans on L4 L10 1-4
+## 😴 Back-to-back flags (6) — schedule fact, not a pick
+- [NBA] Brooklyn Nets @ Charlotte Hornets (2026-11-28): home team on a back-to-back
+- [NBA] Indiana Pacers @ Chicago Bulls (2026-11-28): home team on a back-to-back
+- [NBA] Oklahoma City Thunder @ Milwaukee Bucks (2026-11-28): away team on a back-to-back
+- [NHL] Montreal Canadiens @ Vegas Golden Knights (2026-11-28): away team on a back-to-back
+
+## 📈 Streaks (11) — record facts, not picks
+- [NBA] Charlotte Hornets on L5 L10 0-5
+- [NBA] Oklahoma City Thunder on L3 L10 1-4
+- [NHL] Montreal Canadiens on L3 L10 2-3
+- [NHL] Florida Panthers on W3 L10 3-2
+- [NHL] Tampa Bay Lightning on L3 L10 2-3
 
 ## 📉 Walk-Forward Trajectory (n_windows=3d × 8 markets)
 - 📈 Improving: **1** · ➖ Flat: 4 · 📉 Degrading: **3**

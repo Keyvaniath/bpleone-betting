@@ -1,43 +1,43 @@
 {
-  "generated_at": "2026-11-28T17:16:02",
+  "generated_at": "2026-11-28T21:34:29",
   "n_families": 104,
   "n_curated_out": 24,
   "n_calibrated": 40,
   "n_model_only": 40,
   "n_overconfident": 7,
-  "n_prizepicks_excluded": 434,
-  "units_protected_by_curation": -2401.0,
+  "n_prizepicks_excluded": 428,
+  "units_protected_by_curation": -2398.4,
   "guard_impact": {
     "all": {
-      "n": 18821,
-      "net_units": -2170.9,
-      "roi_pct": -11.5,
-      "hit_rate": 0.5247,
+      "n": 18769,
+      "net_units": -2169.5,
+      "roi_pct": -11.6,
+      "hit_rate": 0.5252,
       "price_classes": {
-        "C": 18253,
-        "B": 461,
+        "C": 18204,
+        "B": 458,
         "A": 107
       }
     },
     "after_curation": {
-      "n": 8242,
-      "net_units": 230.0,
+      "n": 8241,
+      "net_units": 228.9,
       "roi_pct": 2.8,
-      "hit_rate": 0.7024,
+      "hit_rate": 0.7023,
       "price_classes": {
-        "B": 345,
         "C": 7790,
+        "B": 344,
         "A": 107
       }
     },
     "curated_out": {
-      "n": 10579,
-      "net_units": -2400.9,
-      "roi_pct": -22.7,
-      "hit_rate": 0.3862,
+      "n": 10528,
+      "net_units": -2398.4,
+      "roi_pct": -22.8,
+      "hit_rate": 0.3865,
       "price_classes": {
-        "C": 10463,
-        "B": 116
+        "C": 10414,
+        "B": 114
       }
     },
     "basis": "in-sample, model-fair-odds replay -- the cut is fit on these same outcomes and most rows carry no sportsbook price (class C); MLB-PP excluded. Not a betting ROI."
@@ -185,24 +185,6 @@
         "all_book_priced": false
       },
       {
-        "sport": "MLB",
-        "n": 6628,
-        "wins": 1766,
-        "net_raw": -2034.9,
-        "net_curated": 3.2,
-        "n_curated": 377,
-        "hit_rate": 0.2664,
-        "roi_raw": -30.7,
-        "roi_curated": 0.8,
-        "proven_negative_desk": false,
-        "status": "marginal",
-        "price_classes": {
-          "C": 6170,
-          "B": 458
-        },
-        "all_book_priced": false
-      },
-      {
         "sport": "TENNIS",
         "n": 137,
         "wins": 71,
@@ -216,6 +198,24 @@
         "status": "positive_model_odds",
         "price_classes": {
           "C": 137
+        },
+        "all_book_priced": false
+      },
+      {
+        "sport": "MLB",
+        "n": 6576,
+        "wins": 1748,
+        "net_raw": -2033.5,
+        "net_curated": 2.0,
+        "n_curated": 376,
+        "hit_rate": 0.2658,
+        "roi_raw": -30.9,
+        "roi_curated": 0.5,
+        "proven_negative_desk": false,
+        "status": "marginal",
+        "price_classes": {
+          "C": 6121,
+          "B": 455
         },
         "all_book_priced": false
       },
@@ -306,9 +306,9 @@
       }
     ]
   },
-  "overall_avg_model_pred": 0.579,
-  "overall_realized_hit_rate": 0.5247,
-  "overall_overconfidence_gap": 0.0543,
+  "overall_avg_model_pred": 0.5796,
+  "overall_realized_hit_rate": 0.5252,
+  "overall_overconfidence_gap": 0.0544,
   "method_note": "Per market family, the model's average predicted probability vs the realized hit rate over all settled bets in that family. Positive overconfidence_gap = the model was too high. Families proven to lose money are curated out of the boards; well-sampled families have their displayed probabilities calibrated toward the realized rate.",
   "families": [
     {
@@ -324,11 +324,11 @@
     },
     {
       "family": "mlb_hrr_2.5_over",
-      "n_settled": 603,
-      "avg_model_pred": 0.5478,
-      "realized_hit_rate": 0.1957,
-      "overconfidence_gap": 0.3521,
-      "net_units": -386.86,
+      "n_settled": 599,
+      "avg_model_pred": 0.5479,
+      "realized_hit_rate": 0.1953,
+      "overconfidence_gap": 0.3526,
+      "net_units": -384.79,
       "roi_pct": -64.2,
       "status": "curated_out",
       "miscalibration": "overconfident"
@@ -401,12 +401,12 @@
     },
     {
       "family": "over",
-      "n_settled": 123,
-      "avg_model_pred": 0.6593,
-      "realized_hit_rate": 0.4634,
-      "overconfidence_gap": 0.1959,
-      "net_units": -15.35,
-      "roi_pct": -12.5,
+      "n_settled": 121,
+      "avg_model_pred": 0.6603,
+      "realized_hit_rate": 0.4545,
+      "overconfidence_gap": 0.2058,
+      "net_units": -17.05,
+      "roi_pct": -14.1,
       "status": "curated_out",
       "miscalibration": "overconfident"
     },
@@ -477,6 +477,17 @@
       "miscalibration": "ok"
     },
     {
+      "family": "mlb_hit_0.5_under",
+      "n_settled": 362,
+      "avg_model_pred": 0.5462,
+      "realized_hit_rate": 0.3923,
+      "overconfidence_gap": 0.1539,
+      "net_units": -102.22,
+      "roi_pct": -28.2,
+      "status": "curated_out",
+      "miscalibration": "overconfident"
+    },
+    {
       "family": "pass_yds_over",
       "n_settled": 44,
       "avg_model_pred": 0.7675,
@@ -486,17 +497,6 @@
       "roi_pct": -16.6,
       "status": "calibrated",
       "miscalibration": "ok"
-    },
-    {
-      "family": "mlb_hit_0.5_under",
-      "n_settled": 369,
-      "avg_model_pred": 0.5459,
-      "realized_hit_rate": 0.393,
-      "overconfidence_gap": 0.153,
-      "net_units": -103.65,
-      "roi_pct": -28.1,
-      "status": "curated_out",
-      "miscalibration": "overconfident"
     },
     {
       "family": "chw_ml",
@@ -610,23 +610,23 @@
     },
     {
       "family": "mlb_tb_2.5_over",
-      "n_settled": 1204,
-      "avg_model_pred": 0.3263,
-      "realized_hit_rate": 0.2209,
-      "overconfidence_gap": 0.1054,
-      "net_units": -376.83,
-      "roi_pct": -31.3,
+      "n_settled": 1200,
+      "avg_model_pred": 0.3261,
+      "realized_hit_rate": 0.2217,
+      "overconfidence_gap": 0.1045,
+      "net_units": -372.83,
+      "roi_pct": -31.1,
       "status": "curated_out",
       "miscalibration": "priced_short"
     },
     {
       "family": "mlb_hr_0.5_over",
-      "n_settled": 1033,
-      "avg_model_pred": 0.2341,
-      "realized_hit_rate": 0.1317,
-      "overconfidence_gap": 0.1024,
-      "net_units": -411.39,
-      "roi_pct": -39.8,
+      "n_settled": 1019,
+      "avg_model_pred": 0.2347,
+      "realized_hit_rate": 0.1305,
+      "overconfidence_gap": 0.1042,
+      "net_units": -416.17,
+      "roi_pct": -40.8,
       "status": "curated_out",
       "miscalibration": "priced_short"
     },
@@ -643,12 +643,12 @@
     },
     {
       "family": "mlb_xbh_0.5_over",
-      "n_settled": 2563,
-      "avg_model_pred": 0.3755,
-      "realized_hit_rate": 0.2762,
-      "overconfidence_gap": 0.0993,
-      "net_units": -662.65,
-      "roi_pct": -25.9,
+      "n_settled": 2553,
+      "avg_model_pred": 0.3756,
+      "realized_hit_rate": 0.2765,
+      "overconfidence_gap": 0.099,
+      "net_units": -658.1,
+      "roi_pct": -25.8,
       "status": "curated_out",
       "miscalibration": "priced_short"
     },
@@ -741,6 +741,17 @@
       "miscalibration": "ok"
     },
     {
+      "family": "ml_away",
+      "n_settled": 105,
+      "avg_model_pred": 0.5944,
+      "realized_hit_rate": 0.5238,
+      "overconfidence_gap": 0.0706,
+      "net_units": -4.47,
+      "roi_pct": -4.3,
+      "status": "calibrated",
+      "miscalibration": "ok"
+    },
+    {
       "family": "lad_ml",
       "n_settled": 13,
       "avg_model_pred": 0.6844,
@@ -760,17 +771,6 @@
       "net_units": -1.44,
       "roi_pct": -9.6,
       "status": "model_only",
-      "miscalibration": "ok"
-    },
-    {
-      "family": "ml_away",
-      "n_settled": 106,
-      "avg_model_pred": 0.594,
-      "realized_hit_rate": 0.5283,
-      "overconfidence_gap": 0.0657,
-      "net_units": -3.34,
-      "roi_pct": -3.1,
-      "status": "calibrated",
       "miscalibration": "ok"
     },
     {
@@ -873,6 +873,17 @@
       "miscalibration": "ok"
     },
     {
+      "family": "mlb_walk_0.5_over",
+      "n_settled": 170,
+      "avg_model_pred": 0.4684,
+      "realized_hit_rate": 0.4294,
+      "overconfidence_gap": 0.039,
+      "net_units": -15.32,
+      "roi_pct": -9.0,
+      "status": "curated_out",
+      "miscalibration": "priced_short"
+    },
+    {
       "family": "rush_yds_under",
       "n_settled": 410,
       "avg_model_pred": 0.8022,
@@ -913,17 +924,6 @@
       "overconfidence_gap": 0.0302,
       "net_units": -8.03,
       "roi_pct": -4.5,
-      "status": "curated_out",
-      "miscalibration": "priced_short"
-    },
-    {
-      "family": "mlb_walk_0.5_over",
-      "n_settled": 180,
-      "avg_model_pred": 0.4681,
-      "realized_hit_rate": 0.4389,
-      "overconfidence_gap": 0.0292,
-      "net_units": -12.27,
-      "roi_pct": -6.8,
       "status": "curated_out",
       "miscalibration": "priced_short"
     },

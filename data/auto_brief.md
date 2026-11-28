@@ -2,7 +2,7 @@
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 9 model-only projections excluded (NHL 4, LOL 3, NBA 2)
+- **No best bet today:** a best bet needs a real sportsbook price — 12 model-only projections excluded (NHL 4, LOL 3, NBA 2, NCAAF 2, NCAAB 1)
 
 ## NBA -- REGULAR
 - 11/28 05:00 PM ET: Orlando Magic @ Washington Wizards (7-10 vs 7-12)  | DK -173/+145 | desk P(home) 39.2% (NO EDGE) | Scheduled
@@ -12,11 +12,11 @@
 - 11/28 08:30 PM ET: Philadelphia 76ers @ Houston Rockets (16-4 vs 14-5)  | DK +411/-545 | desk P(home) 81.2% (NO EDGE) | Scheduled
 
 ## NHL -- REGULAR
-- 11/28 04:00 PM ET: Montreal Canadiens @ Vegas Golden Knights (14-8-4 vs 15-7-5)  | DK -108/-112 | desk P(home) 50.4% (UNPROVEN) | Scheduled
+- 11/28 04:00 PM ET: Montreal Canadiens @ Vegas Golden Knights (14-8-4 vs 15-7-5) 1-1 | no DK price | no validated model probability | In Progress
 - 11/28 06:00 PM ET: Tampa Bay Lightning @ Florida Panthers (15-8-2 vs 15-8-3)  | DK -115/-105 | desk P(home) 48.9% (UNPROVEN) | Scheduled
 - 11/28 07:00 PM ET: Nashville Predators @ Detroit Red Wings (13-6-6 vs 10-12-3)  | DK -108/-112 | desk P(home) 50.7% (UNPROVEN) | Scheduled
-- 11/28 07:00 PM ET: Winnipeg Jets @ New Jersey Devils (14-9-4 vs 18-8-0)  | DK +154/-185 | desk P(home) 62.0% (UNPROVEN) | Scheduled
-- 11/28 07:00 PM ET: Calgary Flames @ New York Rangers (11-14-2 vs 13-11-1)  | DK +154/-185 | desk P(home) 61.4% (UNPROVEN) | Scheduled
+- 11/28 07:00 PM ET: Winnipeg Jets @ New Jersey Devils (14-9-4 vs 18-8-0)  | DK +154/-185 | desk P(home) 61.9% (UNPROVEN) | Scheduled
+- 11/28 07:00 PM ET: Calgary Flames @ New York Rangers (11-14-2 vs 13-11-1)  | DK +136/-162 | desk P(home) 58.9% (UNPROVEN) | Scheduled
 
 ## Player projections -- across all sports — model projection — unvalidated, no sportsbook price, not a recommendation
 - **[LOL]** Inspired UNDER 3.5 Kills | model 61.7%
