@@ -104,6 +104,11 @@
     const open = new Set();
     const betsFor = (day) => (window.EdgeSlate ? window.EdgeSlate.betsFor(B, day) : []);
 
+    // prices older than two hours are flagged: the scheduler has missed runs before, and an old price must
+    // never read as a current one
+    const staleNote = () => { const v = String(B.odds_observed_at || B.generated_at || ""), t = Date.parse(v.replace(" ", "T") + (/[zZ]|[+-]\d\d:?\d\d$/.test(v) ? "" : "Z"));
+      if (isNaN(t)) return ""; const m = Math.round((Date.now() - t) / 60000);
+      return m > 120 ? ` · <span class="neg" title="The board file has not refreshed for ${m} minutes: these prices may have moved.">${Math.floor(m / 60)}h ${m % 60}m old</span>` : ""; };
     const draw = () => {
       const today = B.date_et, games = B.games || [];
       const count = (s) => { const ids = new Set(games.filter((g) => g.sport === s && g.date === today).map((g) => g.id));
@@ -133,7 +138,7 @@
       }).join("");
       el.innerHTML = `<div class="bk">
         <div class="bk-bar"><div class="bk-tabs">${tabs.map((s) => `<button class="bk-tab${s === sport ? " on" : ""}" data-s="${s}">${s === "ALL" ? "All" : s}${s === "ALL" ? "" : `<span class="n">${count(s) || nextDay(s)}</span>`}</button>`).join("")}</div>
-          <div class="bk-meta">DraftKings · seen ${esc(stampEt(B.odds_observed_at || B.generated_at))}</div></div>
+          <div class="bk-meta">DraftKings · seen ${esc(stampEt(B.odds_observed_at || B.generated_at))}${staleNote()}</div></div>
         <div class="bk-head"><div>Time</div><div>Game</div><div>Spread</div><div>Money</div><div>Total</div><div style="padding-left:6px">Our side</div></div>
         ${body || `<div class="bk-empty">No ${sport === "ALL" ? "NFL, NBA or NHL" : esc(sport)} games on the board.</div>`}
         <div class="bk-foot"><span>Grades: <b>A</b> proven desk pick · <b>B</b> forward-test desk pick · <b>C</b> lean, not an edge · <b>D</b> no bet · <b>HOLD</b> waiting on a lineup</span>
