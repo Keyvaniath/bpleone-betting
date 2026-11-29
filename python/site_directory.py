@@ -101,7 +101,7 @@ GROUPS: List[Dict[str, Any]] = [
         {"href": "tonight.html",      "label": "Live (scores and our bets)"},
         {"href": "methodology.html",  "label": "How it works"},
         {"href": "play-of-day.html",  "label": "Play of the Day"},
-        {"href": "alpha-pick.html",   "label": "Alpha Pick of the Day"},
+        {"href": "alpha-pick.html",   "label": "The One Pick (older single-pick series)"},
         {"href": "dashboard.html",    "label": "Research dashboard (the previous homepage)"},
     ]},
     {"group": "Picks & Boards", "pages": [

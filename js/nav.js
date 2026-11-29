@@ -74,7 +74,7 @@ window.etStamp = function (v) {
   const PICKS = [
     { section: "Daily Board" },
     { href: "picks.html",               label: "🎯 Today's Picks (all boards)" },
-    { href: "alpha-pick.html",          label: "★ Alpha Pick of the Day" },
+    { href: "alpha-pick.html",          label: "The One Pick (older single-pick series)" },
     { href: "high-confidence.html",     label: "💎 High-Confidence Board" },
     { href: "best-bets.html",           label: "✓ Best Bets" },
     { href: "alerts.html",              label: "📡 The Tape (live signals)" },
