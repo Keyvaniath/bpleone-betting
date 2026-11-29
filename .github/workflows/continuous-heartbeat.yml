@@ -118,6 +118,7 @@ jobs:
           python nhl_pipeline.py > /dev/null || echo "nhl_pipeline.py" >> "$RUNNER_TEMP/failed_steps.txt"
           # (2026-11-29) NHL matchup inputs for the desk page (team rates + injuries; context, not a model input)
           python nhl_inputs.py || echo "nhl_inputs.py" >> "$RUNNER_TEMP/failed_steps.txt"
+          python nfl_inputs.py || echo "nfl_inputs.py" >> "$RUNNER_TEMP/failed_steps.txt"
           python today_status.py || echo "today_status.py" >> "$RUNNER_TEMP/failed_steps.txt"
 
       # Self-learning -- update every 5 min, all day

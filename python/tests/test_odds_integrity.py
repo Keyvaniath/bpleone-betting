@@ -1861,3 +1861,22 @@ def test_nhl_inputs_rates_and_injuries(monkeypatch):
     assert t["sa_pg"] is None and t["fo_pct"] is None
     rows = ni.injuries_by_team()["30"]
     assert rows == [{"name": "A B", "pos": "D", "status": "Injured Reserve", "type": "Upper Body", "since": "2026-11-28"}]
+
+
+def test_nfl_inputs_keeps_offense_and_defense_sacks_apart(monkeypatch):
+    """(2026-11-29) ESPN names two different stats 'sacks' (taken, under passing; made, under defensive): the NFL
+    inputs must not mix them, and injuries list quarterbacks first."""
+    import nfl_inputs as nf
+    stats = {"results": {"stats": {"categories": [
+        {"name": "passing", "stats": [{"name": "sacks", "value": 30}, {"name": "teamGamesPlayed", "value": 10},
+                                      {"name": "totalPointsPerGame", "value": 21.5}, {"name": "netPassingYardsPerGame", "value": 220.4}]},
+        {"name": "defensive", "stats": [{"name": "sacks", "value": 25}]}]}}}
+    inj = {"injuries": [{"id": "18", "displayName": "New Orleans Saints", "injuries": [
+        {"status": "Out", "athlete": {"displayName": "T E", "position": {"abbreviation": "TE"}}, "details": {"type": "Hamstring"}},
+        {"status": "Questionable", "athlete": {"displayName": "Q B", "position": {"abbreviation": "QB"}}},
+        {"status": "Active", "athlete": {"displayName": "X"}}]}]}
+    monkeypatch.setattr(nf, "_get", lambda u: inj if u.endswith("/injuries") else stats)
+    t = nf.team_stats("18")
+    assert (t["sacks_taken_pg"], t["sacks_made_pg"], t["pts_pg"], t["pass_pg"]) == (3.0, 2.5, 21.5, 220.4)
+    assert t["rush_pg"] is None
+    assert [r["name"] for r in nf.injuries_by_team()["18"]] == ["Q B", "T E"]

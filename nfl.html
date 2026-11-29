@@ -82,6 +82,9 @@
     <div class="card-head"><span>📈 <strong>Live Book Lines</strong> <span class="muted" style="font-size:10px;">DraftKings via ESPN — free feed, refreshed by the heartbeat</span></span><span class="muted" id="ln_meta">--</span></div>
     <div id="ln_list"><p class="muted" style="padding:14px;">Loading…</p></div>
   </section>
+  <!-- (2026-11-29) MATCHUP INPUTS (js/inputs.js <- data/nfl_inputs.json): context only, not model inputs -->
+  <section data-inputs="NFL" style="margin-bottom:24px;" hidden></section>
+
   <section class="card" style="margin-bottom:24px; border-left:3px solid #58c878;">
     <div class="card-head"><span>💵 <strong>Game Lines vs DraftKings</strong> <span class="muted" style="font-size:10px;">margin-of-victory Elo, blended toward the DK price by a walk-forward-fitted weight</span></span></div>
     <div class="game-lines-card" data-sport="nfl"><p class="muted" style="padding:14px;">Loading…</p></div>
@@ -250,5 +253,6 @@ fetch("data/recent_picks.json?t=" + Date.now(), { cache: "no-cache" })
 setInterval(() => location.reload(), 5 * 60 * 1000);
 </script>
 <script src="js/news.js"></script>
+<script src="js/inputs.js"></script>
 </body>
 </html>

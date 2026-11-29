@@ -77,57 +77,8 @@
     <div id="nhlList"><p class="muted" style="padding:14px;">Loading…</p></div>
   </section>
 
-  <!-- (2026-11-29) MATCHUP INPUTS: what a hockey bettor checks before a price (data/nhl_inputs.json from
-       python/nhl_inputs.py). Context only: the desk's model reads Elo, shots, the goalie and rest. -->
-  <section class="bk" id="nhlInputs" style="margin-bottom:24px;" hidden>
-    <div class="bk-bar"><b style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);">Matchup inputs</b>
-      <span class="bk-meta" id="nhlInputsMeta"></span></div>
-    <div id="nhlInputsBody"></div>
-    <div class="bk-foot"><span>The better number in each row is bold. Per game, season to date, from ESPN.</span>
-      <span>Context only: the desk's model uses Elo, shots, the starting goalie and rest. These are not yet model inputs.</span></div>
-  </section>
-  <style>
-    .ni-game { border-bottom: 1px solid var(--line-soft); padding: 12px 14px; }
-    .ni-game:last-child { border-bottom: 0; }
-    .ni-h { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-bottom: 8px; }
-    .ni-h b { font-size: 14px; } .ni-h span { color: var(--text-3); font-size: 11.5px; font-family: var(--mono); }
-    .ni-t { width: 100%; max-width: 560px; font-family: var(--mono); font-size: 12.5px; }
-    .ni-t td, .ni-t th { padding: 3px 10px 3px 0; text-align: right; white-space: nowrap; }
-    .ni-t th { color: var(--text-3); font-weight: 500; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
-    .ni-t td:first-child, .ni-t th:first-child { text-align: left; color: var(--text-2); font-family: inherit; }
-    .ni-t .b { color: var(--text); font-weight: 700; } .ni-t .w { color: var(--text-2); }
-    .ni-x { margin-top: 8px; font-size: 12px; color: var(--text-2); line-height: 1.6; }
-    .ni-x .k { color: var(--text-3); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; margin-right: 8px; }
-  </style>
-  <script>
-  (function () {
-    const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-    const ROWS = [["Record", "record", null, (v) => v], ["Goals for", "gf_pg", 1, (v) => v.toFixed(2)], ["Goals against", "ga_pg", -1, (v) => v.toFixed(2)],
-      ["Shots for", "sf_pg", 1, (v) => v.toFixed(1)], ["Shots against", "sa_pg", -1, (v) => v.toFixed(1)], ["Shooting %", "sh_pct", 1, (v) => v.toFixed(1)],
-      ["Save %", "sv_pct", 1, (v) => v.toFixed(1)], ["Faceoff %", "fo_pct", 1, (v) => v.toFixed(1)], ["Power-play goals", "ppg_pg", 1, (v) => v.toFixed(2)]];
-    const J = (u) => fetch(u + "?t=" + Date.now(), { cache: "no-cache" }).then((r) => r.json());
-    Promise.all([J("data/nhl_inputs.json"), J("data/board.json").catch(() => ({}))]).then(([D, B]) => {
-      const now = Date.now(), games = (D.games || []).filter((g) => g.state === "pre" && Date.parse(g.start) > now);
-      if (!games.length) return;
-      const lineup = {}; (B.games || []).forEach((g) => { if (g.sport === "NHL" && g.lineup) lineup[g.id] = g.lineup; });
-      const et = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "2-digit" }) + " ET";
-      const inj = (t) => t.injuries == null ? "injury list unavailable" : !t.injuries.length ? "none listed"
-        : t.injuries.map((x) => `${esc(x.name)} (${esc(x.pos || "?")}, ${esc(String(x.status).replace("Injured Reserve", "IR"))}${x.type ? ", " + esc(String(x.type).toLowerCase()) : ""})`).join(" · ");
-      document.getElementById("nhlInputsBody").innerHTML = games.map((g) => {
-        const A = g.away, H = g.home, L = lineup[g.id] || {};
-        const rows = ROWS.map(([lab, k, dir, f]) => {
-          const a = A[k], h = H[k]; if (a == null && h == null) return "";
-          const ba = dir && a != null && h != null && (a - h) * dir > 0, bh = dir && a != null && h != null && (h - a) * dir > 0;
-          return `<tr><td>${lab}</td><td class="${ba ? "b" : "w"}">${a == null ? "—" : esc(f(a))}</td><td class="${bh ? "b" : "w"}">${h == null ? "—" : esc(f(h))}</td></tr>`; }).join("");
-        return `<div class="ni-game"><div class="ni-h"><b>${esc(A.abbr)} @ ${esc(H.abbr)}</b><span>${esc(et(g.start))}</span></div>
-          <table class="ni-t"><tr><th></th><th>${esc(A.abbr)}</th><th>${esc(H.abbr)}</th></tr>${rows}</table>
-          <div class="ni-x">${(L.away && L.away.text) ? `<div><span class="k">In net · ${esc(A.abbr)}</span>${esc(L.away.text)}</div>` : ""}${(L.home && L.home.text) ? `<div><span class="k">In net · ${esc(H.abbr)}</span>${esc(L.home.text)}</div>` : ""}
-            <div><span class="k">Out · ${esc(A.abbr)}</span>${inj(A)}</div><div><span class="k">Out · ${esc(H.abbr)}</span>${inj(H)}</div></div></div>`; }).join("");
-      document.getElementById("nhlInputsMeta").textContent = `${games.length} game${games.length === 1 ? "" : "s"} · updated ${window.etStamp ? window.etStamp(D.generated_at) : D.generated_at}`;
-      document.getElementById("nhlInputs").hidden = false;
-    }).catch(() => {});
-  })();
-  </script>
+  <!-- (2026-11-29) MATCHUP INPUTS (js/inputs.js <- data/nhl_inputs.json): context only, not model inputs -->
+  <section data-inputs="NHL" style="margin-bottom:24px;" hidden></section>
 
   <section class="card" style="margin-bottom:24px; border-left:3px solid #58c878;">
     <div class="card-head"><span>💵 <strong>Game Lines vs DraftKings</strong> <span class="muted" style="font-size:10px;">margin-of-victory Elo, blended toward the DK price by a walk-forward-fitted weight</span></span></div>
@@ -204,5 +155,6 @@ setInterval(() => location.reload(), 5 * 60 * 1000);
 </script>
 
 <script src="js/news.js"></script>
+<script src="js/inputs.js"></script>
 </body>
 </html>
