@@ -70,7 +70,9 @@
     <div data-news="NBA" data-limit="5"><div class="bk-empty">Loading…</div></div>
   </section>
 
-  <section class="card" style="margin-bottom: 24px;">
+  <!-- (2026-11-29) the older scoreboard table, folded: the odds board above carries the games, prices and scores -->
+  <details class="bd-fold" style="margin-bottom:24px;"><summary><span>Scoreboard table</span><span class="muted">records, scores and the model's home win chance</span></summary>
+  <section class="card" data-folded="1" style="margin-bottom: 24px;">
     <div class="card-head"><span id="nbaBoardTitle">🏀 Today's NBA Board</span><span class="muted" id="nbaMeta">--</span></div>
     <p class="muted" style="font-size: 11px; padding: 8px 16px 0;">P(home) = the game-lines desk's number where it runs (its verdict is shown on the desk card), else DraftKings' no-vig price from its two moneylines. DK Home / DK Away are DraftKings' posted moneylines (snapshot time in the header). No DraftKings line &rarr; no probability is shown. Pre-game only; in play we show the score.</p>
     <div class="nba-row head">
@@ -78,6 +80,7 @@
     </div>
     <div id="nbaList"><p class="muted" style="padding:14px;">Loading…</p></div>
   </section>
+  </details>
 
   <!-- PLAYER PROJECTIONS — points + PRA (odds-independent model bands) -->
   <section class="card" id="ptsProjCard" style="margin-bottom: 24px; border-left: 3px solid #fb923c; display:none;">
