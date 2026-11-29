@@ -49,7 +49,7 @@
 </header>
 <main class="container">
   <section class="page-head">
-    <h1 id="sb_title">NCAA Football Desk — Loading…</h1>
+    <h1 id="sb_title">College football</h1>
     <p id="sb_status" class="muted">Pulling live ESPN scoreboard…</p>
   </section>
   <section class="metric-strip">
@@ -111,7 +111,7 @@ fetch("data/ncaaf_state.json?t=" + Date.now(), { cache: "no-cache" })
   .then(r => r.json())
   .then(d => {
     const setText = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
-    setText("sb_title", `NCAA Football — ${(d.season_status || 'Season').toUpperCase()}`);
+    setText("sb_title", `College football · ${d.n_games_today ? 'games today' : d.next_game_date ? 'next slate ' + (window.etStamp ? window.etStamp(d.next_game_date) : d.next_game_date) : (d.season_status || 'season')}`);
     setText("sb_status", d.note || (d.n_games_today === 0 ? "No games today." : `${d.n_games_today} game(s).`));
     const games = d.games || [];
     setText("m_games", d.n_games_today || 0);

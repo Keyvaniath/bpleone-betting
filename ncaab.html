@@ -49,7 +49,7 @@
 </header>
 <main class="container">
   <section class="page-head">
-    <h1 id="sb_title">NCAA Mens Basketball Desk — Loading…</h1>
+    <h1 id="sb_title">College basketball</h1>
     <p id="sb_status" class="muted">Pulling live ESPN scoreboard…</p>
   </section>
   <section class="metric-strip">
@@ -83,7 +83,7 @@ fetch("data/ncaab_state.json?t=" + Date.now(), { cache: "no-cache" })
   .then(r => r.json())
   .then(d => {
     const setText = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
-    setText("sb_title", `NCAA Mens Basketball — ${(d.active_season === false ? 'no games scheduled' : (d.season_status || 'season')).toUpperCase()}`);
+    setText("sb_title", `College basketball · ${d.active_season === false ? 'no games scheduled' : d.season_status === 'regular' ? 'regular season' : (d.season_status || 'season')}`);
     setText("sb_status", d.note || (d.n_games_today === 0 ? "No games today." : `${d.n_games_today} game(s).`));
     const games = d.games || [];
     setText("m_games", d.n_games_today || 0);
