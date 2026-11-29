@@ -64,6 +64,8 @@
     <div class="metric"><span class="metric-num" id="m_final">--</span><span class="metric-label">Final</span></div>
     <div class="metric"><span class="metric-num" id="m_season">--</span><span class="metric-label">Season</span></div>
   </section>
+  <!-- (2026-11-29) this sport's odds board (js/book.js): DraftKings spread / moneyline / total, our side and grade, live rows -->
+  <section style="margin-bottom:18px;"><div id="book"></div></section>
   <!-- (2026-11-29) news: breaking, record chases, injuries, moves (headlines link to ESPN; context only, never a model input) -->
   <section class="bk" style="margin-bottom:18px;">
     <div class="bk-bar"><b style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);">NFL news</b><a class="bk-meta" href="news.html?sport=NFL">All NFL news →</a></div>
@@ -254,5 +256,8 @@ setInterval(() => location.reload(), 5 * 60 * 1000);
 </script>
 <script src="js/news.js"></script>
 <script src="js/inputs.js"></script>
+<script src="js/slate.js"></script>
+<script src="js/book.js"></script>
+<script>if (window.EdgeBook) EdgeBook.mount(document.getElementById("book"), { defaultSport: "NFL" }).catch(function () {});</script>
 </body>
 </html>
