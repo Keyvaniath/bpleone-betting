@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://betting.bpleone.com/assets/og-card.png">
 <meta name="twitter:title" content="Today's Picks | EdgeStat">
 <meta name="twitter:description" content="Every curated pick board in one filterable view.">
-<title>Today's Picks | EdgeStat</title>
+<title>Picks | EdgeStat</title>
 <link rel="stylesheet" href="css/style.css?v=20261129">
 <script src="js/nav.js?v=20261129"></script>
 <style>
@@ -77,23 +77,25 @@
 </header>
 
 <main class="container">
-  <section class="page-head">
-    <h1>🎯 Today's Picks</h1>
-    <div class="sub">
-      <!-- (2026-11-03) book-priced picks only, each with its game date and DK price -->
-      Every curated pick board in one place — <strong>Locks, Alpha, High-Confidence, Best Bets,
-      Consensus, Top Plays and Fades</strong> — <strong>sportsbook-priced picks only</strong>: each row carries its
-      game date, its DraftKings price with the time it was observed, and EV at that price. Model-only projections,
-      PrizePicks and parlays are not picks and are not listed. Each pick is filed under its highest-conviction board.
-      For the flagship deep-dive see <a href="play-of-day.html">Play of the Day →</a>, and the honest
-      <a href="track-record.html">track record →</a>.
-    </div>
+  <section class="page-head" style="margin-bottom:14px;">
+    <h1>Picks</h1>
+    <div class="sub">Every open bet, at the DraftKings price it was logged at and where the line is now. Each is graded on the final.
+      <a href="track-record.html">The record →</a></div>
+  </section>
+
+  <!-- (2026-11-29) open bets lead the page (they were under the game list and the curated table) -->
+  <section id="boardBets" class="bk" hidden style="margin:0 0 18px;">
+    <div class="bk-bar"><b style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);">Open bets</b>
+      <span class="bk-meta">A, B = desk pick · C = lean, not an edge</span></div>
+    <div id="boardBetRows"></div>
   </section>
 
   <!-- (2026-11-16) every game today, live scores and our bet on each: the curated boards below only
        hold priced props, and The Board's open bets drop off at the start, so a busy night read "0 picks" -->
-  <section id="slate" data-sports="NFL,NBA,NHL" style="margin:0 0 20px;padding:12px 4px 6px;border:1px solid rgba(255,255,255,.08);border-radius:10px;"><div class="muted" style="padding:6px 10px;font-size:13px;">Loading today's games…</div></section>
+  <section id="slate" data-sports="NFL,NBA,NHL" data-bets-only="1" class="bk" hidden style="margin:0 0 18px;padding:12px 4px 6px;"><div class="muted" style="padding:6px 10px;font-size:13px;">Loading today's games…</div></section>
 
+  <div class="bd-h2" style="display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 8px;"><h2 style="font-size:15px;margin:0;">Curated prop boards</h2>
+    <span class="muted" style="font-size:12px;">sportsbook-priced picks only; model-only projections are never listed</span></div>
   <div class="filterbar" id="catChips"></div>
   <div class="controls">
     <label style="font-size:11px;color:var(--muted,#888);">Sport
@@ -116,11 +118,7 @@
 
   <!-- (2026-11-13) The Board's graded bets, kept apart from the curated boards above: desk picks
        (A/B) and model leans (C) at the DraftKings price, never part of the curated record -->
-  <section id="boardBets" hidden style="margin:22px 0 6px;">
-    <h3 style="font-size:15px;margin:0 0 4px;">The Board&#39;s bets <span class="muted" style="font-size:12px;font-weight:400;">separate from the curated boards · not in the curated record</span></h3>
-    <p class="muted" style="font-size:12px;margin:0 0 8px;">Grade A/B = a desk pick at an edge over the DraftKings price (forward test); grade C = a model lean, the favourite our model and DraftKings both favour, which is not an edge. Graded on the final score at the price shown.</p>
-    <div id="boardBetRows"></div>
-  </section>
+
 
   <p class="disclaimer">
     Informational / educational only — not betting advice. Model probabilities are estimates; past
@@ -165,9 +163,9 @@ fetch("data/board.json?t=" + Date.now(), { cache: "no-cache" }).then((r) => r.js
             return `<span class="muted" style="font-size:11px;" title="Graded at the price it was logged at. CLV so far = the current DraftKings price's implied win chance minus ours: positive means the market has moved our way.">logged at this price · now ${am(p.now_american)} · <b style="color:${pts > 0 ? "#4ade80" : pts < 0 ? "#e35a5a" : "inherit"};">${pts > 0 ? "+" : pts < 0 ? "−" : ""}${Math.abs(pts).toFixed(1)} pts</b></span>`;
           })() : "")
         : p.game_date === B.date_et
-          ? `<span class="muted" style="font-size:11px;" title="Today's game has started or is about to: live score in Today's slate above. Graded at the price shown on the final.">in play today · graded at this price</span>`
+          ? `<span class="muted" style="font-size:11px;" title="Logged earlier at this price; the board does not list it now (the game has started, or the price or lineup changed). Graded at the price shown on the final.">open today · graded at this price</span>`
           : `<span class="muted" style="font-size:11px;" title="Logged at this price earlier. The board no longer lists it (the price moved past the bar, or a lineup hold), but it stays open and is graded at the price shown.">open · no longer listed (price or lineup changed)</span>`}
-      <span style="margin-left:auto;font-family:JetBrains Mono,monospace;font-size:12px;color:${p.grade === "C" ? "#60a5fa" : "#4ade80"};">grade ${esc(p.grade)}${p.score != null ? " · " + p.score : ""}</span>
+      <span style="margin-left:auto;font-family:JetBrains Mono,monospace;font-size:12px;color:var(--text-2);">grade ${esc(p.grade)}${p.score != null ? " · " + p.score : ""}</span>
     </div>`).join("") + `<p class="muted" style="font-size:11px;margin:8px 10px 0;">Every game, fair prices, line moves and lineups: <a href="board.html" style="color:#7fb0e8;">The Board →</a></p>`;
   document.getElementById("boardBets").hidden = false;
 }).catch(() => {});
