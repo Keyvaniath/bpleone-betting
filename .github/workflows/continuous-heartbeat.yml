@@ -104,7 +104,7 @@ jobs:
       # ESPN is logged at the current price (GH cron drops many live-games
       # fires; this is a second chance). ~2s.
       - name: DraftKings odds + NFL/NHL game-lines desk + desk pages (pre-ledger)
-        timeout-minutes: 4
+        timeout-minutes: 5
         working-directory: python
         run: |
           python espn_odds.py > /dev/null || echo "espn_odds.py" >> "$RUNNER_TEMP/failed_steps.txt"
@@ -119,6 +119,12 @@ jobs:
           # (2026-11-29) NHL matchup inputs for the desk page (team rates + injuries; context, not a model input)
           python nhl_inputs.py || echo "nhl_inputs.py" >> "$RUNNER_TEMP/failed_steps.txt"
           python nfl_inputs.py || echo "nfl_inputs.py" >> "$RUNNER_TEMP/failed_steps.txt"
+          # (2026-11-29) the other desks' scoreboards too: EPL read 151 min stale during a live match because
+          # only the rarely-run live-games workflow refreshed it; college football needs its next-slate look-ahead
+          python epl_pipeline.py > /dev/null || echo "epl_pipeline.py" >> "$RUNNER_TEMP/failed_steps.txt"
+          python mls_pipeline.py > /dev/null || echo "mls_pipeline.py" >> "$RUNNER_TEMP/failed_steps.txt"
+          python ncaab_pipeline.py > /dev/null || echo "ncaab_pipeline.py" >> "$RUNNER_TEMP/failed_steps.txt"
+          python ncaaf_pipeline.py > /dev/null || echo "ncaaf_pipeline.py" >> "$RUNNER_TEMP/failed_steps.txt"
           python today_status.py || echo "today_status.py" >> "$RUNNER_TEMP/failed_steps.txt"
 
       # Self-learning -- update every 5 min, all day
