@@ -41,6 +41,33 @@ bpleone-site/
 
 ## Current deployment state (LIVE)
 
+- **2026-11-29 — SPORTSBOOK REDESIGN (Brandon: "simpler, minimalist ... like a Vegas sports book").**
+  `index.html` IS THE ODDS BOARD now (`js/book.js`: a table, one row per game: time, teams, spread,
+  moneyline, total at DraftKings prices from `data/board.json`, plus OUR SIDE = grade + bet + price;
+  started games are folded in from ESPN's scoreboard with the live score / final and the bet's standing;
+  click a row for reasoning, line since open, lineups, open bets). The previous homepage is
+  `dashboard.html` ("Research dashboard", under More). The theme is the LAST section of
+  `css/style.css` ("SPORTSBOOK THEME"): neutral near-black, hairline rules, `--gold` = board amber for
+  prices, green/red only for results and moves, radius 6px, no gradients / glows. `js/nav.js`: one row
+  (Odds / The Board / Picks / Record / News / Live) + two menus (Sports, More); labels and headings
+  lose emoji (`plain()`, `plainHeadings()`). When you add UI: use the `.bk*` classes (board, bar,
+  tabs, foot, rail), no emoji, no new accent colours. Bump `?v=` on style.css / nav.js in ALL pages
+  and sw.js when either changes (currently 20261129).
+  NEWS: `js/news.js` (ESPN public news feed, client-side; HEADLINE + link only, tagged RECORD /
+  INJURY / MOVE by regex; previews, video, fantasy and ranking lists dropped), `news.html`, and a
+  `data-news="NHL"` block on nfl/nba/nhl/ncaaf/ncaab. News is context, never a model input.
+  MATCHUP INPUTS: `python/nhl_inputs.py`, `python/nfl_inputs.py` -> `data/{nhl,nfl}_inputs.json`
+  (team per-game rates + injuries, every heartbeat); `js/inputs.js` renders `<section data-inputs="NHL">`.
+  CONTEXT ONLY: the desk models do not read them (a stat becomes a model input only after a
+  walk-forward backtest). `espn_generic.py` looks 14 days ahead (single dates; ESPN rejects ranges)
+  before saying "no games scheduled" (college football championship week was priced but the desk
+  said the slate was not on the board). The Board page: odds table first, record pills folded into
+  `<details id="recFold">`, the slate list removed (live rows are in the table). Picks: open bets
+  first. Live (`tonight.html`): scores + our bets + line moves.
+  SCHEDULER: still the weak point. A session-tied loop (`C:/Dev/edgestat-ops/ops_loop.sh`) dies
+  with the session; GitHub cron runs 5-7 h late. The Worker dispatcher (TODO_BRANDON.md s.0) is
+  the durable fix. Tests 118 (incl. node tests for slate + news).
+
 - **2026-11-13 — THE BOARD, SHARP PASS (all on main; detail in docs/ODDS-INTEGRITY.md).**
   Leans capped at -200 (product call: no -283 chalk as the featured play; 5 lean rules
   backtested, none beats the market, none chosen for its record). A/B scores = risk-adjusted
