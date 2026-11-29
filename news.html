@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<meta name="description" content="Breaking news, record chases, injuries and roster moves across the NFL, NHL, NBA and college sports: headlines linked to their source. EdgeStat, informational only, 21+.">
+<link rel="canonical" href="https://betting.bpleone.com/news.html">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EdgeStat">
+<meta property="og:title" content="News | EdgeStat">
+<meta property="og:description" content="Breaking news, record chases, injuries and roster moves across the NFL, NHL, NBA and college sports.">
+<meta property="og:url" content="https://betting.bpleone.com/news.html">
+<meta name="twitter:card" content="summary">
+<title>News | EdgeStat</title>
+<link rel="stylesheet" href="css/style.css?v=20261129">
+<script src="js/nav.js?v=20261129"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="logo"><span class="logo-mark">⟁</span><span class="logo-text">Edge<span class="accent">Stat</span></span></a>
+    <span class="tagline">by bpleone</span>
+  </div>
+  <nav class="mainnav"><!-- nav.js injects here --></nav>
+  <div class="topbar-actions"></div>
+</header>
+
+<main class="container" style="max-width:900px;">
+  <h1 style="margin:6px 0 4px;">News</h1>
+  <p class="muted" style="font-size:13px;margin:0 0 14px;max-width:700px;">Breaking news, record chases, injuries and roster moves. Headlines come from ESPN's public feed and open on ESPN.
+    News is context only: no pick, grade or price on this site is made from it.</p>
+
+  <div class="bk">
+    <div class="bk-bar">
+      <div class="bk-tabs" id="spTabs"></div>
+      <div class="bk-tabs" id="tyTabs" style="margin-left:auto;"></div>
+    </div>
+    <div id="list"><div class="bk-empty">Loading…</div></div>
+    <div class="bk-foot"><span>Updated every 5 minutes while this page is open.</span><span>Tags are matched from the headline's words, so one can be missed or misapplied.</span></div>
+  </div>
+</main>
+
+<script src="js/news.js"></script>
+<script>
+(function () {
+  const SPORTS = [["ALL", "All"], ["NFL", "NFL"], ["NHL", "NHL"], ["NBA", "NBA"], ["NCAAF", "College football"], ["NCAAB", "College basketball"]];
+  const TYPES = [["", "Everything"], ["record", "Record chases"], ["injury", "Injuries"], ["move", "Moves"]];
+  const q = new URLSearchParams(location.search);
+  let sport = (q.get("sport") || "ALL").toUpperCase(), type = (q.get("type") || "").toLowerCase();
+  if (!SPORTS.some((s) => s[0] === sport)) sport = "ALL";
+  if (!TYPES.some((t) => t[0] === type)) type = "";
+  function draw() {
+    document.getElementById("spTabs").innerHTML = SPORTS.map(([k, l]) => `<button class="bk-tab${k === sport ? " on" : ""}" data-k="${k}">${l}</button>`).join("");
+    document.getElementById("tyTabs").innerHTML = TYPES.map(([k, l]) => `<button class="bk-tab${k === type ? " on" : ""}" data-k="${k}">${l}</button>`).join("");
+    document.querySelectorAll("#spTabs .bk-tab").forEach((b) => b.onclick = () => { sport = b.dataset.k; draw(); });
+    document.querySelectorAll("#tyTabs .bk-tab").forEach((b) => b.onclick = () => { type = b.dataset.k; draw(); });
+    const host = document.getElementById("list"), el = document.createElement("div");
+    el.innerHTML = `<div class="bk-empty">Loading…</div>`;
+    host.replaceChildren(el);
+    EdgeNews.mount(el, { sports: sport === "ALL" ? ["NFL", "NHL", "NBA", "NCAAF", "NCAAB"] : [sport], limit: 40, only: type });
+    try { history.replaceState(null, "", "news.html" + (sport !== "ALL" || type ? "?" + new URLSearchParams(Object.assign({}, sport !== "ALL" ? { sport } : {}, type ? { type } : {})) : "")); } catch (e) {}
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -25,7 +25,7 @@
 <meta name="twitter:title" content="National Football League Desk | EdgeStat">
 <meta name="twitter:description" content="National Football League Desk · EdgeStat — quantitative sports-betting analytics: model edges, calibrated probabilities, and an honest settled track record across MLB, NBA, NHL, golf, tennis, soccer and more. Informational only, 21+.">
 <title>National Football League Desk | EdgeStat</title>
-<link rel="stylesheet" href="css/style.css?v=20261105">
+<link rel="stylesheet" href="css/style.css?v=20261129">
 <style>
   .sb-row { display:grid; grid-template-columns: 1.6fr 110px 70px 80px 80px 80px 90px; gap:12px; padding:12px 14px; border-bottom:1px solid rgba(255,255,255,0.04); font-family:'JetBrains Mono',monospace; font-size:12px; align-items:center; }
   .sb-row.head { background:rgba(255,255,255,0.04); color:var(--muted,#888); font-size:10px; text-transform:uppercase; }
@@ -36,7 +36,7 @@
   .pill.final { background:rgba(150,150,150,0.15); color:#aaa; }
   .pill.sched { background:rgba(80,150,220,0.15); color:#5096dc; }
 </style>
-<script src="js/nav.js?v=20261116b"></script>
+<script src="js/nav.js?v=20261129"></script>
 </head>
 <body class="page-nfl">
 <header class="topbar">
@@ -64,6 +64,12 @@
     <div class="metric"><span class="metric-num" id="m_final">--</span><span class="metric-label">Final</span></div>
     <div class="metric"><span class="metric-num" id="m_season">--</span><span class="metric-label">Season</span></div>
   </section>
+  <!-- (2026-11-29) news: breaking, record chases, injuries, moves (headlines link to ESPN; context only, never a model input) -->
+  <section class="bk" style="margin-bottom:18px;">
+    <div class="bk-bar"><b style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);">NFL news</b><a class="bk-meta" href="news.html?sport=NFL">All NFL news →</a></div>
+    <div data-news="NFL" data-limit="5"><div class="bk-empty">Loading…</div></div>
+  </section>
+
   <section class="card" style="margin-bottom: 24px; border-left: 3px solid #013369;">
     <div class="card-head"><span>🏈 <strong>National Football League Board</strong></span><span class="muted" id="sb_meta">--</span></div>
     <p class="muted" style="font-size: 11px; padding: 8px 16px 0;">P(home) = the game-lines desk's number where it runs (its verdict is shown on the desk card), else DraftKings' no-vig price from its two moneylines. DK Home / DK Away are DraftKings' posted moneylines (snapshot time in the header). No DraftKings line &rarr; no probability is shown. Pre-game only; in play we show the score.</p>
@@ -243,5 +249,6 @@ fetch("data/recent_picks.json?t=" + Date.now(), { cache: "no-cache" })
 
 setInterval(() => location.reload(), 5 * 60 * 1000);
 </script>
+<script src="js/news.js"></script>
 </body>
 </html>

@@ -25,9 +25,9 @@
 <meta name="twitter:title" content="Track Record | EdgeStat">
 <meta name="twitter:description" content="Track Record · EdgeStat — quantitative sports-betting analytics: model edges, calibrated probabilities, and an honest settled track record across MLB, NBA, NHL, golf, tennis, soccer and more. Informational only, 21+.">
 <title>Track Record | EdgeStat</title>
-<link rel="stylesheet" href="css/style.css?v=20261105">
+<link rel="stylesheet" href="css/style.css?v=20261129">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-<script src="js/nav.js?v=20261116b"></script>
+<script src="js/nav.js?v=20261129"></script>
 </head>
 <body class="page-track">
 <header class="topbar">
@@ -821,8 +821,9 @@ fetch("data/pod_pl.json", { cache: "no-cache" })
           <span style="color:${won ? "#58c878" : (push ? "#d4a04a" : "#e35a5a")}; font-weight:600;">${won ? "WIN" : (push ? "PUSH" : "LOSS")}</span>
         </div>`;
       }).join("");
-      section.innerHTML = `<div class="card-head"><span>Live Settled Plays (last 30)</span><span class="muted">${graded.length} total</span></div>${rows}`;
-      const after = head;
+      section.innerHTML = `<div class="card-head"><span>Play of the Day: settled plays (last 30)</span><span class="muted">${graded.length} total</span></div>${rows}`;
+      // (2026-11-29) under the Play of the Day strip, not above The Board's record (it used to jump to the top)
+      const after = document.querySelector(".metric-strip") || head;
       after.parentNode.insertBefore(section, after.nextSibling);
     }
   })

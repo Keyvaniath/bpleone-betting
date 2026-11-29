@@ -55,14 +55,17 @@ window.etStamp = function (v) {
   // ticker / "Today's Play" button. The rest live in four INTENTIONAL, sectioned
   // dropdowns (Picks / Edges / Models / More) instead of one 49-item dump --
   // professional IA. { section } entries render as non-clickable group headers.
+  // (2026-11-29) one quiet row, sportsbook-style: the odds board is home; six links, two menus.
   const TOP = [
-    { href: "index.html",       label: "Dashboard" },
-    { href: "board.html",       label: "▦ The Board" },
-    { href: "picks.html",       label: "🎯 Today's Picks" },
-    { href: "play-of-day.html", label: "★ Play of Day" },
-    { href: "tonight.html",     label: "🌙 Tonight" },
-    { href: "directory.html",   label: "🗺 Everything" },
+    { href: "index.html",        label: "Odds" },
+    { href: "board.html",        label: "The Board" },
+    { href: "picks.html",        label: "Picks" },
+    { href: "track-record.html", label: "Record" },
+    { href: "news.html",         label: "News" },
+    { href: "tonight.html",      label: "Live" },
   ];
+  // labels lose their leading emoji / symbol: a board is numbers and words
+  const plain = (l) => String(l).replace(/^[^A-Za-z0-9(]+\s*/, "");
   // PICKS -- the actionable daily output. SLIMMED 2026-07-12 (site audit: 7
   // near-synonymous boards were listed with no guidance): the nav keeps ONE
   // canonical entry per job; everything cut stays reachable by URL and from
@@ -147,7 +150,7 @@ window.etStamp = function (v) {
       const active = currentPath === i.href.toLowerCase();
       const col = active ? "var(--accent,#d4a04a)" : "var(--text-2,#aaa)";
       const wt = active ? "font-weight:600;" : "";
-      return `<a href="${i.href}" style="display:block;padding:6px 10px;font-size:12px;color:${col};${wt}text-decoration:none;border-radius:4px;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background=''">${i.label}</a>`;
+      return `<a href="${i.href}" style="display:block;padding:6px 10px;font-size:12px;color:${col};${wt}text-decoration:none;border-radius:4px;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background=''">${plain(i.label)}</a>`;
     }).join("");
     // position:fixed so the .mainnav's overflow:auto can't clip the menu;
     // top/left are set by JS from the button's getBoundingClientRect() each
@@ -164,15 +167,14 @@ window.etStamp = function (v) {
     const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     const topHtml = TOP.map(i => {
       const active = path === i.href.toLowerCase() ? ' class="active"' : "";
-      return `<a href="${i.href}"${active}>${i.label}</a>`;
+      return `<a href="${i.href}"${active}>${plain(i.label)}</a>`;
     }).join("");
-    const sportsDd = buildDropdown("Sports", SPORTS, path);
-    const playersDd = buildDropdown("Players", PLAYERS, path);
-    const picksDd = buildDropdown("Picks", PICKS, path);
-    const edgesDd = buildDropdown("Edges", EDGES, path);
-    const modelsDd = buildDropdown("Models", MODELS, path);
-    const moreDd = buildDropdown("More", MORE, path);
-    return topHtml + sportsDd + playersDd + picksDd + edgesDd + modelsDd + moreDd;
+    // (2026-11-29) two menus instead of six: Sports, and More (everything else, in its old sections)
+    const sportsDd = buildDropdown("Sports", SPORTS.concat([{ section: "Players" }], PLAYERS), path);
+    const moreDd = buildDropdown("More", [{ section: "Home" }, { href: "dashboard.html", label: "Research dashboard" },
+      { href: "play-of-day.html", label: "Play of the Day" }, { href: "directory.html", label: "Everything" }]
+      .concat(PICKS, EDGES, MODELS, MORE), path);
+    return topHtml + sportsDd + moreDd;
   }
 
   // Anchor the fixed-position menu to the button's current screen position.
@@ -281,7 +283,16 @@ window.etStamp = function (v) {
     document.head.appendChild(s);
   }
 
-  function boot() { installNav(); loadAuth(); loadCompliance(); }
+  // (2026-11-29) headings lose their emoji / pictographs site-wide: the board is numbers and words. Runs after
+  // load and again as late-rendered cards arrive; touches text nodes in headings only, never data.
+  function plainHeadings() {
+    var re = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{25A0}-\u{25FF}\u{FE0F}\u{200D}\u{27C1}]/gu;
+    document.querySelectorAll("h1, h2, h3, .card-head > span:first-child, .bd-h2 h2").forEach(function (h) {
+      for (var i = 0; i < h.childNodes.length; i++) { var n = h.childNodes[i];
+        if (n.nodeType === 3 && n.nodeValue.search(re) >= 0) n.nodeValue = n.nodeValue.replace(re, "").replace(/^\s+/, ""); }
+    });
+  }
+  function boot() { installNav(); loadAuth(); loadCompliance(); plainHeadings(); setTimeout(plainHeadings, 1500); setTimeout(plainHeadings, 5000); }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
@@ -350,11 +361,11 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 // the LIVE dots / next-date hints nav_badge injects come along for free.
 (function () {
   var TABS = [
-    { href: 'index.html',        label: 'Home',   icon: '⌂' },
-    { href: 'board.html',        label: 'Board',  icon: '▦' },
-    { href: 'alpha-pick.html',   label: 'Alpha',  icon: '★' },
-    { href: 'track-record.html', label: 'Record', icon: '🧾' },
-    { href: '#sports',           label: 'Sports', icon: '🏟' }
+    { href: 'index.html',        label: 'Odds',   icon: '' },
+    { href: 'board.html',        label: 'Board',  icon: '' },
+    { href: 'picks.html',        label: 'Picks',  icon: '' },
+    { href: 'track-record.html', label: 'Record', icon: '' },
+    { href: '#sports',           label: 'Sports', icon: '' }
   ];
   function here() { return (location.pathname.split('/').pop() || 'index.html'); }
   function build() {

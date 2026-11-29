@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EdgeStat">
+<meta name="description" content="EdgeStat by bpleone - Advanced sports betting analytics, ML-driven probability models, and the Play of the Day. Built for sharp bettors.">
+<link rel="canonical" href="https://betting.bpleone.com/dashboard.html">
+<meta name="theme-color" content="#0d1017">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EdgeStat">
+<meta property="og:title" content="EdgeStat — Quantitative Sports Betting Analytics">
+<meta property="og:description" content="Model edges, calibrated probabilities, and an honest settled track record across 17 sports. Informational only, 21+.">
+<meta property="og:url" content="https://betting.bpleone.com/dashboard.html">
+<meta property="og:image" content="https://betting.bpleone.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://betting.bpleone.com/assets/og-card.png">
+<meta name="twitter:title" content="EdgeStat — Quantitative Sports Betting Analytics">
+<meta name="twitter:description" content="Model edges, calibrated probabilities, and an honest settled track record across 17 sports. Informational only, 21+.">
+<title>Research Dashboard | EdgeStat</title>
+<link rel="stylesheet" href="css/style.css?v=20261129">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/nav.js?v=20261129"></script>
+<style>
+/* 2026-11-03: cards retired from the homepage -- model-only projections shown
+   as picks (no sportsbook price), permanently empty panels, a mock newsletter
+   form, and a default parlay. Their own pages still carry labelled versions. */
+.x-retired { display: none !important; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">⟁</span>
+      <span class="logo-text">Edge<span class="accent">Stat</span></span>
+    </a>
+    <span class="tagline">by bpleone</span>
+  </div>
+  <nav class="mainnav"><!-- nav.js injects here --></nav>
+  <div class="topbar-actions">
+    <div class="ticker" id="liveTicker">LIVE • Connecting feeds…</div>
+    <button class="btn-primary" onclick="window.location='play-of-day.html'">Today's Play →</button>
+  </div>
+</header>
+
+<main class="container">
+<!-- START HERE: the guided entry path for a first-time visitor (site audit: the
+     homepage stacked ~20 dashboards with no "do this first"). Four canonical doors. -->
+<section aria-label="Start here" style="margin:14px 0 6px;">
+  <div style="font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted,#8a93a6);margin-bottom:8px;">New here? Start with one of these</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;">
+    <a href="board.html" style="text-decoration:none;border:1px solid rgba(74,222,128,.45);border-radius:10px;padding:12px 14px;background:rgba(74,222,128,.07);display:block;">
+      <div style="font-size:14px;font-weight:700;color:var(--text,#e8edf4);">▦ The Board</div>
+      <div style="font-size:11.5px;color:var(--text-2,#9fb0c8);margin-top:3px;">Every game: odds, our side, a grade</div></a>
+    <a href="picks.html" style="text-decoration:none;border:1px solid rgba(212,160,74,.3);border-radius:10px;padding:12px 14px;background:rgba(212,160,74,.05);display:block;">
+      <div style="font-size:14px;font-weight:700;color:var(--text,#e8edf4);">🎯 Today's Picks</div>
+      <div style="font-size:11.5px;color:var(--text-2,#9fb0c8);margin-top:3px;">Every curated board, one page</div></a>
+    <a href="alpha-pick.html" style="text-decoration:none;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;background:rgba(255,255,255,.02);display:block;">
+      <div style="font-size:14px;font-weight:700;color:var(--text,#e8edf4);">★ Alpha Pick</div>
+      <div style="font-size:11.5px;color:var(--text-2,#9fb0c8);margin-top:3px;">The one play a day, tracked</div></a>
+    <a href="track-record.html" style="text-decoration:none;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;background:rgba(255,255,255,.02);display:block;">
+      <div style="font-size:14px;font-weight:700;color:var(--text,#e8edf4);">⟁ The Proof</div>
+      <div style="font-size:11.5px;color:var(--text-2,#9fb0c8);margin-top:3px;">Public settled record, no edits</div></a>
+    <a href="methodology.html" style="text-decoration:none;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;background:rgba(255,255,255,.02);display:block;">
+      <div style="font-size:14px;font-weight:700;color:var(--text,#e8edf4);">📐 How it works</div>
+      <div style="font-size:11.5px;color:var(--text-2,#9fb0c8);margin-top:3px;">Models, calibration, honesty</div></a>
+  </div>
+  <!-- LIVE NOW strip: one-tap chips to every sport with action on the board right
+       now (fed by site_directory.json), plus the full directory. -->
+  <div id="liveNowStrip" style="display:none;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;"></div>
+</section>
+<!-- (2026-11-16) tonight's bets with live scores once games start (the Alpha strip below hides at the start) -->
+<section id="homeSlate" data-sports="NFL,NBA,NHL" data-bets-only="1" hidden style="margin:14px 0 6px;padding:12px 4px 6px;border:1px solid rgba(255,255,255,.08);border-radius:12px;"></section>
+<script src="js/slate.js"></script>
+<script>
+if (window.EdgeSlate) (window.__edgeBoard || (window.__edgeBoard = fetch("data/board.json?t=" + Date.now(), { cache: "no-cache" }).then((r) => r.json())))
+  .then((B) => EdgeSlate.mount(document.getElementById("homeSlate"), { board: B })).catch(() => {});
+</script>
+<!-- (2026-11-12) Today's Alpha picks from The Board: the day's top-scored bets,
+     each with its DraftKings price and grade. Hidden when the board has none. -->
+<section id="homeAlpha" aria-label="Today's Alpha picks" style="display:none;margin:14px 0 6px;">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;">
+    <div style="font-size:15px;font-weight:700;">★ Today&#39;s Alpha picks <span id="homeAlphaMeta" style="font-size:11px;font-weight:400;color:var(--text-3,#6a7a93);"></span></div>
+    <a href="board.html" style="font-size:12px;color:#7fb0e8;white-space:nowrap;">The full board →</a>
+  </div>
+  <div id="homeAlphaStrip" style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;"></div>
+  <div id="homeAlphaNote" style="font-size:11px;color:var(--text-3,#6a7a93);margin-top:6px;"></div>
+</section>
+<script>
+(window.__edgeBoard || (window.__edgeBoard = fetch("data/board.json?t=" + Date.now(), { cache: "no-cache" }).then((r) => r.json()))).then(function (B) {  /* one shared board.json fetch for the page (audit 11/16) */
+  var A = ((B.alpha || {}).picks || []).filter(function (a) { var d = new Date(a.commence_time); return isNaN(d) || d.getTime() > Date.now(); });
+  var gen = new Date(String(B.generated_at) + "Z");
+  if (!A.length || isNaN(gen) || (Date.now() - gen.getTime()) > 6 * 36e5) return;      // nothing live to show: stay hidden
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var amer = function (a) { return a == null ? "—" : (a >= 0 ? "+" + a : String(a)); };
+  var tm = function (iso) { var d = new Date(iso); return isNaN(d) ? "" : d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET"; };
+  var col = { A: "#4ade80", B: "#4ade80", C: "#60a5fa" };
+  document.getElementById("homeAlphaStrip").innerHTML = A.map(function (a) {
+    return '<a href="board.html" style="flex:0 0 190px;text-decoration:none;color:inherit;border:1px solid rgba(251,191,36,.45);border-radius:14px;padding:12px;background:linear-gradient(160deg,rgba(251,191,36,.10),transparent 60%);">' +
+      '<div style="display:flex;justify-content:space-between;font-family:JetBrains Mono,monospace;font-size:11px;"><span style="color:var(--text-2,#9fb0c8);">' + esc(a.sport) + '</span><span style="color:#fbbf24;">#' + a.rank + '</span></div>' +
+      '<div style="font-size:22px;font-weight:800;margin-top:6px;">' + esc(a.team) + '</div>' +
+      '<div style="font-size:12px;color:var(--text-2,#9fb0c8);">moneyline <span style="font-family:JetBrains Mono,monospace;color:#fbbf24;font-weight:700;font-size:15px;">' + amer(a.book_american) + '</span></div>' +
+      '<div style="font-size:11px;color:var(--text-3,#6a7a93);margin-top:4px;">' + esc(a.matchup) + ' · ' + tm(a.commence_time) + '</div>' +
+      (a.added_at && B.alpha.locked_at && a.added_at !== B.alpha.locked_at ? '<div style="font-size:11px;color:var(--text-3,#6a7a93);">added ' + tm(String(a.added_at) + 'Z') + ', after the lock</div>' : '') +
+      '<div style="margin-top:8px;font-family:JetBrains Mono,monospace;font-size:11px;color:' + (col[a.grade] || "#9fb0c8") + ';">grade ' + esc(a.grade) + ' · ' + a.score + '</div></a>';
+  }).join("");
+  document.getElementById("homeAlphaMeta").textContent = (B.alpha.status === "locked" ? "· locked for the day" : "· provisional until 11:00 AM ET") + " · DraftKings prices";
+  var allC = A.every(function (a) { return a.grade === "C"; });
+  document.getElementById("homeAlphaNote").textContent = allC
+    ? "All of today's are grade C: model leans, the favourite our model and DraftKings both favour. A lean is not a proven edge."
+    : "The day's highest-scored bets on The Board. Grades are fixed by rule; a grade C is a lean, not a proven edge.";
+  document.getElementById("homeAlpha").style.display = "";
+}).catch(function () {});
+</script>
+<script>
+fetch('data/site_directory.json?t=' + Date.now()).then(function(r){return r.json();}).then(function(d){
+  var live = (d.sports || []).filter(function(s){ return s.live; });
+  if (!live.length) return;
+  var el = document.getElementById('liveNowStrip');
+  el.innerHTML = '<span style="font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted,#8a93a6);">Live now</span>' +
+    live.map(function(s){
+      return '<a href="' + s.href + '" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid rgba(95,224,160,.35);background:rgba(95,224,160,.06);color:var(--text,#e8edf4);text-decoration:none;">' +
+        '<span style="width:6px;height:6px;border-radius:50%;background:#5fe0a0;box-shadow:0 0 5px rgba(95,224,160,.8);"></span>' + s.label +
+        (s.n_today ? ' <span style="color:var(--muted,#8a93a6);font-size:10.5px;">' + s.n_today + '</span>' : '') + '</a>';
+    }).join('') +
+    '<a href="directory.html" style="font-size:11.5px;color:var(--muted,#8a93a6);text-decoration:underline;text-underline-offset:3px;">everything →</a>';
+  el.style.display = 'flex';
+}).catch(function(){});
+</script>
+<script>
+/* HONESTY BANNER: if data-health says the local MLB slate is missing games vs the
+   upstream schedule, say so instead of silently rendering a partial board. */
+fetch('data/data_health.json?t=' + Date.now()).then(function(r){return r.json();}).then(function(h){
+  var m = (h.checks || []).find(function(c){ return c.feed === 'mlb'; });
+  if (!m || m.local_count == null || m.upstream_pregame == null) return;
+  if (m.local_count >= m.upstream_pregame || m.upstream_pregame <= 0) return;
+  var el = document.createElement('div');
+  el.style.cssText = 'margin:10px 0 14px;padding:10px 14px;border:1px solid rgba(224,161,58,.35);border-radius:9px;background:rgba(224,161,58,.07);font-size:12.5px;line-height:1.5;color:#e0c48a;';
+  el.innerHTML = '⚠️ <strong>Slate incomplete:</strong> showing <b>' + m.local_count +
+    '</b> of <b>' + m.upstream_pregame + '</b> scheduled MLB games — ingestion is catching up; the full board loads on the next refresh. <a href="status.html" style="color:#e0c48a;text-decoration:underline;">status →</a>';
+  var main = document.querySelector('main.container');
+  if (main) main.insertBefore(el, main.firstChild);
+}).catch(function(){});
+</script>
+
+
+  <!-- DATA STALENESS BANNER (auto-shows when slate/odds feed is stale, auto-hides when fresh) -->
+  <div id="staleBanner" class="stale-banner" hidden></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="kicker">ALGORITHMIC SPORTS INTELLIGENCE</div>
+      <h1>The market is a number. <span class="accent">We test whether we can beat it.</span></h1>
+      <p class="lede">EdgeStat is a quantitative sports-betting research desk. We model games, compare our numbers with DraftKings' posted prices, and publish every result, including the losses. No edge is proven yet: the curated record and the held-out test are both negative, and we say so below.</p>
+      <div class="hero-stats" id="heroStats">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; width:100%;">
+          <div style="padding:14px 16px; border-radius:10px; border:1px solid rgba(74,222,128,0.35); background:rgba(74,222,128,0.06);">
+            <div style="font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:#4ade80; font-weight:700;">Curated board — sportsbook prices</div>
+            <div id="hcAlphaNet" style="font-size:30px; font-weight:800; font-family:'JetBrains Mono',monospace; margin:4px 0 2px; color:#4ade80;">--u</div>
+            <div style="font-size:11px; color:var(--text-2,#9fb0c8); font-family:'JetBrains Mono',monospace;"><span id="hcAlphaRoi">--</span> ROI · <span id="hcAlphaHit">--</span> hit · <span id="hcAlphaN">--</span> plays</div>
+            <div id="hcAlphaL30" style="display:none; font-size:10.5px; color:var(--muted,#8a93a6); font-family:'JetBrains Mono',monospace; margin-top:4px;"></div>
+            <div id="hcAlphaTag" style="display:none; font-size:9px; color:#d4a04a; margin-top:5px; line-height:1.4;"></div>
+          </div>
+          <div style="padding:14px 16px; border-radius:10px; border:1px solid rgba(255,255,255,0.10); background:rgba(255,255,255,0.02);">
+            <div style="font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted,#888); font-weight:700;">All signals — mostly graded at the model's own odds</div>
+            <div id="hcAllNet" style="font-size:30px; font-weight:800; font-family:'JetBrains Mono',monospace; margin:4px 0 2px; color:#9fb0c8;">--u</div>
+            <div style="font-size:11px; color:var(--text-2,#9fb0c8); font-family:'JetBrains Mono',monospace;"><span id="hcAllRoi">--</span> ROI · <span id="hcAllHit">--</span> hit · <span id="hcAllN">--</span> plays</div>
+          </div>
+        </div>
+        <p style="grid-column:1/-1; font-size:11px; color:var(--text-2,#9fb0c8); margin:10px 0 0; line-height:1.6;"><strong>Curated board</strong> = the boards we feature, graded at DraftKings' price (PrizePicks props are a separate, unverified line). <strong>All signals</strong> counts every model output; most of it has no sportsbook price and is graded at the model's own odds, so it is a calibration check, not a betting ROI. <a href="track-record.html" style="color:var(--accent,#4ade80);">Full track record →</a></p>
+      </div>
+      <div class="hero-cta">
+        <a href="play-of-day.html" class="btn-primary big">View Today's Play of the Day</a>
+        <a href="learn.html" class="btn-ghost big">Learn How It Works</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hero-card-head">
+          <span class="dot live"></span>
+          <span>MODEL CONFIDENCE — MLB slate</span>
+        </div>
+        <canvas id="heroChart" height="220"></canvas>
+        <div class="hero-card-foot">
+          <span class="muted">Last refresh: <span id="lastRefresh">—</span></span>
+          <span class="muted" id="heroChartNote">model probabilities, not prices</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+  // (2026-11-13) MLB off-season: the hero's MLB confidence chart is empty, so the card shows the
+  // day's biggest line moves since DraftKings opened each game (The Board's data) instead.
+  Promise.all([fetch("data/today.json?t=" + Date.now()).then((r) => r.json()).catch(() => ({})),
+               (window.__edgeBoard || (window.__edgeBoard = fetch("data/board.json?t=" + Date.now(), { cache: "no-cache" }).then((r) => r.json())))]).then(([t, B]) => {
+    if (!t || !t.no_games) return;
+    const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const am = (a) => a == null ? "—" : (a >= 0 ? "+" + a : "" + a);
+    const gs = (B.games || []).filter((g) => g.date === B.date_et && !g.college && g.odds && g.odds.move && g.odds.move.move_home_pts != null)
+      .sort((a, b) => Math.abs(b.odds.move.move_home_pts) - Math.abs(a.odds.move.move_home_pts)).slice(0, 5);
+    if (!gs.length) return;
+    const top = Math.max(5, Math.abs(gs[0].odds.move.move_home_pts));
+    const card = document.querySelector(".hero-card");
+    card.innerHTML = `<div class="hero-card-head"><span class="dot live"></span><span>LINE MOVES TODAY — since DraftKings opened</span></div>` +
+      `<div style="padding:8px 2px;">` + gs.map((g) => { const m = g.odds.move, to = m.move_home_pts > 0 ? g.home : g.away, w = Math.round(Math.abs(m.move_home_pts) / top * 100);
+        return `<a href="board.html" style="display:block;text-decoration:none;color:inherit;margin:9px 0;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;"><span><b>${esc(g.sport)}</b> ${esc(g.matchup)}</span><span style="font-family:JetBrains Mono,monospace;">${esc(to)} <b>${Math.abs(m.move_home_pts).toFixed(1)}</b> pts</span></div>
+          <div style="height:6px;border-radius:3px;background:rgba(255,255,255,.06);margin-top:4px;"><div style="height:6px;border-radius:3px;width:${w}%;background:#4ade80;"></div></div>
+          <div style="font-size:10.5px;color:var(--text-3,#6a7a93);margin-top:3px;">opened ${esc(g.away)} ${am(m.open_ml_away)} / ${esc(g.home)} ${am(m.open_ml_home)} · now ${am(g.odds.ml_away)} / ${am(g.odds.ml_home)}</div></a>`; }).join("") +
+      `</div><div class="hero-card-foot"><span class="muted">DraftKings prices seen ${esc(String(B.odds_observed_at || "").slice(11, 16))} UTC</span><span class="muted">a move is not a read on who bet</span></div>`;
+  }).catch(() => {});
+  </script>
+
+  <!-- TODAY, per sport (2026-11-03): what is on the board, what is priced, what
+       was picked and why nothing was -- counts from data/today_status.json,
+       never invented. -->
+  <section id="todayStatus" style="display:none; margin:0 0 20px; border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:14px 18px; background:rgba(255,255,255,.02);">
+    <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+      <span style="font-size:11px; letter-spacing:.6px; text-transform:uppercase; color:#8a93a6;">Today, by sport</span>
+      <span class="muted" id="todayStatusMeta" style="font-size:11px;"></span>
+    </div>
+    <div id="todayStatusRows" style="display:grid; gap:6px;"></div>
+    <p class="muted" id="todayStatusAlpha" style="font-size:12px; margin:10px 0 0;"></p>
+    <p class="muted" id="todayStatusProps" style="font-size:11px; margin:4px 0 0;"></p>
+  </section>
+  <script>
+  // today's locked Alpha list from The Board, or null (shared by the status line and the gold card)
+  window.boardAlphaToday = (function () {
+    let pr = null;
+    return function () {
+      if (!pr) pr = (window.__edgeBoard || (window.__edgeBoard = fetch("data/board.json?t=" + Date.now(), { cache: "no-cache" }).then((r) => r.json()))).then((B) => {
+        const A = B.alpha || {}, today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+        if (B.date_et !== today || A.status !== "locked" || !(A.picks || []).length) return null;
+        const t = Date.parse(String(A.locked_at || "").replace(" ", "T") + "Z");
+        return { picks: A.picks, lockedEt: isNaN(t) ? "today" : new Date(t).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }) + " ET" };
+      }).catch(() => null);
+      return pr;
+    };
+  })();
+  fetch("data/today_status.json?t=" + Date.now(), { cache: "no-cache" }).then(r => r.json()).then(d => {
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const link = { NFL: "nfl.html", NBA: "nba.html", NHL: "nhl.html", MLB: "mlb.html" };
+    const dot = r => !r.games_on_board ? "#5b6478" : (r.picks ? "#58c878" : "#d4a04a");
+    document.getElementById("todayStatusRows").innerHTML = (d.sports || []).map(r =>
+      `<a href="${link[r.sport] || "#"}" style="display:flex; gap:10px; align-items:baseline; text-decoration:none; color:inherit; font-size:13px;">
+         <span style="width:8px; height:8px; border-radius:50%; background:${dot(r)}; display:inline-block; flex:0 0 8px;"></span>
+         <b style="width:42px; flex:0 0 42px;">${esc(r.sport)}</b><span class="muted">${esc(r.status)}</span></a>`).join("");
+    document.getElementById("todayStatusAlpha").innerHTML = d.alpha && d.alpha.has_pick
+      ? `<b>Alpha Pick:</b> ${esc(d.alpha.label)}` : `<b>Alpha Pick:</b> ${esc((d.alpha || {}).reason)}`;
+    // (2026-11-16 audit) the line above is the legacy single-play feed; when The Board's Alpha list is
+    // locked for today it IS today's Alpha, so say that instead of "No Alpha Pick today"
+    window.boardAlphaToday().then((A) => {
+      if (!A || (d.alpha && d.alpha.has_pick)) return;
+      document.getElementById("todayStatusAlpha").innerHTML = `<b>Alpha list:</b> ${A.picks.map((p) =>
+        `${esc(p.sport)} ${esc(p.team)} ${p.book_american > 0 ? "+" : ""}${esc(p.book_american)} <span style="opacity:.7">${esc(p.grade)}</span>`).join(" · ")}
+        · <a href="board.html#alphaSec">The Board →</a> <span style="opacity:.7">(locked ${esc(A.lockedEt)}; grade C = a lean, not an edge)</span>`;
+    });
+    document.getElementById("todayStatusProps").textContent = d.props_note || "";
+    const t = d.odds_snapshot_at ? new Date(d.odds_snapshot_at.replace(/Z?$/, "Z")) : null;
+    document.getElementById("todayStatusMeta").textContent = "odds: " + (d.odds_source || "") +
+      (t ? " · snapshot " + t.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }) : "");
+    document.getElementById("todayStatus").style.display = "block";
+  }).catch(() => {});
+  </script>
+
+  <!-- ★ ALPHA PICK OF THE DAY — homepage flagship feature (refreshes 7am PT) -->
+  <section id="alphaPodHero" style="display:none; margin:0 0 20px; border:1px solid rgba(212,160,74,.32); border-radius:14px; background:linear-gradient(135deg, rgba(212,160,74,.10), rgba(212,160,74,.02)); padding:18px 22px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+      <span style="font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#d4a04a;">★ Alpha Pick of the Day</span>
+      <span style="display:flex; gap:14px; align-items:center; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-2,#9fb0c8);">
+        <span id="apodSlate"></span>
+        <span id="apodRecord" style="color:#58c878;"></span>
+        <a href="alpha-pick.html" style="color:#d4a04a; text-decoration:underline; text-decoration-color:rgba(212,160,74,.4);">full slip →</a>
+      </span>
+    </div>
+    <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:stretch;">
+      <a id="apodHeadline" href="alpha-pick.html" style="flex:1 1 230px; text-decoration:none; display:block;"></a>
+      <div style="flex:2 1 340px;">
+        <div style="font-size:9.5px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted,#8a93a6); margin-bottom:7px;">Prop projections — no sportsbook price, not picks</div>
+        <div id="apodProps" style="display:grid; gap:6px;"></div>
+        <div id="apodOther" style="display:flex; gap:7px; flex-wrap:wrap; margin-top:11px;"></div>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function () {
+    var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c) { return ({ "&":"&amp;","<":"&lt;",">":"&gt;" })[c]; }); };
+    var pct = function (p, d) { return p == null ? "—" : (100 * p).toFixed(d || 0) + "%"; };
+    var ml = function (a) { return a == null ? "" : (a >= 0 ? "+" + a : "" + a); };
+    fetch("data/alpha_pick_of_day.json?t=" + Date.now(), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+      var a = d.alpha_pick;
+      var props = d.props_of_day || [];
+      var others = d.other_picks || [];
+      if (!a && !props.length) return;
+      // slate header
+      var slate = "";
+      if (d.slate_date) {
+        var dd = new Date(d.slate_date + "T12:00:00");
+        slate = (d.slate_weekday || "") + " " + dd.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " · refreshes 7am PT";
+      } else { slate = "refreshes 7am PT"; }
+      document.getElementById("apodSlate").textContent = slate;
+      // headline #1 play
+      if (a) {
+        document.getElementById("apodHeadline").innerHTML =
+          '<span style="font-family:\'JetBrains Mono\',monospace; font-size:9px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:#1a1a1a; background:#d4a04a; padding:2px 8px; border-radius:4px;">#1 Edge</span>' +
+          '<div style="font-family:\'JetBrains Mono\',monospace; font-size:19px; font-weight:800; color:var(--text,#e8edf4); margin:9px 0 3px; line-height:1.2;">' + esc(a.player_or_matchup) + (a.team ? ' <span style="color:var(--muted,#8a93a6); font-size:13px;">' + esc(a.team) + '</span>' : '') + '</div>' +
+          '<div style="font-family:\'JetBrains Mono\',monospace; font-size:12px; color:var(--text-2,#9fb0c8); margin-bottom:8px;">' + esc((a.market || a.market_family || "").replace("PP_", "").replace(/_/g, " ")) + '</div>' +
+          '<div style="display:flex; gap:14px; font-family:\'JetBrains Mono\',monospace; font-size:12px;">' +
+            '<span><span style="color:var(--muted,#8a93a6);">model</span> <b>' + pct(a.model_prob) + '</b></span>' +
+            (a.book_american != null ? '<span><span style="color:var(--muted,#8a93a6);">DK</span> <b style="color:#d4a04a;">' + ml(a.book_american) + '</b></span>' : '') +
+          '</div>';
+      }
+      // props slip (up to 4 on the homepage)
+      document.getElementById("apodProps").innerHTML = props.slice(0, 4).map(function (p) {
+        return '<div style="display:flex; justify-content:space-between; gap:10px; font-family:\'JetBrains Mono\',monospace; font-size:12px; padding:4px 0; border-bottom:1px solid rgba(255,255,255,.05);">' +
+          '<span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"><b>' + esc(p.player) + '</b> <span style="color:var(--muted,#8a93a6);">' + esc(p.market) + '</span></span>' +
+          '<span style="white-space:nowrap; color:var(--text-2,#9fb0c8);">model ' + pct(p.prob) + '</span>' +
+        '</div>';
+      }).join("");
+      // other-picks chips
+      var col = { "Game line": "#58c878", "World Cup": "#ffc15e", "PrizePicks": "#9db8ff" };
+      // only plays with an actionable sportsbook quote (2026-11-03)
+      document.getElementById("apodOther").innerHTML = others.filter(function (o) { return o.actionable === true; }).slice(0, 3).map(function (o) {
+        return '<a href="' + esc(o.link || "#") + '" style="text-decoration:none; font-family:\'JetBrains Mono\',monospace; font-size:10.5px; padding:4px 9px; border-radius:6px; border:1px solid rgba(255,255,255,.08); color:var(--text-2,#9fb0c8); white-space:nowrap;"><span style="color:' + (col[o.kind] || "#d4a04a") + '; font-weight:700;">' + esc(o.kind) + '</span> · ' + esc((o.label || "").slice(0, 34)) + '</a>';
+      }).join("");
+      document.getElementById("alphaPodHero").style.display = "block";
+    }).catch(function () {});
+    // Track-record chip: settled slip W-L/ROI once it has settled legs, else the
+    // curated prop-pool ROI for day-one credibility.
+    fetch("data/alpha_pod_record.json?t=" + Date.now(), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+      var s = d.slip || {}, c = d.curated_context, el = document.getElementById("apodRecord");
+      if (!el) return;
+      // 2026-11-03: the slip is PrizePicks/model-priced props -- hit rate only, labelled.
+      if (s.n_settled) {
+        el.textContent = "prop slip " + s.wins + "-" + s.losses + " (PrizePicks/model odds, unverified)";
+        el.style.color = "var(--text-2,#9fb0c8)";
+      }
+    }).catch(function () {});
+  })();
+  </script>
+
+  <!-- LIVE SCRATCH / REMOVAL ALERTS (NEW) -->
+  <section id="scratchAlertsBanner" style="display:none; margin: 0 0 14px 0;"></section>
+  <script>
+  // (2026-11-13) Re-rendered in place, only when the list changes. It used to call
+  // location.reload() every 60 s for as long as ANY alert existed (the homepage reloaded
+  // itself every minute on a night with a scratch), showed a file of any age as live,
+  // and put player names into the page unescaped.
+  (function () {
+    const e = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const fresh = (d) => { const t = Date.parse(String(d.generated_at || "").replace(/(\.\d+)?(Z|[+-]\d\d:\d\d)?$/, "") + "Z");
+      return !isNaN(t) && Date.now() - t < 3 * 3600e3; };   // generated_at is UTC on CI
+    let last = null;
+    function draw(d) {
+      const alerts = fresh(d) ? (d.alerts || []) : [];
+      const key = JSON.stringify(alerts.map((a) => [a.kind, a.player_id, a.matchup]));
+      if (key === last) return;
+      last = key;
+      const b = document.getElementById("scratchAlertsBanner");
+      if (!alerts.length) { b.style.display = "none"; b.innerHTML = ""; return; }
+      b.innerHTML = alerts.map((a) => {
+        const c = a.kind === "scratch" ? "#e35a5a" : "#d4a04a";
+        const icon = a.kind === "scratch" ? "⚠️" : "🚑";
+        const tag = a.kind === "scratch" ? "PRE-GAME SCRATCH" : "IN-GAME REMOVAL";
+        const n = Number(a.n_affected_props) || 0;
+        return `<div style="padding: 10px 14px; background: ${c}11; border: 1px solid ${c}55; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: ${c}; margin-bottom: 6px;">
+          ${icon} <strong>${tag}:</strong>
+          <a href="player.html?id=${encodeURIComponent(a.player_id == null ? "" : a.player_id)}" style="color: ${c}; text-decoration: underline;">${e(a.player)}</a>
+          ${a.matchup ? "· " + e(a.matchup) : ""}
+          ${a.ab_before_removal !== undefined ? " (after " + e(a.ab_before_removal) + " AB)" : ""}
+          · ${n} open prop${n === 1 ? "" : "s"} affected
+        </div>`;
+      }).join("");
+      b.style.display = "block";
+    }
+    const load = () => fetch("data/scratch_alerts.json?t=" + Date.now(), { cache: "no-cache" }).then((r) => r.json()).then(draw).catch(() => {});
+    load();
+    setInterval(load, 60000);
+  })();
+  </script>
+
+  <!-- Odds-source status banner (JS sets color + copy based on actual book in today.json) -->
+  <section id="apiDownBanner" style="display:none; margin: 0 0 18px 0; padding: 12px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px;"></section>
+
+  <!-- Model Confidence card: 0-100 score + tier (production-ready / green-light / yellow / red) -->
+  <section id="confidenceCard" style="display:none; margin: 0 0 18px 0; padding: 14px 18px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; border: 1px solid rgba(255,255,255,0.08);">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap: 18px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:baseline; gap:14px;">
+        <span id="confidenceLabel" style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted,#888);">Model Confidence</span>
+        <span id="confidenceScore" style="font-size:32px; font-weight:700;">--</span>
+        <span id="confidenceTier" style="padding:4px 12px; border-radius:4px; font-size:11px; text-transform:uppercase; letter-spacing:0.08em;"></span>
+      </div>
+      <div style="display:flex; gap:14px; font-size:11px; color:var(--text-2,#aaa);" id="confidenceComponents"></div>
+    </div>
+    <p id="confidenceMessage" style="margin: 10px 0 0 0; font-size:12px; color:var(--text-2,#aaa);"></p>
+  </section>
+
+  <!-- Recent Loop Activity: training_feedback.json + param_recommendations.json -->
+  <section id="loopActivityCard" style="display:none; margin: 0 0 18px 0; padding: 14px 18px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02);">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap: 18px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;">
+        <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color: var(--muted, #888);">Loop Activity</span>
+        <span id="loopSummary" style="font-size:13px;"></span>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span id="loopRecsPill" style="display:none; padding:3px 10px; border-radius:4px; font-size:10px; text-transform:uppercase; letter-spacing:0.06em; background:#d4a04a; color:#1a1a1a; font-weight:700;"></span>
+        <a href="live-learning.html" style="font-size:11px; color: var(--text-2, #aaa); text-decoration: underline;">/training</a>
+        <a href="config.html" style="font-size:11px; color: var(--text-2, #aaa); text-decoration: underline;">/config</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY METRICS STRIP -->
+  <section class="metric-strip">
+    <div class="metric"><span class="metric-num" id="mEdges">--</span><span class="metric-label">Edges Found Today</span></div>
+    <div class="metric"><span class="metric-num" id="mGames">--</span><span class="metric-label">MLB Games Modeled</span></div>
+    <div class="metric"><span class="metric-num" id="mPlusEV">--</span><span class="metric-label">Picks at a DK price</span></div>
+    <div class="metric"><span class="metric-num" id="mSharp">--</span><span class="metric-label">Line-move alerts</span></div>
+    <div class="metric"><span class="metric-num" id="mClv">--</span><span class="metric-label">Avg Closing Line Value</span></div>
+    <div class="metric"><span class="metric-num" id="mKelly">--</span><span class="metric-label">Suggested stake</span></div>
+  </section>
+
+  <!-- PROVE IT strip: real ledger, replayable by anyone -->
+  <section id="proveIt" style="display:none; margin: 0 0 22px 0; padding: 13px 18px; border-radius: 10px; border: 1px solid rgba(88,200,120,.28); font-family: 'JetBrains Mono', monospace; font-size: 13px;">
+    <span style="font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#8a93a6;display:block;margin-bottom:7px;">The receipts — verifiable · out-of-sample tested · shown even when they lose</span>
+    <span id="proveItForward" style="display:none;font-size:13.5px;"></span>
+    <span id="proveItCI" style="display:none;margin-top:6px;color:var(--text-2,#9fb0c8);"></span>
+    <span id="proveItOos" style="display:none;margin-top:6px;color:var(--text-2,#9fb0c8);"></span>
+    <span id="proveItLine" style="display:block;margin-top:6px;"></span>
+    <span id="proveItCal" style="display:block;margin-top:6px;color:var(--text-2,#9fb0c8);"></span>
+    <span id="proveItHash" style="display:none;margin-top:6px;font-size:11px;color:var(--text-2,#9fb0c8);"></span>
+    <span style="display:block;margin-top:7px;font-size:11px;">
+      <a href="proof.html" style="color:#58c878;text-decoration:underline;text-decoration-color:rgba(88,200,120,.4);">⟁ the proof card →</a>
+      <a href="track-record.html" style="margin-left:12px;color:#58c878;text-decoration:underline;text-decoration-color:rgba(88,200,120,.4);">🧪 held-out validation →</a>
+      <a href="strategy-sim.html" style="margin-left:12px;color:#58c878;text-decoration:underline;text-decoration-color:rgba(88,200,120,.4);">replay the ledger →</a>
+      <a href="calibration-map.html" style="margin-left:12px;color:#58c878;text-decoration:underline;text-decoration-color:rgba(88,200,120,.4);">calibration map →</a>
+      <a href="clv.html" style="margin-left:12px;color:#58c878;text-decoration:underline;text-decoration-color:rgba(88,200,120,.4);">closing line value →</a>
+      <a href="track-record.html" style="margin-left:12px;color:#58c878;text-decoration:underline;text-decoration-color:rgba(88,200,120,.4);">🔒 verify the record →</a>
+    </span>
+  </section>
+  <script>
+  fetch("data/ledger_hashchain.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+    if (!d.head) return;
+    const el = document.getElementById("proveItHash");
+    el.innerHTML = `<span style="color:#8a93a6;">tamper-evident SHA-256 over ${(d.n_settled||0).toLocaleString()} settled picks — </span>` +
+      `<span style="font-family:'JetBrains Mono',monospace;color:#58c878;">${String(d.head).slice(0,24)}…</span>`;
+    el.style.display = "block";
+  }).catch(() => {});
+  // Held-out validation: the curated edge survives out-of-sample (auto-updating).
+  fetch("data/curation_oos_validation.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+    if (!d || !d.holdout || !d.holdout.length) return;
+    const h = d.holdout.find(x => x.split === "70/30") || d.holdout[0];
+    const p = d.persistence || {};
+    const sgn = v => (v >= 0 ? "+" : "") + v + "%";
+    const c = d.concentration || {};
+    const exRobust = (c.roi_ex_flagged != null)
+      ? ` <span style="color:#e0a13a;">Concentrated, though</span> — excluding small-sample-flagged families the robust edge is <b style="color:#58c878;">${sgn(c.roi_ex_flagged)}</b> (we show the full breakdown, not just the headline).`
+      : "";
+    // Colour by sign and say it plainly (2026-11-03): a negative held-out ROI
+    // was rendered green as if it were proof of edge.
+    const col = v => v >= 0 ? "#58c878" : "#e35a5a";
+    const verdict = h.test_oos_roi > 0 ? "" : (h.test_oos_roi > h.test_raw_roi
+      ? ` <span style="color:#e0a13a;">Curation loses less than the raw feed, but it is <b>not profitable</b> on unseen data.</span>`
+      : ` <span style="color:#e0a13a;">No held-out edge.</span>`);
+    document.getElementById("proveItOos").innerHTML =
+      `<span style="color:#8a93a6;">Held-out test: </span>curation frozen on early data returns ` +
+      `<b style="color:${col(h.test_oos_roi)};">${sgn(h.test_oos_roi)}</b> on the <i>unseen</i> later window ` +
+      `(raw firehose <b style="color:${col(h.test_raw_roi)};">${sgn(h.test_raw_roi)}</b>).` + verdict + (h.test_oos_roi > 0 ? exRobust : "");
+    document.getElementById("proveItOos").style.display = "block";
+    document.getElementById("proveIt").style.display = "block";
+    // Bootstrap 95% CI — is the edge distinguishable from luck?
+    const ci = (d.in_sample || {}).curated_roi_ci, hci = d.holdout_70_ci;
+    // "Not luck" only when the HELD-OUT interval clears zero too (2026-11-03):
+    // an in-sample CI on a cut chosen from the same data is optimistic by
+    // construction, and it was being shown as proof while the held-out test lost.
+    if (ci && ci.positive && hci && hci.positive) {
+      document.getElementById("proveItCI").innerHTML =
+        `<span style="color:#8a93a6;">Statistically significant: </span>bootstrap 95% CI on the curated edge is ` +
+        `<b style="color:#58c878;">[+${ci.roi_lo}%, +${ci.roi_hi}%]</b> in-sample, ` +
+        `<b style="color:#58c878;">[+${hci.roi_lo}%, +${hci.roi_hi}%]</b> held-out — the lower bound stays <b>above zero</b> on unseen data.`;
+      document.getElementById("proveItCI").style.display = "block";
+    } else if (ci && ci.positive) {
+      document.getElementById("proveItCI").innerHTML =
+        `<span style="color:#8a93a6;">In-sample only: </span>the bootstrap CI is [+${ci.roi_lo}%, +${ci.roi_hi}%] on the same data the ` +
+        `cut was chosen from — optimistic by construction. The held-out test above is the number to trust.`;
+      document.getElementById("proveItCI").style.display = "block";
+    }
+  }).catch(() => {});
+  // Prospective forward test: the rule was frozen BEFORE these picks happened (zero hindsight) — the strongest receipt.
+  fetch("data/forward_test.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+    if (!d || d.n_settled_since == null || d.n_settled_since < (d.min_meaningful || 150)) return;
+    const sgn = v => (v >= 0 ? "+" : "") + v + "%";
+    const cav = d.small_sample ? ` <span style="color:#e0a13a;">(small sample — early prospective ROI is noisy)</span>` : "";
+    // When the walk-forward LADDER has matured a 2nd (or later) independently-frozen
+    // cut-set that ALSO beats raw, the claim is materially stronger than one window --
+    // surface the count so the homepage reflects the actual weight of evidence.
+    let repeat = "";
+    if ((d.ladder_meaningful || 0) >= 2 && (d.ladder_beat_raw || 0) >= 2) {
+      const m = d.ladder_meaningful, b = d.ladder_beat_raw;
+      const prof = (d.experiments || []).filter(e => (e.curated_roi || 0) > 0).length;
+      repeat = ` <span style="color:#e0a13a;"><b>${prof}</b> of <b>${m}</b> independently-frozen windows are profitable; ${b} lose less than the raw feed.</span>`;
+    }
+    document.getElementById("proveItForward").innerHTML =
+      `<span style="color:#8a93a6;">⏱ Forward test (zero hindsight): </span>since <b>${d.anchor}</b>, on <b>${d.n_settled_since}</b> picks settled against a rule frozen <i>before</i> they happened — ` +
+      `curated <b style="color:${d.curated_roi >= 0 ? "#58c878" : "#e35a5a"};">${sgn(d.curated_roi)}</b> (hit ${d.curated_hit}%) vs raw firehose <b style="color:${d.raw_roi >= 0 ? "#58c878" : "#e35a5a"};">${sgn(d.raw_roi)}</b>.` +
+      (d.curated_roi > 0 ? "" : ` <span style="color:#e0a13a;">Not profitable so far.</span>`) + repeat + cav;
+    document.getElementById("proveItForward").style.display = "block";
+    document.getElementById("proveIt").style.display = "block";
+  }).catch(() => {});
+  </script>
+
+  <!-- LIVE TAPE teaser: the desk's strongest signals right now -->
+  <section id="liveTape" style="display:none; margin: 0 0 22px 0;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;">
+      <span style="font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#8a93a6;">📡 On the tape right now</span>
+      <a href="alerts.html" style="font-size:11px;color:#58c878;text-decoration:underline;text-decoration-color:rgba(88,200,120,.4);">full feed →</a>
+    </div>
+    <div id="liveTapeRows" style="display:grid;gap:7px;grid-template-columns:minmax(0,1fr);"></div>
+  </section>
+  <script>
+  fetch("data/alerts_feed.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+    const items = (d.items || []).slice(0, 3);
+    if (!items.length) return;
+    const COL = { STEAM:"#5fb3e0", SHARP:"#b08aff", EDGE:"#58c878", WC:"#ffc15e", HOOPS:"#ff9d5c" };
+    const LAB = { STEAM:"Line move", SHARP:"Sharp", EDGE:"Edge", WC:"World Cup", HOOPS:"Hoops" };
+    const esc = s => String(s == null ? "" : s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+    document.getElementById("liveTapeRows").innerHTML = items.map(i => `
+      <a href="${esc(i.link || 'alerts.html')}" style="display:flex;min-width:0;align-items:center;gap:11px;padding:10px 13px;border:1px solid rgba(255,255,255,.07);border-radius:9px;text-decoration:none;font-family:'JetBrains Mono',monospace;">
+        <span style="font-size:16px;">${i.icon || '•'}</span>
+        <span style="flex:1;min-width:0;">
+          <span style="display:block;font-size:13px;color:var(--text,#e8edf4);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(i.title)}</span>
+          <span style="display:block;font-size:11px;color:var(--text-2,#9fb0c8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(i.detail)}</span>
+        </span>
+        <span style="font-size:9px;text-transform:uppercase;letter-spacing:.5px;font-weight:700;color:${COL[i.type] || '#58c878'};white-space:nowrap;">${LAB[i.type] || i.type}</span>
+      </a>`).join("");
+    document.getElementById("liveTape").style.display = "block";
+  }).catch(() => {});
+  </script>
+  <script>
+  fetch("data/strategy_sim.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+    const rows = d.rows || [], fams = d.families || [];
+    if (rows.length < 100) return;
+    let all = 0, cur = 0, curN = 0;
+    // (2026-11-05) same universe as track-record's chart: PrizePicks (PP_*) families out
+    const sportsArr = d.sports || [];
+    const isPProw = r => sportsArr[r[2]] === 'MLB-PP';          // schema: [date, source, sport, family, ...]
+    const isPP = f => false;
+    rows.forEach(r => { if (isPProw(r)) return; all += r[8]; if (!fams[r[3]].neg) { cur += r[8]; curN++; } });
+    document.getElementById("proveItLine").innerHTML =
+      `Every pick we surface is settled in a public ledger — <b>${rows.filter(r => !isPProw(r)).length.toLocaleString()}</b> picks and counting (PrizePicks props kept separate). ` +
+      `Raw firehose <b style="color:#e35a5a;">${all >= 0 ? "+" : ""}${all.toFixed(0)}u</b> · ` +
+      `family-curated replay <b style="color:${cur >= 0 ? "#58c878" : "#e35a5a"};">${cur >= 0 ? "+" : ""}${cur.toFixed(0)}u</b> (${curN.toLocaleString()} picks). ` +
+      `Most rows are graded at the model's own odds or PrizePicks' break-even, so this is a calibration replay, not a betting ROI.`;
+    document.getElementById("proveIt").style.display = "block";
+  }).catch(() => {});
+  // Second line: the quant-credibility metrics — calibration + CLV — pulled live.
+  Promise.all([
+    fetch("data/ledger_summary.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({})),
+    fetch("data/clv_tracker.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({})),
+  ]).then(([led, clv]) => {
+    const cr = led.calibrated_reliability, bits = [];
+    if (cr && cr.ece_raw != null)
+      bits.push(`Calibration (in-sample — fitted on the same outcomes): raw model ECE <b>${(100*cr.ece_raw).toFixed(1)}%</b> → calibrated <b>${(100*cr.ece_calibrated).toFixed(1)}%</b> over ${(cr.n||0).toLocaleString()} settled; held-out numbers on the <a href="calibration-map.html" style="color:#9fb0c8;">calibration map</a>`);
+    if (clv && clv.n_tracked)
+      bits.push(`CLV: beat the close <b>${(100*(clv.beat_close_rate||0)).toFixed(0)}%</b> on ${clv.n_tracked} tracked leans`);
+    if (bits.length) {
+      document.getElementById("proveItCal").innerHTML = bits.join(" &nbsp;·&nbsp; ");
+      document.getElementById("proveIt").style.display = "block";
+    }
+  }).catch(() => {});
+  </script>
+
+  <!-- WORLD CUP 2026 (tournament live; auto-hides off-tournament) -->
+  <section class="card" id="worldCupCard" style="margin-bottom: 28px; border-left: 3px solid #3ad17e; display:none;">
+    <div class="card-head">
+      <span>🏆 <strong>2026 World Cup — model board</strong></span>
+      <span class="muted" id="wcCardMeta">--</span>
+    </div>
+    <div style="padding: 4px 0;" id="wcCardList"></div>
+    <div style="padding: 6px 16px 14px;">
+      <a href="worldcup.html" class="link-arrow">All matches · 3-way odds · group tables →</a>
+    </div>
+  </section>
+  <script>
+  fetch("data/worldcup_cards.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+    const cards = d.cards || [];
+    if (!cards.length) return;   // off-tournament -> stays hidden
+    const esc = s => String(s == null ? "" : s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    const pc = p => p == null ? "—" : (100 * p).toFixed(0) + "%";
+    document.getElementById("worldCupCard").style.display = "block";
+    document.getElementById("wcCardMeta").textContent =
+      `${cards.length} matches modeled · ${d.n_results || 0} played`;
+    document.getElementById("wcCardList").innerHTML = cards.slice(0, 4).map(c => {
+      const pred = (c.rec || {}).prediction || {};
+      const prop = ((c.rec || {}).props || [])[0];
+      const pickTxt = pred.label
+        ? `<span style="color:#5fe0a0;">${esc(pred.label)} ${pc(pred.prob)}</span>${prop ? ` <span class="muted">· ${esc(prop.label)} ${pc(prop.prob)}</span>` : ""}`
+        : `<span class="muted">draw ${pc(c.p_draw)} · O2.5 ${pc(c.p_over_2_5)}</span>`;
+      return `<a href="worldcup.html" style="display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.04);text-decoration:none;color:var(--text,#dde3ee);font-family:'JetBrains Mono',monospace;font-size:13px;">
+        <span><span class="muted" style="font-size:11px;">${esc(c.date)}</span>&nbsp; <b>${esc(c.away)}</b> @ <b>${esc(c.home)}</b></span>
+        <span style="font-size:11.5px;white-space:nowrap;">${pickTxt}</span>
+      </a>`;
+    }).join("");
+  }).catch(() => {});
+  </script>
+
+  <!-- PLAY OF THE DAY PREVIEW -->
+  <section class="card-row">
+    <div class="card big-card play-card">
+      <div class="card-head">
+        <span class="pill gold">★ PLAY OF THE DAY</span>
+        <span class="muted" id="podStamp">loading…</span>
+      </div>
+      <h2 class="play-title" id="podTitle">Loading tonight's play…</h2>
+      <div class="play-grid">
+        <div class="play-stat"><div class="stat-label">Model Price</div><div class="stat-value-big" id="podModelPrice">--</div></div>
+        <div class="play-stat"><div class="stat-label">Book Price</div><div class="stat-value-big" id="podBookPrice">--</div></div>
+        <div class="play-stat"><div class="stat-label">Implied Edge</div><div class="stat-value-big positive" id="podEdge">--</div></div>
+        <div class="play-stat"><div class="stat-label">Confidence</div><div class="stat-value-big" id="podConf">--</div></div>
+        <div class="play-stat"><div class="stat-label">Kelly Stake</div><div class="stat-value-big" id="podKelly">--</div></div>
+        <div class="play-stat"><div class="stat-label">Win Prob</div><div class="stat-value-big" id="podWinProb">--</div></div>
+      </div>
+      <p class="play-summary" id="podSummary">Loading rationale from today.json…</p>
+      <a href="play-of-day.html" class="btn-primary">Full Breakdown →</a>
+    </div>
+
+    <div class="card big-card alpha-card" style="background:linear-gradient(135deg,rgba(212,160,74,0.10),rgba(212,160,74,0.02));border:1px solid rgba(212,160,74,0.30);">
+      <div class="card-head">
+        <span class="pill" style="background:#d4a04a;color:#1a1a1a;font-weight:700;">★ ALPHA PICK</span>
+        <span class="muted" id="alphaStamp">at most one play a day, at a live DraftKings price</span>
+      </div>
+      <h2 class="play-title" id="alphaTitle">Loading…</h2>
+      <div class="play-grid">
+        <div class="play-stat"><div class="stat-label">Model Prob</div><div class="stat-value-big" id="alphaProb">--</div></div>
+        <div class="play-stat"><div class="stat-label">Book Price</div><div class="stat-value-big" style="color:#d4a04a;" id="alphaOdds">--</div></div>
+        <div class="play-stat"><div class="stat-label">ROI / $1</div><div class="stat-value-big positive" id="alphaRoi">--</div></div>
+        <div class="play-stat"><div class="stat-label">Type</div><div class="stat-value-big" style="font-size:14px;" id="alphaType">--</div></div>
+        <div class="play-stat"><div class="stat-label">Kelly Frac</div><div class="stat-value-big" id="alphaKelly">--</div></div>
+        <div class="play-stat"><div class="stat-label">¼-Kelly Unit</div><div class="stat-value-big" style="color:#d4a04a;" id="alphaUnit">--</div></div>
+      </div>
+      <p class="play-summary" id="alphaMarket">—</p>
+      <a href="alpha-pick.html" class="btn-primary" style="background:#d4a04a;color:#1a1a1a;">Alpha Breakdown →</a>
+    </div>
+
+    <div class="card big-card book-edge-card" style="background:linear-gradient(135deg,rgba(88,200,120,0.10),rgba(88,200,120,0.02));border:1px solid rgba(88,200,120,0.30);">
+      <div class="card-head">
+        <span class="pill" style="background:#58c878;color:#1a1a1a;font-weight:700;">📊 BOOK EDGE</span>
+        <span class="muted" id="beStamp">model vs the live book line</span>
+      </div>
+      <h2 class="play-title" id="beTitle" style="font-size:16px;">Loading…</h2>
+      <div class="play-grid">
+        <div class="play-stat"><div class="stat-label">Side</div><div class="stat-value-big" style="font-size:14px;" id="beSide">--</div></div>
+        <div class="play-stat"><div class="stat-label">Model %</div><div class="stat-value-big" id="beModel">--</div></div>
+        <div class="play-stat"><div class="stat-label">Book %</div><div class="stat-value-big" id="beBook">--</div></div>
+        <div class="play-stat"><div class="stat-label">Gap (pp)</div><div class="stat-value-big" style="color:#d4a04a;" id="beGap">--</div></div>
+        <div class="play-stat"><div class="stat-label">Book Price</div><div class="stat-value-big" style="color:#d4a04a;" id="bePrice">--</div></div>
+        <div class="play-stat"><div class="stat-label">Edge</div><div class="stat-value-big positive" id="beEdge">--</div></div>
+      </div>
+      <p class="play-summary" id="beSummary" style="font-size:11px;font-family:'JetBrains Mono',monospace;">—</p>
+      <a href="book-edges.html" class="btn-primary" style="background:#58c878;color:#1a1a1a;">All Book Edges →</a>
+    </div>
+
+    <div class="card big-card parlay-card x-retired" style="background:linear-gradient(135deg,rgba(88,140,200,0.10),rgba(88,140,200,0.02));border:1px solid rgba(88,140,200,0.30);">
+      <div class="card-head">
+        <span class="pill" style="background:#588cc8;color:#1a1a1a;font-weight:700;">🎲 PARLAY OF DAY</span>
+        <span class="muted" id="parStamp">research only -- not a recommended bet (legs priced at the model's own odds)</span>
+      </div>
+      <h2 class="play-title" id="parTitle" style="font-size:16px;">Loading…</h2>
+      <div class="play-grid">
+        <div class="play-stat"><div class="stat-label">Joint Prob</div><div class="stat-value-big" id="parJoint">--</div></div>
+        <div class="play-stat"><div class="stat-label">Fair Odds</div><div class="stat-value-big" style="color:#588cc8;" id="parFair">--</div></div>
+        <div class="play-stat"><div class="stat-label">Edge</div><div class="stat-value-big positive" id="parEdge">--</div></div>
+        <div class="play-stat"><div class="stat-label">Payout / $1</div><div class="stat-value-big" id="parPayout">--</div></div>
+        <div class="play-stat"><div class="stat-label">Legs</div><div class="stat-value-big" id="parNlegs">--</div></div>
+        <div class="play-stat"><div class="stat-label">Corr. Factor</div><div class="stat-value-big" id="parCorr">--</div></div>
+      </div>
+      <p class="play-summary" id="parLegs" style="font-size:11px;font-family:'JetBrains Mono',monospace;">—</p>
+      <a href="parlays.html" class="btn-primary" style="background:#588cc8;color:#1a1a1a;">All Parlays →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="pill blue">LINE MOVEMENT (CLV)</span>
+        <span class="muted" id="clvPanelStamp">since morning open</span>
+      </div>
+      <ul class="flow-list" id="clvFlowList">
+        <li class="muted" style="text-align:center; padding:14px; font-style:italic;">Loading CLV captures...</li>
+      </ul>
+      <a href="track-record.html" class="link-arrow">View full CLV log →</a>
+    </div>
+  </section>
+
+  <!-- TOURNAMENT IN PROGRESS (golf) -->
+  <section class="card" id="golfTourneyCard" style="margin-bottom: 28px; border-left: 3px solid #d4a04a; display:none;">
+    <div class="card-head">
+      <span>⛳ <strong id="golfTourneyName">Loading PGA Tour…</strong></span>
+      <span class="muted" id="golfTourneyMeta">--</span>
+    </div>
+    <div style="padding: 14px 16px; display:grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+      <div>
+        <div class="muted" style="font-size:10px; text-transform:uppercase; letter-spacing:1px;" data-golf-leader-label>Leader</div>
+        <div style="font-size:18px; font-weight:700;" id="golfTourneyLeader">--</div>
+        <div class="muted" style="font-size:11px;" id="golfTourneyLeaderScore">--</div>
+      </div>
+      <div>
+        <div class="muted" style="font-size:10px; text-transform:uppercase; letter-spacing:1px;">Play of the Tournament</div>
+        <div style="font-size:18px; font-weight:700;" id="golfTourneyPot">--</div>
+        <div class="muted" style="font-size:11px;" id="golfTourneyPotMeta">--</div>
+      </div>
+    </div>
+    <div style="padding: 0 16px 14px;">
+      <a href="golf.html" class="link-arrow">Full leaderboard + win probs →</a>
+    </div>
+  </section>
+
+  <!-- Cross-sport Player Play of the Day -->
+  <section class="card x-retired" id="playerPotCard" style="margin-bottom: 28px; border-left: 3px solid #b450dc; display:none;">
+    <div class="card-head">
+      <span>🎮 <strong>Player Play of the Day — LoL · CS · KBO</strong></span>
+      <span class="muted" id="playerPotMeta">--</span>
+    </div>
+    <div style="padding: 4px 0;" id="playerPotList">
+      <p class="muted" style="padding:14px;">Loading top player props…</p>
+    </div>
+  </section>
+
+  <!-- Multi-sport top picks (cross-sport best of everything) -->
+  <section class="card" id="multiSportTopCard" style="margin-bottom: 28px; border-left: 3px solid #d4a04a;">
+    <div class="card-head">
+      <span>🌐 <strong>Today's Top Picks Across All Sports</strong> <a href="picks.html" style="font-size:11px;color:#4ade80;text-decoration:none;font-weight:600;">— all boards, filterable →</a></span>
+      <span class="muted" id="multiSportTopMeta">--</span>
+    </div>
+    <div style="padding: 4px 0;" id="multiSportTopList">
+      <p class="muted" style="padding:14px;">Loading cross-sport top picks…</p>
+    </div>
+  </section>
+
+  <!-- MODEL CONVICTION — cross-sport (cross_sport_top_picks.json; fresh each batch, odds-independent) -->
+  <section class="card x-retired" id="modelConvictionCard" style="margin-bottom: 28px; border-left: 3px solid #4ade80; display:none;">
+    <div class="card-head">
+      <span>🎯 <strong>Model Conviction — Top Picks (All Sports)</strong> <span class="muted" style="font-size:10px;">(pure-model · odds-independent)</span></span>
+      <span class="muted" id="modelConvMeta">--</span>
+    </div>
+    <div style="padding: 4px 0;" id="modelConvList">
+      <p class="muted" style="padding:14px;">Loading model conviction board…</p>
+    </div>
+  </section>
+  <script>
+  fetch("data/cross_sport_top_picks.json?t=" + Date.now(), { cache: "no-cache" })
+    .then(r => r.json())
+    .then(d => {
+      const picks = (d.top_30 || []);
+      if (!picks.length) return;
+      const card = document.getElementById("modelConvictionCard");
+      if (!card) return;
+      card.style.display = "block";
+      document.getElementById("modelConvMeta").textContent =
+        `${d.n_total_picks||0} picks · ${d.n_strong_total||0} strong · ${(d.generated_at||'').slice(11,16)} UTC`;
+      const SPORT_COLORS = { MLB_PITCHER:"#4ade80", MLB_BATTER:"#4ade80", MLB_TEAM:"#4ade80", NBA_PLAYER:"#fb923c", NBA_TEAM:"#fb923c", NHL_GOALIE:"#60a5fa", NHL_SKATER:"#60a5fa", NHL_TEAM:"#60a5fa", GOLF_PLAYER:"#fbbf24", F1_DRIVER:"#f87171", SOCCER_MATCH:"#a78bfa", WNBA_PLAYER:"#f472b6", TENNIS_PLAYER:"#34d399", UFC_FIGHTER:"#ef4444" };
+      document.getElementById("modelConvList").innerHTML = picks.slice(0, 10).map(p => {
+        const c = SPORT_COLORS[p.source] || "#888";
+        const sportLabel = (p.source || "").replace("_", " ");
+        return `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.04);border-left:3px solid ${c};">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="background:${c};color:#0a0a0a;padding:3px 8px;border-radius:4px;font-size:9px;font-weight:700;min-width:84px;text-align:center;">${sportLabel}</span>
+            <div><span style="font-weight:600;font-size:13px;">${p.subject||'?'}</span> <span class="muted" style="font-size:11px;">${p.matchup||p.team||''}</span>
+            <div class="muted" style="font-size:10px;">${(p.tier||'').replace(/_/g,' ')}</div></div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace;color:${c};font-size:16px;font-weight:700;">${Number(p.final_score).toFixed(0)}</div>
+        </div>`;
+      }).join("");
+    })
+    .catch(()=>{});
+  </script>
+
+  <!-- PLAY OF THE DAY — primary P&L benchmark -->
+  <section class="card" id="podPLCard" style="margin-bottom: 28px; border-left: 4px solid #d4a04a;">
+    <div class="card-head">
+      <span>⭐ <strong>Play of the Day — P&L Record</strong></span>
+      <span class="muted"><a href="track-record.html" style="color:var(--text-2,#aaa);">Full track record →</a></span>
+    </div>
+    <div style="padding: 14px 18px;" id="podPLBox">
+      <p class="muted">Loading POD record…</p>
+    </div>
+  </section>
+
+  <!-- Side widgets (whales / locks / other) -- secondary -->
+  <section style="margin-bottom: 28px; display:grid; grid-template-columns: 1fr 1fr; gap: 18px;">
+    <div class="card" id="whaleCard" style="border-left: 2px solid rgba(212,160,74,0.4);">
+      <div class="card-head">
+        <span><strong style="font-size:13px;">🐋 Side: WHALE Picks</strong></span>
+        <span class="muted" style="font-size:10px;"><a href="tonight.html" style="color:var(--text-2,#aaa);">Tonight →</a></span>
+      </div>
+      <div style="padding: 10px 14px; max-height: 240px; overflow-y: auto;" id="whaleHomeBox">
+        <p class="muted" style="font-size:11px;">Loading…</p>
+      </div>
+    </div>
+    <div class="card" id="locksCard" style="border-left: 2px solid rgba(88,200,120,0.4);">
+      <div class="card-head">
+        <span><strong style="font-size:13px;">🔒 Side: Top 5 Locks</strong></span>
+        <span class="muted" style="font-size:10px;"><a href="picks.html#locks" style="color:var(--text-2,#aaa);">All →</a></span>
+      </div>
+      <div style="padding: 10px 14px; max-height: 240px; overflow-y: auto;" id="locksHomeBox">
+        <p class="muted" style="font-size:11px;">Loading…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calibration Status (transparency about how edges are derived) -->
+  <section class="card x-retired" id="calibCard" style="margin-bottom: 28px; border-left: 3px solid #d4a04a;">
+    <div class="card-head">
+      <span>⚙️ <strong>Model Calibration Status</strong></span>
+      <a href="calibration-map.html" style="color:#d4a04a; font-size:12px; text-decoration:none;">predicted vs realized, per market →</a>
+    </div>
+    <div style="padding: 14px 18px;" id="calibBox">
+      <p class="muted">Loading calibration status…</p>
+    </div>
+    <div style="padding: 0 18px 14px; font-size:12px;">
+      <span class="muted">Curated &amp; calibrated boards: </span>
+      <a href="high-confidence.html" style="color:#9fb0c8; text-decoration:none;">💎 High Confidence</a>
+      &nbsp;·&nbsp;
+      <a href="prizepicks-value.html" style="color:#9fb0c8; text-decoration:none;">🃏 PrizePicks Value</a>
+      &nbsp;·&nbsp;
+      <a href="props-parlay.html" style="color:#9fb0c8; text-decoration:none;">🎯 Props Parlays</a>
+      &nbsp;·&nbsp;
+      <a href="calibration-map.html" style="color:#9fb0c8; text-decoration:none;">🎯 Calibration map</a>
+    </div>
+  </section>
+
+  <!-- NBA + NHL multi-sport cards -->
+  <section style="margin-bottom: 28px; display:grid; grid-template-columns: 1fr 1fr; gap: 18px;" id="multiSportRow">
+    <div class="card" id="nbaCard" style="display:none;">
+      <div class="card-head"><span>🏀 <strong id="nbaCardTitle">NBA Today</strong></span><span class="muted" id="nbaCardMeta">--</span></div>
+      <div style="padding: 14px 16px;" id="nbaCardBody"></div>
+    </div>
+    <div class="card" id="nhlCard" style="display:none;">
+      <div class="card-head"><span>🏒 <strong id="nhlCardTitle">NHL Today</strong></span><span class="muted" id="nhlCardMeta">--</span></div>
+      <div style="padding: 14px 16px;" id="nhlCardBody"></div>
+    </div>
+  </section>
+
+  <!-- TONIGHT'S SHARPEST ARMS (MLB pitcher model board — sharp_plays_board.json; odds-independent) -->
+  <section class="card x-retired" id="sharpArmsCard" style="margin-bottom: 28px; border-left: 3px solid #58c878; display:none;">
+    <div class="card-head">
+      <span>⚾ <strong>Tonight's Sharpest Arms — Pitcher Model Board</strong></span>
+      <span class="muted" id="sharpArmsMeta">--</span>
+    </div>
+    <div style="padding: 4px 0;" id="sharpArmsList">
+      <p class="muted" style="padding:14px;">Loading pitcher model board…</p>
+    </div>
+    <div style="padding: 2px 16px 12px;">
+      <span class="muted" style="font-size:10px;">Pure-model conviction (projection + K-distribution + confluence). Odds-independent — fires even when book lines are stale.</span>
+    </div>
+  </section>
+  <script>
+  fetch("data/mlb_pitcher_sharp_plays_board.json?t=" + Date.now(), { cache: "no-cache" })
+    .then(r => r.json())
+    .then(d => {
+      const plays = (d.best_plays || []);
+      if (!plays.length) return;
+      const card = document.getElementById("sharpArmsCard");
+      if (!card) return;
+      card.style.display = "block";
+      document.getElementById("sharpArmsMeta").textContent =
+        `${d.n_pitchers || 0} starters modeled · ${d.n_prime || 0} prime · ${d.n_fade || 0} fade · ${(d.generated_at||'').slice(11,16)} UTC`;
+      const TIER_COLORS = { PRIME_PLAY: "#d4a04a", STRONG_PLAY: "#58c878", LEAN: "#888" };
+      document.getElementById("sharpArmsList").innerHTML = plays.slice(0, 8).map(p => {
+        const c = TIER_COLORS[p.tier] || "#888";
+        const tierLabel = (p.tier || "").replace("_", " ");
+        const startTag = (p.start_tier && p.start_tier !== "NEUTRAL")
+          ? ' · ' + String(p.start_tier).replace("_", " ") : '';
+        return `<div style="display:flex; align-items:center; justify-content:space-between;
+                            padding: 11px 16px; border-bottom: 1px solid rgba(255,255,255,0.04);
+                            border-left: 3px solid ${c};">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <span style="background:${c}; color:#1a1a1a; padding:3px 9px; border-radius:4px;
+                         font-size:10px; font-weight:700; min-width:78px; text-align:center;">${tierLabel}</span>
+            <div>
+              <div style="font-weight:600; font-size:13px;">${p.pitcher} <span class="muted" style="font-size:11px;">${p.matchup || ''}</span></div>
+              <div class="muted" style="font-size:10px; margin-top:2px; font-family:'JetBrains Mono',monospace;">${p.primary_market || ''}${startTag}</div>
+            </div>
+          </div>
+          <div style="text-align:right; font-family:'JetBrains Mono',monospace; color:${c}; font-size:18px; font-weight:700;">
+            ${Number(p.conviction).toFixed(0)}<div class="muted" style="font-size:9px; font-weight:400;">conviction</div>
+          </div>
+        </div>`;
+      }).join("");
+    })
+    .catch(()=>{});
+  </script>
+
+  <!-- PITCHER SAME-GAME STACKS (mlb_pitcher_sgp_builder.json; correlation-aware, odds-independent) -->
+  <section class="card x-retired" id="pitcherSgpCard" style="margin-bottom: 28px; border-left: 3px solid #588cc8; display:none;">
+    <div class="card-head">
+      <span>🎯 <strong>Pitcher Same-Game Parlays (SGP)</strong> <span class="muted" style="font-size:10px;">2–3 correlated bets on one pitcher, combined into a single ticket</span></span>
+      <span class="muted" id="pitcherSgpMeta">--</span>
+    </div>
+    <div style="padding: 8px 16px 2px; font-size:11px; color:var(--text-2,#9fb0c8); line-height:1.6;">
+      <strong style="color:#588cc8;">What does "3-LEG" mean?</strong> A <strong>leg</strong> is one bet. A <strong>3-LEG</strong> is a same-game parlay that combines 3 outcomes on the same pitcher onto one ticket — e.g. <em>K over 5.5 + ER under 3.5 + Outs over 14.5</em>. Because they're correlated (a dominant start makes all three hit together), we price them with that correlation built in — value a naive parlay calculator misses. The number on the right is the fair combined price.
+    </div>
+    <div style="padding: 4px 0;" id="pitcherSgpList">
+      <p class="muted" style="padding:14px;">Loading pitcher stacks…</p>
+    </div>
+    <div style="padding: 2px 16px 12px;">
+      <span class="muted" style="font-size:10px;">Same-pitcher correlated legs priced with a same-game pull toward the weakest leg — surfaces the value a naive independent parlay misses. Odds-independent.</span>
+    </div>
+  </section>
+  <script>
+  fetch("data/mlb_pitcher_sgp_builder.json?t=" + Date.now(), { cache: "no-cache" })
+    .then(r => r.json())
+    .then(d => {
+      const stacks = (d.rows || []);
+      if (!stacks.length) return;
+      const card = document.getElementById("pitcherSgpCard");
+      if (!card) return;
+      card.style.display = "block";
+      document.getElementById("pitcherSgpMeta").textContent =
+        `${d.n_stacks || 0} stacks · ${d.n_prime || 0} prime · rho=${d.rho != null ? d.rho : 0.45} · ${(d.generated_at||'').slice(11,16)} UTC`;
+      const fmtAmer = (a) => a == null ? "—" : (a >= 0 ? "+" + a : String(a));
+      const TIER_COLORS = { PRIME_STACK: "#588cc8", STRONG_STACK: "#58c878", VALUE_STACK: "#d4a04a", LONGSHOT_STACK: "#888" };
+      document.getElementById("pitcherSgpList").innerHTML = stacks.slice(0, 6).map(s => {
+        const c = TIER_COLORS[s.tier] || "#888";
+        const legs = (s.legs || []).map(l => l.market).join(" + ");
+        const joint = (Number(s.correlated_joint) * 100).toFixed(0);
+        const boost = Number(s.correlation_boost_pct) || 0;
+        return `<div style="display:flex; align-items:center; justify-content:space-between;
+                            padding: 11px 16px; border-bottom: 1px solid rgba(255,255,255,0.04);
+                            border-left: 3px solid ${c};">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <span title="Same-game parlay — ${s.n_legs} correlated bets on this pitcher combined into one ticket" style="background:${c}; color:#1a1a1a; padding:3px 9px; border-radius:4px;
+                         font-size:10px; font-weight:700; min-width:62px; text-align:center; cursor:help;">${s.n_legs}-LEG</span>
+            <div>
+              <div style="font-weight:600; font-size:13px;">${s.pitcher} <span class="muted" style="font-size:11px;">${s.matchup || ''}</span></div>
+              <div class="muted" style="font-size:10px; margin-top:2px; font-family:'JetBrains Mono',monospace;">${legs}</div>
+            </div>
+          </div>
+          <div style="text-align:right; font-family:'JetBrains Mono',monospace; color:${c}; font-size:16px; font-weight:700;">
+            ${fmtAmer(s.fair_american)}<div class="muted" style="font-size:9px; font-weight:400;">${joint}% joint · +${boost.toFixed(0)}% corr</div>
+          </div>
+        </div>`;
+      }).join("");
+    })
+    .catch(()=>{});
+  </script>
+
+  <!-- PLAYER PROPS ONLY — all sports, props only (no game lines / no parlays) -->
+  <section class="card" id="playerPropsCard" style="margin-bottom: 28px; border-left: 3px solid #b450dc; display:none;">
+    <div class="card-head">
+      <span>🎯 <strong>Player Props — All Sports</strong> <span class="muted" style="font-size:10px;">player props · a price is shown only when a book posted one</span></span>
+      <span class="muted" id="playerPropsMeta">--</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="playerPropsTable" style="font-size:12px;">
+        <thead><tr><th>Sport</th><th>Player</th><th>Prop</th><th>Side / Line</th><th>Book</th><th>Price</th><th>Model %</th><th>Edge</th></tr></thead>
+        <tbody><tr><td colspan="8" class="muted" style="text-align:center;padding:18px;">Loading player props…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <script>
+  fetch("data/top_plays.json?t=" + Date.now(), { cache: "no-cache" })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var plays = (d.plays || []).filter(function (p) { return p.kind === "prop_dk" || p.kind === "prop_pp"; });
+      var card = document.getElementById("playerPropsCard");
+      var tb = document.querySelector("#playerPropsTable tbody");
+      if (!card || !tb || !plays.length) return;
+      card.style.display = "block";
+      plays.sort(function (a, b) { return (b.quality_score || 0) - (a.quality_score || 0); });
+      document.getElementById("playerPropsMeta").textContent =
+        plays.length + " player props · " + (d.generated_at || "").slice(11, 16) + " UTC";
+      var fmtPrice = function (v) { return v == null ? "--" : (v >= 0 ? "+" + v : String(v)); };
+      tb.innerHTML = plays.slice(0, 40).map(function (p) {
+        var sideLine = p.kind === "prop_pp"
+          ? ((p.side || "") + " PP " + p.pp_line + " (DK " + (p.dk_line != null ? p.dk_line : "--") + ")")
+          : ((p.side || "") + " " + (p.line != null ? p.line : ""));
+        var edge = p.edge_pct != null ? ((p.edge_pct >= 0 ? "+" : "") + Number(p.edge_pct).toFixed(1) + "%") : "--";
+        var precal = p.is_precal ? ' <span title="pre-calibration noise" style="color:#d4a04a;">⚠</span>' : '';
+        var sport = (p.sport || "MLB").toUpperCase();
+        return '<tr>'
+          + '<td><span style="font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;background:rgba(180,80,220,0.15);color:#c77dff;">' + sport + '</span></td>'
+          + '<td><strong>' + (p.player || "?") + '</strong></td>'
+          + '<td>' + (p.market ? p.market.replace(/_/g, " ") : (p.stat_type || "--")) + '</td>'
+          + '<td>' + sideLine + '</td>'
+          + '<td><span class="muted">' + (p.book || "--") + '</span></td>'
+          + '<td>' + fmtPrice(p.market_price) + '</td>'
+          + '<td style="color:#58c878;">' + (p.model_prob * 100).toFixed(1) + '%</td>'
+          + '<td>' + edge + precal + '</td>'
+          + '</tr>';
+      }).join("");
+    })
+    .catch(function () {});
+  </script>
+
+  <!-- TODAY'S TOP PLAYS (LIVE FROM data/top_plays.json) -->
+  <section class="card" style="margin-bottom: 28px;">
+    <div class="card-head"><span>Today's Top Plays - All Markets</span><span class="muted">ranked by quality score · priced plays only</span></div>
+    <div id="topPlaysList" style="font-family:'JetBrains Mono',monospace; font-size:12px;">
+      <p class="muted" style="padding:14px;">Loading top plays...</p>
+    </div>
+  </section>
+
+  <!-- EDGES BY TYPE (sortable / filterable) -->
+  <section class="card" style="margin-bottom: 28px;">
+    <div class="card-head"><span>Today's Edges by Type</span><span class="muted">filter + sort across every market</span></div>
+    <div class="filterbar" style="padding: 8px 14px;">
+      <label>Type:</label>
+      <select id="edgesType">
+        <option value="">All markets</option>
+        <option value="props_all">🎯 Player props only (DK + PP)</option>
+        <option value="game_line">Game lines</option>
+        <option value="prop_dk">DK props</option>
+        <option value="prop_pp">PrizePicks softer</option>
+        <option value="parlay">Parlays</option>
+      </select>
+      <label>Min Model %:</label>
+      <select id="edgesMinProb">
+        <option value="0">All</option>
+        <option value="55">55%+</option>
+        <option value="60">60%+</option>
+        <option value="65">65%+</option>
+      </select>
+      <label>Show:</label>
+      <select id="edgesPlayable">
+        <option value="">All</option>
+        <option value="playable">Playable only (no pre-cal)</option>
+      </select>
+      <label>Sort by:</label>
+      <select id="edgesSort">
+        <option value="quality_score">Quality score</option>
+        <option value="edge_pct">Edge %</option>
+        <option value="model_prob">Model %</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="edgesByType">
+        <thead>
+          <tr><th>Type</th><th>Book</th><th>Target</th><th>Market</th><th>Side / Line</th><th>Price</th><th>Model %</th><th>Edge</th><th>Score</th></tr>
+        </thead>
+        <tbody><tr><td colspan="9" class="muted" style="text-align:center; padding:24px;">Loading...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ANALYTICS PANELS -->
+  <section class="grid-3 x-retired">
+    <div class="card">
+      <div class="card-head"><span>📈 Model vs. Market</span></div>
+      <canvas id="modelMarketChart" height="200"></canvas>
+      <p class="caption">14-day rolling edge between EdgeStat moneyline model and consensus market.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>💸 Closing Line Value</span></div>
+      <canvas id="clvChart" height="200"></canvas>
+      <p class="caption">Average CLV across all settled plays. Positive CLV is the leading indicator of long-term ROI.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>🎯 Hit Rate by Bet Type</span></div>
+      <canvas id="hitChart" height="200"></canvas>
+      <p class="caption">Hit rate on settled plays segmented by bet type. Player props lead our portfolio.</p>
+    </div>
+  </section>
+
+  <!-- TODAY'S SLATE -->
+  <section class="section x-retired">
+    <div class="section-head">
+      <h2>Today's MLB Slate — Modeled</h2>
+      <a href="mlb.html" class="link-arrow">Full board →</a>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="slateTable">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Matchup</th>
+            <th>Starters</th>
+            <th>Model ML</th>
+            <th>Market ML</th>
+            <th>Edge</th>
+            <th>Model O/U</th>
+            <th>Market O/U</th>
+            <th>Recommendation</th>
+          </tr>
+        </thead>
+        <tbody><!-- filled by JS --></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section class="section feature-section">
+    <h2>What you get with EdgeStat</h2>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">🧠</div>
+        <h3>Bayesian Game Engine</h3>
+        <p>A hierarchical Bayesian model that updates each team's true talent in real time using starter, lineup, park, weather, bullpen rest, and umpire factors.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <h3>Probability Surfaces</h3>
+        <p>Game lines are compared with DraftKings' posted prices. Player props have no sportsbook price in our free feeds, so they are model projections only.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🐋</div>
+        <h3>Line Movement Tracker</h3>
+        <p>How DraftKings' posted lines move from open to close, snapshot by snapshot. A move is a fact about the price, not proof of who bet it; reverse-line-movement signals are off until they can be tested.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🎓</div>
+        <h3>EdgeStat Academy</h3>
+        <p>Free curriculum: Kelly criterion, expected value, variance, CLV, market efficiency, and how to actually grow a bankroll instead of "vibes" betting.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📅</div>
+        <h3>Play of the Day</h3>
+        <p>At most one play a day, and only when it clears the bar at a real DraftKings price. Many days have no play.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🧾</div>
+        <h3>Public Track Record</h3>
+        <p>Every pick is logged with its timestamp, price and price source, and result. Corrections and restatements are disclosed with dates.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section newsletter x-retired">
+    <div class="newsletter-card">
+      <h2>Get the morning edge.</h2>
+      <p>Daily 7:30am ET digest: Play of the Day, sharp flow alerts, slate breakdown. Free, no spam.</p>
+      <form onsubmit="event.preventDefault(); window.subscribe(this);">
+        <input type="email" placeholder="your@email.com" required>
+        <button class="btn-primary" type="submit">Subscribe</button>
+      </form>
+      <p class="muted" id="subMsg" style="margin-top:8px;"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="foot-cols">
+    <div>
+      <div class="logo"><span class="logo-mark">⟁</span><span class="logo-text">Edge<span class="accent">Stat</span></span></div>
+      <p class="muted">Quantitative sports betting analytics. For research and entertainment. 21+. Please gamble responsibly. 1-800-GAMBLER.</p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <a href="play-of-day.html">Play of the Day</a>
+      <a href="mlb.html">MLB</a>
+      <a href="models.html">Models</a>
+      <a href="props.html">Props</a>
+    </div>
+    <div>
+      <h4>Learn</h4>
+      <a href="learn.html">EdgeStat Academy</a>
+      <a href="learn.html#kelly">Kelly Criterion</a>
+      <a href="learn.html#ev">Expected Value</a>
+      <a href="learn.html#clv">Closing Line Value</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="about.html">About</a>
+      <a href="track-record.html">Track Record</a>
+      <a href="mailto:brandonpleone@gmail.com">Contact</a>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 bpleone.com — EdgeStat. All rights reserved.</span>
+    <span>Built in SoCal ☀️</span>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script>window.EDGESTAT_WORKER_URL = "https://edgestat-live.brandonpleone.workers.dev";</script>
+<script src="js/live_data.js"></script>
+<script src="js/ml-models.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/main.js?v=20261105"></script>
+<style>@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }</style>
+
+<script>
+// Featured tournament card (golf) -- only shows if there's an active PGA event
+Promise.all([
+  fetch("data/golf_state.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({})),
+  fetch("data/golf_bestbet.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({})),
+]).then(([state, bestbet]) => {
+  const t = state.active_tournament;
+  if (!t || t.is_complete) return;
+  const card = document.getElementById("golfTourneyCard");
+  if (!card) return;
+  card.style.display = "block";
+  document.getElementById("golfTourneyName").textContent = t.name;
+  document.getElementById("golfTourneyMeta").textContent = `${t.status || ''} · ${state.n_players || 0} players`;
+  // A "leader" only exists once play has started -- before the first tee time
+  // the feed's current_leader is just the first name on an unplayed list.
+  const started = !/scheduled|pre/i.test(t.status || '');
+  const leader = started ? (state.current_leader || {}) : {};
+  const leaderLabel = document.querySelector('#golfTourneyCard [data-golf-leader-label]');
+  if (leaderLabel) leaderLabel.textContent = started ? 'LEADER' : 'FIELD SET';
+  document.getElementById("golfTourneyLeader").textContent =
+    started ? (leader.name || "—") : "Tees off soon";
+  document.getElementById("golfTourneyLeaderScore").textContent = started
+    ? `${leader.total_to_par || '—'} · #${leader.order || '?'}${leader.thru ? ' · thru ' + leader.thru : ''}`
+    : `${state.n_players || 0} players in the field`;
+  const pot = bestbet.top_bet;
+  if (pot) {
+    document.getElementById("golfTourneyPot").textContent =
+      `${pot.player}${pot.opponent ? ' vs ' + pot.opponent : ''}`;
+    document.getElementById("golfTourneyPotMeta").textContent =
+      `${pot.type} · model projection ${(pot.model_prob*100).toFixed(1)}% · no sportsbook price`;   // 2026-11-03
+  } else {
+    document.getElementById("golfTourneyPot").textContent = "No qualifying bet";
+    document.getElementById("golfTourneyPotMeta").textContent = "—";
+  }
+}).catch(()=>{});
+
+// Cross-sport Player Play of the Day card
+fetch("data/player_pot.json?t=" + Date.now(), { cache: "no-cache" })
+  .then(r => r.json())
+  .then(d => {
+    const top5 = d.top_5 || [];
+    if (!top5.length) return;
+    const card = document.getElementById("playerPotCard");
+    if (!card) return;
+    card.style.display = "block";
+    document.getElementById("playerPotMeta").textContent =
+      `${d.n_candidates || 0} props scanned · ${top5.length} surfaced`;
+    const fmtAmer = (a) => a == null ? "—" : (a >= 0 ? "+" + a : String(a));
+    const SPORT_COLORS = {LOL: "#b450dc", CS: "#ffa51e", KBO: "#cf3939"};
+    const SPORT_PAGES = {LOL: "lol-players.html", CS: "cs-players.html", KBO: "kbo-players.html"};
+    document.getElementById("playerPotList").innerHTML = top5.map(p => {
+      const c = SPORT_COLORS[p.sport] || "#888";
+      const page = SPORT_PAGES[p.sport] || "index.html";
+      return `<a href="${page}" style="display:flex; align-items:center; justify-content:space-between;
+                                  padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.04);
+                                  text-decoration:none; color: inherit;
+                                  border-left: 3px solid ${c};">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span style="background:${c}; color:#fff; padding:3px 9px; border-radius:4px;
+                       font-size:10px; font-weight:700; min-width:42px; text-align:center;">${p.sport}</span>
+          <div>
+            <div style="font-weight:600; font-size:13px;">${p.label || ''}</div>
+            <div class="muted" style="font-size:10px; margin-top:2px;">
+              model ${(p.prob*100).toFixed(1)}% · quality ${p.quality_score}
+              ${p.is_elite ? '· <span style="color:'+c+'; font-weight:700;">ELITE</span>' : ''}
+            </div>
+          </div>
+        </div>
+        <div style="text-align:right; font-family: 'JetBrains Mono', monospace;
+                    color: ${c}; font-size: 16px; font-weight:700;">${fmtAmer(p.fair_american)}</div>
+      </a>`;
+    }).join("");
+  })
+  .catch(()=>{});
+
+// Multi-sport top picks card
+fetch("data/multi_sport_top.json?t=" + Date.now(), { cache: "no-cache" })
+  .then(r => r.json())
+  .then(d => {
+    const picks = d.picks || [];
+    if (!picks.length) {
+      document.getElementById("multiSportTopList").innerHTML =
+        `<p class="muted" style="padding:14px;">No cross-sport pick today: a pick needs a real sportsbook price. ${(d.projections || []).length} model-only projections are not shown as picks.</p>`;
+      return;
+    }
+    const fmtAmer = (a) => a == null ? "—" : (a >= 0 ? "+" + a : String(a));
+    document.getElementById("multiSportTopMeta").textContent =
+      `${d.n_sports || 0} sport${d.n_sports===1?'':'s'} surfaced · refreshed ${(d.generated_at || '').slice(11,16)} UTC`;
+    document.getElementById("multiSportTopList").innerHTML = picks.map(p => `
+      <a href="${p.page}" style="display:flex; align-items:center; justify-content:space-between;
+                                  padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.04);
+                                  text-decoration:none; color: inherit;
+                                  border-left: 3px solid ${p.color};">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span style="background:${p.color}; color:#fff; padding:3px 9px; border-radius:4px;
+                       font-size:10px; font-weight:700; min-width:42px; text-align:center;">${p.sport}</span>
+          <div>
+            <div style="font-weight:600; font-size:13px;">${p.label || ''}</div>
+            <div class="muted" style="font-size:10px; margin-top:2px;">
+              ${p.confidence || 'MED'} conviction
+              ${p.model_prob != null ? '· model ' + (p.model_prob*100).toFixed(1) + '%' : ''}
+              ${p.reasoning ? '· ' + p.reasoning.slice(0, 80) : ''}
+            </div>
+          </div>
+        </div>
+        <div style="text-align:right; font-family: 'JetBrains Mono', monospace;
+                    color: ${p.color}; font-size: 16px; font-weight:700;">${fmtAmer(p.market_american)}</div>
+      </a>
+    `).join("");
+  })
+  .catch(()=>{});
+
+// NBA + NHL scoreboard cards
+const renderSport = (data, cardId, titleId, metaId, bodyId, anchor, emoji) => {
+  const card = document.getElementById(cardId);
+  if (!card) return;
+  let games = (data && data.games) || [];
+  if (!games.length) return;
+  // De-dup mirrored matchups the feed sometimes carries (A@B and B@A same slate).
+  const seen = new Set();
+  games = games.filter(g => {
+    const k = [g.away_team, g.home_team].sort().join('|') + '|' + (g.date || '');
+    if (seen.has(k)) return false;
+    seen.add(k); return true;
+  });
+  card.style.display = 'block';
+  // HONEST "today": the feed's n_games_today is today-ET-only (2026-07-12 fix);
+  // games[] may be the NEXT slate when the league is idle -- label it as such
+  // instead of calling September games "today".
+  const nToday = (data && data.n_games_today != null) ? data.n_games_today : games.length;
+  // (2026-11-13) the feed keeps last night's finals at the top, dated by UTC kick-off
+  // (a 7 PM ET game is "tomorrow" in UTC), so the first three rows were yesterday's
+  // results under a "today" title. List today's games by their Eastern date; when the
+  // league has none today, the next slate (the title already says so).
+  const etDay = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("en-CA", { timeZone: "America/New_York" }); };
+  const todayEt = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  const todays = games.filter(g => etDay(g.date) === todayEt);
+  if (todays.length) games = todays;
+  else games = games.filter(g => g.state !== 'post' && etDay(g.date) >= todayEt);
+  document.getElementById(titleId).textContent = nToday > 0
+    ? `${emoji} ${nToday} game${nToday===1?'':'s'} today`
+    : (data.next_game_date ? `${emoji} No games today — next slate ${data.next_game_date}`
+                           : `${emoji} No games today`);
+  document.getElementById(metaId).textContent = data.season_status || '';
+  const top3 = games.slice(0, 3);
+  const fmtAmer = (a) => a == null ? "—" : (a >= 0 ? "+" + a : String(a));
+  document.getElementById(bodyId).innerHTML = top3.map(g => {
+    const scoreText = g.state === 'pre' ? '' : `<span style="font-weight:700;">${g.away_score ?? '?'}-${g.home_score ?? '?'}</span> · `;
+    const stateBadge = g.state === 'in' ? '<span style="color:#d4a04a; font-weight:700;">LIVE</span>'
+                     : g.state === 'post' ? '<span class="muted">FINAL</span>'
+                     : `<span class="muted">${g.status || 'Scheduled'}</span>`;
+    return `<div style="padding:8px 0; border-bottom:1px dashed rgba(255,255,255,0.06); display:flex; justify-content:space-between; font-size:12px;">
+      <span><strong>${g.away_team}</strong> @ <strong>${g.home_team}</strong> <span class="muted" style="font-size:10px;">${g.away_record} / ${g.home_record}</span></span>
+      <span>${scoreText}${g.state === 'pre' && g.dk_ml_away != null ? `<span class="muted" style="font-size:10px;">DK</span> ${fmtAmer(g.dk_ml_away)} / ${fmtAmer(g.dk_ml_home)} · ` : ''}${stateBadge}</span>
+    </div>`;
+  }).join("") + `<a href="${anchor}" class="link-arrow" style="margin-top:6px; display:inline-block;">Full board →</a>`;
+};
+fetch("data/nba_state.json?t=" + Date.now(), { cache: "no-cache" })
+  .then(r => r.json())
+  .then(d => renderSport(d, 'nbaCard', 'nbaCardTitle', 'nbaCardMeta', 'nbaCardBody', 'nba.html', 'NBA'))
+  .catch(()=>{});
+fetch("data/nhl_state.json?t=" + Date.now(), { cache: "no-cache" })
+  .then(r => r.json())
+  .then(d => renderSport(d, 'nhlCard', 'nhlCardTitle', 'nhlCardMeta', 'nhlCardBody', 'nhl.html', 'NHL'))
+  .catch(()=>{});
+
+// Live data overrides for the hero, Play of Day, and key metrics.
+// Pulls from data/today.json + data/track_record.json (no mocks).
+fetch("data/today.json", { cache: "no-cache" })
+  .then(r => r.json())
+  .then(d => {
+    const pod = d.play_of_day;
+    if (!pod) {
+      // 2026-11-03: this used to `return`, leaving "Loading tonight's play..." up for good.
+      const t = document.querySelector(".play-card .play-title");
+      if (t) t.textContent = "No Play of the Day today";
+      const pg = document.querySelector(".play-card .play-grid"); if (pg) pg.style.display = "none";   // (2026-11-05) no six "--" tiles
+      const hn = document.getElementById("heroChartNote"); if (hn && d.no_games) hn.textContent = "no MLB slate (off-season) — chart empty";
+      const sm = document.getElementById("podSummary");
+      if (sm) sm.textContent = d.no_games
+        ? "No MLB games today (off-season). The Play of the Day is drawn from every desk (NFL, NBA, NHL, college); see The Board and the Play of the Day page."
+        : "Nothing on today's slate qualified.";
+      const hm = document.querySelector(".play-card .card-head .muted");
+      if (hm) hm.textContent = (d.generated_at || "").slice(0, 10);
+      const mg = document.getElementById("mGames");
+      if (mg && d.no_games) mg.textContent = "0";
+      const lr = document.getElementById("lastRefresh");
+      if (lr) lr.textContent = (d.generated_at || "").replace("T", " ").slice(0, 16) + " UTC";   // (2026-11-05) data time, not the page clock
+      // (2026-11-05) cross-sport Play of the Day: any game-lines desk, major-4 first
+      fetch("data/play_of_day.json?t=" + Date.now(), { cache: "no-cache" }).then(r => r.json()).then(P => {
+        const play = P && P.play;
+        const head = document.querySelector(".play-card .card-head .muted");
+        const mk = m => /^ML/i.test(String(m || "")) ? "moneyline" : String(m || "").replace(/_/g, " ").toLowerCase();
+        const fmtA = a => a == null ? "—" : (a >= 0 ? "+" : "") + a;
+        const pct = p => p == null ? "—" : (p * 100).toFixed(1) + "%";
+        if (play) {
+          if (t) t.innerHTML = `${play.sport} · ${play.team || ""} <span class="accent">${mk(play.market)}</span> <span class="muted" style="font-size:13px;font-weight:400;">${play.matchup}</span>`;
+          if (head) head.textContent = `${P.date_et} · ${play.tier_label || ""}`;
+          if (sm) sm.textContent = play.why || "";
+          // (2026-11-11) the other sports' plays today, each with its tier
+          const others = (P.sport_plays || []).filter(x => !x.featured);
+          if (sm && others.length) {
+            const tag = x => x.tier === 4 ? "lean" : x.tier === 2 ? "forward test" : x.tier === 1 ? "validated" : "model";
+            const more = document.createElement("div"); more.className = "muted"; more.style.cssText = "margin-top:8px;font-size:12px;";
+            more.textContent = "Also today: " + others.map(x => `${x.sport} ${x.team || ""} ${mk(x.market)} ${fmtA(x.book_american)} (${tag(x)})`).join(" · ") + ". ";
+            const a = document.createElement("a"); a.href = "play-of-day.html"; a.textContent = "All plays →"; a.style.color = "#7fb0e8";
+            more.appendChild(a); sm.appendChild(more);
+          }
+          const pg = document.querySelector(".play-card .play-grid");
+          if (pg) {
+            pg.style.display = "";
+            pg.innerHTML = [["DK price", fmtA(play.book_american)], ["Desk prob", pct(play.model_prob)], ["DK implied", pct(play.dk_implied)],
+                            ["EV at DK", (play.ev_pct >= 0 ? "+" : "") + Number(play.ev_pct || 0).toFixed(1) + "%"], ["Verdict", play.desk_verdict || "—"], ["Tier", play.tier === 1 ? "validated" : play.tier === 2 ? "forward test" : play.tier === 4 ? "model lean" : "experimental"]]
+              .map(([l, v]) => `<div class="play-stat"><div class="stat-label">${l}</div><div class="stat-value-big" style="font-size:16px;">${v}</div></div>`).join("");
+          }
+        } else if (sm && P) {
+          const n = P.next_play;
+          sm.innerHTML = "No play across the desks today (" + (P.no_play_reasons || []).map(r => r.split(" -- ")[0]).slice(0, 4).join("; ") + ")." +
+            (n ? ` <b style="color:#d4a04a;">Next:</b> ${n.game_date} ${n.sport} ${n.team || ""} ${mk(n.market)} ${fmtA(n.book_american)} — ${n.tier_label}.` : "");
+        }
+      }).catch(() => {});
+      return;
+    }
+    // Title
+    const titleEl = document.querySelector(".play-card .play-title");
+    if (titleEl) titleEl.innerHTML = `${pod.matchup} <span class="accent">${pod.label || ""}</span>`;
+    // Header date + time
+    const headMuted = document.querySelector(".play-card .card-head .muted");
+    if (headMuted) headMuted.textContent = `${(d.generated_at || "").slice(0,10)} -- ${pod.time || ""}`;
+    // Stats
+    const stats = document.querySelectorAll(".play-card .play-stat");
+    const setStat = (idx, label, val, posClass) => {
+      if (!stats[idx]) return;
+      stats[idx].querySelector(".stat-label").textContent = label;
+      const v = stats[idx].querySelector(".stat-value-big");
+      // Use innerHTML so we can render small parenthetical notes inline.
+      v.innerHTML = val;
+      v.className = "stat-value-big" + (posClass || "");
+    };
+    setStat(0, "Market Price", pod.market_price >= 0 ? "+" + pod.market_price : String(pod.market_price));
+    setStat(1, "Model Prob", (pod.model_prob * 100).toFixed(1) + "%");
+    // Cap displayed edge in pre-calibration -- a raw +75% edge headline is
+    // misleading even though the underlying number is what the model spit out.
+    // Show "+25%+ (raw +75.7%)" so the real value is still visible on hover/in-text.
+    const rawEdge = Number(pod.edge_pct) || 0;
+    const isPreCal = rawEdge >= 15;
+    const edgeDisplay = isPreCal
+      ? `+${rawEdge.toFixed(1)}% <span style="font-size:11px; opacity:0.6;">(≥15%: unverified — likely model error)</span>`
+      : "+" + rawEdge.toFixed(2) + "%";
+    setStat(2, "Edge", edgeDisplay, " positive");
+    setStat(3, "Confidence", pod.confidence || "--");
+    // Cap displayed Kelly until calibration has ~30 settled records;
+    // raw Kelly on a phantom +30%+ edge would be reckless.
+    const displayKelly = isPreCal ? "<= 0.5u" : Number(pod.kelly_units).toFixed(1) + "u";
+    setStat(4, "Kelly Stake", displayKelly);
+    setStat(5, "Side", pod.label || "--");
+    // Summary line — honest about calibration state
+    const summary = document.querySelector(".play-card .play-summary");
+    if (summary) {
+      const honestNote = isPreCal
+        ? `<br><br><strong style="color:#d4a04a;">Calibration disclaimer:</strong> raw edge is ${pod.edge_pct}%, which is well above what a properly calibrated baseball model produces (most +EV plays sit in the +2% to +8% range). Treat this as a research signal, not a sized bet. The self-learning loop needs ~30 settled records per market before bias correction fires. <a href="live-learning.html" style="color:#d4a04a; text-decoration: underline;">See per-market progress &rarr;</a>`
+        : "";
+      summary.innerHTML =
+        `Highest-edge play on tonight's slate: <strong>${pod.matchup}</strong> ${pod.label} at ${pod.market_price >= 0 ? "+" + pod.market_price : pod.market_price}. ` +
+        `Model probability ${(pod.model_prob * 100).toFixed(1)}% vs market implied. Last refresh ${(d.generated_at || "").replace("T", " ")} UTC.` +
+        honestNote;
+    }
+    // Banner pill for calibration state
+    const headPill = document.querySelector(".play-card .card-head .pill");
+    if (headPill && isPreCal) {
+      headPill.innerHTML = "&#9733; PLAY OF THE DAY <span style='font-size:9px; margin-left:6px; opacity:0.7;'>(self-training mode)</span>";
+    }
+
+    // Key metrics strip
+    const games = d.games || [];
+    const edges = games.flatMap(g => g.recommendations || []);
+    const m = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    m("mGames", games.length);
+    m("mEdges", edges.length);
+    m("mPlusEV", edges.filter(r => (r.edge_pct || 0) >= 3).length);
+    // Cap Kelly stake in pre-cal so this tile matches the Play of the Day tile.
+    const rawKelly = Number(pod.kelly_units || 0);
+    m("mKelly", isPreCal ? "<= 0.5u" : rawKelly.toFixed(1) + "u");
+    m("lastRefresh", (d.generated_at || "").replace("T", " ") + " UTC");
+
+    // Source-aware banner: detect which book the pipeline used today.
+    // - 'draftkings' (or anything not in fallback list) -> hide banner
+    // - 'bovada' -> amber "primary feed down, Bovada fallback in use" banner
+    // - null on every game -> red "no real lines" banner
+    const banner = document.getElementById("apiDownBanner");
+    if (banner && games.length > 0) {
+      const books = new Set(games.map(g => g.market?.book).filter(Boolean));
+      const allBovada = books.size === 1 && books.has("bovada");
+      const anyReal = books.size > 0;
+      if (!anyReal) {
+        banner.style.cssText += ";display:block; background: rgba(227,90,90,0.08); border: 1px solid rgba(227,90,90,0.45); color: #e35a5a;";
+        banner.innerHTML = `<strong>&#9888; No real odds today.</strong> Every game below is showing the model's <em>fair price</em> against a placeholder &minus;110. Edges are model-vs-reference, not real book edges. Restores when the Odds API quota / paid tier is back OR the Bovada fallback fetches successfully.`;
+      } else if (allBovada) {
+        banner.style.cssText += ";display:block; background: rgba(74,222,128,0.06); border: 1px solid rgba(74,222,128,0.28); color: var(--text-2,#9fb0c8);";
+        banner.innerHTML = `📊 <strong style="color:#4ade80;">Lines sourced from Bovada</strong> — a sharp, market-efficient book (within ~2–3¢ of DraftKings on liquid markets), so every edge below is real value against a real book. <span style="font-size:11px; opacity:0.8;">DraftKings-canonical pricing returns automatically whenever the Odds API key is active.</span>`;
+      }
+    }
+  })
+  .catch(err => console.error("today.json load failed:", err));
+
+// Avg CLV tile -- pulls from data/clv_log.json so the metric strip
+// stops claiming a stale "+2.4%" CLV when the log has captured all-zeros.
+// ALSO populates the dashboard CLV / line-movement panel.
+// 2026-11-03: clv_log.json is open->close drift on BOTH sides of every game
+// (mostly Bovada), not CLV on our picks -- CLAUDE.md bans it as a CLV source.
+// The tile reads clv_tracker.json (our leans); none tracked -> "—".
+fetch("data/clv_tracker.json", { cache: "no-cache" })
+  .then(r => r.json())
+  .then(t => { const el = document.getElementById("mClv"); if (el) el.textContent = t && t.n_tracked ? ((t.avg_clv_pp >= 0 ? "+" : "") + Number(t.avg_clv_pp).toFixed(2) + "pp") : "—"; })
+  .catch(() => {});
+fetch("data/clv_log.json", { cache: "no-cache" })
+  .then(r => r.json())
+  .then(c => {
+    const recs = [];   // retired as a CLV source (2026-11-03)
+    const el = document.getElementById("mClv");
+    if (el) {
+      if (!recs.length) { el.textContent = "--"; }
+      else {
+        const avg = recs.reduce((s, r) => s + Number(r.clv_pct), 0) / recs.length;
+        el.textContent = (avg >= 0 ? "+" : "") + avg.toFixed(2) + "%";
+      }
+    }
+
+    // Side-panel line-movement list (replaces the old fake "sharp flow" tile).
+    const list = document.getElementById("clvFlowList");
+    if (!list) return;
+    const stamp = document.getElementById("clvPanelStamp");
+    if (!recs.length) {
+      list.innerHTML = `<li class="muted" style="padding:14px; font-style:italic;">Closing-line value is not tracked for the current boards: the old source (clv_log) was retired on 11/3 because open-to-close drift on both sides of a game is not CLV. The game-line desks publish their open-to-close movement on their own pages.</li>`;
+      return;
+    }
+    // Sort by absolute movement, show the top 5 movers (anything that moved at all).
+    const moved = recs.filter(r => Math.abs(r.clv_pct) > 0.001)
+                      .sort((a, b) => Math.abs(b.clv_pct) - Math.abs(a.clv_pct))
+                      .slice(0, 5);
+    if (!moved.length) {
+      const lastDate = recs[recs.length - 1]?.date || "today";
+      if (stamp) stamp.textContent = lastDate;
+      list.innerHTML = `<li class="muted" style="padding:14px; font-style:italic;">${recs.length} line capture${recs.length===1?'':'s'} so far -- all unmoved. CLV starts showing real numbers once the closing-line refresh fires (6 PM ET cron).</li>`;
+      return;
+    }
+    if (stamp) stamp.textContent = "biggest moves";
+    list.innerHTML = moved.map(r => {
+      const isUp = r.clv_pct > 0;
+      return `<li><span class="team">${r.matchup} ${r.market.replace(/_/g,' ')}</span><span class="flow ${isUp ? 'up' : 'down'}">${isUp ? '+' : ''}${r.clv_pct.toFixed(2)}%</span></li>`;
+    }).join("");
+  })
+  .catch(() => {
+    const el = document.getElementById("mClv"); if (el) el.textContent = "--";
+    const list = document.getElementById("clvFlowList"); if (list) list.innerHTML = `<li class="muted" style="padding:14px; font-style:italic;">clv_log.json not loaded yet.</li>`;
+  });
+
+// Sharp Money Alerts -- count any leg with a >=0.5% line-move snapshot.
+// Until we capture real line movement, show "--" instead of a fake "3".
+// (2026-11-05) the tape's own STEAM count (DK line moves), and the picks hub's count
+fetch("data/alerts_feed.json", { cache: "no-cache" })
+  .then(r => r.json())
+  .then(f => { const el = document.getElementById("mSharp"); if (el) el.textContent = String(((f && f.counts) || {}).STEAM || 0); })
+  .catch(() => { const el = document.getElementById("mSharp"); if (el) el.textContent = "--"; });
+fetch("data/todays_picks.json", { cache: "no-cache" })
+  .then(r => r.json())
+  .then(p => {
+    const n = (p && p.n_picks != null) ? p.n_picks : null;
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    if (n != null) { set("mEdges", String(n)); set("mPlusEV", String(n)); set("mKelly", n ? "see picks" : "none"); }
+  })
+  .catch(() => {});
+
+// Hero stats: ALL settled picks (lock_of_day + pod + top_25_board + ...).
+// Reads ledger_summary.json (the precomputed rollup) — IDENTICAL top-level and
+// curated fields as all_picks_ledger.json, but ~49KB vs 7.4MB (152x lighter), so
+// the homepage no longer downloads the full per-pick ledger just for ~6 numbers.
+// POD-specific record still lives on pod-history.html.
+(function loadHeroStats() {
+  fetch("data/ledger_summary.json", { cache: "no-cache" })
+    .then(r => r.json())
+    .then(d => {
+      const set = (id, v, color) => { const el = document.getElementById(id); if (el) { el.textContent = v; if (color) el.style.color = color; } };
+      const fmtNet = (n) => n == null ? "--u" : (n >= 0 ? "+" : "") + n.toFixed(1) + "u";
+      const fmtRoi = (n) => n == null ? "--" : (n >= 0 ? "+" : "") + n.toFixed(1) + "%";
+      const fmtHit = (n) => n == null ? "--" : (n * 100).toFixed(0) + "%";
+      const col = (n) => n == null ? "#9fb0c8" : n > 0 ? "#4ade80" : n < 0 ? "#f87171" : "#9fb0c8";
+
+      // Alpha = curated/recommended plays; the honest "what you'd bet" record.
+      const a = d.curated || {};
+      set("hcAlphaNet", fmtNet(a.net_units), col(a.net_units));
+      set("hcAlphaRoi", fmtRoi(a.roi_pct));
+      set("hcAlphaHit", fmtHit(a.hit_rate));
+      set("hcAlphaN", String(a.n_settled || 0));
+      // Recent form beside the all-time number -- so a point of drift in the
+      // lifetime average always has context instead of reading as decline.
+      const l30 = a.last_30;
+      const l30el = document.getElementById("hcAlphaL30");
+      if (l30el && l30 && (l30.wins + l30.losses) > 0) {
+        l30el.textContent = `last 30d: ${l30.wins}-${l30.losses} · ${fmtRoi(l30.roi_pct)} · ${fmtNet(l30.net_units)}`;
+        l30el.style.display = "block";
+      }
+      // Honest early-sample tag -- auto-hides once the sample matures.
+      const tag = document.getElementById("hcAlphaTag");
+      if (tag && (a.n_settled || 0) > 0 && (a.n_settled || 0) < 500) {
+        tag.style.display = "block";
+        tag.textContent = "⚠ small sample — not proven.";
+      }
+
+      // All Signals = every model output incl. experimental prop feeds (training).
+      set("hcAllNet", fmtNet(d.net_units), col(d.net_units));
+      set("hcAllRoi", fmtRoi(d.roi_pct));
+      set("hcAllHit", fmtHit(d.hit_rate));
+      set("hcAllN", String(d.n_settled || 0));
+    })
+    .catch(() => {});
+})();
+
+// (Play of the Day data is populated by the setStat-based loader above
+//  at lines ~555-610. The previous duplicate ID-based loader was REMOVED
+//  because it was overwriting "Market Price" with `model_price` (None ->
+//  "--") and writing American odds into the "Model Prob" slot.)
+
+// Model Confidence card (0-100 score + tier)
+fetch("data/model_confidence.json", { cache: "no-cache" })
+  .then(r => r.json())
+  .then(p => {
+    const card = document.getElementById("confidenceCard");
+    if (!card || !p.score) return;
+    card.style.display = "block";
+    const tierColors = {
+      "production-ready": { bg: "rgba(88,200,120,0.12)", border: "rgba(88,200,120,0.45)", fg: "#58c878" },
+      "green-light":      { bg: "rgba(88,200,120,0.08)", border: "rgba(88,200,120,0.35)", fg: "#58c878" },
+      "yellow":           { bg: "rgba(212,160,74,0.10)", border: "rgba(212,160,74,0.40)", fg: "#d4a04a" },
+      "red":              { bg: "rgba(227,90,90,0.10)",  border: "rgba(227,90,90,0.45)",  fg: "#e35a5a" },
+    };
+    const c = tierColors[p.tier] || tierColors.yellow;
+    card.style.background = c.bg;
+    card.style.borderColor = c.border;
+    document.getElementById("confidenceScore").textContent = p.score;
+    document.getElementById("confidenceScore").style.color = c.fg;
+    const tierEl = document.getElementById("confidenceTier");
+    tierEl.textContent = p.tier;
+    tierEl.style.background = c.fg;
+    tierEl.style.color = "#1a1a1a";
+    document.getElementById("confidenceMessage").textContent = p.message;
+    const comp = p.components || {};
+    document.getElementById("confidenceComponents").innerHTML = `
+      <span>Calibration: <strong>${(comp.calibration_quality * 100).toFixed(0)}</strong></span>
+      <span>Sample: <strong>${(comp.sample_sufficiency * 100).toFixed(0)}</strong></span>
+      <span>Stability: <strong>${(comp.residual_stability * 100).toFixed(0)}</strong></span>
+      <span>ROI: <strong>${(comp.roi_positivity * 100).toFixed(0)}</strong></span>`;
+  })
+  .catch(() => {});
+
+// Loop Activity card (training_feedback + recommendations)
+Promise.all([
+  fetch("data/training_feedback.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({})),
+  fetch("data/param_recommendations.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({})),
+]).then(([fb, rec]) => {
+  const card = document.getElementById("loopActivityCard");
+  if (!card) return;
+  return;   // (2026-11-05) operator dashboard (links to /config and the GitHub editor) -- not for the public page
+  const entries = (fb && fb.entries) || [];
+  const recs = (rec && rec.recommendations) || [];
+  if (!entries.length && !recs.length) return;
+  card.style.display = "block";
+  const latest = entries.length ? entries[entries.length - 1] : null;
+  const summary = document.getElementById("loopSummary");
+  if (latest) {
+    const cd = latest.confidence_delta;
+    const cdSpan = cd === null || cd === undefined
+      ? ""
+      : `<span style="color:${cd > 0 ? '#58c878' : cd < 0 ? '#e35a5a' : 'var(--muted, #888)'}; margin-right: 12px;">Δconf ${cd > 0 ? '+' : ''}${cd}</span>`;
+    summary.innerHTML = `${cdSpan}<span style="color: var(--text-2, #aaa);">${latest.summary || ''}</span>`;
+  } else {
+    summary.innerHTML = `<span class="muted">No activity logged yet.</span>`;
+  }
+  if (recs.length) {
+    const pill = document.getElementById("loopRecsPill");
+    pill.style.display = "inline-block";
+    pill.textContent = `${recs.length} rec${recs.length === 1 ? "" : "s"}`;
+    pill.title = recs.map(r => `${r.key}: ${r.current} → ${r.suggested}`).join("\n");
+  }
+}).catch(() => {});
+
+// Edges-by-Type sortable panel (also loaded from top_plays.json -- richer view than the simple list above)
+let edgesState = { all: [], type: "", minProb: 0, playable: "", sort: "quality_score" };
+function renderEdgesTable() {
+  const tbody = document.querySelector("#edgesByType tbody");
+  if (!tbody) return;
+  const KIND_LABEL = { game_line: "Game line", prop_dk: "DK prop", prop_pp: "PP softer", parlay: "Parlay" };
+  let rows = edgesState.all.slice();
+  if (edgesState.type === "props_all") rows = rows.filter(r => r.kind === "prop_dk" || r.kind === "prop_pp");
+  else if (edgesState.type) rows = rows.filter(r => r.kind === edgesState.type);
+  if (edgesState.minProb) rows = rows.filter(r => (r.model_prob || 0) * 100 >= edgesState.minProb);
+  if (edgesState.playable === "playable") rows = rows.filter(r => !r.is_precal);
+  rows.sort((a, b) => (b[edgesState.sort] || 0) - (a[edgesState.sort] || 0));
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="9" class="muted" style="text-align:center; padding:24px;">No edges match the current filters.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.slice(0, 50).map(r => {
+    const target = r.player || r.matchup || "?";
+    const sideLine = r.kind === "prop_pp"
+      ? `${r.side || ""} PP ${r.pp_line} (DK ${r.dk_line ?? "--"})`
+      : r.kind === "parlay" ? `${r.label || ""}` : `${r.side || r.label || ""} ${r.line ?? ""}`;
+    const price = r.market_price != null
+      ? (r.market_price >= 0 ? "+" + r.market_price : String(r.market_price))
+      : "--";
+    const edge = r.edge_pct != null
+      ? (r.edge_pct >= 0 ? "+" : "") + Number(r.edge_pct).toFixed(1) + "%"
+      : "--";
+    const precal = r.is_precal ? ' <span title="pre-calibration noise" style="color:#d4a04a;">⚠</span>' : '';
+    return `<tr>
+      <td><span class="muted">${KIND_LABEL[r.kind] || r.kind}</span></td>
+      <td><span class="muted">${r.book || "--"}</span></td>
+      <td><strong>${target}</strong></td>
+      <td>${r.market ? r.market.replace(/_/g, " ") : (r.stat_type || "--")}</td>
+      <td>${sideLine}</td>
+      <td>${price}</td>
+      <td style="color:#58c878;">${(r.model_prob * 100).toFixed(1)}%</td>
+      <td>${edge}${precal}</td>
+      <td><strong>${(r.quality_score || 0).toFixed(0)}</strong></td>
+    </tr>`;
+  }).join("");
+}
+function loadEdgesData(plays) {
+  edgesState.all = plays;
+  ["edgesType", "edgesMinProb", "edgesPlayable", "edgesSort"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("change", e => {
+      if (id === "edgesType") edgesState.type = e.target.value;
+      else if (id === "edgesMinProb") edgesState.minProb = parseFloat(e.target.value);
+      else if (id === "edgesPlayable") edgesState.playable = e.target.value;
+      else if (id === "edgesSort") edgesState.sort = e.target.value;
+      renderEdgesTable();
+    });
+  });
+  renderEdgesTable();
+}
+
+// Top Plays loader -- ranked across all markets
+fetch("data/top_plays.json", { cache: "no-cache" })
+  .then(r => r.json())
+  .then(d => {
+    const list = document.getElementById("topPlaysList");
+    const plays = d.plays || [];
+    loadEdgesData(plays);   // populate sortable panel
+    if (!list) return;
+    if (!plays.length) {
+      list.innerHTML = `<p class="muted" style="padding:14px;">No top plays meet the quality bar today.</p>`;
+      return;
+    }
+    const KIND_LABEL = {
+      game_line: "Game line", prop_dk: "DK prop",
+      prop_pp: "PP softer", parlay: "Parlay",
+    };
+    list.innerHTML = `<div style="display:grid; grid-template-columns: 100px 100px 1.8fr 1fr auto auto auto;
+                                  gap:10px; padding:8px 14px; background:rgba(255,255,255,0.04);
+                                  color:var(--muted,#888); font-size:11px; text-transform:uppercase; letter-spacing:0.04em;">
+      <span>Kind</span><span>Book</span><span>Target</span><span>Side / Line</span>
+      <span>Price</span><span>Model %</span><span>Edge</span>
+    </div>` +
+    plays.map(p => {
+      const target = p.player || p.matchup || "?";
+      const sideLine = p.kind === "prop_pp"
+        ? `${p.side || ""} PP ${p.pp_line} (DK ${p.dk_line ?? "--"})`
+        : p.kind === "parlay"
+          ? p.label
+          : `${p.side || p.label || ""} ${p.line ?? ""}`;
+      const price = p.market_price != null
+        ? (p.market_price >= 0 ? "+" + p.market_price : String(p.market_price))
+        : "--";
+      const edge = p.edge_pct != null
+        ? (p.edge_pct >= 0 ? "+" : "") + Number(p.edge_pct).toFixed(1) + "%"
+        : "--";
+      const precal = p.is_precal ? ' <span title="pre-calibration noise" style="color:#d4a04a;">⚠</span>' : '';
+      return `<div style="display:grid; grid-template-columns: 100px 100px 1.8fr 1fr auto auto auto;
+                          gap:10px; padding:8px 14px; border-bottom:1px solid rgba(255,255,255,0.04);">
+        <span style="color:var(--muted,#888);">${KIND_LABEL[p.kind] || p.kind}</span>
+        <span style="color:var(--muted,#888);">${p.book || ""}</span>
+        <span style="color:var(--text,#ddd);"><strong>${target}</strong>${p.market ? ` <span class="muted">${p.market.replace(/_/g,' ')}</span>` : ''}</span>
+        <span class="muted">${sideLine}</span>
+        <span>${price}</span>
+        <span style="color:#58c878;">${(p.model_prob*100).toFixed(1)}%</span>
+        <span>${edge}${precal}</span>
+      </div>`;
+    }).join("");
+  })
+  .catch(err => console.error("top_plays load failed:", err));
+
+// Also pull live track-record metrics for the hero stat row.
+// Shows the REAL settled numbers — no mock placeholders. If a stat has
+// no settled outcomes yet, render "--" rather than a fake demo value.
+// (Hero stats are populated by the loadHeroStats() function above,
+//  which now pulls from data/locks_history.json -- the REAL track record,
+//  not the 118k backfilled synthetic outcomes in track_record.json.)
+
+// Locks of the Day summary on homepage (with CLV early-signal)
+Promise.all([
+  fetch("data/locks_history.json?t=" + Date.now(), { cache: "no-cache" }).then(r => r.json()),
+  fetch("data/locks_clv.json?t=" + Date.now(), { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null),
+])
+  .then(([d, clv]) => {
+    const box = document.getElementById("locksHomeBox");
+    if (!d) return;
+    if (!box) return;
+    const fmtUnits = u => u == null ? '—' : (u > 0 ? '<span style="color:#58c878;font-weight:700;">+'+u.toFixed(2)+'u</span>' : u < 0 ? '<span style="color:#e35a5a;font-weight:700;">'+u.toFixed(2)+'u</span>' : '0u');
+    const fmtPct = p => p == null ? '—' : (p*100).toFixed(1) + '%';
+    const todays = d.todays_locks || [];
+    const todayHtml = todays.length === 0 ? '<p class="muted">No locks recorded yet today.</p>' :
+      `<table style="width:100%; border-collapse:collapse; font-family:'JetBrains Mono',monospace; font-size:12px;">
+        <tr style="color:var(--muted,#888); font-size:10px; text-transform:uppercase;">
+          <td style="padding:4px 8px;">Sport</td>
+          <td style="padding:4px 8px;">Pick</td>
+          <td style="padding:4px 8px;">Market</td>
+          <td style="padding:4px 8px;">Prob</td>
+          <td style="padding:4px 8px;">Edge</td>
+        </tr>
+        ${todays.map(L => `<tr>
+          <td style="padding:6px 8px;"><span style="font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;background:rgba(212,160,74,0.15);color:#d4a04a;">${L.sport}</span></td>
+          <td style="padding:6px 8px;"><strong>${L.player_or_matchup || '?'}</strong></td>
+          <td style="padding:6px 8px; color:var(--text-2,#aaa); font-size:11px;">${L.market || '?'}</td>
+          <td style="padding:6px 8px; font-weight:700;">${(L.prob*100).toFixed(0)}%</td>
+          <td style="padding:6px 8px; color:#58c878;">+${(L.edge_pct || 0).toFixed(1)}%</td>
+        </tr>`).join('')}
+      </table>`;
+    const clvCell = clv && clv.avg_clv_pp != null
+      ? `<div style="text-align:center;">
+          <div style="font-size:9px; color:var(--muted,#888); text-transform:uppercase;" title="Closing Line Value -- early signal of value before bets settle">Avg CLV</div>
+          <div style="font-size:18px; font-weight:700; color:${clv.avg_clv_pp > 0 ? '#58c878' : clv.avg_clv_pp < 0 ? '#e35a5a' : 'inherit'};">${clv.avg_clv_pp >= 0 ? '+' : ''}${clv.avg_clv_pp.toFixed(1)}pp</div>
+          <div style="font-size:9px; color:var(--muted,#888);">${clv.n_locks_with_clv}/${clv.n_locks_total} eligible</div>
+        </div>`
+      : `<div style="text-align:center;">
+          <div style="font-size:9px; color:var(--muted,#888); text-transform:uppercase;">Avg CLV</div>
+          <div style="font-size:18px; color:var(--muted,#888);">—</div>
+        </div>`;
+    // 2026-11-03: 366 of 369 settled locks are PrizePicks props graded at PP's
+    // -136 break-even (unverified import). Lead with the sportsbook-priced line.
+    const bp = d.by_price || {}, sb = bp.sportsbook || {}, pp = bp.prizepicks_unverified || {};
+    d = Object.assign({}, d, { hit_rate: sb.hit_rate, net_units: sb.net_units, roi_pct: sb.roi_pct,
+                               n_settled: sb.n_settled, total_risked_units: sb.total_risked_units, total_locks: sb.n_settled });
+    const tiny = (sb.n_settled || 0) < 30;   // (2026-11-05) 3-0 / +62% is noise, not a headline
+    box.innerHTML = `
+      <p class="muted" style="font-size:10.5px; margin:0 0 8px;">Sportsbook-priced locks only: <b>${sb.wins || 0}-${sb.losses || 0}</b>${tiny ? ' — <b>' + (sb.n_settled || 0) + ' settled, too few to mean anything yet</b>' : ''}. PrizePicks locks (graded at PP's break-even, unverified) are kept apart: ${pp.wins || 0}-${pp.losses || 0}.</p>
+      <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:10px; margin-bottom:14px;">
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:var(--muted,#888); text-transform:uppercase;">Settled (book-priced)</div>
+          <div style="font-size:18px; font-weight:700; color:#d4a04a;">${d.total_locks || 0}</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:var(--muted,#888); text-transform:uppercase;">Hit Rate</div>
+          <div style="font-size:18px; font-weight:700;">${fmtPct(d.hit_rate)}</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:var(--muted,#888); text-transform:uppercase;" title="P&L at quarter-Kelly stakes (avg ~0.06u per lock), not 1u flat">Net (¼-Kelly)</div>
+          <div style="font-size:18px;">${fmtUnits(d.net_units)}</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:var(--muted,#888); text-transform:uppercase;" title="Return on total capital risked at quarter-Kelly sizing">ROI on risked</div>
+          <div style="font-size:18px;">${d.roi_pct == null ? '—' : (d.roi_pct >= 0 ? '<span style="color:#58c878;font-weight:700;">+'+d.roi_pct.toFixed(1)+'%</span>' : '<span style="color:#e35a5a;font-weight:700;">'+d.roi_pct.toFixed(1)+'%</span>')}</div>
+        </div>
+        ${clvCell}
+      </div>
+      <p class="muted" style="font-size:10px; margin:0 0 10px; line-height:1.5;">Locks are staked at <strong>¼-Kelly</strong> (heavy favorites → small stakes, avg ~${d.total_risked_units && d.n_settled ? (d.total_risked_units/d.n_settled).toFixed(2) : '0.06'}u). Net is on <strong>${d.total_risked_units != null ? d.total_risked_units.toFixed(1) : '—'}u total risked</strong> — not 1u flat like the other cards; the 1u-flat lock record lives in Performance by Strategy on the <a href="track-record.html" style="color:#58c878;">track record</a>.${d.n_void ? ` ${d.n_void} locks are void and never counted: no results feed could grade them (${Object.entries(d.n_void_by_sport || {}).map(([k, v]) => v + " " + k).join(", ")}); since 10/26 a lock is only made on a market we can grade.` : ""}</p>
+      <div style="font-size:11px; color:var(--muted,#888); text-transform:uppercase; margin-bottom:8px;">🔒 Today's ${todays.length} Locks (recorded ${(d.generated_at||'').slice(11,16)} UTC)</div>
+      ${todayHtml}
+    `;
+    if (tiny) box.querySelectorAll('div[style*="font-size:18px"] span, div[style*="font-size:18px"]').forEach(e => { e.style.color = 'var(--muted,#888)'; e.style.fontWeight = '400'; });
+  })
+  .catch(err => {
+    const box = document.getElementById("locksHomeBox");
+    if (box) box.innerHTML = '<p class="muted">Locks history not yet available.</p>';
+  });
+
+// Learning Quality banner -- shows verdict on whether learning is real
+// 2026-11-03: retired from the homepage -- its "significance" tested hit rate
+// vs 50%, so 14%-hit families graded "trustworthy". See learning-integrity.html.
+Promise.reject()
+  .then(li => {
+    const main = document.querySelector("main.container");
+    if (!main) return;
+    const verdictMap = {
+      NO_DATA_YET: { color: '#888', icon: '⏳', text: 'No settled picks yet — learning audit begins after games complete' },
+      BOOTSTRAPPING: { color: '#d4a04a', icon: '🌱', text: `Bootstrapping (${li.n_total_settled_picks} settled · need 20+ per source before any weight changes)` },
+      LOW_SIGNAL: { color: '#e35a5a', icon: '⚠', text: `Low signal: only ${li.n_trustworthy_sources}/${li.n_sources} sources statistically significant` },
+      LEARNING: { color: '#d4a04a', icon: '📈', text: `Learning: ${li.n_trustworthy_sources}/${li.n_sources} sources show real edge (LQS ${li.learning_quality_score}/100)` },
+      STRONG_SIGNAL: { color: '#58c878', icon: '✅', text: `Strong signal: ${li.n_trustworthy_sources}/${li.n_sources} sources A/B graded (LQS ${li.learning_quality_score}/100)` },
+    };
+    const v = verdictMap[li.verdict] || verdictMap.BOOTSTRAPPING;
+    const banner = document.createElement("div");
+    banner.style.cssText = `padding:8px 14px; background:${v.color}15; border-left: 3px solid ${v.color}; color:${v.color}; font-family:'JetBrains Mono',monospace; font-size:11px; margin: 6px 0 10px; border-radius:4px;`;
+    banner.innerHTML = `${v.icon} <strong>Learning Quality: ${li.learning_quality_score}/100</strong> &mdash; ${v.text} &nbsp; <a href="learning-integrity.html" style="color:${v.color};text-decoration:underline;">audit details &rarr;</a>`;
+    main.insertBefore(banner, main.firstChild);
+  })
+  .catch(() => {});
+
+// Pipeline freshness watchdog -- surfaces banner if data is stale
+fetch("data/pipeline_health.json?t=" + Date.now(), { cache: "no-cache" })
+  .then(r => r.json())
+  .then(h => {
+    if (h.overall_status === "OK") return;
+    const banner = document.createElement("div");
+    const color = h.overall_status === "CRITICAL" ? "#e35a5a" : "#d4a04a";
+    banner.style.cssText = `position:sticky; top:0; z-index:100; padding:10px 18px; background:${color}22; border:1px solid ${color}; color:${color}; font-family:'JetBrains Mono',monospace; font-size:12px; text-align:center;`;
+    const oldest = Object.entries(h.file_health || {})
+      .filter(([_,v]) => v.status === "CRITICAL" || v.status === "MISSING")
+      .sort((a,b) => (b[1].age_min || 0) - (a[1].age_min || 0))[0];
+    banner.innerHTML = h.overall_status === "CRITICAL"
+      ? `⚠️ <strong>Data freshness:</strong> ${oldest ? oldest[0] + ' is ' + Math.round(oldest[1].age_min) + ' min stale' : 'multiple files stale'}. Pipeline may need a manual trigger. <a href="https://github.com/Keyvaniath/bpleone-betting/actions" style="color:${color};">View Actions →</a>`
+      : `⚠️ Some data sources are aging. Last refresh check: ${(window.etStamp || String)(h.generated_at || '')}`;
+    const main = document.querySelector("main.container");
+    if (main && main.parentNode) main.parentNode.insertBefore(banner, main);
+  })
+  .catch(() => {});
+
+// PLAY OF THE DAY P&L tile (PRIMARY)
+fetch("data/pod_pl.json?t=" + Date.now(), { cache: "no-cache" })
+  .then(r => r.json())
+  .then(d => {
+    const box = document.getElementById("podPLBox");
+    if (!box) return;
+    const fmtUnits = u => u == null ? '—' : (u > 0 ? '<span style="color:#58c878;font-weight:700;">+'+u.toFixed(2)+'u</span>' : u < 0 ? '<span style="color:#e35a5a;font-weight:700;">'+u.toFixed(2)+'u</span>' : '0u');
+    const fmtPct = p => p == null ? '—' : (p*100).toFixed(1) + '%';
+    const fmtRoi = r => r == null ? '—' : (r >= 0 ? '<span style="color:#58c878;font-weight:700;">+'+r.toFixed(1)+'%</span>' : '<span style="color:#e35a5a;font-weight:700;">'+r.toFixed(1)+'%</span>');
+    const t = d.todays_pod;
+    const l30 = d.last_30_days || {};
+    const todayRow = t ? `
+      <div style="padding:12px 14px; border-radius:8px; background:rgba(212,160,74,0.06); border:1px solid rgba(212,160,74,0.2); margin-bottom:14px;">
+        <div style="font-size:10px; color:#d4a04a; text-transform:uppercase; font-weight:700;">Today's POD (Pending)</div>
+        <div style="margin-top:6px;"><strong style="font-size:16px;">${t.matchup}</strong> · <strong style="color:#d4a04a;">${t.label}</strong> @ ${t.market_price > 0 ? '+' : ''}${t.market_price}</div>
+        <div style="margin-top:4px; font-size:11px; color:var(--text-2,#aaa);">Model: ${(t.model_prob*100).toFixed(1)}% · Recorded ${(window.etStamp || String)(t.recorded_at || '')}</div>
+      </div>` : '<p class="muted">No POD recorded yet today. When the day&#39;s Play of the Day is a model lean it is not added to this record (a lean is not an edge); leans are graded on <a href="board.html" style="color:#7fb0e8;">The Board</a>.</p>';
+    box.innerHTML = `
+      ${todayRow}
+      <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:10px;">
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:var(--muted,#888); text-transform:uppercase;">All-Time</div>
+          <div style="font-size:16px; font-weight:700;">${d.wins||0}-${d.losses||0}${(d.pushes||0) > 0 ? '-' + d.pushes : ''}</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:var(--muted,#888); text-transform:uppercase;">Hit Rate</div>
+          <div style="font-size:16px; font-weight:700;">${fmtPct(d.hit_rate)}</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:var(--muted,#888); text-transform:uppercase;">Net (1u flat)</div>
+          <div style="font-size:16px;">${d.n_settled === 0 ? '—' : fmtUnits(d.net_units)}</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:var(--muted,#888); text-transform:uppercase;">ROI</div>
+          <div style="font-size:16px;">${d.n_settled === 0 ? '—' : fmtRoi(d.roi_pct)}</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:var(--muted,#888); text-transform:uppercase;">Last 30d</div>
+          <div style="font-size:16px; font-weight:700;">${l30.wins||0}-${l30.losses||0}</div>
+        </div>
+      </div>
+      <div style="margin-top:12px; font-size:11px; color:var(--muted,#888); text-align:center; font-style:italic;">
+        ${d.n_settled === 0 ? '⏳ No POD has settled yet — first results land tomorrow morning after games complete.' : `1u flat stake · ${d.n_pending || 0} pending settlement`}
+      </div>
+    `;
+  })
+  .catch(() => {
+    const box = document.getElementById("podPLBox");
+    if (box) box.innerHTML = '<p class="muted">POD P&L not yet available.</p>';
+  });
+
+// WHALE picks summary on homepage (SIDE widget -- secondary)
+fetch("data/whale_picks.json?t=" + Date.now(), { cache: "no-cache" })
+  .then(r => r.json())
+  .then(d => {
+    const box = document.getElementById("whaleHomeBox");
+    if (!box) return;
+    const whales = (d.whales || []).filter(w => w.tier === 'WHALE' || w.tier === 'STRONG').slice(0, 6);
+    if (whales.length === 0) {
+      box.innerHTML = '<p class="muted">No whale-tier picks tonight (needs board + consensus + sharp signal confluence).</p>';
+      return;
+    }
+    box.innerHTML = `<table style="width:100%; border-collapse:collapse; font-family:'JetBrains Mono',monospace; font-size:12px;">
+      <tr style="color:var(--muted,#888); font-size:10px; text-transform:uppercase;">
+        <td style="padding:4px 8px;">Tier</td>
+        <td style="padding:4px 8px;">Sport</td>
+        <td style="padding:4px 8px;">Pick</td>
+        <td style="padding:4px 8px;">Market</td>
+        <td style="padding:4px 8px;">Prob</td>
+        <td style="padding:4px 8px;" title="model edge vs the live DraftKings price -- unvalidated">Edge vs DK*</td>
+        <td style="padding:4px 8px;">Score</td>
+      </tr>
+      ${whales.map(w => `<tr style="border-top:1px solid rgba(255,255,255,0.04);">
+        <td style="padding:6px 8px;"><span style="font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;background:${w.tier === 'WHALE' ? 'rgba(212,160,74,0.2);color:#d4a04a' : 'rgba(88,200,120,0.2);color:#58c878'};">${w.tier}</span></td>
+        <td style="padding:6px 8px;">${w.sport}</td>
+        <td style="padding:6px 8px;"><strong>${w.player_or_matchup}</strong></td>
+        <td style="padding:6px 8px; color:var(--text-2,#aaa); font-size:11px;">${w.market}</td>
+        <td style="padding:6px 8px; font-weight:700;">${(w.prob*100).toFixed(0)}%</td>
+        <td style="padding:6px 8px; color:var(--text-2,#aaa);">+${w.edge_pct.toFixed(1)}%</td>
+        <td style="padding:6px 8px; color:var(--accent,#d4a04a);">${w.confluence_score.toFixed(1)}</td>
+      </tr>`).join('')}
+    </table><p class="muted" style="font-size:10px;margin:6px 8px 0;">*Model edge vs the live DraftKings price — unvalidated; the tier counts overlapping signals and has no proven record.</p>`;   // (2026-11-04)
+  })
+  .catch(() => {
+    const box = document.getElementById("whaleHomeBox");
+    if (box) box.innerHTML = '<p class="muted">Whale picks not yet available.</p>';
+  });
+
+// Model Calibration Status -- explains how raw model probs become displayed
+fetch("data/calibration_status.json?t=" + Date.now(), { cache: "no-cache" })
+  .then(r => r.json())
+  .then(c => {
+    const box = document.getElementById("calibBox");
+    if (!box) return;
+    const tierColor = c.calibration_tier === "PRODUCTION" ? "#58c878" :
+                      c.calibration_tier === "REFINING" ? "#d4a04a" :
+                      c.calibration_tier === "BOOTSTRAPPING" ? "#ffc850" : "#e35a5a";
+    const sourceRows = Object.entries(c.by_source || {})
+      .sort((a, b) => b[1].n - a[1].n)
+      .slice(0, 6)
+      .map(([src, b]) => `<tr>
+        <td style="padding:4px 8px; font-family:'JetBrains Mono',monospace; font-size:11px;">${src}</td>
+        <td style="padding:4px 8px; text-align:center;">${b.n}</td>
+        <td style="padding:4px 8px; text-align:center;">${b.shrinkage_w.toFixed(2)}</td>
+        <td style="padding:4px 8px; text-align:right;">${(b.avg_raw_prob*100).toFixed(1)}%</td>
+        <td style="padding:4px 8px; text-align:right; color:#58c878;">${(b.avg_cal_prob*100).toFixed(1)}%</td>
+        <td style="padding:4px 8px; text-align:right; color:#e35a5a;">−${b.avg_compression_pp.toFixed(1)}pp</td>
+      </tr>`).join('');
+    box.innerHTML = `
+      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; margin-bottom:14px;">
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:var(--muted,#888); text-transform:uppercase;">Tier</div>
+          <div style="font-size:14px; font-weight:700; color:${tierColor};">${c.calibration_tier}</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:var(--muted,#888); text-transform:uppercase;">Progress</div>
+          <div style="font-size:14px; font-weight:700;">${c.calibration_progress_pct}%</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:var(--muted,#888); text-transform:uppercase;">Avg Compression</div>
+          <div style="font-size:14px; font-weight:700;">−${(c.avg_compression_pp || 0).toFixed(1)}pp</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:var(--muted,#888); text-transform:uppercase;">Settled Locks</div>
+          <div style="font-size:14px; font-weight:700;">${c.n_settled_locks}</div>
+        </div>
+      </div>
+      <p class="muted" style="font-size:12px; padding: 6px 0;">${c.calibration_note}</p>
+      <p style="font-size:11px; padding: 4px 0; color: var(--text-2,#aaa); font-style: italic;">${c.transparency_note}</p>
+      <table style="width:100%; border-collapse:collapse; font-family:'JetBrains Mono',monospace; font-size:11px; margin-top:8px;">
+        <tr style="color:var(--muted,#888); font-size:10px; text-transform:uppercase; background: rgba(255,255,255,0.04);">
+          <td style="padding:6px 8px;">Source</td>
+          <td style="padding:6px 8px; text-align:center;">N picks</td>
+          <td style="padding:6px 8px; text-align:center;">Shrink Wt</td>
+          <td style="padding:6px 8px; text-align:right;">Avg Raw</td>
+          <td style="padding:6px 8px; text-align:right;">Avg Calib</td>
+          <td style="padding:6px 8px; text-align:right;">Δ pp</td>
+        </tr>
+        ${sourceRows}
+      </table>
+    `;
+  })
+  .catch(() => {
+    const box = document.getElementById("calibBox");
+    if (box) box.innerHTML = '<p class="muted">Calibration status not yet available (next pipeline run will populate).</p>';
+  });
+</script>
+
+<script>
+// Alpha Pick of the Day — populates the gold card next to POD
+(function() {
+  function fmtPct(x, d=1) { return x == null ? '--' : (x*100).toFixed(d) + '%'; }
+  function fmtSigned(x, d=1) { if (x == null) return '--'; const s = (x*100).toFixed(d); return (x>=0?'+':'') + s + '%'; }
+  function fmtOdds(a) { if (a == null) return '--'; return (a >= 0 ? '+' : '') + a; }
+  function typeLabel(s) {
+    return {underdog_value:'🎯 UPSET VALUE', coinflip_edge:'⚖️ COINFLIP', favorite_value:'⭐ FAV VALUE'}[s] || (s||'').toUpperCase();
+  }
+  fetch('data/alpha_pick_of_day.json?t=' + Date.now())
+    .then(r => r.json())
+    .then(d => {
+      const a = d.alpha_pick;
+      if (!a) {
+        (function () { const c = document.querySelector('.alpha-card .play-grid'); if (c) c.style.display = 'none'; })();
+        // (2026-11-16 audit) no legacy single play, but The Board's locked Alpha list is today's Alpha
+        window.boardAlphaToday().then((A) => {
+          if (A) {
+            const am = (x) => (x > 0 ? '+' : '') + x;
+            document.getElementById('alphaTitle').textContent = `Today's Alpha list: ${A.picks.length} bet${A.picks.length === 1 ? '' : 's'} on The Board`;
+            document.getElementById('alphaStamp').textContent = `locked ${A.lockedEt} at DraftKings prices`;
+            const m = document.getElementById('alphaMarket');
+            m.innerHTML = A.picks.map((p, i) => `#${i + 1} ${p.sport} <b>${p.team}</b> ML ${am(p.book_american)} (grade ${p.grade})`).join(' · ') +
+              ' · <a href="board.html#alphaSec" style="color:#d4a04a;">live status on The Board →</a>';
+            return;
+          }
+          document.getElementById('alphaTitle').textContent = 'No Alpha Pick today';
+          fetch('data/today_status.json?t=' + Date.now()).then(r => r.json()).then(t => {
+            const why = (t.alpha || {}).reason;
+            if (why) document.getElementById('alphaMarket').textContent = why;
+          }).catch(() => {});
+        });
+        return;
+      }
+      document.getElementById('alphaTitle').textContent =
+        (a.sport || '') + ' · ' + (a.player_or_matchup || '') + (a.team ? ' (' + a.team + ')' : '');
+      document.getElementById('alphaProb').textContent = fmtPct(a.model_prob);
+      document.getElementById('alphaOdds').textContent = a.book_american != null ? fmtOdds(a.book_american) : '—';   // DK price only (2026-11-03)
+      document.getElementById('alphaRoi').textContent = fmtSigned(a.roi_per_dollar);
+      document.getElementById('alphaType').textContent = typeLabel(d.pick_type);
+      document.getElementById('alphaKelly').textContent = a.kelly_fraction != null ? a.kelly_fraction.toFixed(3) : '--';
+      document.getElementById('alphaUnit').textContent = a.unit_size_quarter_kelly != null ? a.unit_size_quarter_kelly.toFixed(3) + 'u' : '--';
+      document.getElementById('alphaMarket').textContent = a.market || a.market_family || '';
+    })
+    .catch(() => {
+      document.getElementById('alphaTitle').textContent = 'Alpha data not yet available';
+    });
+
+  // Parlay of Day — pull from cross_sport_parlays.json balanced_2_leg_picks
+  fetch('data/cross_sport_parlays.json?t=' + Date.now())
+    .then(r => r.json())
+    .then(d => {
+      const pick = (d.balanced_2_leg_picks && d.balanced_2_leg_picks[0])
+                || (d.top_2_leg_parlays && d.top_2_leg_parlays[0]);
+      if (!pick) {
+        document.getElementById('parTitle').textContent = 'No qualifying parlay today';
+        document.getElementById('parLegs').textContent = 'Parlays are research only: their legs have no sportsbook price, and correlated legs are not independent bets.';
+        return;
+      }
+      const legNames = (pick.legs || []).map(L => L.player_or_matchup + ' (' + (L.market||'').slice(0,18) + ')').join(' + ');
+      document.getElementById('parTitle').textContent = legNames || '—';
+      document.getElementById('parJoint').textContent = pick.joint_prob ? (pick.joint_prob*100).toFixed(1) + '%' : '--';
+      document.getElementById('parFair').textContent = pick.fair_parlay_american != null ? (pick.fair_parlay_american >= 0 ? '+' : '') + pick.fair_parlay_american : '--';
+      document.getElementById('parEdge').textContent = pick.edge_pct != null ? (pick.edge_pct >= 0 ? '+' : '') + pick.edge_pct.toFixed(1) + '%' : '--';
+      document.getElementById('parPayout').textContent = pick.implied_payout_per_dollar != null ? '$' + pick.implied_payout_per_dollar.toFixed(2) : '--';
+      document.getElementById('parNlegs').textContent = pick.n_legs || '--';
+      document.getElementById('parCorr').textContent = pick.correlation_factor != null ? pick.correlation_factor.toFixed(3) : '1.000';
+      const odds = (pick.legs || []).map(L => (L.fair_american >= 0 ? '+' : '') + L.fair_american).join(' / ');
+      document.getElementById('parLegs').textContent = odds;
+    })
+    .catch(() => {
+      document.getElementById('parTitle').textContent = 'Parlay data not yet available';
+    });
+
+  // Book Edge of the Day — top edge from book_vs_model_team.json (ML+totals combined)
+  fetch('data/book_vs_model_team.json?t=' + Date.now())
+    .then(r => r.json())
+    .then(d => {
+      const ml = d.ml_edges || d.all_edges || [];
+      const tot = d.total_edges || [];
+      const all = ml.concat(tot).sort((a, b) => (b.edge_pct||0) - (a.edge_pct||0));
+      const top = all[0];
+      if (!top) {
+        document.getElementById('beTitle').textContent = 'No book edges found today';
+        (function () { const c = document.querySelector('.book-edge-card .play-grid'); if (c) c.style.display = 'none'; })();
+        document.getElementById('beSummary').textContent = 'This board covers MLB games vs the live DraftKings line; NFL / NBA / NHL game lines are on each sport page (see "Today, by sport" above).';
+        return;
+      }
+      const isTotal = top.total_line !== undefined;
+      document.getElementById('beTitle').textContent = top.matchup +
+        (isTotal ? '  ·  TOTAL ' + top.side + ' ' + top.total_line : '  ·  ' + top.side);
+      document.getElementById('beSide').textContent = isTotal ? (top.side + ' ' + top.total_line) : (top.team || top.side);
+      document.getElementById('beModel').textContent = top.model_prob != null ? (top.model_prob*100).toFixed(1) + '%' : '--';
+      document.getElementById('beBook').textContent = top.book_implied_devig != null ? (top.book_implied_devig*100).toFixed(1) + '%' : '--';
+      document.getElementById('beGap').textContent = top.model_book_gap_pp != null ? (top.model_book_gap_pp >= 0 ? '+' : '') + top.model_book_gap_pp.toFixed(1) : '--';
+      document.getElementById('bePrice').textContent = top.book_american != null ? (top.book_american >= 0 ? '+' : '') + top.book_american : '--';
+      document.getElementById('beEdge').textContent = top.edge_pct != null ? (top.edge_pct >= 0 ? '+' : '') + top.edge_pct.toFixed(1) + '%' : '--';
+      document.getElementById('beSummary').textContent = `Kelly ${top.kelly_fraction != null ? top.kelly_fraction.toFixed(3) : '—'} · ${ml.length} ML + ${tot.length} totals edges total`;
+    })
+    .catch(() => {
+      document.getElementById('beTitle').textContent = 'Book-edge data not yet available';
+    });
+})();
+</script>
+
+<script src="js/nav_badge.js"></script>
+<script src="js/freshness-banner.js"></script>
+
+<!-- Make every pick row clickable -> drill into the sport page where its model
+     breakdown + verification lives. One delegated handler + a post-render pass
+     (poll + MutationObserver) so async-populated rows get wired too. -->
+<script>
+(function () {
+  // Most specific keys first so "MLB PITCHER" routes before "MLB".
+  var SPORT_PAGE = {
+    "MLB PITCHER": "pitcher-matchup.html", "MLB BATTER": "props.html",
+    "MLB TEAM": "mlb.html", "NBA PLAYER": "nba.html", "NBA TEAM": "nba.html",
+    "NHL SKATER": "nhl.html", "NHL GOALIE": "nhl.html", "NHL TEAM": "nhl.html",
+    "GOLF PLAYER": "golf.html", "F1 DRIVER": "f1.html", "WNBA PLAYER": "wnba.html",
+    "UFC FIGHTER": "ufc.html",
+    MLB: "mlb.html", NBA: "nba.html", NHL: "nhl.html", WNBA: "wnba.html",
+    GOLF: "golf.html", F1: "f1.html", UFC: "ufc.html", LOL: "lol.html",
+    CS: "cs.html", KBO: "kbo.html", EPL: "epl.html", UCL: "ucl.html",
+    MLS: "mls.html", NFL: "nfl.html", NCAAF: "ncaaf.html", NCAAB: "ncaab.html",
+    SOCCER: "epl.html"
+  };
+  var KEYS = Object.keys(SPORT_PAGE).sort(function (a, b) { return b.length - a.length; });
+  function pageFor(text) {
+    var t = (text || "").toUpperCase();
+    for (var i = 0; i < KEYS.length; i++) { if (t.indexOf(KEYS[i]) > -1) return SPORT_PAGE[KEYS[i]]; }
+    return null;
+  }
+  // Any element flagged with data-href navigates (ignore clicks on real links/buttons).
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-href]");
+    if (el && !e.target.closest("a,button,input,select")) window.location = el.getAttribute("data-href");
+  });
+  var CONTAINERS = ["playerPotList", "multiSportTopList", "modelConvList", "sharpArmsList",
+                    "pitcherSgpList", "topPlaysList", "nbaCardBody", "nhlCardBody"];
+  function enhance() {
+    CONTAINERS.forEach(function (id) {
+      var c = document.getElementById(id);
+      if (!c) return;
+      Array.prototype.forEach.call(c.querySelectorAll(":scope > div, :scope > tr"), function (row) {
+        if (row.getAttribute("data-clk") || !row.textContent.trim()) return;
+        var page = pageFor(row.textContent);
+        if (!page) return;
+        row.setAttribute("data-clk", "1");
+        row.setAttribute("data-href", page);
+        row.style.cursor = "pointer";
+        row.title = "Open " + page.replace(".html", "") + " — full model breakdown + verification";
+        row.addEventListener("mouseover", function () { row.style.background = "rgba(212,160,74,0.06)"; });
+        row.addEventListener("mouseout", function () { row.style.background = ""; });
+      });
+    });
+  }
+  var tries = 0, iv = setInterval(function () { enhance(); if (++tries > 30) clearInterval(iv); }, 400);
+  if (window.MutationObserver) {
+    try { new MutationObserver(enhance).observe(document.querySelector("main") || document.body, { childList: true, subtree: true }); } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
