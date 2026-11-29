@@ -106,14 +106,19 @@
 
     const draw = () => {
       const today = B.date_et, games = B.games || [];
-      const count = (s) => games.filter((g) => g.sport === s && g.date === today).length + ((live[s] || []).filter((g) => g.started && !games.some((x) => x.sport === s && x.id === g.id)).length);
+      const count = (s) => { const ids = new Set(games.filter((g) => g.sport === s && g.date === today).map((g) => g.id));
+        (live[s] || []).forEach((g) => { if (g.started) ids.add(g.id); }); return ids.size; };
       const tabs = ["ALL"].concat(MAJOR, COLLEGE.filter((s) => games.some((g) => g.sport === s)));
       // a sport with nothing today shows the date of its next priced game (NCAAF "12/4"), not a bare 0
       const nextDay = (s) => { const d = games.filter((g) => g.sport === s && g.date > today).map((g) => g.date).sort()[0]; return d ? Number(d.slice(5, 7)) + "/" + Number(d.slice(8, 10)) : 0; };
       const want = (g) => sport === "ALL" ? MAJOR.includes(g.sport) : g.sport === sport;
       // pre-start rows from the board; started rows from the scoreboard (today only)
       const openRows = ((B.results || {}).open || []);
-      let rows = games.filter(want).map((g) => Object.assign({}, g, {
+      // a game ESPN says has started is shown from the scoreboard (score, our bet's standing) even if the board
+      // file still lists it with pre-game prices: the board refreshes hourly, kickoff does not wait for it
+      const started = new Set();
+      Object.keys(live).forEach((s) => (live[s] || []).forEach((g) => { if (g.started) started.add(g.sport + "|" + g.id); }));
+      let rows = games.filter(want).filter((g) => !started.has(g.sport + "|" + g.id)).map((g) => Object.assign({}, g, {
         open_bets: openRows.filter((r) => r.sport === g.sport && r.matchup === g.matchup && r.date === g.date && !(g.pick && g.pick.team === r.team && g.pick.book_american === r.book_american)) }));
       Object.keys(live).forEach((s) => (live[s] || []).forEach((g) => { if (g.started && want(g) && !rows.some((x) => x.sport === g.sport && x.id === g.id)) rows.push(g); }));
       let days = Array.from(new Set(rows.map((g) => g.date))).sort();
