@@ -3,5 +3,5 @@
 _60-second read. Calibration tier: **PRODUCTION** (100% progress)._
 
 ---
-_Generated 2026-11-29T13:59:28_
+_Generated 2026-11-29T21:50:27_
 _Full breakdown: /tonight · Full history: /locks-of-day_
