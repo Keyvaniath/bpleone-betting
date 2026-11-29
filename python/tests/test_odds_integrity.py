@@ -1940,3 +1940,32 @@ def test_inputs_archive_first_snapshot_of_the_day_wins(tmp_path, monkeypatch):
     # a game that has started is never archived: its totals may already include the game (look-ahead)
     live = [{"state": "in", "away": {"abbr": "VAN", "gf_pg": 2.7}, "home": {"abbr": "BOS", "gf_pg": 3.4}}]
     assert ni.archive("nhl", live, "2026-12-01") == 0
+
+
+def test_nhl_goalie_lines_from_roster_and_stats(monkeypatch):
+    """(2026-11-29) nhl_inputs.team_goalies: this season's row for THIS team, the number-one goalie first; a goalie
+    whose stats call fails is still listed, with None (never a guess)."""
+    import nhl_inputs as ni
+    names = ["games", "gameStarted", "timeOnIcePerGame", "wins", "losses", "ties", "overtimeLosses", "goalsAgainst",
+             "avgGoalsAgainst", "shotsAgainst", "saves", "savePct", "shutouts"]
+    roster = {"season": {"year": 2027}, "athletes": [
+        {"position": "Centers", "items": [{"id": "9", "displayName": "Not A Goalie"}]},
+        {"position": "Goalies", "items": [{"id": "1", "displayName": "Backup"}, {"id": "2", "displayName": "Starter"}, {"id": "3", "displayName": "Broken"}]}]}
+    stat = lambda *rows: {"categories": [{"names": names, "statistics": list(rows)}]}
+    row = lambda year, team, gp, gs, w, l, otl, gaa, sv, so: {"teamId": team, "season": {"year": year},
+        "stats": [str(gp), str(gs), "60:00", str(w), str(l), "0", str(otl), "0", str(gaa), "0", "0", str(sv), str(so)]}
+
+    def fake(url):
+        if url.endswith("/roster"):
+            return roster
+        if url.endswith("/1/stats"):
+            return stat(row(2027, "30", 5, 4, 2, 1, 1, 2.95, ".901", 0))
+        if url.endswith("/2/stats"):                      # last season, another team this season, then this team
+            return stat(row(2026, "30", 60, 58, 30, 20, 8, 2.60, ".910", 3), row(2027, "7", 3, 3, 1, 2, 0, 3.40, ".880", 0),
+                        row(2027, "30", 24, 24, 16, 3, 5, 2.11, ".919", 0))
+        raise OSError("down")
+    monkeypatch.setattr(ni, "_get", fake)
+    g = ni.team_goalies("30")
+    assert [x["name"] for x in g] == ["Starter", "Backup", "Broken"]
+    assert g[0] == {"name": "Starter", "gp": 24, "gs": 24, "record": "16-3-5", "gaa": 2.11, "sv_pct": 91.9, "so": 0}
+    assert g[1]["sv_pct"] == 90.1 and g[2]["sv_pct"] is None and g[2]["record"] is None

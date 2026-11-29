@@ -63,7 +63,10 @@ def archive(sport: str, games: list, today: str) -> int:
             ab = t.get("abbr")
             if not ab or ab in day:
                 continue
-            row = {k: v for k, v in t.items() if k not in ("abbr", "name", "injuries") and v is not None}
+            row = {k: v for k, v in t.items() if k not in ("abbr", "name", "injuries", "goalies") and v is not None}
+            g1 = (t.get("goalies") or [None])[0]
+            if g1 and g1.get("sv_pct") is not None:
+                row.update(g1_sv_pct=g1["sv_pct"], g1_gaa=g1.get("gaa"), g1_gs=g1.get("gs"))
             if t.get("injuries") is not None:
                 row["n_out"] = len(t["injuries"])
             day[ab] = row
@@ -101,6 +104,46 @@ def team_stats(team_id: str) -> dict:
         "ppg_pg": pg("powerPlayGoals"),
         "pim_pg": pg("penaltyMinutes"),
     }
+
+
+ATH = "https://site.web.api.espn.com/apis/common/v3/sports/hockey/nhl/athletes"
+
+
+def team_goalies(team_id: str, max_goalies: int = 3) -> list:
+    """Each rostered goalie's line THIS season from ESPN (roster -> athlete stats): games, starts, record,
+    goals-against average, save %, shutouts. Sorted by starts, so the number-one goalie is first.
+    (2026-11-29: the older hand-typed goalie table still projected a goalie who was on injured reserve; the
+    page now shows the feed's own rosters and numbers.) A goalie with no games this season is listed with
+    None for his rates, never a guess."""
+    roster = _get(f"{BASE}/teams/{team_id}/roster")
+    season = ((roster.get("season") or {}).get("year"))
+    out = []
+    for grp in roster.get("athletes") or []:
+        if not str(grp.get("position") or "").lower().startswith("goal"):
+            continue
+        for a in (grp.get("items") or [])[:max_goalies]:
+            row = {"name": a.get("displayName"), "gp": None, "gs": None, "record": None, "gaa": None, "sv_pct": None, "so": None}
+            try:
+                st = _get(f"{ATH}/{a.get('id')}/stats")
+                cat = next((c for c in st.get("categories") or [] if c.get("names") and c.get("statistics")), None)
+                if cat:
+                    names = cat["names"]
+                    rows = [r for r in cat["statistics"] if ((r.get("season") or {}).get("year") == season) or season is None]
+                    # a goalie traded mid-season has one row per team: keep the row for THIS team if present
+                    row_s = next((r for r in rows if str(r.get("teamId")) == str(team_id)), rows[-1] if rows else None)
+                    if row_s:
+                        v = dict(zip(names, row_s.get("stats") or []))
+                        sv = _num(v.get("savePct"))
+                        row.update(gp=int(_num(v.get("games")) or 0), gs=int(_num(v.get("gameStarted")) or 0),
+                                   record=f"{v.get('wins', '0')}-{v.get('losses', '0')}-{v.get('overtimeLosses', '0')}",
+                                   gaa=_num(v.get("avgGoalsAgainst")),
+                                   sv_pct=round(sv * 100, 1) if sv is not None and sv <= 1 else sv,
+                                   so=int(_num(v.get("shutouts")) or 0))
+            except Exception as e:                           # noqa: BLE001
+                print(f"[nhl_inputs] goalie {a.get('displayName')} stats unavailable: {e}")
+            out.append(row)
+    out.sort(key=lambda r: -(r.get("gs") or 0))
+    return out
 
 
 def injuries_by_team() -> dict:
@@ -149,6 +192,11 @@ def run() -> dict:
                     except Exception as e:                   # noqa: BLE001
                         print(f"[nhl_inputs] stats {tm.get('abbreviation')} unavailable: {e}")
                         cache[tid] = {}
+                    try:
+                        cache[tid]["goalies"] = team_goalies(tid)
+                    except Exception as e:                   # noqa: BLE001
+                        print(f"[nhl_inputs] goalies {tm.get('abbreviation')} unavailable: {e}")
+                        cache[tid]["goalies"] = None
                 rec = next((r.get("summary") for r in comp.get("records") or [] if r.get("type") in ("total", "ytd")), None)
                 row[comp.get("homeAway")] = dict(cache.get(tid) or {}, abbr=tm.get("abbreviation"), name=tm.get("displayName"),
                                                  record=rec, injuries=(inj.get(tid) or inj.get("name:" + str(tm.get("displayName"))) or []) if inj_ok else None)

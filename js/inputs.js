@@ -47,9 +47,12 @@
           const ba = dir && a != null && h != null && (a - h) * dir > 0, bh = dir && a != null && h != null && (h - a) * dir > 0;
           return `<tr><td>${lab}</td><td class="${ba ? "b" : "w"}">${a == null ? "—" : esc(f(a))}</td><td class="${bh ? "b" : "w"}">${h == null ? "—" : esc(f(h))}</td></tr>`; }).join("");
         const who = (side, T) => (L[side] && L[side].text) ? `<div><span class="k">${C.who} · ${esc(T.abbr)}</span><span class="${L[side].flag ? "flag" : ""}">${esc(L[side].text)}</span></div>` : "";
+        // NHL: each side's goalies this season (record, save %, goals-against average), the number one first
+        const goalies = (T) => !(T.goalies || []).length ? "" : `<div><span class="k">Goalies · ${esc(T.abbr)}</span>` + T.goalies.map((x) =>
+          `${esc(x.name)}${x.gp ? ` <span class="ni-g">${esc(x.record)} · ${x.sv_pct != null ? "." + String(Math.round(x.sv_pct * 10)).padStart(3, "0") : "—"} · ${x.gaa != null ? Number(x.gaa).toFixed(2) : "—"} GAA · ${x.gs} starts</span>` : ` <span class="ni-g">no games this season</span>`}`).join(" · ") + `</div>`;
         return `<div class="ni-game"><div class="ni-h"><b>${esc(A.abbr)} @ ${esc(H.abbr)}</b><span>${esc(et(g.start))}</span></div>
           <table class="ni-t"><tr><th>per game</th><th>${esc(A.abbr)}</th><th>${esc(H.abbr)}</th></tr>${rows}</table>
-          <div class="ni-x">${who("away", A)}${who("home", H)}<div><span class="k">Out · ${esc(A.abbr)}</span>${inj(A)}</div><div><span class="k">Out · ${esc(H.abbr)}</span>${inj(H)}</div></div></div>`; }).join("");
+          <div class="ni-x">${who("away", A)}${who("home", H)}${goalies(A)}${goalies(H)}<div><span class="k">Out · ${esc(A.abbr)}</span>${inj(A)}</div><div><span class="k">Out · ${esc(H.abbr)}</span>${inj(H)}</div></div></div>`; }).join("");
       el.innerHTML = `<div class="bk-bar"><b style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);">Matchup inputs</b>
           <span class="bk-meta">${games.length} game${games.length === 1 ? "" : "s"} · updated ${esc(window.etStamp ? window.etStamp(D.generated_at) : D.generated_at)}</span></div>
         ${body}
