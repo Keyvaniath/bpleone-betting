@@ -1,22 +1,22 @@
-# Tonight's Slate Brief — 2026-11-28
+# Tonight's Slate Brief — 2026-11-29
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 12 model-only projections excluded (NHL 4, LOL 3, NBA 2, NCAAF 2, NCAAB 1)
+- **No best bet today:** a best bet needs a real sportsbook price — 11 model-only projections excluded (LOL 3, EPL 3, NBA 2, NFL 1, NCAAF 1, NCAAB 1)
 
 ## NBA -- REGULAR
-- 11/28 05:00 PM ET: Orlando Magic @ Washington Wizards (7-10 vs 7-12)  | DK -173/+145 | desk P(home) 39.2% (NO EDGE) | Scheduled
-- 11/28 06:00 PM ET: Brooklyn Nets @ Charlotte Hornets (4-14 vs 4-13)  | DK +216/-263 | desk P(home) 69.6% (NO EDGE) | Scheduled
-- 11/28 08:00 PM ET: Indiana Pacers @ Chicago Bulls (6-13 vs 6-12)  | DK +110/-130 | desk P(home) 54.3% (NO EDGE) | Scheduled
-- 11/28 08:00 PM ET: Oklahoma City Thunder @ Milwaukee Bucks (10-9 vs 2-18)  | DK -561/+420 | desk P(home) 18.5% (NO EDGE) | Scheduled
-- 11/28 08:30 PM ET: Philadelphia 76ers @ Houston Rockets (16-4 vs 14-5)  | DK +411/-545 | desk P(home) 81.2% (NO EDGE) | Scheduled
+- 11/28 05:00 PM ET: Orlando Magic @ Washington Wizards (8-10 vs 7-13) 116-91 | no DK price | no validated model probability | Final
+- 11/28 06:00 PM ET: Brooklyn Nets @ Charlotte Hornets (5-14 vs 4-14) 118-116 | no DK price | no validated model probability | Final
+- 11/28 08:00 PM ET: Indiana Pacers @ Chicago Bulls (6-14 vs 7-12) 107-108 | no DK price | no validated model probability | Final
+- 11/28 08:00 PM ET: Oklahoma City Thunder @ Milwaukee Bucks (10-10 vs 3-18) 111-119 | no DK price | no validated model probability | Final
+- 11/28 08:30 PM ET: Philadelphia 76ers @ Houston Rockets (16-5 vs 15-5) 93-131 | no DK price | no validated model probability | Final
 
 ## NHL -- REGULAR
-- 11/28 04:00 PM ET: Montreal Canadiens @ Vegas Golden Knights (14-8-4 vs 15-7-5) 1-1 | no DK price | no validated model probability | In Progress
-- 11/28 06:00 PM ET: Tampa Bay Lightning @ Florida Panthers (15-8-2 vs 15-8-3)  | DK -115/-105 | desk P(home) 48.9% (UNPROVEN) | Scheduled
-- 11/28 07:00 PM ET: Nashville Predators @ Detroit Red Wings (13-6-6 vs 10-12-3)  | DK -108/-112 | desk P(home) 50.7% (UNPROVEN) | Scheduled
-- 11/28 07:00 PM ET: Winnipeg Jets @ New Jersey Devils (14-9-4 vs 18-8-0)  | DK +154/-185 | desk P(home) 61.9% (UNPROVEN) | Scheduled
-- 11/28 07:00 PM ET: Calgary Flames @ New York Rangers (11-14-2 vs 13-11-1)  | DK +136/-162 | desk P(home) 58.9% (UNPROVEN) | Scheduled
+- 11/28 04:00 PM ET: Montreal Canadiens @ Vegas Golden Knights (0-0-0 vs 0-0-0) 2-6 | no DK price | no validated model probability | Final
+- 11/28 06:00 PM ET: Tampa Bay Lightning @ Florida Panthers (0-0-0 vs 0-0-0) 2-1 | no DK price | no validated model probability | Final
+- 11/28 07:00 PM ET: Nashville Predators @ Detroit Red Wings (0-0-0 vs 0-0-0) 3-2 | no DK price | no validated model probability | Final
+- 11/28 07:00 PM ET: Winnipeg Jets @ New Jersey Devils (0-0-0 vs 0-0-0) 1-2 | no DK price | no validated model probability | Final
+- 11/28 07:00 PM ET: Calgary Flames @ New York Rangers (0-0-0 vs 0-0-0) 0-1 | no DK price | no validated model probability | Final
 
 ## Player projections -- across all sports — model projection — unvalidated, no sportsbook price, not a recommendation
 - **[LOL]** Inspired UNDER 3.5 Kills | model 61.7%
