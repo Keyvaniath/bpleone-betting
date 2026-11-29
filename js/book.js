@@ -108,6 +108,8 @@
       const today = B.date_et, games = B.games || [];
       const count = (s) => games.filter((g) => g.sport === s && g.date === today).length + ((live[s] || []).filter((g) => g.started && !games.some((x) => x.sport === s && x.id === g.id)).length);
       const tabs = ["ALL"].concat(MAJOR, COLLEGE.filter((s) => games.some((g) => g.sport === s)));
+      // a sport with nothing today shows the date of its next priced game (NCAAF "12/4"), not a bare 0
+      const nextDay = (s) => { const d = games.filter((g) => g.sport === s && g.date > today).map((g) => g.date).sort()[0]; return d ? Number(d.slice(5, 7)) + "/" + Number(d.slice(8, 10)) : 0; };
       const want = (g) => sport === "ALL" ? MAJOR.includes(g.sport) : g.sport === sport;
       // pre-start rows from the board; started rows from the scoreboard (today only)
       const openRows = ((B.results || {}).open || []);
@@ -125,7 +127,7 @@
           rs.map((g) => row(g, g.started ? bs.find((b) => b.sport === g.sport && b.matchup === g.matchup && (!b.day || b.day === g.date)) : null, sport === "ALL")).join("");
       }).join("");
       el.innerHTML = `<div class="bk">
-        <div class="bk-bar"><div class="bk-tabs">${tabs.map((s) => `<button class="bk-tab${s === sport ? " on" : ""}" data-s="${s}">${s === "ALL" ? "All" : s}${s === "ALL" ? "" : `<span class="n">${count(s)}</span>`}</button>`).join("")}</div>
+        <div class="bk-bar"><div class="bk-tabs">${tabs.map((s) => `<button class="bk-tab${s === sport ? " on" : ""}" data-s="${s}">${s === "ALL" ? "All" : s}${s === "ALL" ? "" : `<span class="n">${count(s) || nextDay(s)}</span>`}</button>`).join("")}</div>
           <div class="bk-meta">DraftKings · seen ${esc(stampEt(B.odds_observed_at || B.generated_at))}</div></div>
         <div class="bk-head"><div>Time</div><div>Game</div><div>Spread</div><div>Money</div><div>Total</div><div style="padding-left:6px">Our side</div></div>
         ${body || `<div class="bk-empty">No ${sport === "ALL" ? "NFL, NBA or NHL" : esc(sport)} games on the board.</div>`}

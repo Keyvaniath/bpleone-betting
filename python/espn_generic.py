@@ -309,6 +309,24 @@ def run(cfg: Dict[str, Any]) -> Dict[str, Any]:
     upcoming = [g for g in games if g not in today_games and g.get("state") != "post"]
     next_date = min((_et_date(g.get("date")) for g in upcoming if _et_date(g.get("date"))),
                     default=None)
+    # (2026-11-29) ESPN's default scoreboard is one "week": after the last regular-season Saturday it holds only
+    # finals, and the college football desk said "the next slate is not on the board yet" with ten conference
+    # championship games already priced. Look 14 days ahead before saying nothing is scheduled.
+    n_ahead = len(upcoming)
+    if not upcoming:
+        try:
+            _d0 = dt.date.fromisoformat(_today_et)
+            _ahead = []
+            for _k in range(1, 15):                       # ESPN answers single dates, not ranges
+                _la = _http(f"{url}?dates={_d0 + dt.timedelta(days=_k):%Y%m%d}&limit=300") or {}
+                _ahead += [_et_date(e.get("date")) for e in (_la.get("events") or [])
+                           if ((e.get("status") or {}).get("type") or {}).get("state") == "pre"
+                           and _et_date(e.get("date")) > _today_et]
+            _ahead.sort()
+            if _ahead:
+                next_date, n_ahead = _ahead[0], len(_ahead)
+        except Exception:
+            pass
     # (2026-11-05, pre-launch audit) ESPN's season type sticks after a season
     # ends (WNBA read "playoffs" three weeks after the Finals; CWS "season" in
     # November off a June 22 final) and the desks uppercased that into the H1.
@@ -319,14 +337,14 @@ def run(cfg: Dict[str, Any]) -> Dict[str, Any]:
     upcoming_soon = [g for g in upcoming if _et_date(g.get("date")) and _et_date(g.get("date")) <= _horizon]
     last_final = max((_et_date(g.get("date")) for g in games if g.get("state") == "post" and _et_date(g.get("date"))),
                      default=None)
-    active_season = len(today_games) > 0 or len(upcoming_soon) > 0
+    active_season = len(today_games) > 0 or len(upcoming_soon) > 0 or bool(next_date and next_date <= _horizon)
     if not active_season:
         season_label = "no games scheduled"
     if today_games:
         note = f"{len(today_games)} game(s) on the board today ({season_label})."
-    elif upcoming:
+    elif upcoming or next_date:
         note = (f"No games today — next slate {next_date} "
-                f"({len(upcoming)} upcoming, {season_label}).")
+                f"({n_ahead} upcoming, {season_label}).")
     else:
         note = ("No games scheduled" + (f" — last final {last_final}" if last_final else "") +
                 "; the next slate is not on the board yet.")
@@ -339,7 +357,7 @@ def run(cfg: Dict[str, Any]) -> Dict[str, Any]:
         "season_year": season,
         "season_status": season_label,
         "n_games_today": len(today_games),
-        "n_upcoming": len(upcoming),
+        "n_upcoming": n_ahead,
         "next_game_date": next_date,
         "calibration_shift_pp": round(cal_shift * 100, 1) if cal_shift else 0,
         "self_training_applied": cal_shift != 0,

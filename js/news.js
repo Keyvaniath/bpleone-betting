@@ -14,7 +14,7 @@
     ["injury", "INJURY", /\b(injur|illness|out with|out for|out \d|ruled out|questionable|doubtful|placed on (ir|injured)|\bIR\b|surgery|concussion|day-to-day|week-to-week|sidelined|miss(es)? (time|game|rest)|returns? from|activated|inactive)/i],
     ["move", "MOVE", /\b(trade[ds]?|acquire[ds]?|sign(s|ed|ing)?|waive[ds]?|release[ds]?|fire[ds]?|hire[ds]?|extension|suspend|recall(s|ed)?|claim(s|ed)?|benched|named (starter|starting)|start(s|ing)? (at )?(qb|quarterback|in goal))/i],
   ];
-  const DROP = /fantasy|rankings?:|best bets|betting (odds|lines|picks)|power rankings|how to watch|highlights:|mock draft|\bpicks,? (predictions|odds)/i;
+  const DROP = /fantasy|rankings?:|rankings for|playoff predictor|coaching carousel|tracking every|best bets|betting (odds|lines|picks)|power rankings|how to watch|highlights:|mock draft|\bpicks,? (predictions|odds)/i;
   const ago = (iso) => { const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
     return isNaN(m) ? "" : m < 60 ? Math.max(1, m) + "m ago" : m < 1440 ? Math.round(m / 60) + "h ago" : Math.round(m / 1440) + "d ago"; };
 

@@ -1830,3 +1830,34 @@ def test_early_close_is_flagged_and_excluded_from_clv(monkeypatch):
     assert b["all_bets"]["n_clv"] == 1 and b["all_bets"]["n_clv_early_close"] == 1
     early = [r for r in b["recent"] if r["close_early"]]
     assert len(early) == 1 and early[0]["close_min_before"] == 180
+
+
+def test_news_js_tags_and_filters():
+    """(2026-11-29) js/news.js: record / injury / move tags from the headline; fantasy, rankings and tool pages dropped."""
+    import os
+    import shutil
+    import subprocess
+    import pytest
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node not installed")
+    r = subprocess.run([node, os.path.join(os.path.dirname(__file__), "js", "news_test.js")], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "news ok" in r.stdout, r.stdout + r.stderr
+
+
+def test_nhl_inputs_rates_and_injuries(monkeypatch):
+    """(2026-11-29) nhl_inputs: season totals become per-game rates; a missing number stays None (never a guess);
+    only listed statuses are kept from the injury feed."""
+    import nhl_inputs as ni
+    stats = {"results": {"stats": {"categories": [
+        {"stats": [{"name": "games", "value": 20}, {"name": "goals", "value": 70}, {"name": "goalsAgainst", "value": 50},
+                   {"name": "shotsTotal", "value": 600}, {"name": "savePct", "value": 0.912}, {"name": "shootingPct", "value": 11.7}]}]}}}
+    inj = {"injuries": [{"id": "30", "displayName": "Minnesota Wild", "injuries": [
+        {"status": "Injured Reserve", "date": "2026-11-28T20:09Z", "athlete": {"displayName": "A B", "position": {"abbreviation": "D"}}, "details": {"type": "Upper Body"}},
+        {"status": "Active", "athlete": {"displayName": "C D"}}]}]}
+    monkeypatch.setattr(ni, "_get", lambda u: inj if u.endswith("/injuries") else stats)
+    t = ni.team_stats("30")
+    assert (t["gf_pg"], t["ga_pg"], t["sf_pg"], t["sv_pct"], t["gp"]) == (3.5, 2.5, 30.0, 91.2, 20)
+    assert t["sa_pg"] is None and t["fo_pct"] is None
+    rows = ni.injuries_by_team()["30"]
+    assert rows == [{"name": "A B", "pos": "D", "status": "Injured Reserve", "type": "Upper Body", "since": "2026-11-28"}]
