@@ -1880,3 +1880,17 @@ def test_nfl_inputs_keeps_offense_and_defense_sacks_apart(monkeypatch):
     assert (t["sacks_taken_pg"], t["sacks_made_pg"], t["pts_pg"], t["pass_pg"]) == (3.0, 2.5, 21.5, 220.4)
     assert t["rush_pg"] is None
     assert [r["name"] for r in nf.injuries_by_team()["18"]] == ["Q B", "T E"]
+
+
+def test_book_js_row_planning():
+    """(2026-11-29) js/book.js: a started game switches to its live row (never pre-game prices after kickoff),
+    ALL = majors today, sport tabs carry upcoming days, counts never double."""
+    import os
+    import shutil
+    import subprocess
+    import pytest
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node not installed")
+    r = subprocess.run([node, os.path.join(os.path.dirname(__file__), "js", "book_test.js")], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "book ok" in r.stdout, r.stdout + r.stderr

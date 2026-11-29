@@ -97,6 +97,31 @@
     });
   }
 
+  /* WHICH ROWS, IN WHICH DAYS (pure: tested in python/tests/js/book_test.js).
+     - pre-start rows come from the board file; a game ESPN says has STARTED is shown from the scoreboard
+       (score, our bet's standing) even if the board file still lists it with pre-game prices: the board
+       refreshes hourly, kickoff does not wait for it
+     - "ALL" = the three majors, today only (or the next day with games when today has none);
+       a sport tab = every upcoming day of that sport
+     - a tab's count is today's games (board + started), each game once */
+  function plan(B, live, sport) {
+    const today = B.date_et, games = B.games || [];
+    const count = (s) => { const ids = new Set(games.filter((g) => g.sport === s && g.date === today).map((g) => g.id));
+      (live[s] || []).forEach((g) => { if (g.started) ids.add(g.id); }); return ids.size; };
+    const tabs = ["ALL"].concat(MAJOR, COLLEGE.filter((s) => games.some((g) => g.sport === s)));
+    const nextDay = (s) => { const d = games.filter((g) => g.sport === s && g.date > today).map((g) => g.date).sort()[0]; return d ? Number(d.slice(5, 7)) + "/" + Number(d.slice(8, 10)) : 0; };
+    const want = (g) => sport === "ALL" ? MAJOR.includes(g.sport) : g.sport === sport;
+    const openRows = ((B.results || {}).open || []);
+    const started = new Set();
+    Object.keys(live).forEach((s) => (live[s] || []).forEach((g) => { if (g.started) started.add(g.sport + "|" + g.id); }));
+    const rows = games.filter(want).filter((g) => !started.has(g.sport + "|" + g.id)).map((g) => Object.assign({}, g, {
+      open_bets: openRows.filter((r) => r.sport === g.sport && r.matchup === g.matchup && r.date === g.date && !(g.pick && g.pick.team === r.team && g.pick.book_american === r.book_american)) }));
+    Object.keys(live).forEach((s) => (live[s] || []).forEach((g) => { if (g.started && want(g) && !rows.some((x) => x.sport === g.sport && x.id === g.id)) rows.push(g); }));
+    let days = Array.from(new Set(rows.map((g) => g.date))).sort();
+    if (sport === "ALL") days = days.filter((d) => d === today).concat(days.filter((d) => d > today).slice(0, days.some((d) => d === today) ? 0 : 1));
+    return { today, tabs, count, nextDay, rows, days };
+  }
+
   async function mount(el, opts) {
     opts = opts || {};
     let B = opts.board || await fetch("data/board.json?t=" + Date.now(), { cache: "no-cache" }).then((r) => r.json());
@@ -110,24 +135,7 @@
       if (isNaN(t)) return ""; const m = Math.round((Date.now() - t) / 60000);
       return m > 120 ? ` · <span class="neg" title="The board file has not refreshed for ${m} minutes: these prices may have moved.">${Math.floor(m / 60)}h ${m % 60}m old</span>` : ""; };
     const draw = () => {
-      const today = B.date_et, games = B.games || [];
-      const count = (s) => { const ids = new Set(games.filter((g) => g.sport === s && g.date === today).map((g) => g.id));
-        (live[s] || []).forEach((g) => { if (g.started) ids.add(g.id); }); return ids.size; };
-      const tabs = ["ALL"].concat(MAJOR, COLLEGE.filter((s) => games.some((g) => g.sport === s)));
-      // a sport with nothing today shows the date of its next priced game (NCAAF "12/4"), not a bare 0
-      const nextDay = (s) => { const d = games.filter((g) => g.sport === s && g.date > today).map((g) => g.date).sort()[0]; return d ? Number(d.slice(5, 7)) + "/" + Number(d.slice(8, 10)) : 0; };
-      const want = (g) => sport === "ALL" ? MAJOR.includes(g.sport) : g.sport === sport;
-      // pre-start rows from the board; started rows from the scoreboard (today only)
-      const openRows = ((B.results || {}).open || []);
-      // a game ESPN says has started is shown from the scoreboard (score, our bet's standing) even if the board
-      // file still lists it with pre-game prices: the board refreshes hourly, kickoff does not wait for it
-      const started = new Set();
-      Object.keys(live).forEach((s) => (live[s] || []).forEach((g) => { if (g.started) started.add(g.sport + "|" + g.id); }));
-      let rows = games.filter(want).filter((g) => !started.has(g.sport + "|" + g.id)).map((g) => Object.assign({}, g, {
-        open_bets: openRows.filter((r) => r.sport === g.sport && r.matchup === g.matchup && r.date === g.date && !(g.pick && g.pick.team === r.team && g.pick.book_american === r.book_american)) }));
-      Object.keys(live).forEach((s) => (live[s] || []).forEach((g) => { if (g.started && want(g) && !rows.some((x) => x.sport === g.sport && x.id === g.id)) rows.push(g); }));
-      let days = Array.from(new Set(rows.map((g) => g.date))).sort();
-      if (sport === "ALL") days = days.filter((d) => d === today).concat(days.filter((d) => d > today).slice(0, days.some((d) => d === today) ? 0 : 1));
+      const P = plan(B, live, sport), today = P.today, tabs = P.tabs, count = P.count, nextDay = P.nextDay, rows = P.rows, days = P.days;
       const bets = {};
       const body = days.map((d) => {
         const bs = bets[d] || (bets[d] = betsFor(d));
@@ -167,5 +175,5 @@
     return { setSport(s) { sport = s; draw(); }, board: () => B };
   }
 
-  window.EdgeBook = { mount };
+  window.EdgeBook = { mount, _plan: plan };
 })();
