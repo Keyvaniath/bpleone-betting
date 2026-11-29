@@ -1894,3 +1894,16 @@ def test_book_js_row_planning():
         pytest.skip("node not installed")
     r = subprocess.run([node, os.path.join(os.path.dirname(__file__), "js", "book_test.js")], capture_output=True, text=True, timeout=60)
     assert r.returncode == 0 and "book ok" in r.stdout, r.stdout + r.stderr
+
+
+def test_leaders_js_pace_arithmetic():
+    """(2026-11-29) js/leaders.js: pace = total / team games x season length; null when it cannot be computed."""
+    import os
+    import shutil
+    import subprocess
+    import pytest
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node not installed")
+    r = subprocess.run([node, os.path.join(os.path.dirname(__file__), "js", "leaders_test.js")], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "leaders ok" in r.stdout, r.stdout + r.stderr
