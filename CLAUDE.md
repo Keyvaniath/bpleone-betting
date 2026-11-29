@@ -64,9 +64,16 @@ bpleone-site/
   said the slate was not on the board). The Board page: odds table first, record pills folded into
   `<details id="recFold">`, the slate list removed (live rows are in the table). Picks: open bets
   first. Live (`tonight.html`): scores + our bets + line moves.
+  DESK PAGES (nfl / nba / nhl) top to bottom: the sport's odds board (`EdgeBook`, `defaultSport`), news,
+  LEADERS AND PACE (`js/leaders.js`: ESPN leaders v3 + standings; pace = total / team games x season
+  length, labelled arithmetic not a forecast), matchup inputs (`python/{nhl,nfl,nba}_inputs.py`),
+  STANDINGS by division (`js/standings.js`), the folded older scoreboard table, the game-lines card.
+  All of these read ESPN in the browser or a context file; NONE is a model input. `js/book.js`
+  exposes `_plan(B, live, sport)` (pure row planning, node-tested): a game ESPN says has started is
+  its live row, never pre-game prices; prices older than 2 h are flagged with their age.
   SCHEDULER: still the weak point. A session-tied loop (`C:/Dev/edgestat-ops/ops_loop.sh`) dies
   with the session; GitHub cron runs 5-7 h late. The Worker dispatcher (TODO_BRANDON.md s.0) is
-  the durable fix. Tests 118 (incl. node tests for slate + news).
+  the durable fix. Tests 121 (node tests: slate, news, book, leaders, standings).
 
 - **2026-11-13 — THE BOARD, SHARP PASS (all on main; detail in docs/ODDS-INTEGRITY.md).**
   Leans capped at -200 (product call: no -283 chalk as the featured play; 5 lean rules
