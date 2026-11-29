@@ -1907,3 +1907,16 @@ def test_leaders_js_pace_arithmetic():
         pytest.skip("node not installed")
     r = subprocess.run([node, os.path.join(os.path.dirname(__file__), "js", "leaders_test.js")], capture_output=True, text=True, timeout=60)
     assert r.returncode == 0 and "leaders ok" in r.stdout, r.stdout + r.stderr
+
+
+def test_standings_js_grouping_and_ranking():
+    """(2026-11-29) js/standings.js: divisions from the nested feed; NHL ranks by points then fewer games played."""
+    import os
+    import shutil
+    import subprocess
+    import pytest
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node not installed")
+    r = subprocess.run([node, os.path.join(os.path.dirname(__file__), "js", "standings_test.js")], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "standings ok" in r.stdout, r.stdout + r.stderr
