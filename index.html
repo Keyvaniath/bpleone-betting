@@ -66,6 +66,10 @@
         <h3>News<span><a href="news.html?type=record">Record chases</a> · <a href="news.html">All →</a></span></h3>
         <div data-news="NFL,NBA,NHL" data-limit="8"><div class="bk-empty">Loading…</div></div>
       </section>
+      <section aria-label="Line moves" id="movesSec" hidden>
+        <h3>Line moves<span>since DraftKings opened</span></h3>
+        <div id="moves"></div>
+      </section>
       <section aria-label="Last graded day" id="ydaySec" hidden>
         <h3><span id="ydayTitle">Last graded day</span><a href="board.html#results">Every result →</a></h3>
         <div id="yday"></div>
@@ -127,7 +131,18 @@
     document.getElementById("ydaySec").hidden = false;
   }
 
-  const paint = (B) => { record(B); bets(B); yday(B); };
+  // today's biggest moneyline moves since DraftKings opened each game (no-vig points toward a side).
+  // A move is a fact about the price, not a read on who bet.
+  function moves(B) {
+    const now = Date.now();
+    const gs = (B.games || []).filter((g) => !g.college && g.date === B.date_et && new Date(g.start).getTime() > now && g.odds && g.odds.move && g.odds.move.move_home_pts != null && Math.abs(g.odds.move.move_home_pts) >= 2)
+      .sort((a, b) => Math.abs(b.odds.move.move_home_pts) - Math.abs(a.odds.move.move_home_pts)).slice(0, 6);
+    document.getElementById("movesSec").hidden = !gs.length;
+    document.getElementById("moves").innerHTML = gs.map((g) => { const m = g.odds.move, home = m.move_home_pts > 0, to = home ? g.home : g.away;
+      return `<div class="bk-li"><b>${esc(to)}</b> <span class="pos" style="font-family:var(--mono);">▲${Math.abs(m.move_home_pts).toFixed(1)} pts</span> <span class="m">${esc(g.sport)} · ${esc(g.matchup)}</span>
+        <div class="m">${esc(to)} opened ${am(home ? m.open_ml_home : m.open_ml_away)} · now ${am(home ? g.odds.ml_home : g.odds.ml_away)}</div></div>`; }).join("");
+  }
+  const paint = (B) => { record(B); bets(B); moves(B); yday(B); };
   fetch("data/board.json?t=" + Date.now(), { cache: "no-cache" }).then((r) => r.json()).then((B) => {
     paint(B);
     EdgeBook.mount(document.getElementById("book"), { board: B, onBoard: paint });
