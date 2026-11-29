@@ -69,8 +69,8 @@
       stat = g.done ? (lead > 0 ? "won · grading" : lead < 0 ? "lost · grading" : "tied · grading") : (lead > 0 ? `leading by ${lead}` : lead < 0 ? `trailing by ${-lead}` : "tied");
       col = lead > 0 ? "#4ade80" : lead < 0 ? "#e35a5a" : "#9fb0c8";
     } else { stat = "pending"; col = "#9fb0c8"; }
-    const tag = b.alpha ? `<span style="background:#58c878;color:#0a0a0a;border-radius:4px;padding:0 5px;font-size:10px;font-weight:700;margin-right:6px;">ALPHA${b.alpha === "✓" ? "" : " #" + esc(b.alpha)}</span>` : "";
-    return `<div style="font-size:12px;margin-top:3px;">${tag}<b>${esc(b.team)}</b> ML <span style="font-family:JetBrains Mono,monospace;color:#fbbf24;">${am(b.price)}</span>
+    const tag = b.alpha ? `<span style="border:1px solid rgba(240,184,74,.5);color:#f0b84a;border-radius:3px;padding:1px 5px;font:700 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.06em;margin-right:6px;">ALPHA${b.alpha === "✓" ? "" : " " + esc(b.alpha)}</span>` : "";
+    return `<div style="font-size:12px;margin-top:3px;">${tag}<b>${esc(b.team)}</b> ML <span style="font-family:JetBrains Mono,monospace;color:#f0b84a;">${am(b.price)}</span>
       <span class="muted">grade ${esc(b.grade || "—")}</span> · <span style="color:${col};font-weight:600;">${esc(stat)}</span></div>`;
   }
 

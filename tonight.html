@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://betting.bpleone.com/assets/og-card.png">
 <meta name="twitter:title" content="Tonight | EdgeStat">
 <meta name="twitter:description" content="Tonight · EdgeStat — quantitative sports-betting analytics: model edges, calibrated probabilities, and an honest settled track record across MLB, NBA, NHL, golf, tennis, soccer and more. Informational only, 21+.">
-<title>Tonight | EdgeStat</title>
+<title>Live | EdgeStat</title>
 <link rel="stylesheet" href="css/style.css?v=20261129">
 <script src="js/nav.js?v=20261129"></script>
 <style>
@@ -58,19 +58,20 @@
 </header>
 <main class="container">
   <section class="page-head">
-    <h1>🌙 Tonight — Consolidated Slate View</h1>
+    <h1>Live</h1>
     <p class="muted" id="status">Loading all signals…</p>
   </section>
 
   <!-- (2026-11-13) TONIGHT'S SLATE from The Board: every major-sport game still to start, with the
        DraftKings price, our grade, the move since DraftKings' opener and lineup flags -->
-  <section class="card section" id="slateSec" style="border-left: 4px solid #4ade80;">
+  <!-- (2026-11-29) the to-start list is hidden: the odds board (home) carries prices; this page is scores + our bets + line moves -->
+  <section class="card section" id="slateSec" hidden style="display:none;">
     <div class="card-head"><span>🏟 Tonight's slate</span><span class="muted" id="slateMeta"></span></div>
     <div id="slateBox"><p class="muted" style="padding:14px;">Loading…</p></div>
   </section>
   <!-- (2026-11-16) live scores and finals for today's games, with our bet on each: the slate above
        lists only games still to start, so after tip-off this page used to go blank -->
-  <section class="card section" id="slate" data-sports="NFL,NBA,NHL" style="padding:12px 4px 6px;"></section>
+  <section class="bk" id="slate" data-sports="NFL,NBA,NHL" style="padding:12px 4px 6px;margin-bottom:18px;"></section>
   <p class="muted" id="offNote" style="font-size:12px;margin:0 0 14px;" hidden></p>
 
   <!-- WHALE PICKS -->
@@ -89,7 +90,7 @@
   <div class="grid-2">
     <!-- SHARP ACTION -->
     <section class="card section">
-      <div class="card-head"><span>📡 Line moved (opening vs latest — not a read on who bet)</span></div>
+      <div class="card-head"><span>Line moves since DraftKings opened (not a read on who bet)</span></div>
       <div id="sharpBox"><p class="muted" style="padding:14px;">Loading…</p></div>
     </section>
 
@@ -123,7 +124,7 @@
 
     <!-- PARLAYS (2026-11-03): off by default, research exhibit only -- no stake, no EV -->
     <section class="card section">
-      <div class="card-head"><span>🎰 Parlays — research exhibit, not a recommendation</span><span class="muted"><a href="cross-sport-parlays.html" style="color:var(--text-2,#aaa);">Open exhibit →</a></span></div>
+      <div class="card-head"><span>Parlays: research exhibit, not a recommendation</span><span class="muted"><a href="cross-sport-parlays.html" style="color:var(--text-2,#aaa);">Open exhibit →</a></span></div>
       <div id="parlayBox"><p class="muted" style="padding:14px;">Parlays are not recommended and carry no stake or EV. The model-projection combinations are on the research exhibit page (hidden by default).</p></div>
     </section>
   </div>
@@ -182,7 +183,7 @@ Promise.all([
 ]).then(([locks, sharp, consensus, unders, lineup, pitch, parlays, whales]) => {
   // (audit 11/16) the producers stamp naive UTC: show it in ET, labelled (a bare "23:26" read as 11:26 PM)
   const g = String(locks && locks.generated_at || ''), gt = Date.parse(g.replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(g) ? '' : 'Z'));
-  document.getElementById('status').textContent = isNaN(gt) ? 'All signals' : `All signals · updated ${new Date(gt).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' })} ET · live scores below refresh every minute`;
+  document.getElementById('status').textContent = isNaN(gt) ? 'Scores refresh every minute.' : `Scores refresh every minute · signals updated ${new Date(gt).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' })} ET`;
 
   // WHALES (top section)
   const wb = document.getElementById('whaleBox');
