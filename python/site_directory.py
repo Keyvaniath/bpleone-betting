@@ -91,14 +91,18 @@ def _sport_status(cfg: Dict[str, Any]) -> Dict[str, Any]:
 
 # The complete page catalog. shim=True marks redirect stubs (kept for old links).
 GROUPS: List[Dict[str, Any]] = [
+    # (2026-11-29) the sportsbook redesign: the odds board is home; labels carry no emoji
     {"group": "Start Here", "pages": [
-        {"href": "picks.html",        "label": "🎯 Today's Picks (all boards)"},
-        {"href": "alpha-pick.html",   "label": "★ Alpha Pick of the Day"},
-        {"href": "board.html",        "label": "▦ The Board (every game, graded)"},
-        {"href": "play-of-day.html",  "label": "★ Play of the Day"},
-        {"href": "track-record.html", "label": "⟁ Track Record (the proof)"},
-        {"href": "methodology.html",  "label": "📐 How it works"},
-        {"href": "tonight.html",      "label": "🌙 Tonight"},
+        {"href": "index.html",        "label": "Odds (the board: spread, moneyline, total, our side)"},
+        {"href": "board.html",        "label": "The Board (game cards, line charts, bet slip)"},
+        {"href": "picks.html",        "label": "Picks (every open bet)"},
+        {"href": "track-record.html", "label": "Record (every graded bet)"},
+        {"href": "news.html",         "label": "News (breaking, record chases, injuries, moves)"},
+        {"href": "tonight.html",      "label": "Live (scores and our bets)"},
+        {"href": "methodology.html",  "label": "How it works"},
+        {"href": "play-of-day.html",  "label": "Play of the Day"},
+        {"href": "alpha-pick.html",   "label": "Alpha Pick of the Day"},
+        {"href": "dashboard.html",    "label": "Research dashboard (the previous homepage)"},
     ]},
     {"group": "Picks & Boards", "pages": [
         {"href": "high-confidence.html", "label": "💎 High-Confidence Board"},
