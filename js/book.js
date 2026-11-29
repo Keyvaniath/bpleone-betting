@@ -82,7 +82,7 @@
     (g.open_bets || []).forEach((r) => { const now = r.team === g.home ? o.ml_home : o.ml_away; const pts = now != null ? (ip(now) - ip(r.book_american)) * 100 : null;
       more.push(`<div><span class="k">Open bet</span>${esc(r.team)} ${am(r.book_american)} logged, grade ${esc(r.grade)}` + (pts != null ? ` · now ${am(now)} · <span class="${pts > 0 ? "pos" : pts < 0 ? "neg" : ""}">${pts > 0 ? "+" : pts < 0 ? "−" : ""}${Math.abs(pts).toFixed(1)} pts</span> vs the current line` : "") + `</div>`); });
     more.push(`<div><a href="board.html">Full card, line chart and bet slip on The Board →</a>${g.page ? ` · <a href="${esc(g.page)}">${esc(g.sport)} desk</a>` : ""}</div>`);
-    return `<div class="bk-game" data-id="${esc(g.sport + g.id)}"><div class="bk-row">${time}${teams}${spread}${money}${total}${sideCell(g, bet)}</div><div class="bk-more">${more.join("")}</div></div>`;
+    return `<div class="bk-game" data-id="${esc(g.sport + g.id)}"><div class="bk-row" role="button" tabindex="0" aria-label="${esc(g.away)} at ${esc(g.home)}: show the detail">${time}${teams}${spread}${money}${total}${sideCell(g, bet)}</div><div class="bk-more">${more.join("")}</div></div>`;
   }
 
   async function liveGames(sport, day) {
@@ -140,7 +140,10 @@
           <span>${liveErr ? "Live scores unavailable (ESPN did not answer). " : ""}Prices are DraftKings' as recorded; tap a game for the detail.</span></div></div>`;
       el.querySelectorAll(".bk-tab").forEach((b) => b.addEventListener("click", () => { sport = b.dataset.s; draw(); if (opts.onSport) opts.onSport(sport); }));
       el.querySelectorAll(".bk-game").forEach((g) => { if (open.has(g.dataset.id)) g.classList.add("open");
-        g.querySelector(".bk-row").addEventListener("click", () => { g.classList.toggle("open"); g.classList.contains("open") ? open.add(g.dataset.id) : open.delete(g.dataset.id); }); });
+        const r = g.querySelector(".bk-row"), tog = () => { g.classList.toggle("open"); const on = g.classList.contains("open"); r.setAttribute("aria-expanded", on ? "true" : "false"); on ? open.add(g.dataset.id) : open.delete(g.dataset.id); };
+        r.setAttribute("aria-expanded", g.classList.contains("open") ? "true" : "false");
+        r.addEventListener("click", tog);
+        r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(); } }); });
     };
 
     const refreshLive = async () => {
