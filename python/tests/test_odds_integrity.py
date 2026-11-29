@@ -1969,3 +1969,33 @@ def test_nhl_goalie_lines_from_roster_and_stats(monkeypatch):
     assert [x["name"] for x in g] == ["Starter", "Backup", "Broken"]
     assert g[0] == {"name": "Starter", "gp": 24, "gs": 24, "record": "16-3-5", "gaa": 2.11, "sv_pct": 91.9, "so": 0}
     assert g[1]["sv_pct"] == 90.1 and g[2]["sv_pct"] is None and g[2]["record"] is None
+
+
+def test_players_listed_out_are_benched_before_any_projection(tmp_path, monkeypatch):
+    """(audit 11/29) a goalie on injured reserve was still being projected. Out / IR / suspended players are
+    benched (empty team: matches no game); day-to-day and questionable are not; a stale file benches nobody."""
+    import datetime as dt
+    import json
+    import real_stats_lookup as rs
+    monkeypatch.setattr(rs, "_DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(rs, "_load_sport", lambda sport: {})          # no live roster file: only the out-list applies
+    now = dt.datetime(2026, 11, 29, 20, 0)
+    doc = {"generated_at": "2026-11-29T18:07:00", "injuries_available": True, "games": [{
+        "away": {"abbr": "VAN", "injuries": [{"name": "Thatcher Demko", "status": "Injured Reserve"},
+                                             {"name": "Filip Chytil", "status": "Day-To-Day"}]},
+        "home": {"abbr": "BOS", "injuries": [{"name": "David Pastr\u0148\u00e1k", "status": "Out"}]}}]}
+    (tmp_path / "nhl_inputs.json").write_text(json.dumps(doc), encoding="utf-8")
+    assert rs.players_out("nhl", now) == {"thatcher demko": "Injured Reserve", "david pastrnak": "Out"}
+
+    class _Now(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return now.replace(tzinfo=tz) if tz else now
+    monkeypatch.setattr(dt, "datetime", _Now)
+    db = {"thatcher demko": {"team": "VAN"}, "kevin lankinen": {"team": "VAN"}, "filip chytil": {"team": "VAN"}}
+    rs.apply_live_teams("nhl", db)
+    assert db["thatcher demko"]["team"] == "" and "Injured Reserve" in db["thatcher demko"]["benched_reason"]
+    assert db["kevin lankinen"]["team"] == "VAN" and db["filip chytil"]["team"] == "VAN"
+    # stale file (older than 36 h) -> nobody benched on old news
+    assert rs.players_out("nhl", now + dt.timedelta(hours=40)) == {}
+    assert rs.players_out("nba", now) == {}                            # no file -> nobody benched

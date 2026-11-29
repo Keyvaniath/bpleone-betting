@@ -136,6 +136,51 @@ if __name__ == "__main__":
             print(f"{name} ({sport}): NOT FOUND in ESPN data")
 
 
+OUT_STATUSES = ("out", "injured reserve", "suspension")     # NOT day-to-day / questionable: they may play
+OUT_MAX_AGE_H = 36                                          # an older injury file is not evidence about tonight
+
+
+def players_out(sport: str, now=None) -> Dict[str, str]:
+    """{name key: status} for players ESPN's injury list shows as Out / Injured Reserve / Suspension, from
+    data/{sport}_inputs.json (python/{nhl,nfl,nba}_inputs.py, refreshed every heartbeat).
+
+    (2026-11-29 audit) The prop generators pick players from hand-typed tables; one was still projecting saves
+    for a goalie on injured reserve. A projection for a player who is listed out is wrong data, so those players
+    are benched before any generator sees them. Fail-safe: a missing or stale (> OUT_MAX_AGE_H) file benches
+    nobody, and day-to-day / questionable players are left alone."""
+    import datetime as _dt
+    import unicodedata as _ud
+    try:
+        with open(os.path.join(_DATA_DIR, f"{sport.lower()}_inputs.json"), encoding="utf-8") as f:
+            doc = json.load(f)
+        gen = _dt.datetime.fromisoformat(str(doc.get("generated_at")))
+    except Exception:
+        return {}
+    now = now or _dt.datetime.now(_dt.timezone.utc).replace(tzinfo=None)
+    if (now - gen).total_seconds() > OUT_MAX_AGE_H * 3600 or not doc.get("injuries_available", True):
+        return {}
+    out: Dict[str, str] = {}
+    for g in doc.get("games") or []:
+        for side in ("away", "home"):
+            for x in ((g.get(side) or {}).get("injuries") or []):
+                st = str(x.get("status") or "")
+                if st.lower() in OUT_STATUSES and x.get("name"):
+                    nm = _ud.normalize("NFKD", str(x["name"])).encode("ascii", "ignore").decode("ascii")
+                    out[_key(nm)] = st
+    return out
+
+
+def _bench_out(sport: str, db: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    out = players_out(sport)
+    if not out:
+        return db
+    for name, info in db.items():
+        if isinstance(info, dict) and _key(name) in out:
+            info["team"] = ""                              # an empty team matches no game: never projected
+            info["benched_reason"] = f"listed {out[_key(name)]} on ESPN's injury list"
+    return db
+
+
 def apply_live_teams(sport: str, db: Dict[str, Dict[str, Any]],
                      to_code=None) -> Dict[str, Dict[str, Any]]:
     """Overwrite each hard-coded entry's `team` with the player's CURRENT team
@@ -145,7 +190,7 @@ def apply_live_teams(sport: str, db: Dict[str, Dict[str, Any]],
     traded player was priced into the wrong game. Mutates and returns db."""
     idx = _load_sport(sport)
     if not idx:
-        return db                      # no live file: leave the tables as they were
+        return _bench_out(sport, db)   # no live roster file: tables as they were, minus players listed out
     for name, info in db.items():
         if not isinstance(info, dict):
             continue
@@ -161,4 +206,4 @@ def apply_live_teams(sport: str, db: Dict[str, Dict[str, Any]],
             # Suter were still being projected). An empty team matches no game.
             info["team"] = ""
             info["benched_reason"] = "not on a current roster (live feed)"
-    return db
+    return _bench_out(sport, db)
