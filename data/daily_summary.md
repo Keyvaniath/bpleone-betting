@@ -1,17 +1,17 @@
-# EdgeStat Daily Brief - 2026-11-28
+# EdgeStat Daily Brief - 2026-11-29
 
 **Model Confidence: 7.5/100 [RED]** -- Calibration warming up. Research signal only; no real-money sizing yet.
 
 _Pipeline health: **WARNING** (7/15 artifacts ok; 8 empty, 0 stale)._ 
 
-_Generated at 2026-11-28T21:47:36 UTC. Game lines source: **DraftKings via ESPN (74 pre-game priced games, observed 2026-11-28T21:47:27 UTC)**._
+_Generated at 2026-11-29T03:05:02 UTC. Game lines source: **DraftKings via ESPN (33 pre-game priced games, observed 2026-11-29T03:04:52 UTC)**._
 
 ## Self-Learning Loop
 
 | Market | n settled | Hit rate | Model implied | Bias | Correction |
 |---|---|---|---|---|---|
 
-Cumulative graded plays: 27211. Wins: 13973. Hit rate: 51.4%.
+Cumulative graded plays: 27216. Wins: 13978. Hit rate: 51.4%.
 
 ## Loop Activity (since last refresh)
 
