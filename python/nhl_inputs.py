@@ -36,6 +36,44 @@ def _et_today() -> dt.date:
         return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date()
 
 
+def archive(sport: str, games: list, today: str) -> int:
+    """Keep the FIRST snapshot of each team's season-to-date rates per Eastern day in
+    data/{sport}_inputs_history.json ({date: {TEAM: {stat: value}}}).
+
+    Why (2026-11-29): an input may enter a desk model only after a walk-forward backtest, and that needs each
+    team's numbers AS THEY STOOD BEFORE each game. ESPN serves season-to-date totals as of now, so the past
+    cannot be rebuilt later: the history has to be collected day by day, from today. First write of the day
+    wins (never overwritten), teams are added as their games appear, and injuries are stored as a count of
+    players listed out (the names are on the page, not in the archive)."""
+    path = os.path.join(DATA_DIR, f"{sport}_inputs_history.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+    except Exception:
+        doc = {"sport": sport.upper(), "started": today, "days": {},
+               "note": ("First snapshot per Eastern day of each team's season-to-date rates, for a future walk-forward "
+                        "backtest. Collected forward from the start date; never back-filled.")}
+    day = doc.setdefault("days", {}).setdefault(today, {})
+    n = 0
+    for g in games:
+        if g.get("state") not in (None, "pre"):
+            continue            # started or final: these totals may already include today's game (look-ahead)
+        for side in ("away", "home"):
+            t = g.get(side) or {}
+            ab = t.get("abbr")
+            if not ab or ab in day:
+                continue
+            row = {k: v for k, v in t.items() if k not in ("abbr", "name", "injuries") and v is not None}
+            if t.get("injuries") is not None:
+                row["n_out"] = len(t["injuries"])
+            day[ab] = row
+            n += 1
+    if n:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(doc, f, separators=(",", ":"))
+    return n
+
+
 def _num(v):
     try:
         return float(str(v).replace(",", ""))
@@ -117,6 +155,9 @@ def run() -> dict:
             if row.get("home") and row.get("away"):
                 row["matchup"] = f"{row['away']['abbr']} @ {row['home']['abbr']}"
                 games.append(row)
+    n_arch = archive("nhl", games, today.isoformat())
+    if n_arch:
+        print(f"[nhl_inputs] archived {n_arch} team snapshot(s) for {today}")
     out = {"generated_at": dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds"),
            "source": "ESPN public NHL endpoints (scoreboard, team statistics, injuries)",
            "note": ("Context for the page only. The desk's model inputs are Elo, shots, the goalie and rest; "

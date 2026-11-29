@@ -15,7 +15,7 @@ import json
 import os
 import sys
 
-from nhl_inputs import _get, _num, _et_today
+from nhl_inputs import _get, _num, _et_today, archive
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
@@ -90,6 +90,10 @@ def run() -> dict:
             if row.get("home") and row.get("away"):
                 row["matchup"] = f"{row['away']['abbr']} @ {row['home']['abbr']}"
                 games.append(row)
+    _today = _et_today().isoformat()
+    n_arch = archive("nba", games, _today)
+    if n_arch:
+        print(f"[nba_inputs] archived {n_arch} team snapshot(s) for {_today}")
     out = {"generated_at": dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds"),
            "source": "ESPN public NBA endpoints (scoreboard, team statistics, injuries)",
            "note": ("Context for the page only. The desk's NBA model inputs are Elo and rotation-player availability; "

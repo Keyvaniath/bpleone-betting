@@ -1920,3 +1920,23 @@ def test_standings_js_grouping_and_ranking():
         pytest.skip("node not installed")
     r = subprocess.run([node, os.path.join(os.path.dirname(__file__), "js", "standings_test.js")], capture_output=True, text=True, timeout=60)
     assert r.returncode == 0 and "standings ok" in r.stdout, r.stdout + r.stderr
+
+
+def test_inputs_archive_first_snapshot_of_the_day_wins(tmp_path, monkeypatch):
+    """(2026-11-29) the inputs history keeps the FIRST snapshot per team per day (the pre-game numbers a
+    walk-forward backtest needs) and never overwrites it; injuries are stored as a count."""
+    import json
+    import nhl_inputs as ni
+    monkeypatch.setattr(ni, "DATA_DIR", str(tmp_path))
+    g = lambda gf: [{"away": {"abbr": "MIN", "name": "Wild", "gf_pg": gf, "sa_pg": None, "injuries": [{"name": "A"}, {"name": "B"}]},
+                     "home": {"abbr": "CHI", "gf_pg": 2.65, "injuries": None}}]
+    assert ni.archive("nhl", g(3.61), "2026-11-29") == 2
+    assert ni.archive("nhl", g(9.99), "2026-11-29") == 0                      # same day: not overwritten
+    assert ni.archive("nhl", g(3.70), "2026-11-30") == 2
+    doc = json.load(open(tmp_path / "nhl_inputs_history.json", encoding="utf-8"))
+    assert doc["days"]["2026-11-29"]["MIN"] == {"gf_pg": 3.61, "n_out": 2}    # None dropped, names not archived
+    assert doc["days"]["2026-11-29"]["CHI"] == {"gf_pg": 2.65}
+    assert doc["days"]["2026-11-30"]["MIN"]["gf_pg"] == 3.70 and doc["started"] == "2026-11-29"
+    # a game that has started is never archived: its totals may already include the game (look-ahead)
+    live = [{"state": "in", "away": {"abbr": "VAN", "gf_pg": 2.7}, "home": {"abbr": "BOS", "gf_pg": 3.4}}]
+    assert ni.archive("nhl", live, "2026-12-01") == 0

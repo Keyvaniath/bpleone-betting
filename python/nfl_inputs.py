@@ -14,7 +14,7 @@ import json
 import os
 import sys
 
-from nhl_inputs import _get, _num
+from nhl_inputs import _get, _num, _et_today, archive
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 BASE = "https://site.api.espn.com/apis/site/v2/sports/football/nfl"
@@ -104,6 +104,10 @@ def run() -> dict:
             row["matchup"] = f"{row['away']['abbr']} @ {row['home']['abbr']}"
             games.append(row)
     games.sort(key=lambda g: str(g.get("start") or ""))
+    _today = _et_today().isoformat()
+    n_arch = archive("nfl", games, _today)
+    if n_arch:
+        print(f"[nfl_inputs] archived {n_arch} team snapshot(s) for {_today}")
     out = {"generated_at": dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds"),
            "source": "ESPN public NFL endpoints (scoreboard, team statistics, injuries)",
            "note": ("Context for the page only. The desk's NFL model inputs are Elo and the starting quarterback; "
