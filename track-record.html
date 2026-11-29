@@ -84,8 +84,37 @@
       <p class="muted" style="font-size:12px;margin:10px 0 0;">Since ${esc(R.first_date)}: a small sample, so no edge is proven by these numbers. CLV (the price we took against DraftKings' last pre-start price) is the faster read on whether a bet was good. Grade C bets are model leans, not edges. Every open bet is listed on <a href="picks.html" style="color:#7fb0e8;">Today's Picks</a>; every graded bet with its price, close and final is on <a href="board.html" style="color:#7fb0e8;">The Board</a>.</p>`;
     document.getElementById("boardRecMeta").textContent = `updated ${new Date(String(B.generated_at) + "Z").toLocaleString("en-US", { timeZone: "America/New_York", month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" })} ET`;
     document.getElementById("boardRecCard").hidden = false;
+    // (2026-11-29) every graded board bet, newest first: the record page shows the bets, not only their sum
+    (function () {
+      const rows = (R.recent || []).filter((r) => r.result !== "pending");
+      if (!rows.length) return;
+      const am = (x) => x == null ? "—" : (x > 0 ? "+" + x : "" + x).replace("-", "−");
+      const day = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: "UTC" });
+      const res = (r) => r.result === "won" ? `<span class="pos">W</span>` : r.result === "lost" ? `<span class="neg">L</span>` : `<span>P</span>`;
+      const clvCell = (r) => r.clv_pts == null ? "—" : r.close_early ? `<span class="muted" title="Our last DraftKings snapshot came ${r.close_min_before} minutes before the start: too early to count as the closing line.">early</span>`
+        : `<span class="${r.clv_pts > 0 ? "pos" : r.clv_pts < 0 ? "neg" : ""}">${r.clv_pts > 0 ? "+" : r.clv_pts < 0 ? "−" : ""}${Math.abs(r.clv_pts).toFixed(1)}</span>`;
+      document.getElementById("boardBetsBody").innerHTML = rows.map((r) => `<tr>
+          <td>${esc(day(r.date))}</td><td>${esc(r.sport)}</td><td class="t"><b>${esc(r.team)}</b> <span class="muted">${esc(r.matchup || "")}</span></td>
+          <td class="n px">${am(r.book_american)}</td><td>${esc(r.grade)}${r.is_alpha ? ` <span class="al">A</span>` : ""}</td>
+          <td class="n">${am(r.close_price)}</td><td class="n">${clvCell(r)}</td><td>${res(r)}</td><td class="n">${u(r.payout_units)}</td><td class="muted f">${esc(r.final || "")}</td></tr>`).join("");
+      document.getElementById("boardBetsMeta").textContent = `${rows.length} most recent graded bets`;
+      document.getElementById("boardBetsCard").hidden = false;
+    })();
   }).catch(() => {});
   </script>
+
+  <section class="bk" id="boardBetsCard" hidden style="margin-bottom:22px;">
+    <div class="bk-bar"><b style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);">Every graded board bet</b>
+      <span class="bk-meta" id="boardBetsMeta"></span></div>
+    <div style="overflow-x:auto;"><table class="rec-t">
+      <thead><tr><th>Date</th><th>Sport</th><th>Bet</th><th class="n">Price</th><th>Grade</th><th class="n">Close</th><th class="n">CLV</th><th></th><th class="n">Units</th><th>Final</th></tr></thead>
+      <tbody id="boardBetsBody"></tbody></table></div>
+    <div class="bk-foot"><span>Price = the DraftKings price the board showed when the bet was logged. Close = DraftKings' last price before the start. CLV in implied-probability points; "early" = the close came more than 60 minutes before the start and is not counted.</span>
+      <span>A = on that day's Alpha list. <a href="board.html#results">Download as CSV on The Board →</a></span></div>
+  </section>
+
+  <div class="bd-h2" style="display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 10px;"><h2 style="font-size:16px;margin:0;">Earlier records</h2>
+    <span class="muted" style="font-size:12px;">the curated boards, the Play of the Day (baseball season) and the held-out tests</span></div>
 
   <!-- (2026-11-03) the strip is the Play of the Day line only, not the curated or all-picks record -->
   <!-- (2026-11-05) the same number the homepage leads with, first; POD is a sub-line -->
