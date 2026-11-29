@@ -49,6 +49,7 @@ def team_stats(team_id: str) -> dict:
     cats = ((d.get("results") or {}).get("stats") or {}).get("categories") or []
     raw = {s.get("name"): _num(s.get("value") if s.get("value") is not None else s.get("displayValue"))
            for c in cats for s in (c.get("stats") or [])}
+    raw = {k: (round(v, 3) if isinstance(v, float) else v) for k, v in raw.items()}
     gp = raw.get("games")
     pg = lambda k: round(raw[k] / gp, 2) if gp and raw.get(k) is not None else None
     sv = raw.get("savePct")

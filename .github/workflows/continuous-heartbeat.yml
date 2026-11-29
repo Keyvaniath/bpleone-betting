@@ -119,6 +119,7 @@ jobs:
           # (2026-11-29) NHL matchup inputs for the desk page (team rates + injuries; context, not a model input)
           python nhl_inputs.py || echo "nhl_inputs.py" >> "$RUNNER_TEMP/failed_steps.txt"
           python nfl_inputs.py || echo "nfl_inputs.py" >> "$RUNNER_TEMP/failed_steps.txt"
+          python nba_inputs.py || echo "nba_inputs.py" >> "$RUNNER_TEMP/failed_steps.txt"
           # (2026-11-29) the other desks' scoreboards too: EPL read 151 min stale during a live match because
           # only the rarely-run live-games workflow refreshed it; college football needs its next-slate look-ahead
           python epl_pipeline.py > /dev/null || echo "epl_pipeline.py" >> "$RUNNER_TEMP/failed_steps.txt"

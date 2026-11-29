@@ -32,6 +32,7 @@ def team_stats(team_id: str) -> dict:
             v = _num(s.get("value") if s.get("value") is not None else s.get("displayValue"))
             raw[key] = v
             raw.setdefault(s.get("name"), v)              # first category wins for a shared name
+    raw = {k: (round(v, 2) if isinstance(v, float) else v) for k, v in raw.items()}
     gp = raw.get("teamGamesPlayed") or raw.get("gamesPlayed")
     pg = lambda k: round(raw[k] / gp, 2) if gp and raw.get(k) is not None else None
     return {
