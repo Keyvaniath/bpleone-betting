@@ -1,13 +1,13 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-11-29T21:50:34 UTC_
+_Generated 2026-11-30T03:17:24 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -40
+- **Score:** -15
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
 - **Total STRONG:** 0
-- **Total FADES:** 40
+- **Total FADES:** 15
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -16,13 +16,13 @@ _Generated 2026-11-29T21:50:34 UTC_
 - **Expected P&L on $100:** $0.0
 
 ## Top Fades
-- **NBA** / DET (TEAM_FADE)
+- **NBA** / SAC (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / SAS (TEAM_FADE)
+- **NBA** / LAC (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / MIA (TEAM_FADE)
+- **NBA** / GSW (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / TOR (TEAM_FADE)
-  - Fade angle: team total UNDER
-- **NBA** / POR (TEAM_FADE)
-  - Fade angle: team total UNDER
+- **F1** / logan sargeant (DRIVER_FADE)
+  - Fade angle: non-podium / outside top 10
+- **F1** / oliver bearman (DRIVER_FADE)
+  - Fade angle: non-podium / outside top 10
