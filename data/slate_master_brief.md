@@ -1,5 +1,5 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-01T10:27:54 UTC_
+_Generated 2026-12-01T23:21:16 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
@@ -35,11 +35,11 @@ _Generated 2026-12-01T10:27:54 UTC_
 ## Top Fades
 - **NBA** / CHI (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / TOR (TEAM_FADE)
-  - Fade angle: team total UNDER
 - **NBA** / POR (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / HOU (TEAM_FADE)
+- **NBA** / TOR (TEAM_FADE)
   - Fade angle: team total UNDER
 - **NBA** / PHX (TEAM_FADE)
+  - Fade angle: team total UNDER
+- **NBA** / HOU (TEAM_FADE)
   - Fade angle: team total UNDER

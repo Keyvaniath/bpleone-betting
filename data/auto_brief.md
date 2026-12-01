@@ -2,24 +2,24 @@
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 5 model-only projections excluded (LOL 3, NCAAF 2)
+- **No best bet today:** a best bet needs a real sportsbook price — 16 model-only projections excluded (NBA 7, LOL 3, NHL 3, NCAAF 2, NCAAB 1)
 
 ## Golf -- Hero World Challenge
 - **Field:** 20 players  |  Status: Scheduled (starts 2026-12-03)
 
 ## NBA -- REGULAR
-- 11/30 07:00 PM ET: Washington Wizards @ Charlotte Hornets (7-14 vs 5-14) 103-115 | no DK price | no validated model probability | Final
-- 11/30 07:00 PM ET: Denver Nuggets @ Detroit Pistons (11-8 vs 13-7) 99-112 | no DK price | no validated model probability | Final
-- 11/30 07:30 PM ET: Oklahoma City Thunder @ Brooklyn Nets (11-10 vs 5-15) 109-101 | no DK price | no validated model probability | Final
-- 11/30 07:30 PM ET: Los Angeles Lakers @ Houston Rockets (16-5 vs 16-5) 105-110 | no DK price | no validated model probability | Final
-- 11/30 08:00 PM ET: Boston Celtics @ Dallas Mavericks (13-8 vs 12-8) 125-101 | no DK price | no validated model probability | Final
+- 12/01 07:00 PM ET: Indiana Pacers @ Cleveland Cavaliers (6-14 vs 9-11)  | DK +119/-141 | desk P(home) 56.2% (NO EDGE) | Scheduled
+- 12/01 07:00 PM ET: Memphis Grizzlies @ Philadelphia 76ers (15-6 vs 16-5)  | DK +145/-173 | desk P(home) 60.8% (NO EDGE) | Scheduled
+- 12/01 07:30 PM ET: Atlanta Hawks @ Miami Heat (13-6 vs 12-7)  | DK +143/-170 | desk P(home) 60.5% (NO EDGE) | Scheduled
+- 12/01 08:00 PM ET: New York Knicks @ Chicago Bulls (12-8 vs 7-12)  | DK -324/+261 | desk P(home) 26.6% (NO EDGE) | Scheduled
+- 12/01 08:30 PM ET: Toronto Raptors @ Houston Rockets (8-11 vs 16-5)  | DK +180/-217 | desk P(home) 66.8% (NO EDGE) | Scheduled
 
 ## NHL -- REGULAR
-- 11/30 01:00 PM ET: Ottawa Senators @ Nashville Predators (0-0-0 vs 0-0-0) 3-2 | no DK price | no validated model probability | Final
-- 11/30 07:00 PM ET: Carolina Hurricanes @ New York Rangers (0-0-0 vs 0-0-0) 5-0 | no DK price | no validated model probability | Final
-- 11/30 07:00 PM ET: Columbus Blue Jackets @ Pittsburgh Penguins (0-0-0 vs 0-0-0) 5-3 | no DK price | no validated model probability | Final
-- 11/30 07:30 PM ET: Philadelphia Flyers @ Toronto Maple Leafs (0-0-0 vs 0-0-0) 2-3 | no DK price | no validated model probability | Final
-- 11/30 07:30 PM ET: Chicago Blackhawks @ Winnipeg Jets (0-0-0 vs 0-0-0) 3-2 | no DK price | no validated model probability | Final
+- 12/01 07:00 PM ET: Calgary Flames @ Detroit Red Wings (11-15-2 vs 10-13-3)  | DK +124/-148 | desk P(home) 57.1% (UNPROVEN) | Scheduled
+- 12/01 07:00 PM ET: Florida Panthers @ New York Islanders (15-9-3 vs 13-8-5)  | DK -130/+110 | desk P(home) 45.8% (UNPROVEN) | Scheduled
+- 12/01 07:00 PM ET: Vancouver Canucks @ Washington Capitals (6-21-2 vs 12-12-0)  | DK +295/-375 | desk P(home) 75.7% (UNPROVEN) | Scheduled
+- 12/01 07:30 PM ET: San Jose Sharks @ New Jersey Devils (12-15-2 vs 19-8-0)  | DK +210/-258 | desk P(home) 69.0% (UNPROVEN) | Scheduled
+- 12/01 08:00 PM ET: Colorado Avalanche @ Boston Bruins (16-7-3 vs 16-9-1)  | DK -120/+100 | desk P(home) 47.7% (UNPROVEN) | Scheduled
 
 ## Player projections -- across all sports — model projection — unvalidated, no sportsbook price, not a recommendation
 - **[LOL]** Inspired UNDER 3.5 Kills | model 61.7%
