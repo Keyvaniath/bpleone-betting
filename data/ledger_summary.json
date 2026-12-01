@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-01T04:44:04",
+  "generated_at": "2026-12-01T06:21:59",
   "stake_assumption": "1u flat per pick",
   "total_picks": 20000,
   "n_settled": 27977,
-  "n_pending": 202,
-  "n_void": 1,
+  "n_pending": 204,
+  "n_void": 0,
   "wins": 14493,
   "losses": 13473,
   "pushes": 11,
@@ -13,11 +13,11 @@
   "roi_pct": -12.57,
   "n_calibrated_picks": 19964,
   "calibrated_reliability": {
-    "n": 19755,
-    "ece_raw": 0.0514,
+    "n": 19754,
+    "ece_raw": 0.0515,
     "ece_calibrated": 0.0081,
     "brier_raw": 0.20906,
-    "brier_calibrated": 0.19802,
+    "brier_calibrated": 0.198,
     "note": "In-sample over the settled ledger (the isotonic transform is fit on these same outcomes); held-out 70/30 validation is in recalibration_map.json. p_predicted = raw model prob (kept untouched for the learning loop); p_calibrated = honest prob stamped per pick. Lower ECE/Brier on the calibrated column = the displayed % is truer."
   },
   "curated": {
@@ -65,9 +65,9 @@
     "losses": 11,
     "net_units": 2.677,
     "roi_pct": 7.65,
-    "n_pending": 0,
+    "n_pending": 1,
     "first_date": "2026-11-11",
-    "last_date": "2026-11-30",
+    "last_date": "2026-12-01",
     "by_sport": {
       "NBA": {
         "n_settled": 17,
@@ -83,10 +83,21 @@
         "losses": 4,
         "net_units": 4.175,
         "roi_pct": 23.19,
-        "n_pending": 0
+        "n_pending": 1
       }
     },
     "recent": [
+      {
+        "date": "2026-12-01",
+        "sport": "NHL",
+        "matchup": "CGY @ DET",
+        "team": "DET",
+        "market": "ML_HOME",
+        "book_american": -162,
+        "result": "pending",
+        "payout_units": null,
+        "final": null
+      },
       {
         "date": "2026-11-30",
         "sport": "NHL",
@@ -207,17 +218,6 @@
         "result": "won",
         "payout_units": 0.5208,
         "final": "MIN 5 @ SJ 2"
-      },
-      {
-        "date": "2026-11-23",
-        "sport": "NBA",
-        "matchup": "MEM @ CHA",
-        "team": "MEM",
-        "market": "ML_AWAY",
-        "book_american": -148,
-        "result": "won",
-        "payout_units": 0.6757,
-        "final": "MEM 117 @ CHA 111"
       }
     ],
     "definition": "Model leans: the per-sport play on a day a desk has no pick with an edge -- the favourite its model and DraftKings both favour. Logged at the DraftKings price, graded on the final score. Not an edge (expected value is the book's margin) and never part of the curated record."
@@ -229,7 +229,7 @@
       "losses": 11,
       "net_units": 2.677,
       "roi_pct": 7.65,
-      "n_pending": 0
+      "n_pending": 1
     },
     "desk_picks": {
       "n_settled": 10,
@@ -241,6 +241,18 @@
     },
     "first_date": "2026-11-11",
     "recent": [
+      {
+        "date": "2026-12-01",
+        "sport": "NHL",
+        "kind": "lean",
+        "matchup": "CGY @ DET",
+        "team": "DET",
+        "market": "ML_HOME",
+        "book_american": -162,
+        "result": "pending",
+        "payout_units": null,
+        "final": null
+      },
       {
         "date": "2026-11-30",
         "sport": "NHL",
@@ -420,18 +432,6 @@
         "result": "won",
         "payout_units": 0.5208,
         "final": "MIN 5 @ SJ 2"
-      },
-      {
-        "date": "2026-11-23",
-        "sport": "NBA",
-        "kind": "lean",
-        "matchup": "MEM @ CHA",
-        "team": "MEM",
-        "market": "ML_AWAY",
-        "book_american": -148,
-        "result": "won",
-        "payout_units": 0.6757,
-        "final": "MEM 117 @ CHA 111"
       }
     ],
     "definition": "The play shown for each major sport on each day, graded at the DraftKings price it was logged at. 'desk pick' = a pick with an edge under the desk's rule; 'lean' = the favourite the model and DraftKings both favour on a day the desk has no pick (not an edge). The two are counted separately and are never summed."
@@ -443,7 +443,7 @@
       "losses": 54,
       "net_units": -20.003,
       "roi_pct": -18.52,
-      "n_pending": 8,
+      "n_pending": 10,
       "n_clv": 82,
       "n_clv_early_close": 26,
       "avg_clv_pts": -0.7,
@@ -500,7 +500,7 @@
         "losses": 36,
         "net_units": -9.498,
         "roi_pct": -12.02,
-        "n_pending": 0,
+        "n_pending": 2,
         "n_clv": 57,
         "n_clv_early_close": 22,
         "avg_clv_pts": -0.95,
@@ -530,7 +530,7 @@
         "losses": 39,
         "net_units": -11.094,
         "roi_pct": -13.37,
-        "n_pending": 1,
+        "n_pending": 3,
         "n_clv": 60,
         "n_clv_early_close": 23,
         "avg_clv_pts": -1.09,
@@ -602,7 +602,7 @@
         "losses": 21,
         "net_units": -5.29,
         "roi_pct": -11.5,
-        "n_pending": 0,
+        "n_pending": 2,
         "n_clv": 28,
         "n_clv_early_close": 18,
         "avg_clv_pts": -0.5,
@@ -612,6 +612,34 @@
       }
     },
     "by_day": {
+      "2026-12-01": {
+        "n_settled": 0,
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null,
+        "n_pending": 2,
+        "n_clv": 0,
+        "n_clv_early_close": 0,
+        "avg_clv_pts": null,
+        "beat_close_pct": null,
+        "avg_clv_ev_pct": null,
+        "median_close_min_before": null,
+        "alpha": {
+          "n_settled": 0,
+          "wins": 0,
+          "losses": 0,
+          "net_units": 0,
+          "roi_pct": null,
+          "n_pending": 0,
+          "n_clv": 0,
+          "n_clv_early_close": 0,
+          "avg_clv_pts": null,
+          "beat_close_pct": null,
+          "avg_clv_ev_pct": null,
+          "median_close_min_before": null
+        }
+      },
       "2026-11-30": {
         "n_settled": 2,
         "wins": 1,
@@ -975,34 +1003,6 @@
           "avg_clv_ev_pct": -3.58,
           "median_close_min_before": 41
         }
-      },
-      "2026-11-16": {
-        "n_settled": 5,
-        "wins": 3,
-        "losses": 2,
-        "net_units": 1.132,
-        "roi_pct": 22.64,
-        "n_pending": 0,
-        "n_clv": 5,
-        "n_clv_early_close": 0,
-        "avg_clv_pts": -1.27,
-        "beat_close_pct": 20.0,
-        "avg_clv_ev_pct": -6.06,
-        "median_close_min_before": -3,
-        "alpha": {
-          "n_settled": 4,
-          "wins": 2,
-          "losses": 2,
-          "net_units": -0.638,
-          "roi_pct": -15.95,
-          "n_pending": 0,
-          "n_clv": 4,
-          "n_clv_early_close": 0,
-          "avg_clv_pts": -0.97,
-          "beat_close_pct": 50.0,
-          "avg_clv_ev_pct": -5.58,
-          "median_close_min_before": -3
-        }
       }
     },
     "first_date": "2026-11-12",
@@ -1135,6 +1135,40 @@
         "team": "LAR",
         "market": "ML_HOME",
         "book_american": -110,
+        "result": "pending",
+        "payout_units": null,
+        "close_price": null,
+        "clv_pts": null,
+        "close_early": false,
+        "close_min_before": null,
+        "final": null
+      },
+      {
+        "date": "2026-12-01",
+        "sport": "NHL",
+        "grade": "C",
+        "is_alpha": false,
+        "matchup": "CGY @ DET",
+        "team": "DET",
+        "market": "ML_HOME",
+        "book_american": -162,
+        "result": "pending",
+        "payout_units": null,
+        "close_price": null,
+        "clv_pts": null,
+        "close_early": false,
+        "close_min_before": null,
+        "final": null
+      },
+      {
+        "date": "2026-12-01",
+        "sport": "NHL",
+        "grade": "C",
+        "is_alpha": false,
+        "matchup": "DAL @ SEA",
+        "team": "DAL",
+        "market": "ML_AWAY",
+        "book_american": -170,
         "result": "pending",
         "payout_units": null,
         "close_price": null,
@@ -1992,43 +2026,43 @@
         "close_early": false,
         "close_min_before": 12,
         "final": "NYJ 27 @ LAC 24"
-      },
-      {
-        "date": "2026-11-22",
-        "sport": "NFL",
-        "grade": "B",
-        "is_alpha": false,
-        "matchup": "NYJ @ LAC",
-        "team": "NYJ",
-        "market": "ML_AWAY",
-        "book_american": 150,
-        "result": "won",
-        "payout_units": 1.5,
-        "close_price": 152,
-        "clv_pts": -0.32,
-        "close_early": false,
-        "close_min_before": 12,
-        "final": "NYJ 27 @ LAC 24"
-      },
-      {
-        "date": "2026-11-22",
-        "sport": "NBA",
-        "grade": "C",
-        "is_alpha": false,
-        "matchup": "ORL @ WSH",
-        "team": "ORL",
-        "market": "ML_AWAY",
-        "book_american": -197,
-        "result": "lost",
-        "payout_units": -1.0,
-        "close_price": -196,
-        "clv_pts": -0.11,
-        "close_early": false,
-        "close_min_before": 20,
-        "final": "ORL 96 @ WSH 116"
       }
     ],
     "open": [
+      {
+        "date": "2026-12-01",
+        "sport": "NHL",
+        "grade": "C",
+        "is_alpha": false,
+        "matchup": "CGY @ DET",
+        "team": "DET",
+        "market": "ML_HOME",
+        "book_american": -162,
+        "result": "pending",
+        "payout_units": null,
+        "close_price": null,
+        "clv_pts": null,
+        "close_early": false,
+        "close_min_before": null,
+        "final": null
+      },
+      {
+        "date": "2026-12-01",
+        "sport": "NHL",
+        "grade": "C",
+        "is_alpha": false,
+        "matchup": "DAL @ SEA",
+        "team": "DAL",
+        "market": "ML_AWAY",
+        "book_american": -170,
+        "result": "pending",
+        "payout_units": null,
+        "close_price": null,
+        "clv_pts": null,
+        "close_early": false,
+        "close_min_before": null,
+        "final": null
+      },
       {
         "date": "2026-12-03",
         "sport": "NFL",
@@ -2224,10 +2258,10 @@
   "headline_basis": "all-time: working ledger + data/ledger_archive.json",
   "working_ledger_only": {
     "all": {
-      "n_settled": 19797,
-      "wins": 10697,
+      "n_settled": 19796,
+      "wins": 10696,
       "losses": 9094,
-      "net_units": -1930.629,
+      "net_units": -1931.462,
       "roi_pct": -9.76
     },
     "curated": {
@@ -2322,23 +2356,23 @@
   "restatement": {
     "date": "2026-10-23",
     "note": "The headline became ALL-TIME on 2026-10-23. 5,946 settled picks that the old tail-cut eviction had destroyed (May-June 2026, the 07-06 erosion and the run-up to 09-03) were rebuilt from git history at each pick's final state, with today's duplicate-wager rule re-applied, and folded back in. They are mostly the raw May-June MLB prop firehose (2,961-2,983, -1,256.9u), so the firehose ROI fell; the curated record changed by the curated picks among them. Before this date the published numbers covered the working window only -- working_ledger_only keeps that basis.",
-    "n_archived_in_headline": 8180
+    "n_archived_in_headline": 8181
   },
-  "n_added_this_run": 1,
+  "n_added_this_run": 2,
   "n_newly_settled_this_run": 0,
   "n_resettled_this_run": 0,
   "n_voided_this_run": 0,
-  "n_duplicates_collapsed_this_run": 41,
-  "n_duplicate_adds_blocked_this_run": 13,
+  "n_duplicates_collapsed_this_run": 42,
+  "n_duplicate_adds_blocked_this_run": 15,
   "n_reconciled_settled_voids": 0,
-  "n_bootstrapped_from_locks_history": 41,
+  "n_bootstrapped_from_locks_history": 42,
   "by_source": {
     "mlb_hrr_3_plus_hrr": {
       "n": 969,
       "wins": 198,
       "losses": 771,
       "pushes": 0,
-      "net_units": -608.634,
+      "net_units": -608.632,
       "hit_rate": 0.2043,
       "roi_pct": -62.81,
       "by_price_class": {
@@ -14172,12 +14206,12 @@
   },
   "by_market_family": {
     "3_plus_hrr": {
-      "n": 584,
-      "wins": 114,
+      "n": 583,
+      "wins": 113,
       "losses": 470,
       "pushes": 0,
-      "net_units": -375.306,
-      "hit_rate": 0.1952
+      "net_units": -376.138,
+      "hit_rate": 0.1938
     },
     "pp_batter_hrr": {
       "n": 400,
@@ -15046,12 +15080,12 @@
   },
   "by_canonical": {
     "mlb_hrr_2.5_over": {
-      "n": 584,
-      "wins": 114,
+      "n": 583,
+      "wins": 113,
       "losses": 470,
       "pushes": 0,
-      "net_units": -375.306,
-      "hit_rate": 0.1952
+      "net_units": -376.138,
+      "hit_rate": 0.1938
     },
     "mlb_hrr_3.5_under": {
       "n": 346,
@@ -15952,14 +15986,14 @@
   },
   "by_sport": {
     "MLB": {
-      "n": 13788,
+      "n": 13787,
       "settled": 13787,
       "wins": 5016,
       "losses": 8760,
       "pushes": 11,
       "pending": 0,
-      "void": 1,
-      "net_units": -3620.609,
+      "void": 0,
+      "net_units": -3620.602,
       "hit_rate": 0.3641,
       "roi_pct": -26.28,
       "markets": 30
@@ -16121,12 +16155,12 @@
       "markets": 12
     },
     "NHL": {
-      "n": 1368,
+      "n": 1370,
       "settled": 1363,
       "wins": 913,
       "losses": 450,
       "pushes": 0,
-      "pending": 5,
+      "pending": 7,
       "void": 0,
       "net_units": 15.497,
       "hit_rate": 0.6698,
@@ -16207,10 +16241,10 @@
   },
   "note": "Unified pick ledger -- records every pick the model surfaces (top_25 board, whales, consensus, unders, sharp action, locks, POD) and settles each against actual outcomes. Per-source W-L feeds back into calibration so the model learns which modules are reliable. THIS is the training signal.",
   "archived_history": {
-    "n_settled": 8529,
-    "wins": 3950,
+    "n_settled": 8530,
+    "wins": 3951,
     "losses": 4572,
-    "net_units": -1647.3,
+    "net_units": -1646.47,
     "oldest": "2026-05-20",
     "newest": "2026-08-21",
     "note": "Settled picks no longer in the working ledger (recovered tail-cut history + lossless evictions). INCLUDED in the all-time headline since 2026-10-23 (see restatement); kept in full at data/ledger_archive.json."
