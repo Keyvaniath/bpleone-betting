@@ -2,7 +2,7 @@
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 7 model-only projections excluded (LOL 3, NCAAF 2, NHL 2)
+- **No best bet today:** a best bet needs a real sportsbook price — 5 model-only projections excluded (LOL 3, NCAAF 2)
 
 ## Golf -- Hero World Challenge
 - **Field:** 20 players  |  Status: Scheduled (starts 2026-12-03)
@@ -12,7 +12,7 @@
 - 11/30 07:00 PM ET: Denver Nuggets @ Detroit Pistons (11-8 vs 13-7) 99-112 | no DK price | no validated model probability | Final
 - 11/30 07:30 PM ET: Oklahoma City Thunder @ Brooklyn Nets (11-10 vs 5-15) 109-101 | no DK price | no validated model probability | Final
 - 11/30 07:30 PM ET: Los Angeles Lakers @ Houston Rockets (16-5 vs 16-5) 105-110 | no DK price | no validated model probability | Final
-- 11/30 08:00 PM ET: Boston Celtics @ Dallas Mavericks (12-8 vs 12-7) 106-79 | no DK price | no validated model probability | In Progress
+- 11/30 08:00 PM ET: Boston Celtics @ Dallas Mavericks (13-8 vs 12-8) 125-101 | no DK price | no validated model probability | Final
 
 ## NHL -- REGULAR
 - 11/30 01:00 PM ET: Ottawa Senators @ Nashville Predators (0-0-0 vs 0-0-0) 3-2 | no DK price | no validated model probability | Final

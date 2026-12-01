@@ -1,13 +1,13 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-01T03:27:34 UTC_
+_Generated 2026-12-01T04:42:28 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** 8
+- **Score:** 10
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
 - **Total STRONG:** 8
-- **Total FADES:** 24
+- **Total FADES:** 22
 
 ## Top 5 Curated Picks
 1. **GOLF / Si Woo Kim** (GOLF_PLAYER, score=164.43)
@@ -30,8 +30,6 @@ _Generated 2026-12-01T03:27:34 UTC_
 - **Expected P&L on $100:** $0.0
 
 ## Top Fades
-- **NBA** / DAL (TEAM_FADE)
-  - Fade angle: team total UNDER
 - **GOLF** / Hideki Matsuyama (PLAYER_FADE)
   - Fade angle: miss cut YES + high round score
 - **GOLF** / Xander Schauffele (PLAYER_FADE)
@@ -39,4 +37,6 @@ _Generated 2026-12-01T03:27:34 UTC_
 - **GOLF** / Matt Fitzpatrick (PLAYER_FADE)
   - Fade angle: miss cut YES + high round score
 - **GOLF** / Tom Kim (PLAYER_FADE)
+  - Fade angle: miss cut YES + high round score
+- **GOLF** / Scottie Scheffler (PLAYER_FADE)
   - Fade angle: miss cut YES + high round score

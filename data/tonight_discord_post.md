@@ -1,5 +1,5 @@
 **EdgeStat -- Tonight's Slate**
-_NO_ACTION_NIGHT_ | L:0 S:8 F:24
+_NO_ACTION_NIGHT_ | L:0 S:8 F:22
 
 :dart: **Top Picks:**
 1. [GOLF] Si Woo Kim -- Si Woo Kim (PLAYER_STRONG)
