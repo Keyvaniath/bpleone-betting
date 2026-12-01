@@ -1,19 +1,25 @@
-# Tonight's Slate Brief — 2026-11-29
+# Tonight's Slate Brief — 2026-12-01
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 9 model-only projections excluded (NBA 5, LOL 3, NHL 1)
+- **No best bet today:** a best bet needs a real sportsbook price — 7 model-only projections excluded (LOL 3, NCAAF 2, NHL 2)
+
+## Golf -- Hero World Challenge
+- **Field:** 20 players  |  Status: Scheduled (starts 2026-12-03)
 
 ## NBA -- REGULAR
-- 11/29 03:30 PM ET: Miami Heat @ Cleveland Cavaliers (11-7 vs 9-10) 54-56 | no DK price | no validated model probability | In Progress
-- 11/29 04:00 PM ET: Los Angeles Lakers @ Memphis Grizzlies (15-4 vs 15-5) 35-19 | no DK price | no validated model probability | In Progress
-- 11/29 04:00 PM ET: Boston Celtics @ San Antonio Spurs (12-7 vs 16-4) 28-24 | no DK price | no validated model probability | End of Period
-- 11/29 05:00 PM ET: Phoenix Suns @ Utah Jazz (9-9 vs 3-17)  | DK -185/+155 | desk P(home) 37.7% (NO EDGE) | Scheduled
-- 11/29 06:00 PM ET: Orlando Magic @ Detroit Pistons (8-10 vs 12-6)  | DK +155/-185 | desk P(home) 62.3% (NO EDGE) | Scheduled
+- 11/30 07:00 PM ET: Washington Wizards @ Charlotte Hornets (7-14 vs 5-14) 103-115 | no DK price | no validated model probability | Final
+- 11/30 07:00 PM ET: Denver Nuggets @ Detroit Pistons (11-8 vs 13-7) 99-112 | no DK price | no validated model probability | Final
+- 11/30 07:30 PM ET: Oklahoma City Thunder @ Brooklyn Nets (11-10 vs 5-15) 109-101 | no DK price | no validated model probability | Final
+- 11/30 07:30 PM ET: Los Angeles Lakers @ Houston Rockets (16-5 vs 16-5) 105-110 | no DK price | no validated model probability | Final
+- 11/30 08:00 PM ET: Boston Celtics @ Dallas Mavericks (12-8 vs 12-7) 106-79 | no DK price | no validated model probability | In Progress
 
 ## NHL -- REGULAR
-- 11/29 02:00 PM ET: Minnesota Wild @ Chicago Blackhawks (0-0-0 vs 0-0-0) 2-3 | no DK price | no validated model probability | Final
-- 11/29 05:00 PM ET: Vancouver Canucks @ Boston Bruins (6-21-1 vs 15-9-1)  | DK +240/-298 | desk P(home) 71.8% (NO EDGE) | Scheduled
+- 11/30 01:00 PM ET: Ottawa Senators @ Nashville Predators (0-0-0 vs 0-0-0) 3-2 | no DK price | no validated model probability | Final
+- 11/30 07:00 PM ET: Carolina Hurricanes @ New York Rangers (0-0-0 vs 0-0-0) 5-0 | no DK price | no validated model probability | Final
+- 11/30 07:00 PM ET: Columbus Blue Jackets @ Pittsburgh Penguins (0-0-0 vs 0-0-0) 5-3 | no DK price | no validated model probability | Final
+- 11/30 07:30 PM ET: Philadelphia Flyers @ Toronto Maple Leafs (0-0-0 vs 0-0-0) 2-3 | no DK price | no validated model probability | Final
+- 11/30 07:30 PM ET: Chicago Blackhawks @ Winnipeg Jets (0-0-0 vs 0-0-0) 3-2 | no DK price | no validated model probability | Final
 
 ## Player projections -- across all sports — model projection — unvalidated, no sportsbook price, not a recommendation
 - **[LOL]** Inspired UNDER 3.5 Kills | model 61.7%
