@@ -1,61 +1,35 @@
 {
  "durable_book": null,
- "generated_at": "2026-12-02T12:25:14",
- "n_settled_total": 575,
+ "generated_at": "2026-12-02T17:24:27",
+ "n_settled_total": 550,
  "price_classes": [
   "A",
   "B"
  ],
- "n_settled_all_classes": 19786,
- "n_excluded_prizepicks": 427,
- "n_excluded_class_c": 18784,
+ "n_settled_all_classes": 19075,
+ "n_excluded_prizepicks": 412,
+ "n_excluded_class_c": 18113,
  "no_durable_note": "no durable family at sportsbook prices",
- "n_families_cut": 33,
- "n_families_evaluated": 3,
+ "n_families_cut": 36,
+ "n_families_evaluated": 1,
  "min_n": 40,
  "durable_n": 100,
  "tiers": {
-  "NEGATIVE": 3
+  "FRAGILE": 1
  },
  "families": [
   {
    "family": "ml_away",
-   "n": 108,
-   "hit": 0.537,
-   "net_units": -1.0,
-   "roi": -0.9,
-   "ci_lo": -18.1,
-   "ci_hi": 17.5,
-   "h1_roi": 1.1,
-   "h2_roi": -3.0,
+   "n": 97,
+   "hit": 0.546,
+   "net_units": 0.8,
+   "roi": 0.8,
+   "ci_lo": -18.3,
+   "ci_hi": 20.6,
+   "h1_roi": 4.1,
+   "h2_roi": -2.4,
    "both_halves_positive": false,
-   "tier": "NEGATIVE"
-  },
-  {
-   "family": "under",
-   "n": 54,
-   "hit": 0.519,
-   "net_units": -1.7,
-   "roi": -3.1,
-   "ci_lo": -27.4,
-   "ci_hi": 21.3,
-   "h1_roi": 17.8,
-   "h2_roi": -23.9,
-   "both_halves_positive": false,
-   "tier": "NEGATIVE"
-  },
-  {
-   "family": "ml_home",
-   "n": 113,
-   "hit": 0.531,
-   "net_units": -13.6,
-   "roi": -12.0,
-   "ci_lo": -27.8,
-   "ci_hi": 3.4,
-   "h1_roi": -3.7,
-   "h2_roi": -20.2,
-   "both_halves_positive": false,
-   "tier": "NEGATIVE"
+   "tier": "FRAGILE"
   }
  ],
  "method_note": "Sportsbook-priced picks only (price class A/B); PrizePicks (MLB-PP, unverified) and class-C rows graded at the model's own odds are excluded. Every surviving (non-cut) family with n >= 40 graded picks, ranked by the LOWER bound of a 1000-resample bootstrap 95% CI on ROI. DURABLE = CI floor above zero AND positive in both chronological halves AND n >= 100. A big headline ROI with a CI spanning zero or a losing second half is FRAGILE, not edge.",
