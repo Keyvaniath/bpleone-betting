@@ -1,13 +1,13 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-01T23:21:16 UTC_
+_Generated 2026-12-02T12:25:21 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -103
+- **Score:** -26
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
 - **Total STRONG:** 9
-- **Total FADES:** 139
+- **Total FADES:** 62
 
 ## Top 5 Curated Picks
 1. **GOLF / Si Woo Kim** (GOLF_PLAYER, score=164.43)
@@ -16,8 +16,8 @@ _Generated 2026-12-01T23:21:16 UTC_
 2. **GOLF / Akshay Bhatia** (GOLF_PLAYER, score=149.21)
    - Play: Akshay Bhatia (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-3. **NBA / GSW** (NBA_TEAM, score=60.0)
-   - Play: GSW (TEAM_STRONG)
+3. **NBA / PHX** (NBA_TEAM, score=70.0)
+   - Play: PHX (TEAM_STRONG)
    - Rationale: Cross-sport top pick (NBA_TEAM)
 
 ## Top Events Board
@@ -33,13 +33,13 @@ _Generated 2026-12-01T23:21:16 UTC_
 - **Expected P&L on $100:** $0.0
 
 ## Top Fades
-- **NBA** / CHI (TEAM_FADE)
+- **NBA** / BKN (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / POR (TEAM_FADE)
+- **NBA** / DAL (TEAM_FADE)
+  - Fade angle: team total UNDER
+- **NBA** / DET (TEAM_FADE)
   - Fade angle: team total UNDER
 - **NBA** / TOR (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / PHX (TEAM_FADE)
-  - Fade angle: team total UNDER
-- **NBA** / HOU (TEAM_FADE)
+- **NBA** / SAS (TEAM_FADE)
   - Fade angle: team total UNDER

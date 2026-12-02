@@ -1,18 +1,18 @@
-# EdgeStat Daily Summary — 2026-12-01
+# EdgeStat Daily Summary — 2026-12-02
 
-## 🏥 Model Health: 71.5/100 [HEALTHY]
-- Solid health - some minor issues to monitor
-  - 🟢 Calibration Freshness: 99.9/100
-  - 🟡 Hit Rate Trend: 76.6/100
-  - 🔴 Brier Trend: 43.3/100
+## 🏥 Model Health: 65.7/100 [OK]
+- Operational but room to improve - check yellow components
+  - 🟢 Calibration Freshness: 100.0/100
+  - 🔴 Hit Rate Trend: 59.9/100
+  - 🔴 Brier Trend: 18.7/100
   - 🟢 Pipeline Audit: 100.0/100
-  - 🟢 Data Health: 87.5/100
+  - 🟢 Data Health: 100.0/100
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.633)
-- **Total games on board:** 35
-- **Strong home favorites:** 18 | **Strong road dogs:** 1
+- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.654)
+- **Total games on board:** 32
+- **Strong home favorites:** 18 | **Strong road dogs:** 3
 
 ## 🎯 Best Bets (sportsbook-priced only)
 - No best bet today: a best bet needs a real sportsbook price — 16 model-only projections excluded (NBA 7, LOL 3, NHL 3, NCAAF 2, NCAAB 1).
@@ -29,10 +29,10 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 8 desk verdict NO EDGE; NHL: 9 desk verdict UNPROVEN; WNBA: 1 not pre-game; MLS: 5 not pre-game; EPL: 1 not pre-game; UCL: 9 not pre-game; NFL: 16 not pre-game; NCAAF: 4 no validated model probability (not from the game-lines desk); NCAAB: 11 no validated model probability (not from the game-lines desk); CWS: 1 not pre-game
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 11 no validated model probability (not from the game-lines desk); NHL: 9 not pre-game; WNBA: 1 not pre-game; MLS: 5 not pre-game; EPL: 1 not pre-game; UCL: 9 not pre-game; NFL: 16 not pre-game; NCAAF: 4 no validated model probability (not from the game-lines desk); NCAAB: 11 started or no start time; CWS: 1 not pre-game
 
 ## 🔥/❄️ Heat / Cold Signals
-- Hot teams: **7** | Cold teams: **6** | Over-heavy: 0 | Under-heavy: 31
+- Hot teams: **7** | Cold teams: **7** | Over-heavy: 0 | Under-heavy: 26
 - Heating-up players: **20** | Cooling-down: 20
 
 ## ⚠️ Anomaly Detector (74)
@@ -47,22 +47,22 @@
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (17 games with 2+ signals) — research, not picks
+## 🎯 Signal stacking (12 games with 2+ signals) — research, not picks
   - Toronto Raptors @ Houston Rockets : 5 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Los Angeles Lakers @ Houston Rockets : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
   - Vancouver Canucks @ Washington Capitals : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
   - Dallas Stars @ Seattle Kraken : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
   - Vegas Golden Knights @ Los Angeles Kings : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+  - San Jose Sharks @ New Jersey Devils : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
 
-## 🏀 NBA Player Heat (12 HOT / 5 COLD)
-  - 🔥 **Buddy Hield** (CHI): L5 18.6/5.2/3.6 vs season 10.1/2.9/2.2 [PTS +8.5, REB +2.3]
-  - 🔥 **James Harden** (CLE): L5 26.8/4.6/6.8 vs season 20.0/4.6/6.7 [PTS +6.8]
-  - 🔥 **Scottie Barnes** (TOR): L5 31.0/5.0/4.8 vs season 24.4/7.0/5.2 [PTS +6.6]
-  - 🔥 **Ayo Dosunmu** (MIN): L5 23.8/3.6/5.0 vs season 18.4/4.1/3.8 [PTS +5.4]
-  - 🔥 **Charles Bassey** (GS): L5 13.6/9.2/1.4 vs season 8.6/6.0/0.7 [REB +3.2]
-  - ❄️ **Shaedon Sharpe** (POR): L5 7.2 vs season 20.8 [PTS -13.6, REB -2.7, AST -2.0]
-  - ❄️ **Cam Thomas** (UTAH): L5 6.4 vs season 13.5 [PTS -7.1]
-  - ❄️ **Tyrese Maxey** (PHI): L5 20.0 vs season 25.6 [PTS -5.6]
+## 🏀 NBA Player Heat (15 HOT / 6 COLD)
+  - 🔥 **Scottie Barnes** (TOR): L5 34.8/5.0/6.2 vs season 25.1/6.8/5.4 [PTS +9.6]
+  - 🔥 **Victor Wembanyama** (SA): L5 38.2/14.2/2.4 vs season 29.7/12.4/3.1 [PTS +8.5]
+  - 🔥 **Tyler Herro** (MIL): L5 29.8/5.2/6.0 vs season 21.7/4.4/4.5 [PTS +8.1]
+  - 🔥 **Maxime Raynaud** (SAC): L5 20.0/9.8/2.6 vs season 12.5/7.5/1.4 [PTS +7.5, REB +2.3]
+  - 🔥 **Isaiah Joe** (DET): L5 20.6/3.4/4.0 vs season 13.4/2.5/2.1 [PTS +7.2]
+  - ❄️ **Saddiq Bey** (NO): L5 9.8 vs season 15.7 [PTS -5.9]
+  - ❄️ **Bennedict Mathurin** (NO): L5 2.8 vs season 8.6 [PTS -5.8, REB -2.3]
+  - ❄️ **Luka Doncic** (LAL): L5 29.6 vs season 35.3 [PTS -5.7, REB -2.2]
 
 ## 🥊 UFC Fight Matchups (UFC Fight Night: Adesanya vs Magomedov) — model projection — unvalidated, no sportsbook price, not a recommendation
   - model favourite **Magomed Tuchalov** (7-0-0) vs Ion Cutelaba
@@ -92,7 +92,7 @@
 - ELITE: **0** · HEALTHY: 0 · OK: 0 · DEGRADED: **2**
 
 ## 🤖 Self-Training Status
-- **NBA**: n=98 games · hit rate 53.1% · bias +5.7pp
-- **NHL**: n=103 games · hit rate 48.5% · bias +3.5pp
+- **NBA**: n=101 games · hit rate 52.5% · bias +6.0pp
+- **NHL**: n=101 games · hit rate 48.5% · bias +6.9pp
 - **MLS**: n=18 games · hit rate 55.6% · bias -17.8pp
-- **EPL**: n=20 games · hit rate 65.0% · bias -10.2pp
+- **EPL**: n=21 games · hit rate 66.7% · bias -10.6pp
