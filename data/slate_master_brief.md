@@ -1,13 +1,13 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-02T17:24:33 UTC_
+_Generated 2026-12-03T16:32:38 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -26
+- **Score:** -117
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
 - **Total STRONG:** 9
-- **Total FADES:** 62
+- **Total FADES:** 153
 
 ## Top 5 Curated Picks
 1. **GOLF / Si Woo Kim** (GOLF_PLAYER, score=164.43)
@@ -16,8 +16,8 @@ _Generated 2026-12-02T17:24:33 UTC_
 2. **GOLF / Akshay Bhatia** (GOLF_PLAYER, score=149.21)
    - Play: Akshay Bhatia (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-3. **NBA / PHX** (NBA_TEAM, score=70.0)
-   - Play: PHX (TEAM_STRONG)
+3. **NBA / MIA** (NBA_TEAM, score=60.0)
+   - Play: MIA (TEAM_STRONG)
    - Rationale: Cross-sport top pick (NBA_TEAM)
 
 ## Top Events Board
@@ -33,13 +33,13 @@ _Generated 2026-12-02T17:24:33 UTC_
 - **Expected P&L on $100:** $0.0
 
 ## Top Fades
-- **NBA** / BKN (TEAM_FADE)
+- **NBA** / CHI (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / TOR (TEAM_FADE)
+- **NBA** / WAS (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / LAC (TEAM_FADE)
+- **NBA** / POR (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / DET (TEAM_FADE)
-  - Fade angle: team total UNDER
-- **NBA** / ORL (TEAM_FADE)
-  - Fade angle: team total UNDER
+- **NHL** / charlie lindgren (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
+- **NHL** / logan thompson_2 (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO

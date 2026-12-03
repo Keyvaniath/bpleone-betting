@@ -1,10 +1,10 @@
 **EdgeStat -- Tonight's Slate**
-_NO_ACTION_NIGHT_ | L:0 S:9 F:62
+_NO_ACTION_NIGHT_ | L:0 S:9 F:153
 
 :dart: **Top Picks:**
 1. [GOLF] Si Woo Kim -- Si Woo Kim (PLAYER_STRONG)
 2. [GOLF] Akshay Bhatia -- Akshay Bhatia (PLAYER_STRONG)
-3. [NBA] PHX -- PHX (TEAM_STRONG)
+3. [NBA] MIA -- MIA (TEAM_STRONG)
 
 :coin: Bankroll Advisory: STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 
