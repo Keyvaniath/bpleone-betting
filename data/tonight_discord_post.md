@@ -1,8 +1,8 @@
 **EdgeStat -- Tonight's Slate**
-_NO_ACTION_NIGHT_ | L:0 S:9 F:153
+_NO_ACTION_NIGHT_ | L:0 S:21 F:146
 
 :dart: **Top Picks:**
-1. [GOLF] Si Woo Kim -- Si Woo Kim (PLAYER_STRONG)
+1. [GOLF] Michael Brennan -- Michael Brennan (PLAYER_STRONG)
 2. [GOLF] Akshay Bhatia -- Akshay Bhatia (PLAYER_STRONG)
 3. [NBA] MIA -- MIA (TEAM_STRONG)
 
