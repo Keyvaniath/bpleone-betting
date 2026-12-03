@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-03T16:36:31",
+  "generated_at": "2026-12-03T17:43:45",
   "stake_assumption": "1u flat per pick",
   "total_picks": 20000,
-  "n_settled": 28289,
+  "n_settled": 28294,
   "n_pending": 912,
   "n_void": 0,
-  "wins": 14704,
+  "wins": 14709,
   "losses": 13574,
   "pushes": 11,
-  "hit_rate": 0.52,
-  "net_units": -3509.735,
-  "roi_pct": -12.41,
+  "hit_rate": 0.5201,
+  "net_units": -3506.058,
+  "roi_pct": -12.4,
   "n_calibrated_picks": 19966,
   "calibrated_reliability": {
     "n": 19049,
-    "ece_raw": 0.0477,
-    "ece_calibrated": 0.0085,
+    "ece_raw": 0.0476,
+    "ece_calibrated": 0.0084,
     "brier_raw": 0.20913,
-    "brier_calibrated": 0.1988,
+    "brier_calibrated": 0.19882,
     "note": "In-sample over the settled ledger (the isotonic transform is fit on these same outcomes); held-out 70/30 validation is in recalibration_map.json. p_predicted = raw model prob (kept untouched for the learning loop); p_calibrated = honest prob stamped per pick. Lower ECE/Brier on the calibrated column = the displayed % is truer."
   },
   "curated": {
@@ -49,12 +49,12 @@
     }
   },
   "prizepicks": {
-    "n_settled": 657,
-    "wins": 553,
+    "n_settled": 662,
+    "wins": 558,
     "losses": 104,
-    "hit_rate": 0.8417,
-    "net_units": 302.621,
-    "roi_pct": 46.06,
+    "hit_rate": 0.8429,
+    "net_units": 306.297,
+    "roi_pct": 46.27,
     "first_date": "2026-05-19",
     "last_date": "2026-07-09",
     "definition": "Curated PrizePicks props (Lock of the Day / Top 25), graded at PrizePicks' per-leg break-even of -136 (a 2-pick Power Play pays 3x). Not a sportsbook price, and a single leg cannot be bet alone -- so this is its own line, never part of the curated headline (split out 2026-11-03)."
@@ -2290,11 +2290,11 @@
   "by_price_class": {
     "all": {
       "C": {
-        "n": 27598,
-        "wins": 14339,
+        "n": 27603,
+        "wins": 14344,
         "losses": 13259,
-        "net_units": -3487.22,
-        "roi_pct": -12.64
+        "net_units": -3483.544,
+        "roi_pct": -12.62
       },
       "B": {
         "n": 562,
@@ -2344,10 +2344,10 @@
   "working_ledger_only": {
     "all": {
       "n_settled": 19088,
-      "wins": 10559,
-      "losses": 8524,
-      "net_units": -1700.081,
-      "roi_pct": -8.91
+      "wins": 10565,
+      "losses": 8518,
+      "net_units": -1689.669,
+      "roi_pct": -8.85
     },
     "curated": {
       "n_settled": 417,
@@ -2373,7 +2373,7 @@
       "label": "PrizePicks split out + flat 1u stakes",
       "n_repriced": 0,
       "n_voided": 0,
-      "counts_text": "587 PrizePicks props moved to their own line; 332 locks-history picks rescaled from a ~0.06u stake to the flat 1u",
+      "counts_text": "587 PrizePicks props moved to their own line; 338 locks-history picks rescaled from a ~0.06u stake to the flat 1u",
       "curated_before": "785-335 (+13.54%, +151.66u)",
       "curated_after": "290-243 (-0.74%, -3.92u)",
       "note": "The curated headline is now graded at real sportsbook prices only. 587 curated PrizePicks props (May 19 - July 9) had been graded at PrizePicks' per-leg break-even (-136, a 2-pick Power Play) -- not a sportsbook line, and a single leg cannot be bet alone -- and they were almost all of the curated profit. They keep their own labelled line (495-92, +271.97u at a flat 1u: 249 of them had been imported from the old locks history at a ~0.06u stake and were rescaled). Its 84% hit rate is far above anything else on the site and comes from that import; treat it as unverified."
@@ -2441,16 +2441,16 @@
   "restatement": {
     "date": "2026-10-23",
     "note": "The headline became ALL-TIME on 2026-10-23. 5,946 settled picks that the old tail-cut eviction had destroyed (May-June 2026, the 07-06 erosion and the run-up to 09-03) were rebuilt from git history at each pick's final state, with today's duplicate-wager rule re-applied, and folded back in. They are mostly the raw May-June MLB prop firehose (2,961-2,983, -1,256.9u), so the firehose ROI fell; the curated record changed by the curated picks among them. Before this date the published numbers covered the working window only -- working_ledger_only keeps that basis.",
-    "n_archived_in_headline": 9201
+    "n_archived_in_headline": 9206
   },
-  "n_added_this_run": 129,
+  "n_added_this_run": 0,
   "n_newly_settled_this_run": 0,
   "n_resettled_this_run": 0,
   "n_voided_this_run": 0,
-  "n_duplicates_collapsed_this_run": 0,
-  "n_duplicate_adds_blocked_this_run": 53,
+  "n_duplicates_collapsed_this_run": 24,
+  "n_duplicate_adds_blocked_this_run": 52,
   "n_reconciled_settled_voids": 0,
-  "n_bootstrapped_from_locks_history": 0,
+  "n_bootstrapped_from_locks_history": 30,
   "by_source": {
     "mlb_hr_yn_to_hit_hr_yes": {
       "n": 1780,
@@ -2573,20 +2573,20 @@
       }
     },
     "lock_of_day": {
-      "n": 468,
-      "wins": 396,
+      "n": 473,
+      "wins": 401,
       "losses": 72,
       "pushes": 0,
-      "net_units": 218.732,
-      "hit_rate": 0.8462,
-      "roi_pct": 46.74,
+      "net_units": 222.407,
+      "hit_rate": 0.8478,
+      "roi_pct": 47.02,
       "by_price_class": {
         "C": {
-          "n": 466,
-          "wins": 394,
+          "n": 471,
+          "wins": 399,
           "losses": 72,
-          "net_units": 217.708,
-          "roi_pct": 46.72
+          "net_units": 221.385,
+          "roi_pct": 47.0
         },
         "B": {
           "n": 2,
@@ -14339,12 +14339,12 @@
   },
   "by_market_family": {
     "to_hit_hr_yes": {
-      "n": 879,
+      "n": 873,
       "wins": 116,
-      "losses": 763,
+      "losses": 757,
       "pushes": 0,
-      "net_units": -351.829,
-      "hit_rate": 0.132
+      "net_units": -345.829,
+      "hit_rate": 0.1329
     },
     "hits_2plus_yes": {
       "n": 156,
@@ -14379,12 +14379,12 @@
       "hit_rate": 0.1932
     },
     "pp_batter_hrr": {
-      "n": 372,
-      "wins": 309,
+      "n": 378,
+      "wins": 315,
       "losses": 63,
       "pushes": 0,
-      "net_units": 164.115,
-      "hit_rate": 0.8306
+      "net_units": 168.525,
+      "hit_rate": 0.8333
     },
     "home_ml": {
       "n": 8,
@@ -15213,12 +15213,12 @@
   },
   "by_canonical": {
     "mlb_hr_0.5_over": {
-      "n": 879,
+      "n": 873,
       "wins": 116,
-      "losses": 763,
+      "losses": 757,
       "pushes": 0,
-      "net_units": -351.829,
-      "hit_rate": 0.132
+      "net_units": -345.829,
+      "hit_rate": 0.1329
     },
     "mlb_hit_1.5_over": {
       "n": 640,
@@ -15261,12 +15261,12 @@
       "hit_rate": 1.0
     },
     "mlb_hrr_3.5_under": {
-      "n": 320,
-      "wins": 264,
+      "n": 325,
+      "wins": 269,
       "losses": 56,
       "pushes": 0,
-      "net_units": 138.04,
-      "hit_rate": 0.825
+      "net_units": 141.715,
+      "hit_rate": 0.8277
     },
     "home_ml": {
       "n": 8,
@@ -15445,12 +15445,12 @@
       "hit_rate": 0.8889
     },
     "mlb_hrr_0.5_over": {
-      "n": 14,
-      "wins": 10,
+      "n": 15,
+      "wins": 11,
       "losses": 4,
       "pushes": 0,
-      "net_units": 3.35,
-      "hit_rate": 0.7143
+      "net_units": 4.085,
+      "hit_rate": 0.7333
     },
     "mlb_tb_2.5_under": {
       "n": 2,
@@ -16132,16 +16132,16 @@
       "markets": 30
     },
     "MLB-PP": {
-      "n": 657,
-      "settled": 657,
-      "wins": 553,
+      "n": 662,
+      "settled": 662,
+      "wins": 558,
       "losses": 104,
       "pushes": 0,
       "pending": 0,
       "void": 0,
-      "net_units": 302.455,
-      "hit_rate": 0.8417,
-      "roi_pct": 46.04,
+      "net_units": 306.13,
+      "hit_rate": 0.8429,
+      "roi_pct": 46.24,
       "markets": 2
     },
     "WORLDCUP": {
@@ -16374,10 +16374,10 @@
   },
   "note": "Unified pick ledger -- records every pick the model surfaces (top_25 board, whales, consensus, unders, sharp action, locks, POD) and settles each against actual outcomes. Per-source W-L feeds back into calibration so the model learns which modules are reliable. THIS is the training signal.",
   "archived_history": {
-    "n_settled": 9587,
+    "n_settled": 9593,
     "wins": 4331,
-    "losses": 5248,
-    "net_units": -1853.49,
+    "losses": 5254,
+    "net_units": -1859.49,
     "oldest": "2026-05-20",
     "newest": "2026-08-21",
     "note": "Settled picks no longer in the working ledger (recovered tail-cut history + lossless evictions). INCLUDED in the all-time headline since 2026-10-23 (see restatement); kept in full at data/ledger_archive.json."
