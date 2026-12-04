@@ -1,13 +1,13 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-04T11:11:11 UTC_
+_Generated 2026-12-04T22:02:52 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -9
+- **Score:** -8
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
 - **Total STRONG:** 11
-- **Total FADES:** 53
+- **Total FADES:** 52
 
 ## Top 5 Curated Picks
 1. **GOLF / Matt Fitzpatrick** (GOLF_PLAYER, score=203.57)
@@ -34,9 +34,9 @@ _Generated 2026-12-04T11:11:11 UTC_
   - Fade angle: team total UNDER
 - **NBA** / ATL (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NHL** / thatcher demko (GOALIE_FADE)
-  - Fade angle: saves UNDER + win NO
 - **NHL** / ukko-pekka luukkonen (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO
-- **NHL** / alex nedeljkovic (GOALIE_FADE)
+- **NHL** / kevin lankinen (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
+- **NHL** / ilya sorokin (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO

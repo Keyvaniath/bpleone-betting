@@ -1,7 +1,7 @@
 {
   "phases": {
     "imports": {
-      "duration_s": 2.2,
+      "duration_s": 3.1,
       "exit_code": 0,
       "summary": "SUMMARY: 637 import-ok / 0 import-fail",
       "stderr_truncated": ""
@@ -13,30 +13,30 @@
       "stderr_truncated": ""
     },
     "data": {
-      "duration_s": 2.2,
+      "duration_s": 2.9,
       "exit_code": 0,
-      "summary": "SUMMARY: 394 ok / 3 empty / 319 flagged / 0 stale24h / 0 stale72h",
+      "summary": "SUMMARY: 395 ok / 3 empty / 318 flagged / 0 stale24h / 0 stale72h",
       "stderr_truncated": ""
     },
     "data_health": {
-      "duration_s": 1.0,
+      "duration_s": 0.4,
       "exit_code": 0,
-      "summary": "[OK] desk_prices        | desk-page prices fresh (oldest, hours: no game in 12h)",
+      "summary": "[OK] desk_prices        | desk-page prices fresh (oldest, hours: {'nba': 1.1, 'nhl': 0.2})",
       "stderr_truncated": ""
     }
   },
-  "generated_at": "2026-12-04T11:11:33",
-  "total_duration_s": 5.4,
+  "generated_at": "2026-12-04T22:03:18",
+  "total_duration_s": 6.6,
   "artifacts": {
     "module_import_audit.json": {
-      "generated_at": "2026-12-04T11:11:30",
+      "generated_at": "2026-12-04T22:03:15",
       "n_total": 637,
       "n_ok": 637,
       "n_fail": 0,
       "failures": []
     },
     "html_audit.json": {
-      "generated_at": "2026-12-04T11:11:30",
+      "generated_at": "2026-12-04T22:03:15",
       "summary": {
         "ok": 0,
         "no_nav_js": 138,
@@ -354,14 +354,14 @@
       }
     },
     "data_stub_audit.json": {
-      "generated_at": "2026-12-04T11:11:32",
+      "generated_at": "2026-12-04T22:03:18",
       "summary": {
         "empty": 3,
         "stub_flagged": 0,
-        "zero_count": 319,
+        "zero_count": 318,
         "stale_24h": 0,
         "stale_72h": 0,
-        "ok": 394
+        "ok": 395
       },
       "empty": [
         [
@@ -381,10 +381,6 @@
         [
           "alpha_pick_of_day.json",
           "n_candidates=0"
-        ],
-        [
-          "anomalies.json",
-          "n_systematic=0"
         ],
         [
           "anyone_hr.json",
@@ -484,7 +480,7 @@
         ],
         [
           "data_health.json",
-          "n_red=0"
+          "n_yellow=0; n_red=0"
         ],
         [
           "data_source_health.json",
@@ -519,10 +515,6 @@
           "n_games=0"
         ],
         [
-          "golf_leaderboard_probability.json",
-          "n_players=0; n_strong_edges=0"
-        ],
-        [
           "golf_player_confluence_score.json",
           "n_lock=0"
         ],
@@ -532,11 +524,7 @@
         ],
         [
           "golf_player_heat.json",
-          "n_cold=0; n_withdrew=0"
-        ],
-        [
-          "golf_round_score_props.json",
-          "n_players=0; n_strong_edges=0"
+          "n_withdrew=0"
         ],
         [
           "golf_tournament_preview.json",
@@ -1235,6 +1223,10 @@
           "n_pools_scored_this_run=0"
         ],
         [
+          "nfl_player_props.json",
+          "n_qb_uncertain_dropped=0"
+        ],
+        [
           "nhl_anytime_goal_props.json",
           "n_strong=0"
         ],
@@ -1381,6 +1373,10 @@
         [
           "portfolio.json",
           "n_candidates=0; n_picked=0"
+        ],
+        [
+          "prediction_log.json",
+          "n_settled_this_run=0"
         ],
         [
           "prizepicks_lines.json",
@@ -1659,10 +1655,10 @@
       "stale_72h": []
     },
     "data_health.json": {
-      "generated_at": "2026-12-04T11:11:33",
-      "overall": "yellow",
-      "n_green": 11,
-      "n_yellow": 1,
+      "generated_at": "2026-12-04T22:03:18",
+      "overall": "green",
+      "n_green": 12,
+      "n_yellow": 0,
       "n_red": 0,
       "checks": [
         {
@@ -1678,7 +1674,7 @@
             "sport_coverage.json": 0.0,
             "todays_top_plays.json": 0.0,
             "alpha_pick_of_day.json": 0.0,
-            "alerts_feed.json": 9.7,
+            "alerts_feed.json": 1.0,
             "calibration_map.json": 0.2,
             "espn_odds.json": 0.0
           }
@@ -1695,18 +1691,18 @@
           "upstream_final": 0,
           "local_count": 0,
           "local_live": 0,
-          "live_state_age_min": 15
+          "live_state_age_min": 12
         },
         {
           "feed": "nba",
           "status": "green",
           "findings": [
-            "3 events matched (0 live)"
+            "2 events matched (0 live)"
           ],
-          "upstream_count": 3,
-          "local_count": 5,
+          "upstream_count": 2,
+          "local_count": 2,
           "upstream_live": 0,
-          "local_age_min": 14
+          "local_age_min": 10
         },
         {
           "feed": "wnba",
@@ -1717,18 +1713,18 @@
           "upstream_count": 1,
           "local_count": 1,
           "upstream_live": 0,
-          "local_age_min": 113
+          "local_age_min": 652
         },
         {
           "feed": "nhl",
           "status": "green",
           "findings": [
-            "12 events matched (0 live)"
+            "4 events matched (0 live)"
           ],
-          "upstream_count": 12,
-          "local_count": 16,
+          "upstream_count": 4,
+          "local_count": 4,
           "upstream_live": 0,
-          "local_age_min": 13
+          "local_age_min": 10
         },
         {
           "feed": "mls",
@@ -1739,7 +1735,7 @@
           "upstream_count": 1,
           "local_count": 1,
           "upstream_live": 0,
-          "local_age_min": 113
+          "local_age_min": 64
         },
         {
           "feed": "epl",
@@ -1750,7 +1746,7 @@
           "upstream_count": 7,
           "local_count": 7,
           "upstream_live": 0,
-          "local_age_min": 113
+          "local_age_min": 64
         },
         {
           "feed": "pitcher_matchup",
@@ -1773,13 +1769,13 @@
         },
         {
           "feed": "golf",
-          "status": "yellow",
+          "status": "green",
           "findings": [
-            "golf data 582min stale during active tournament"
+            "20 golfers tracked (1 active events)"
           ],
           "upstream_players": 20,
           "local_players": 20,
-          "local_age_min": 582
+          "local_age_min": 64
         },
         {
           "feed": "desks",
@@ -1790,23 +1786,23 @@
           "n_stale": 0,
           "ages_h": {
             "tennis_state.json": 0.0,
-            "ufc_state.json": 13.7,
-            "f1_state.json": 13.7,
-            "kbo_state.json": 1.9,
-            "cs_state.json": 1.9,
-            "cws_state.json": 13.7,
+            "ufc_state.json": 10.9,
+            "f1_state.json": 10.9,
+            "kbo_state.json": 10.9,
+            "cs_state.json": 10.9,
+            "cws_state.json": 10.9,
             "worldcup_cards.json": 0.0,
             "cfb_model.json": 0.0,
             "cfb_ratings.json": 0.0,
-            "nfl_dfs.json": 13.7,
-            "nfl_dfs_receipts.json": 13.7,
-            "nfl_dfs_calibration.json": 13.7,
+            "nfl_dfs.json": 10.9,
+            "nfl_dfs_receipts.json": 10.9,
+            "nfl_dfs_calibration.json": 10.9,
             "player_stats_nba.json": 0.2,
             "player_stats_nhl.json": 0.2,
             "player_stats_wnba.json": 0.2,
             "alpha_email.json": 0.0,
             "recent_picks.json": 0.0,
-            "fix_scorecard.json": 13.7,
+            "fix_scorecard.json": 10.9,
             "board.json": 0.0,
             "game_lines_desk.json": 0.0,
             "play_of_day.json": 0.0
@@ -1816,10 +1812,13 @@
           "feed": "desk_prices",
           "status": "green",
           "findings": [
-            "desk-page prices fresh (oldest, hours: no game in 12h)"
+            "desk-page prices fresh (oldest, hours: {'nba': 1.1, 'nhl': 0.2})"
           ],
           "n_stale": 0,
-          "worst_age_h": {}
+          "worst_age_h": {
+            "nba": 1.1,
+            "nhl": 0.2
+          }
         }
       ]
     }

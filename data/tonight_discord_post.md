@@ -1,5 +1,5 @@
 **EdgeStat -- Tonight's Slate**
-_NO_ACTION_NIGHT_ | L:0 S:11 F:53
+_NO_ACTION_NIGHT_ | L:0 S:11 F:52
 
 :dart: **Top Picks:**
 1. [GOLF] Matt Fitzpatrick -- Matt Fitzpatrick (PLAYER_STRONG)
