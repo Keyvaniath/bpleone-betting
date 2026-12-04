@@ -1,10 +1,9 @@
 **EdgeStat -- Tonight's Slate**
-_NO_ACTION_NIGHT_ | L:0 S:21 F:146
+_NO_ACTION_NIGHT_ | L:0 S:11 F:53
 
 :dart: **Top Picks:**
-1. [GOLF] Michael Brennan -- Michael Brennan (PLAYER_STRONG)
-2. [GOLF] Akshay Bhatia -- Akshay Bhatia (PLAYER_STRONG)
-3. [NBA] MIA -- MIA (TEAM_STRONG)
+1. [GOLF] Matt Fitzpatrick -- Matt Fitzpatrick (PLAYER_STRONG)
+2. [GOLF] Xander Schauffele -- Xander Schauffele (PLAYER_STRONG)
 
 :coin: Bankroll Advisory: STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 
