@@ -1,13 +1,13 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-05T03:32:35 UTC_
+_Generated 2026-12-05T17:49:23 UTC_
 
 ## Slate Quality
-- **Tier:** MODEST_NIGHT
-- **Score:** 20
-- **Advisory:** Light slate. Limit to 1-3 strongest plays; use 25% Kelly or less.
+- **Tier:** NO_ACTION_NIGHT
+- **Score:** -114
+- **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
 - **Total STRONG:** 10
-- **Total FADES:** 20
+- **Total FADES:** 154
 
 ## Top 5 Curated Picks
 1. **GOLF / Scottie Scheffler** (GOLF_PLAYER, score=214.5)
@@ -30,13 +30,13 @@ _Generated 2026-12-05T03:32:35 UTC_
 - **Expected P&L on $100:** $0.0
 
 ## Top Fades
-- **NBA** / SAS (TEAM_FADE)
+- **NBA** / DET (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NHL** / kevin lankinen (GOALIE_FADE)
+- **NBA** / POR (TEAM_FADE)
+  - Fade angle: team total UNDER
+- **NHL** / juuse saros (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO
-- **NHL** / ukko-pekka luukkonen (GOALIE_FADE)
+- **NHL** / jeremy swayman (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO
-- **F1** / logan sargeant (DRIVER_FADE)
-  - Fade angle: non-podium / outside top 10
-- **F1** / oliver bearman (DRIVER_FADE)
-  - Fade angle: non-podium / outside top 10
+- **NHL** / mackenzie blackwood (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO

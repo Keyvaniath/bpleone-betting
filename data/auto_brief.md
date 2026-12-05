@@ -1,23 +1,24 @@
-# Tonight's Slate Brief — 2026-12-04
+# Tonight's Slate Brief — 2026-12-05
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 25 model-only projections excluded (LOL 6, UCL 4, NHL 4, GOLF 4, EPL 3, NFL 2, NCAAF 1, NCAAB 1)
+- **No best bet today:** a best bet needs a real sportsbook price — 22 model-only projections excluded (LOL 6, UCL 4, GOLF 4, NBA 2, EPL 2, NFL 2, NCAAF 1, NHL 1)
 
 ## Golf -- Hero World Challenge
 - **Leader:** Scottie Scheffler (-10) at #1
 - **Field:** 20 players  |  Status: In Progress
-- **Model projection:** Si Woo Kim TOP5 (model 14.1%) — model projection — unvalidated, no sportsbook price, not a recommendation
+- **Model projection:** Cameron Young TOP5 (model 16.7%) — model projection — unvalidated, no sportsbook price, not a recommendation
 
 ## NBA -- REGULAR
-- 12/04 07:00 PM ET: Philadelphia 76ers @ Atlanta Hawks (18-5 vs 13-8)  | DK -110/-108 | desk P(home) 49.8% (NO EDGE) | Scheduled
-- 12/04 09:30 PM ET: San Antonio Spurs @ Dallas Mavericks (18-5 vs 12-9)  | DK -327/+263 | desk P(home) 26.5% (NO EDGE) | Scheduled
+- 12/05 07:30 PM ET: Boston Celtics @ Detroit Pistons (14-8 vs 14-7)  | DK -218/+181 | desk P(home) 34.2% (NO EDGE) | Scheduled
+- 12/05 10:00 PM ET: Memphis Grizzlies @ Portland Trail Blazers (15-8 vs 15-7)  | DK +146/-174 | desk P(home) 61.0% (NO EDGE) | Scheduled
 
 ## NHL -- REGULAR
-- 12/04 07:00 PM ET: San Jose Sharks @ New York Islanders (12-17-2 vs 14-9-5)  | DK +136/-162 | desk P(home) 59.0% (UNPROVEN) | Scheduled
-- 12/04 08:00 PM ET: Chicago Blackhawks @ St. Louis Blues (12-15-2 vs 14-11-3)  | DK +235/-290 | desk P(home) 70.8% (UNPROVEN) | Scheduled
-- 12/04 09:00 PM ET: Buffalo Sabres @ Vancouver Canucks (12-11-5 vs 6-22-2)  | DK -198/+164 | desk P(home) 36.6% (UNPROVEN) | Scheduled
-- 12/04 10:00 PM ET: Seattle Kraken @ Anaheim Ducks (13-11-2 vs 12-15-2)  | DK +164/-198 | desk P(home) 63.8% (UNPROVEN) | Scheduled
+- 12/05 01:00 PM ET: Detroit Red Wings @ Boston Bruins (10-15-3 vs 16-10-1)  | DK +140/-166 | desk P(home) 60.0% (NO EDGE) | Scheduled
+- 12/05 01:00 PM ET: Florida Panthers @ Montreal Canadiens (17-9-3 vs 14-10-5)  | DK -102/-118 | desk P(home) 51.7% (NO EDGE) | Scheduled
+- 12/05 02:00 PM ET: Columbus Blue Jackets @ Nashville Predators (11-14-1 vs 15-7-6)  | DK +114/-135 | desk P(home) 55.1% (NO EDGE) | Scheduled
+- 12/05 03:00 PM ET: New Jersey Devils @ Pittsburgh Penguins (21-8-0 vs 10-16-2)  | DK -148/+124 | desk P(home) 42.8% (NO EDGE) | Scheduled
+- 12/05 03:30 PM ET: Washington Capitals @ Calgary Flames (13-13-0 vs 12-16-2)  | DK -162/+136 | desk P(home) 40.7% (NO EDGE) | Scheduled
 
 ## LoL Esports -- 0 live, 30 upcoming — model projection — unvalidated, no sportsbook price, not a recommendation
 - [LEC] 01/15 11:00 AM ET: Team Vitality vs GIANTX BO3 | model P(A) 58.5%
