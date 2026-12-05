@@ -2,23 +2,23 @@
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 22 model-only projections excluded (LOL 6, UCL 4, GOLF 4, NBA 2, EPL 2, NFL 2, NCAAF 1, NHL 1)
+- **No best bet today:** a best bet needs a real sportsbook price — 24 model-only projections excluded (LOL 6, UCL 4, GOLF 4, NHL 3, NBA 2, NFL 2, NCAAB 2, NCAAF 1)
 
 ## Golf -- Hero World Challenge
 - **Leader:** Scottie Scheffler (-10) at #1
 - **Field:** 20 players  |  Status: In Progress
-- **Model projection:** Cameron Young TOP5 (model 16.7%) — model projection — unvalidated, no sportsbook price, not a recommendation
+- **Model projection:** Hideki Matsuyama TOP5 (model 15.9%) — model projection — unvalidated, no sportsbook price, not a recommendation
 
 ## NBA -- REGULAR
 - 12/05 07:30 PM ET: Boston Celtics @ Detroit Pistons (14-8 vs 14-7)  | DK -218/+181 | desk P(home) 34.2% (NO EDGE) | Scheduled
-- 12/05 10:00 PM ET: Memphis Grizzlies @ Portland Trail Blazers (15-8 vs 15-7)  | DK +146/-174 | desk P(home) 61.0% (NO EDGE) | Scheduled
+- 12/05 10:00 PM ET: Memphis Grizzlies @ Portland Trail Blazers (15-8 vs 15-7)  | DK +160/-192 | desk P(home) 63.1% (NO EDGE) | Scheduled
 
 ## NHL -- REGULAR
-- 12/05 01:00 PM ET: Detroit Red Wings @ Boston Bruins (10-15-3 vs 16-10-1)  | DK +140/-166 | desk P(home) 60.0% (NO EDGE) | Scheduled
-- 12/05 01:00 PM ET: Florida Panthers @ Montreal Canadiens (17-9-3 vs 14-10-5)  | DK -102/-118 | desk P(home) 51.7% (NO EDGE) | Scheduled
-- 12/05 02:00 PM ET: Columbus Blue Jackets @ Nashville Predators (11-14-1 vs 15-7-6)  | DK +114/-135 | desk P(home) 55.1% (NO EDGE) | Scheduled
-- 12/05 03:00 PM ET: New Jersey Devils @ Pittsburgh Penguins (21-8-0 vs 10-16-2)  | DK -148/+124 | desk P(home) 42.8% (NO EDGE) | Scheduled
-- 12/05 03:30 PM ET: Washington Capitals @ Calgary Flames (13-13-0 vs 12-16-2)  | DK -162/+136 | desk P(home) 40.7% (NO EDGE) | Scheduled
+- 12/05 01:00 PM ET: Detroit Red Wings @ Boston Bruins (0-0-0 vs 0-0-0) 3-6 | no DK price | no validated model probability | Final
+- 12/05 01:00 PM ET: Florida Panthers @ Montreal Canadiens (0-0-0 vs 0-0-0) 2-4 | no DK price | no validated model probability | Final
+- 12/05 02:00 PM ET: Columbus Blue Jackets @ Nashville Predators (0-0-0 vs 0-0-0) 2-1 | no DK price | no validated model probability | Final
+- 12/05 03:00 PM ET: New Jersey Devils @ Pittsburgh Penguins (21-8-0 vs 10-16-2) 3-2 | no DK price | no validated model probability | End of Period
+- 12/05 03:30 PM ET: Washington Capitals @ Calgary Flames (13-13-0 vs 12-16-2) 7-2 | no DK price | no validated model probability | In Progress
 
 ## LoL Esports -- 0 live, 30 upcoming — model projection — unvalidated, no sportsbook price, not a recommendation
 - [LEC] 01/15 11:00 AM ET: Team Vitality vs GIANTX BO3 | model P(A) 58.5%

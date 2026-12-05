@@ -4,14 +4,14 @@
 
 _Pipeline health: **WARNING** (7/15 artifacts ok; 8 empty, 0 stale)._ 
 
-_Generated at 2026-12-05T17:49:32 UTC. Game lines source: **DraftKings via ESPN (141 pre-game priced games, observed 2026-12-05T17:49:23 UTC)**._
+_Generated at 2026-12-05T22:05:23 UTC. Game lines source: **DraftKings via ESPN (74 pre-game priced games, observed 2026-12-05T22:05:13 UTC)**._
 
 ## Self-Learning Loop
 
 | Market | n settled | Hit rate | Model implied | Bias | Correction |
 |---|---|---|---|---|---|
 
-Cumulative graded plays: 28490. Wins: 14826. Hit rate: 52.0%.
+Cumulative graded plays: 28506. Wins: 14832. Hit rate: 52.0%.
 
 ## Loop Activity (since last refresh)
 
