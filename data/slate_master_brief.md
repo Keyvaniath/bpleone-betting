@@ -1,13 +1,13 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-06T14:11:23 UTC_
+_Generated 2026-12-06T21:50:51 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -33
+- **Score:** -26
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
 - **Total STRONG:** 11
-- **Total FADES:** 77
+- **Total FADES:** 70
 
 ## Top 5 Curated Picks
 1. **GOLF / Scottie Scheffler** (GOLF_PLAYER, score=208.14)
@@ -38,11 +38,11 @@ _Generated 2026-12-06T14:11:23 UTC_
 ## Top Fades
 - **NBA** / LAL (TEAM_FADE)
   - Fade angle: team total UNDER
+- **NBA** / CLE (TEAM_FADE)
+  - Fade angle: team total UNDER
 - **NBA** / LAC (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / WAS (TEAM_FADE)
+- **NBA** / PHX (TEAM_FADE)
   - Fade angle: team total UNDER
 - **NBA** / ORL (TEAM_FADE)
-  - Fade angle: team total UNDER
-- **NBA** / CLE (TEAM_FADE)
   - Fade angle: team total UNDER

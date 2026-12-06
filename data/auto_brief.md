@@ -10,18 +10,18 @@
 - **Model projection:** Xander Schauffele WIN (model 12.4%) — model projection — unvalidated, no sportsbook price, not a recommendation
 
 ## NBA -- REGULAR
-- 12/05 07:30 PM ET: Boston Celtics @ Detroit Pistons (15-8 vs 14-8) 117-103 | no DK price | no validated model probability | Final
-- 12/05 10:00 PM ET: Memphis Grizzlies @ Portland Trail Blazers (16-8 vs 15-8) 102-88 | no DK price | no validated model probability | Final
-- 12/06 03:30 PM ET: Phoenix Suns @ Houston Rockets (10-11 vs 17-5)  | DK +343/-440 | desk P(home) 78.3% (NO EDGE) | Scheduled
-- 12/06 05:00 PM ET: Milwaukee Bucks @ Utah Jazz (5-18 vs 5-18)  | DK +130/-154 | desk P(home) 58.2% (NO EDGE) | Scheduled
+- 12/06 03:30 PM ET: Phoenix Suns @ Houston Rockets (10-11 vs 17-5) 50-69 | no DK price | no validated model probability | In Progress
+- 12/06 05:00 PM ET: Milwaukee Bucks @ Utah Jazz (5-18 vs 5-18)  | DK +121/-143 | desk P(home) 56.5% (NO EDGE) | Scheduled
 - 12/06 06:00 PM ET: Orlando Magic @ Cleveland Cavaliers (10-10 vs 10-12)  | DK +103/-122 | desk P(home) 52.7% (NO EDGE) | Scheduled
+- 12/06 06:00 PM ET: Washington Wizards @ New York Knicks (7-15 vs 12-10)  | DK +361/-468 | desk P(home) 79.2% (NO EDGE) | Scheduled
+- 12/06 07:00 PM ET: LA Clippers @ Minnesota Timberwolves (5-16 vs 17-6)  | DK +262/-326 | desk P(home) 73.5% (NO EDGE) | Scheduled
 
 ## NHL -- REGULAR
-- 12/05 01:00 PM ET: Detroit Red Wings @ Boston Bruins (0-0-0 vs 0-0-0) 3-6 | no DK price | no validated model probability | Final
-- 12/05 01:00 PM ET: Florida Panthers @ Montreal Canadiens (0-0-0 vs 0-0-0) 2-4 | no DK price | no validated model probability | Final
-- 12/05 02:00 PM ET: Columbus Blue Jackets @ Nashville Predators (0-0-0 vs 0-0-0) 2-1 | no DK price | no validated model probability | Final
-- 12/05 03:00 PM ET: New Jersey Devils @ Pittsburgh Penguins (0-0-0 vs 0-0-0) 7-4 | no DK price | no validated model probability | Final
-- 12/05 03:30 PM ET: Washington Capitals @ Calgary Flames (0-0-0 vs 0-0-0) 10-3 | no DK price | no validated model probability | Final
+- 12/06 03:00 PM ET: San Jose Sharks @ Pittsburgh Penguins (13-17-2 vs 10-17-2) 2-1 | no DK price | no validated model probability | End of Period
+- 12/06 05:00 PM ET: Nashville Predators @ St. Louis Blues (15-8-6 vs 15-11-3)  | DK +120/-142 | desk P(home) 56.3% (UNPROVEN) | Scheduled
+- 12/06 07:00 PM ET: Ottawa Senators @ Montreal Canadiens (19-9-3 vs 15-10-5)  | DK -102/-118 | desk P(home) 51.8% (UNPROVEN) | Scheduled
+- 12/06 07:00 PM ET: Edmonton Oilers @ Chicago Blackhawks (20-7-4 vs 12-16-2)  | DK -218/+180 | desk P(home) 34.4% (UNPROVEN) | Scheduled
+- 12/06 08:00 PM ET: Winnipeg Jets @ Anaheim Ducks (14-12-5 vs 13-15-2)  | DK +124/-148 | desk P(home) 57.4% (UNPROVEN) | Scheduled
 
 ## LoL Esports -- 0 live, 30 upcoming — model projection — unvalidated, no sportsbook price, not a recommendation
 - [LEC] 01/15 11:00 AM ET: Team Vitality vs GIANTX BO3 | model P(A) 58.5%
