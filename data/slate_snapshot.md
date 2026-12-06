@@ -3,5 +3,5 @@
 _0 picks consolidated from POD + Alpha + Book Edges + Parlay-of-Day._
 
 ---
-_Generated 2026-12-06T03:07:02 UTC by EdgeStat._
+_Generated 2026-12-06T14:11:28 UTC by EdgeStat._
 _Stakes assume ¼-Kelly fractional sizing on a flat bankroll._

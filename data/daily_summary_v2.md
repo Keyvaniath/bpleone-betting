@@ -1,21 +1,21 @@
 # EdgeStat Daily Summary — 2026-12-06
 
-## 🏥 Model Health: 60.3/100 [OK]
+## 🏥 Model Health: 57.8/100 [OK]
 - Operational but room to improve - check yellow components
   - 🟢 Calibration Freshness: 99.9/100
   - 🔴 Hit Rate Trend: 45.3/100
   - 🔴 Brier Trend: 6.4/100
   - 🟢 Pipeline Audit: 100.0/100
-  - 🟢 Data Health: 100.0/100
+  - 🟢 Data Health: 87.5/100
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** BALANCED (avg P(home)=0.465)
-- **Total games on board:** 21
-- **Strong home favorites:** 7 | **Strong road dogs:** 8
+- **Regime today:** BALANCED (avg P(home)=0.549)
+- **Total games on board:** 32
+- **Strong home favorites:** 12 | **Strong road dogs:** 8
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 24 model-only projections excluded (LOL 6, UCL 4, GOLF 4, NHL 3, NBA 2, NFL 2, NCAAB 2, NCAAF 1).
+- No best bet today: a best bet needs a real sportsbook price — 20 model-only projections excluded (LOL 6, UCL 4, GOLF 4, NFL 3, EPL 2, NBA 1).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -29,38 +29,39 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 1 not pre-game; NHL: 10 not pre-game; WNBA: 1 not pre-game; MLS: 1 not pre-game; EPL: 7 not pre-game; UCL: 9 no validated model probability (not from the game-lines desk); NFL: 13 desk verdict UNPROVEN; NCAAF: 4 not pre-game; NCAAB: 10 not pre-game; CWS: 1 not pre-game
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 7 desk verdict NO EDGE; NHL: 12 not pre-game; WNBA: 1 not pre-game; MLS: 3 no validated model probability (not from the game-lines desk); EPL: 2 started or no start time; UCL: 9 no validated model probability (not from the game-lines desk); NFL: 13 desk verdict UNPROVEN; NCAAF: 4 not pre-game; NCAAB: 11 not pre-game; CWS: 1 not pre-game
 
 ## 🔥/❄️ Heat / Cold Signals
-- Hot teams: **6** | Cold teams: **12** | Over-heavy: 0 | Under-heavy: 41
+- Hot teams: **6** | Cold teams: **12** | Over-heavy: 0 | Under-heavy: 38
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (36)
-- RESIDUAL_DIVERGENCE: **11**
-- STEAM_MOVE: **25**
-  - Boston Celtics (NBA): Boston Celtics OUTPERFORMING expected margin by 14.0pts in recent games -- model bias may persist
-  - Portland Trail Blazers (NBA): Portland Trail Blazers OUTPERFORMING expected margin by 8.7pts in recent games -- model bias may persist
-  - Tampa Bay Lightning (NHL): Tampa Bay Lightning OUTPERFORMING expected margin by 6.9pts in recent games -- model bias may persist
-  - New York Rangers (NHL): New York Rangers OUTPERFORMING expected margin by 10.0pts in recent games -- model bias may persist
-  - Colorado Avalanche (NHL): Colorado Avalanche UNDERPERFORMING expected margin by 8.1pts in recent games -- model bias may persist
+## ⚠️ Anomaly Detector (50)
+- RESIDUAL_DIVERGENCE: **18**
+- STEAM_MOVE: **32**
+  - Houston Rockets (NBA): Houston Rockets OUTPERFORMING expected margin by 11.3pts in recent games -- model bias may persist
+  - Washington Wizards (NBA): Washington Wizards UNDERPERFORMING expected margin by 10.8pts in recent games -- model bias may persist
+  - Denver Nuggets (NBA): Denver Nuggets UNDERPERFORMING expected margin by 8.5pts in recent games -- model bias may persist
+  - Sacramento Kings (NBA): Sacramento Kings UNDERPERFORMING expected margin by 7.1pts in recent games -- model bias may persist
+  - San Jose Sharks (NHL): San Jose Sharks OUTPERFORMING expected margin by 6.4pts in recent games -- model bias may persist
 
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (12 games with 2+ signals) — research, not picks
-  - Colorado Avalanche @ New York Rangers : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
-  - Winnipeg Jets @ Vegas Golden Knights : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
-  - Florida Panthers @ Montreal Canadiens : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
-  - Toronto Maple Leafs @ Carolina Hurricanes : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Philadelphia Flyers @ Minnesota Wild : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+## 🎯 Signal stacking (9 games with 2+ signals) — research, not picks
+  - Boston Celtics @ Detroit Pistons : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Dallas Stars @ Vancouver Canucks : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
+  - Memphis Grizzlies @ Portland Trail Blazers : 2 signals (HEAT_COLD, HEAT_COLD)
+  - Florida Panthers @ Montreal Canadiens : 2 signals (HEAT_COLD, HEAT_COLD)
+  - Columbus Blue Jackets @ Nashville Predators : 2 signals (HEAT_COLD, HEAT_COLD)
 
-## 🏀 NBA Player Heat (3 HOT / 4 COLD)
-  - 🔥 **Isaiah Joe** (DET): L5 19.8/3.0/3.6 vs season 13.4/2.4/2.1 [PTS +6.4]
-  - 🔥 **Scoot Henderson** (POR): L5 17.0/4.4/3.2 vs season 12.0/2.6/2.2 [PTS +5.0]
-  - 🔥 **Deni Avdija** (POR): L5 22.6/9.8/6.2 vs season 24.0/7.1/6.2 [REB +2.7]
-  - ❄️ **Shaedon Sharpe** (POR): L5 7.2 vs season 20.8 [PTS -13.6, REB -2.7, AST -2.0]
-  - ❄️ **Ty Jerome** (MEM): L5 15.0 vs season 21.7 [PTS -6.7]
-  - ❄️ **Zach Edey** (MEM): L5 7.2 vs season 9.7 [REB -2.3]
+## 🏀 NBA Player Heat (10 HOT / 2 COLD)
+  - 🔥 **James Harden** (CLE): L5 27.8/4.4/6.8 vs season 20.0/4.7/6.7 [PTS +7.8]
+  - 🔥 **Kel'el Ware** (MIL): L5 17.6/11.6/2.4 vs season 10.8/7.8/1.1 [PTS +6.8, REB +3.8]
+  - 🔥 **Bones Hyland** (MIN): L5 17.6/3.2/4.2 vs season 10.9/1.7/3.2 [PTS +6.7]
+  - 🔥 **Cormac Ryan** (MIL): L5 20.2/4.8/2.4 vs season 14.3/2.5/1.7 [PTS +5.9, REB +2.3]
+  - 🔥 **Mikal Bridges** (NY): L5 15.8/4.6/3.6 vs season 10.5/3.7/2.7 [PTS +5.3]
+  - ❄️ **Keyonte George** (UTAH): L5 21.6 vs season 21.5 [AST -2.5]
+  - ❄️ **Rudy Gobert** (MIN): L5 11.4 vs season 9.0 [REB -2.2]
 
 ## 🥊 UFC Fight Matchups (UFC Fight Night: Adesanya vs Kopylov) — model projection — unvalidated, no sportsbook price, not a recommendation
   - model favourite **Magomed Tuchalov** (8-0-0) vs Ion Cutelaba
@@ -78,12 +79,10 @@
 ## 😴 Back-to-back flags (1) — schedule fact, not a pick
 - [NHL] Dallas Stars @ Vancouver Canucks (2026-12-05): away team on a back-to-back
 
-## 📈 Streaks (8) — record facts, not picks
+## 📈 Streaks (3) — record facts, not picks
 - [NBA] Memphis Grizzlies on L3 L10 2-3
-- [NHL] New Jersey Devils on W6 L10 5-0
-- [NHL] Colorado Avalanche on W5 L10 5-0
-- [NHL] Winnipeg Jets on L3 L10 2-3
 - [NHL] Philadelphia Flyers on L3 L10 1-4
+- [NHL] Vancouver Canucks on L6 L10 0-5
 
 ## 📉 Walk-Forward Trajectory (n_windows=3d × 8 markets)
 - 📈 Improving: **1** · ➖ Flat: 4 · 📉 Degrading: **3**
@@ -96,7 +95,7 @@
 - ELITE: **0** · HEALTHY: 0 · OK: 0 · DEGRADED: **2**
 
 ## 🤖 Self-Training Status
-- **NBA**: n=86 games · hit rate 55.8% · bias +5.4pp
-- **NHL**: n=100 games · hit rate 56.0% · bias +3.8pp
+- **NBA**: n=88 games · hit rate 54.5% · bias +7.1pp
+- **NHL**: n=103 games · hit rate 57.3% · bias +3.5pp
 - **MLS**: n=22 games · hit rate 59.1% · bias -22.9pp
 - **EPL**: n=37 games · hit rate 51.3% · bias -5.9pp
