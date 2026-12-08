@@ -1,5 +1,5 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-08T07:39:38 UTC_
+_Generated 2026-12-08T16:12:47 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
@@ -10,18 +10,18 @@ _Generated 2026-12-08T07:39:38 UTC_
 - **Total FADES:** 109
 
 ## Top 5 Curated Picks
-1. **GOLF / Xander Schauffele** (GOLF_PLAYER, score=219.29)
-   - Play: Xander Schauffele (PLAYER_STRONG)
+1. **GOLF / Sam Burns** (GOLF_PLAYER, score=219.29)
+   - Play: Sam Burns (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / Si Woo Kim** (GOLF_PLAYER, score=219.29)
-   - Play: Si Woo Kim (PLAYER_STRONG)
+2. **GOLF / Xander Schauffele** (GOLF_PLAYER, score=219.29)
+   - Play: Xander Schauffele (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
 
 ## Top Events Board
 - **GOLF** / ? (TOURNAMENT_STRONG)
+  - Sam Burns top 10 finish
   - Xander Schauffele top 10 finish
   - Si Woo Kim top 10 finish
-  - Cameron Young top 10 finish
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -34,9 +34,9 @@ _Generated 2026-12-08T07:39:38 UTC_
   - Fade angle: team total UNDER
 - **NBA** / ATL (TEAM_FADE)
   - Fade angle: team total UNDER
+- **NHL** / jeremy swayman (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
+- **NHL** / joseph woll (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
 - **NHL** / linus ullmark (GOALIE_FADE)
-  - Fade angle: saves UNDER + win NO
-- **NHL** / tristan jarry (GOALIE_FADE)
-  - Fade angle: saves UNDER + win NO
-- **NHL** / pyotr kochetkov (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO

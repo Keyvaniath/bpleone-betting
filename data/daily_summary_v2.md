@@ -1,8 +1,8 @@
 # EdgeStat Daily Summary — 2026-12-08
 
-## 🏥 Model Health: 70.3/100 [HEALTHY]
+## 🏥 Model Health: 70.4/100 [HEALTHY]
 - Solid health - some minor issues to monitor
-  - 🟢 Calibration Freshness: 99.9/100
+  - 🟢 Calibration Freshness: 100.0/100
   - 🟡 Hit Rate Trend: 65.7/100
   - 🔴 Brier Trend: 36.1/100
   - 🟢 Pipeline Audit: 100.0/100
@@ -10,12 +10,12 @@
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** BALANCED (avg P(home)=0.5)
+- **Regime today:** BALANCED (avg P(home)=0.501)
 - **Total games on board:** 13
 - **Strong home favorites:** 2 | **Strong road dogs:** 2
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 10 model-only projections excluded (LOL 6, UCL 4).
+- No best bet today: a best bet needs a real sportsbook price — 11 model-only projections excluded (LOL 6, UCL 4, NBA 1).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -35,10 +35,10 @@
 - Hot teams: **7** | Cold teams: **12** | Over-heavy: 0 | Under-heavy: 39
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (31)
+## ⚠️ Anomaly Detector (35)
 - RESIDUAL_DIVERGENCE: **9**
 - STREAK_MISMATCH: **1**
-- STEAM_MOVE: **21**
+- STEAM_MOVE: **25**
   - Boston Celtics (NBA): Boston Celtics OUTPERFORMING expected margin by 7.3pts in recent games -- model bias may persist
   - Montreal Canadiens (NHL): Montreal Canadiens OUTPERFORMING expected margin by 8.0pts in recent games -- model bias may persist
   - Florida Panthers (NHL): Florida Panthers UNDERPERFORMING expected margin by 6.4pts in recent games -- model bias may persist
@@ -48,11 +48,12 @@
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (4 games with 2+ signals) — research, not picks
-  - Colorado Avalanche @ New York Islanders : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
+## 🎯 Signal stacking (15 games with 2+ signals) — research, not picks
+  - Colorado Avalanche @ New York Islanders : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Philadelphia Flyers @ Winnipeg Jets : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Colorado Avalanche @ St. Louis Blues : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+  - New Jersey Devils @ New York Rangers : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
   - Washington Capitals @ Vancouver Canucks : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
-  - Columbus Blue Jackets @ Tampa Bay Lightning : 2 signals (HEAT_COLD, HEAT_COLD)
-  - Fulham @ Everton : 2 signals (HEAT_COLD, HEAT_COLD)
 
 ## 🏀 NBA Player Heat (2 HOT / 2 COLD)
   - 🔥 **Victor Wembanyama** (SA): L5 36.6/11.8/3.0 vs season 30.2/12.1/3.1 [PTS +6.4]
@@ -76,8 +77,16 @@
   - ❄️ **Hideki Matsuyama** (Japan): Sunday +3.5 vs tourney avg
   - ❄️ **Matt Fitzpatrick** (England): Sunday +3.2 vs tourney avg
 
-## 📈 Streaks (1) — record facts, not picks
-- [NHL] Vancouver Canucks on L6 L10 0-5
+## 😴 Back-to-back flags (2) — schedule fact, not a pick
+- [NHL] New York Rangers @ Carolina Hurricanes (2026-12-08): home team on a back-to-back
+- [NHL] Colorado Avalanche @ St. Louis Blues (2026-12-08): home team on a back-to-back
+
+## 📈 Streaks (7) — record facts, not picks
+- [NBA] Boston Celtics on W3 L10 3-2
+- [NHL] Winnipeg Jets on L5 L10 0-5
+- [NHL] Philadelphia Flyers on L4 L10 1-4
+- [NHL] Chicago Blackhawks on L3 L10 2-3
+- [NHL] Colorado Avalanche on W7 L10 5-0
 
 ## 📉 Walk-Forward Trajectory (n_windows=3d × 8 markets)
 - 📈 Improving: **1** · ➖ Flat: 4 · 📉 Degrading: **3**
