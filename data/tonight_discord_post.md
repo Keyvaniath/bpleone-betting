@@ -1,9 +1,9 @@
 **EdgeStat -- Tonight's Slate**
-_NO_ACTION_NIGHT_ | L:0 S:5 F:19
+_NO_ACTION_NIGHT_ | L:0 S:5 F:109
 
 :dart: **Top Picks:**
-1. [GOLF] Scottie Scheffler -- Scottie Scheffler (PLAYER_STRONG)
-2. [GOLF] Sam Burns -- Sam Burns (PLAYER_STRONG)
+1. [GOLF] Xander Schauffele -- Xander Schauffele (PLAYER_STRONG)
+2. [GOLF] Si Woo Kim -- Si Woo Kim (PLAYER_STRONG)
 
 :coin: Bankroll Advisory: STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 
