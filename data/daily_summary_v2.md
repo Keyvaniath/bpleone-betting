@@ -2,7 +2,7 @@
 
 ## 🏥 Model Health: 60.6/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 100.0/100
+  - 🟢 Calibration Freshness: 99.9/100
   - 🔴 Hit Rate Trend: 46.2/100
   - 🔴 Brier Trend: 6.9/100
   - 🟢 Pipeline Audit: 100.0/100
@@ -10,9 +10,9 @@
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.592)
-- **Total games on board:** 23
-- **Strong home favorites:** 11 | **Strong road dogs:** 5
+- **Regime today:** BALANCED (avg P(home)=0.544)
+- **Total games on board:** 21
+- **Strong home favorites:** 2 | **Strong road dogs:** 0
 
 ## 🎯 Best Bets (sportsbook-priced only)
 - No best bet today: a best bet needs a real sportsbook price — 14 model-only projections excluded (LOL 6, UCL 4, NHL 3, NBA 1).
@@ -29,37 +29,39 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 1 not pre-game; NHL: 5 not pre-game; WNBA: 1 not pre-game; MLS: 3 not pre-game; EPL: 3 not pre-game; UCL: 9 started or no start time; NFL: 14 not pre-game; NCAAF: 1 no validated model probability (not from the game-lines desk); NCAAB: 6 started or no start time
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 2 not pre-game; NHL: 10 not pre-game; WNBA: 1 not pre-game; MLS: 3 not pre-game; EPL: 3 not pre-game; UCL: 9 not pre-game; NFL: 14 not pre-game; NCAAF: 1 no validated model probability (not from the game-lines desk); NCAAB: 10 not pre-game; CWS: 17 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
-- Hot teams: **8** | Cold teams: **13** | Over-heavy: 0 | Under-heavy: 37
+- Hot teams: **7** | Cold teams: **13** | Over-heavy: 0 | Under-heavy: 32
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (60)
-- RESIDUAL_DIVERGENCE: **9**
-- STREAK_MISMATCH: **1**
-- STEAM_MOVE: **50**
-  - Boston Celtics (NBA): Boston Celtics OUTPERFORMING expected margin by 7.3pts in recent games -- model bias may persist
-  - Montreal Canadiens (NHL): Montreal Canadiens OUTPERFORMING expected margin by 8.0pts in recent games -- model bias may persist
-  - Florida Panthers (NHL): Florida Panthers UNDERPERFORMING expected margin by 6.4pts in recent games -- model bias may persist
-  - Carolina Hurricanes (NHL): Carolina Hurricanes UNDERPERFORMING expected margin by 7.8pts in recent games -- model bias may persist
-  - New York Rangers (NHL): New York Rangers OUTPERFORMING expected margin by 8.9pts in recent games -- model bias may persist
+## ⚠️ Anomaly Detector (25)
+- STEAM_MOVE: **25**
+  - ATL @ CLE (NFL): 2026-12-13: ML/TOTAL line moved since open (pre-game DK): ML +13.2pp toward CLE; total -4 (UNDER) (21 snapshots) -- a line move, not a read on who bet
+  - NAVY @ ARMY (NCAAF): 2026-12-12: ML/TOTAL line moved since open (pre-game DK): ML -6.2pp toward NAVY; total -3 (UNDER) (9 snapshots) -- a line move, not a read on who bet
+  - BUF @ GB (NFL): 2026-12-13: TOTAL line moved since open (pre-game DK): ML +1.4pp toward GB; total +3 (OVER) (12 snapshots) -- a line move, not a read on who bet
+  - PIT @ JAX (NFL): 2026-12-14: TOTAL line moved since open (pre-game DK): ML -0.9pp toward PIT; total -3 (UNDER) (19 snapshots) -- a line move, not a read on who bet
+  - KC @ CIN (NFL): 2026-12-13: ML/TOTAL line moved since open (pre-game DK): ML -9.7pp toward KC; total -2 (UNDER) (15 snapshots) -- a line move, not a read on who bet
 
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (15 games with 2+ signals) — research, not picks
-  - Colorado Avalanche @ New York Islanders : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+## 🎯 Signal stacking (9 games with 2+ signals) — research, not picks
   - Philadelphia Flyers @ Winnipeg Jets : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
   - Colorado Avalanche @ St. Louis Blues : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
-  - New Jersey Devils @ New York Rangers : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
-  - Washington Capitals @ Vancouver Canucks : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
+  - Edmonton Oilers @ Minnesota Wild : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Vegas Golden Knights @ Montreal Canadiens : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - New York Rangers @ Carolina Hurricanes : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
 
-## 🏀 NBA Player Heat (2 HOT / 2 COLD)
-  - 🔥 **Victor Wembanyama** (SA): L5 36.6/11.8/3.0 vs season 30.2/12.1/3.1 [PTS +6.4]
-  - 🔥 **Dylan Harper** (SA): L5 23.4/4.0/3.8 vs season 18.0/4.7/4.4 [PTS +5.4]
+## 🏀 NBA Player Heat (13 HOT / 14 COLD)
+  - 🔥 **Scottie Barnes** (TOR): L5 39.8/5.4/6.6 vs season 26.5/6.8/5.4 [PTS +13.3]
+  - 🔥 **Coby White** (CHA): L5 25.0/3.0/3.8 vs season 17.5/2.8/3.9 [PTS +7.5]
+  - 🔥 **Scoot Henderson** (POR): L5 18.0/4.0/3.6 vs season 12.1/2.7/2.3 [PTS +5.9]
+  - 🔥 **Cormac Ryan** (MIL): L5 20.2/4.8/2.4 vs season 14.3/2.5/1.7 [PTS +5.9, REB +2.3]
+  - 🔥 **Isaiah Joe** (DET): L5 19.8/2.4/3.6 vs season 13.9/2.3/1.9 [PTS +5.9]
+  - ❄️ **Shaedon Sharpe** (POR): L5 7.2 vs season 20.8 [PTS -13.6, REB -2.7, AST -2.0]
   - ❄️ **Ty Jerome** (MEM): L5 14.6 vs season 21.4 [PTS -6.8]
-  - ❄️ **Javon Small** (MEM): L5 7.0 vs season 8.6 [AST -2.0]
+  - ❄️ **Andrew Nembhard** (IND): L5 8.6 vs season 14.8 [PTS -6.2]
 
 ## 🥊 UFC Fight Matchups (UFC 335: Oliveira vs. Lopes) — model projection — unvalidated, no sportsbook price, not a recommendation
   - model favourite **Quentin Pasley** (4-0-0) vs Junior Tafa
@@ -87,7 +89,7 @@
   - ⚠️ batter_rbis (Brier Δ -0.0052)
 
 ## 🤖 Self-Training Status
-- **NBA**: n=79 games · hit rate 59.5% · bias +4.8pp
-- **NHL**: n=100 games · hit rate 55.0% · bias +3.9pp
+- **NBA**: n=81 games · hit rate 59.3% · bias +5.8pp
+- **NHL**: n=110 games · hit rate 56.4% · bias +0.7pp
 - **MLS**: n=25 games · hit rate 60.0% · bias -20.1pp
 - **EPL**: n=40 games · hit rate 47.5% · bias -2.4pp

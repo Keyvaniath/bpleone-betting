@@ -1,6 +1,14 @@
 # EdgeStat -- Tonight's Bet Ticket
-_Generated 2026-12-09T00:52:24 UTC_
+_Generated 2026-12-09T06:36:26 UTC_
 
-**Slate Quality:** NO_ACTION_NIGHT
-**Total Stake:** 0% bankroll
+**Slate Quality:** STRONG_NIGHT
+**Total Stake:** 3.0% bankroll
 **Expected P&L (on $100):** $0.0
+
+## SINGLES (Top 5 Curated)
+1. **Kevin Tway** (GOLF)
+   - Play: Kevin Tway (PLAYER_STRONG)
+   - Stake: 1.5% bankroll
+2. **Peter Malnati** (GOLF)
+   - Play: Peter Malnati (PLAYER_STRONG)
+   - Stake: 1.5% bankroll

@@ -1,13 +1,13 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-09T00:52:24 UTC_
+_Generated 2026-12-09T06:36:26 UTC_
 
 ## Slate Quality
 - **Tier:** STRONG_NIGHT
-- **Score:** 58
+- **Score:** 72
 - **Advisory:** Solid slate. Pick top STRONG/LOCK picks; consider Kelly 25-50% sizing.
 - **Total LOCKs:** 0
 - **Total STRONG:** 47
-- **Total FADES:** 130
+- **Total FADES:** 116
 
 ## Top 5 Curated Picks
 1. **GOLF / Kevin Tway** (GOLF_PLAYER, score=132.43)
@@ -30,13 +30,13 @@ _Generated 2026-12-09T00:52:24 UTC_
 - **Expected P&L on $100:** $0.0
 
 ## Top Fades
-- **NBA** / ATL (TEAM_FADE)
-  - Fade angle: team total UNDER
-- **NBA** / SAS (TEAM_FADE)
-  - Fade angle: team total UNDER
-- **NHL** / linus ullmark (GOALIE_FADE)
+- **NHL** / alex nedeljkovic (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO
-- **NHL** / tristan jarry (GOALIE_FADE)
+- **NHL** / anthony stolarz (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO
-- **NHL** / juuse saros (GOALIE_FADE)
+- **NHL** / connor hellebuyck (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
+- **NHL** / jake oettinger (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
+- **NHL** / casey desmith (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO
