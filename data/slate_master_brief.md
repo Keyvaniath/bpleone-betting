@@ -1,27 +1,27 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-08T16:12:47 UTC_
+_Generated 2026-12-09T00:52:24 UTC_
 
 ## Slate Quality
-- **Tier:** NO_ACTION_NIGHT
-- **Score:** -89
-- **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
+- **Tier:** STRONG_NIGHT
+- **Score:** 58
+- **Advisory:** Solid slate. Pick top STRONG/LOCK picks; consider Kelly 25-50% sizing.
 - **Total LOCKs:** 0
-- **Total STRONG:** 5
-- **Total FADES:** 109
+- **Total STRONG:** 47
+- **Total FADES:** 130
 
 ## Top 5 Curated Picks
-1. **GOLF / Sam Burns** (GOLF_PLAYER, score=219.29)
-   - Play: Sam Burns (PLAYER_STRONG)
+1. **GOLF / Kevin Tway** (GOLF_PLAYER, score=132.43)
+   - Play: Kevin Tway (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / Xander Schauffele** (GOLF_PLAYER, score=219.29)
-   - Play: Xander Schauffele (PLAYER_STRONG)
+2. **GOLF / Peter Malnati** (GOLF_PLAYER, score=130.5)
+   - Play: Peter Malnati (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
 
 ## Top Events Board
 - **GOLF** / ? (TOURNAMENT_STRONG)
-  - Sam Burns top 10 finish
-  - Xander Schauffele top 10 finish
-  - Si Woo Kim top 10 finish
+  - Kevin Tway top 10 finish
+  - Peter Malnati top 10 finish
+  - Tommy Cocha top 10 finish
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -30,13 +30,13 @@ _Generated 2026-12-08T16:12:47 UTC_
 - **Expected P&L on $100:** $0.0
 
 ## Top Fades
-- **NBA** / SAS (TEAM_FADE)
-  - Fade angle: team total UNDER
 - **NBA** / ATL (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NHL** / jeremy swayman (GOALIE_FADE)
-  - Fade angle: saves UNDER + win NO
-- **NHL** / joseph woll (GOALIE_FADE)
-  - Fade angle: saves UNDER + win NO
+- **NBA** / SAS (TEAM_FADE)
+  - Fade angle: team total UNDER
 - **NHL** / linus ullmark (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
+- **NHL** / tristan jarry (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
+- **NHL** / juuse saros (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO

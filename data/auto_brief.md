@@ -1,22 +1,22 @@
-# Tonight's Slate Brief — 2026-12-08
+# Tonight's Slate Brief — 2026-12-09
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 11 model-only projections excluded (LOL 6, UCL 4, NBA 1)
+- **No best bet today:** a best bet needs a real sportsbook price — 14 model-only projections excluded (LOL 6, UCL 4, NHL 3, NBA 1)
+
+## Golf -- PGA Tour Q-School presented by Korn Ferry
+- **Field:** 161 players  |  Status: Scheduled (starts 2026-12-10)
 
 ## NBA -- REGULAR
-- 12/07 07:00 PM ET: Miami Heat @ Indiana Pacers (14-8 vs 9-14) 110-138 | no DK price | no validated model probability | Final
-- 12/07 07:30 PM ET: Charlotte Hornets @ Toronto Raptors (5-16 vs 9-13) 111-117 | no DK price | no validated model probability | Final
-- 12/07 08:00 PM ET: Brooklyn Nets @ Chicago Bulls (7-15 vs 8-14) 118-91 | no DK price | no validated model probability | Final
-- 12/07 08:00 PM ET: Golden State Warriors @ New Orleans Pelicans (12-10 vs 7-17) 120-119 | no DK price | no validated model probability | Final
-- 12/08 07:00 PM ET: Boston Celtics @ Atlanta Hawks (15-8 vs 14-8)  | DK -197/+165 | desk P(home) 36.3% (NO EDGE) | Scheduled
+- 12/08 07:00 PM ET: Boston Celtics @ Atlanta Hawks (15-8 vs 14-8) 27-21 | no DK price | no validated model probability | In Progress
+- 12/08 09:30 PM ET: San Antonio Spurs @ Memphis Grizzlies (19-5 vs 16-8)  | DK -410/+322 | desk P(home) 22.8% (NO EDGE) | Scheduled
 
 ## NHL -- REGULAR
-- 12/07 01:00 PM ET: Colorado Avalanche @ New York Islanders (0-0-0 vs 0-0-0) 2-1 | no DK price | no validated model probability | Final
-- 12/07 07:00 PM ET: Columbus Blue Jackets @ Tampa Bay Lightning (0-0-0 vs 0-0-0) 3-2 | no DK price | no validated model probability | Final
-- 12/07 07:00 PM ET: New Jersey Devils @ New York Rangers (0-0-0 vs 0-0-0) 9-2 | no DK price | no validated model probability | Final
-- 12/07 09:00 PM ET: Washington Capitals @ Vancouver Canucks (0-0-0 vs 0-0-0) 4-2 | no DK price | no validated model probability | Final
-- 12/08 07:00 PM ET: Vegas Golden Knights @ Montreal Canadiens (18-7-6 vs 15-11-5)  | DK -112/-108 | desk P(home) 49.6% (NO EDGE) | Scheduled
+- 12/08 07:00 PM ET: Vegas Golden Knights @ Montreal Canadiens (18-7-6 vs 15-11-5) 0-0 | no DK price | no validated model probability | In Progress
+- 12/08 07:00 PM ET: Anaheim Ducks @ Ottawa Senators (14-15-2 vs 20-9-3) 0-0 | no DK price | no validated model probability | In Progress
+- 12/08 07:00 PM ET: Boston Bruins @ Florida Panthers (17-10-1 vs 17-10-3) 1-1 | no DK price | no validated model probability | In Progress
+- 12/08 07:00 PM ET: New York Rangers @ Carolina Hurricanes (15-13-2 vs 22-4-3) 0-1 | no DK price | no validated model probability | In Progress
+- 12/08 07:00 PM ET: Philadelphia Flyers @ Winnipeg Jets (10-16-6 vs 14-13-5) 0-2 | no DK price | no validated model probability | In Progress
 
 ## LoL Esports -- 0 live, 30 upcoming — model projection — unvalidated, no sportsbook price, not a recommendation
 - [LEC] 01/15 11:00 AM ET: Team Vitality vs GIANTX BO3 | model P(A) 58.5%
