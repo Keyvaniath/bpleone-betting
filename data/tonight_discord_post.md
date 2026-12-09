@@ -1,5 +1,5 @@
 **EdgeStat -- Tonight's Slate**
-_STRONG_NIGHT_ | L:0 S:47 F:116
+_STRONG_NIGHT_ | L:0 S:48 F:139
 
 :dart: **Top Picks:**
 1. [GOLF] Kevin Tway -- Kevin Tway (PLAYER_STRONG)
