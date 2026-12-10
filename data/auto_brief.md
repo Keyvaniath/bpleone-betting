@@ -1,23 +1,23 @@
-# Tonight's Slate Brief — 2026-12-09
+# Tonight's Slate Brief — 2026-12-10
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 11 model-only projections excluded (LOL 6, EPL 4, NCAAF 1)
+- **No best bet today:** a best bet needs a real sportsbook price — 20 model-only projections excluded (LOL 6, NBA 4, EPL 4, UCL 4, NFL 1, NCAAF 1)
 
 ## Golf -- PGA Tour Q-School presented by Korn Ferry
 - **Field:** 161 players  |  Status: Scheduled (starts 2026-12-10)
 
 ## NBA -- REGULAR
-- 12/10 07:00 PM ET: New York Knicks @ Charlotte Hornets (12-11 vs 5-16)  | no DK price | desk P(home) 35.0% (NO EDGE) | Scheduled
-- 12/10 07:00 PM ET: Chicago Bulls @ Orlando Magic (8-14 vs 11-10)  | no DK price | no validated model probability | Scheduled
-- 12/10 07:00 PM ET: Indiana Pacers @ Washington Wizards (9-14 vs 8-15)  | no DK price | desk P(home) 38.3% (NO EDGE) | Scheduled
-- 12/10 07:00 PM ET: Detroit Pistons @ Philadelphia 76ers (14-8 vs 18-6)  | no DK price | no validated model probability | Scheduled
-- 12/10 07:30 PM ET: New Orleans Pelicans @ Brooklyn Nets (7-17 vs 7-15)  | no DK price | desk P(home) 51.1% (NO EDGE) | Scheduled
+- 12/10 07:00 PM ET: New York Knicks @ Charlotte Hornets (12-11 vs 5-16)  | DK -197/+165 | desk P(home) 36.3% (NO EDGE) | Scheduled
+- 12/10 07:00 PM ET: Chicago Bulls @ Orlando Magic (8-14 vs 11-10)  | DK +276/-344 | desk P(home) 74.5% (NO EDGE) | Scheduled
+- 12/10 07:00 PM ET: Indiana Pacers @ Washington Wizards (9-14 vs 8-15)  | DK -205/+171 | desk P(home) 35.4% (NO EDGE) | Scheduled
+- 12/10 07:00 PM ET: Detroit Pistons @ Philadelphia 76ers (14-8 vs 18-6)  | DK +171/-205 | desk P(home) 64.6% (NO EDGE) | Scheduled
+- 12/10 07:30 PM ET: New Orleans Pelicans @ Brooklyn Nets (7-17 vs 7-15)  | DK -102/-116 | desk P(home) 51.5% (NO EDGE) | Scheduled
 
 ## NHL -- REGULAR
-- 12/09 07:00 PM ET: Detroit Red Wings @ New Jersey Devils (10-16-3 vs 23-8-0)  | DK +164/-198 | desk P(home) 63.7% (NO EDGE) | Scheduled
-- 12/09 07:30 PM ET: Toronto Maple Leafs @ Dallas Stars (11-15-5 vs 18-9-2)  | DK +154/-185 | desk P(home) 62.3% (NO EDGE) | Scheduled
-- 12/09 09:30 PM ET: San Jose Sharks @ Los Angeles Kings (14-17-3 vs 12-13-2)  | DK +180/-218 | desk P(home) 65.8% (NO EDGE) | Scheduled
+- 12/09 07:00 PM ET: Detroit Red Wings @ New Jersey Devils (0-0-0 vs 0-0-0) 1-7 | no DK price | no validated model probability | Final
+- 12/09 07:30 PM ET: Toronto Maple Leafs @ Dallas Stars (0-0-0 vs 0-0-0) 0-3 | no DK price | no validated model probability | Final
+- 12/09 09:30 PM ET: San Jose Sharks @ Los Angeles Kings (14-17-3 vs 12-13-2) 2-4 | no DK price | no validated model probability | In Progress
 
 ## LoL Esports -- 0 live, 30 upcoming — model projection — unvalidated, no sportsbook price, not a recommendation
 - [LEC] 01/15 11:00 AM ET: Team Vitality vs GIANTX BO3 | model P(A) 58.5%

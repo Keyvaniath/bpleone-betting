@@ -1,21 +1,21 @@
-# EdgeStat Daily Summary — 2026-12-09
+# EdgeStat Daily Summary — 2026-12-10
 
-## 🏥 Model Health: 57.3/100 [OK]
+## 🏥 Model Health: 60.7/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 100.0/100
+  - 🟢 Calibration Freshness: 99.9/100
   - 🔴 Hit Rate Trend: 46.2/100
-  - 🔴 Brier Trend: 6.9/100
+  - 🔴 Brier Trend: 7.2/100
   - 🟢 Pipeline Audit: 100.0/100
-  - 🟢 Data Health: 83.3/100
+  - 🟢 Data Health: 100.0/100
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** BALANCED (avg P(home)=0.53)
-- **Total games on board:** 55
-- **Strong home favorites:** 14 | **Strong road dogs:** 9
+- **Regime today:** BALANCED (avg P(home)=0.524)
+- **Total games on board:** 54
+- **Strong home favorites:** 12 | **Strong road dogs:** 10
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 11 model-only projections excluded (LOL 6, EPL 4, NCAAF 1).
+- No best bet today: a best bet needs a real sportsbook price — 20 model-only projections excluded (LOL 6, NBA 4, EPL 4, UCL 4, NFL 1, NCAAF 1).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -29,30 +29,31 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 8 no validated model probability (not from the game-lines desk); NHL: 3 desk verdict NO EDGE; WNBA: 1 not pre-game; MLS: 2 no validated model probability (not from the game-lines desk); EPL: 4 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 15 desk verdict UNPROVEN; NCAAF: 1 no validated model probability (not from the game-lines desk); NCAAB: 10 not pre-game; CWS: 17 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 13 desk verdict NO EDGE; NHL: 3 not pre-game; WNBA: 1 not pre-game; MLS: 2 no validated model probability (not from the game-lines desk); EPL: 4 no validated model probability (not from the game-lines desk); UCL: 7 started or no start time; NFL: 15 desk verdict UNPROVEN; NCAAF: 1 no validated model probability (not from the game-lines desk); NCAAB: 3 not pre-game; CWS: 17 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
-- Hot teams: **7** | Cold teams: **13** | Over-heavy: 0 | Under-heavy: 32
+- Hot teams: **9** | Cold teams: **15** | Over-heavy: 0 | Under-heavy: 29
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (28)
-- RESIDUAL_DIVERGENCE: **1**
-- STEAM_MOVE: **27**
-  - Detroit Red Wings (NHL): Detroit Red Wings UNDERPERFORMING expected margin by 6.4pts in recent games -- model bias may persist
-  - ATL @ CLE (NFL): 2026-12-13: ML/TOTAL line moved since open (pre-game DK): ML +13.2pp toward CLE; total -4 (UNDER) (21 snapshots) -- a line move, not a read on who bet
-  - NAVY @ ARMY (NCAAF): 2026-12-12: ML/TOTAL line moved since open (pre-game DK): ML -6.2pp toward NAVY; total -3 (UNDER) (9 snapshots) -- a line move, not a read on who bet
-  - BUF @ GB (NFL): 2026-12-13: TOTAL line moved since open (pre-game DK): ML +1.4pp toward GB; total +3 (OVER) (12 snapshots) -- a line move, not a read on who bet
-  - PIT @ JAX (NFL): 2026-12-14: TOTAL line moved since open (pre-game DK): ML -0.9pp toward PIT; total -3 (UNDER) (19 snapshots) -- a line move, not a read on who bet
+## ⚠️ Anomaly Detector (53)
+- STREAK_MISMATCH: **1**
+- RESIDUAL_DIVERGENCE: **13**
+- STEAM_MOVE: **39**
+  - New York Knicks (NBA): New York Knicks on L5 streak but model still favors them (64%) -- may be overvalued
+  - Orlando Magic (NBA): Orlando Magic OUTPERFORMING expected margin by 6.3pts in recent games -- model bias may persist
+  - Chicago Bulls (NBA): Chicago Bulls UNDERPERFORMING expected margin by 17.9pts in recent games -- model bias may persist
+  - Indiana Pacers (NBA): Indiana Pacers OUTPERFORMING expected margin by 15.4pts in recent games -- model bias may persist
+  - New Orleans Pelicans (NBA): New Orleans Pelicans UNDERPERFORMING expected margin by 6.1pts in recent games -- model bias may persist
 
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (7 games with 2+ signals) — research, not picks
-  - Edmonton Oilers @ Minnesota Wild : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
-  - Detroit Red Wings @ New Jersey Devils : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Boston Celtics @ Atlanta Hawks : 2 signals (HEAT_COLD, HEAT_COLD)
-  - Vegas Golden Knights @ Montreal Canadiens : 2 signals (HEAT_COLD, HEAT_COLD)
-  - New York Rangers @ Carolina Hurricanes : 2 signals (HEAT_COLD, HEAT_COLD)
+## 🎯 Signal stacking (13 games with 2+ signals) — research, not picks
+  - Minnesota Timberwolves @ Sacramento Kings : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Houston Rockets @ LA Clippers : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
+  - New York Knicks @ Charlotte Hornets : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Chicago Bulls @ Orlando Magic : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
+  - Portland Trail Blazers @ Dallas Mavericks : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
 
 ## 🏀 NBA Player Heat (15 HOT / 10 COLD)
   - 🔥 **Scottie Barnes** (TOR): L5 39.8/5.4/6.6 vs season 26.5/6.8/5.4 [PTS +13.3]
@@ -74,9 +75,12 @@
 ## 😴 Back-to-back flags (1) — schedule fact, not a pick
 - [NHL] San Jose Sharks @ Los Angeles Kings (2026-12-09): home team on a back-to-back
 
-## 📈 Streaks (2) — record facts, not picks
-- [NHL] New Jersey Devils on W7 L10 5-0
-- [NHL] Detroit Red Wings on L4 L10 1-4
+## 📈 Streaks (13) — record facts, not picks
+- [NBA] New York Knicks on L5 L10 0-5
+- [NBA] Orlando Magic on W4 L10 4-0
+- [NBA] Indiana Pacers on W3 L10 3-2
+- [NBA] Dallas Mavericks on L3 L10 1-3
+- [NBA] Sacramento Kings on L5 L10 0-5
 
 ## 📉 Walk-Forward Trajectory (n_windows=3d × 8 markets)
 - 📈 Improving: **1** · ➖ Flat: 4 · 📉 Degrading: **3**
@@ -86,7 +90,7 @@
   - ⚠️ batter_rbis (Brier Δ -0.0052)
 
 ## 🤖 Self-Training Status
-- **NBA**: n=81 games · hit rate 59.3% · bias +5.8pp
-- **NHL**: n=110 games · hit rate 56.4% · bias +0.7pp
+- **NBA**: n=72 games · hit rate 51.4% · bias +10.0pp
+- **NHL**: n=98 games · hit rate 57.1% · bias +1.0pp
 - **MLS**: n=25 games · hit rate 60.0% · bias -20.1pp
 - **EPL**: n=40 games · hit rate 47.5% · bias -2.4pp

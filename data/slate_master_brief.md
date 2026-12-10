@@ -1,13 +1,13 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-09T18:40:16 UTC_
+_Generated 2026-12-10T05:11:04 UTC_
 
 ## Slate Quality
 - **Tier:** STRONG_NIGHT
-- **Score:** 53
+- **Score:** 89
 - **Advisory:** Solid slate. Pick top STRONG/LOCK picks; consider Kelly 25-50% sizing.
 - **Total LOCKs:** 0
 - **Total STRONG:** 48
-- **Total FADES:** 139
+- **Total FADES:** 103
 
 ## Top 5 Curated Picks
 1. **GOLF / Kevin Tway** (GOLF_PLAYER, score=132.43)
@@ -38,5 +38,5 @@ _Generated 2026-12-09T18:40:16 UTC_
   - Fade angle: team total UNDER
 - **NBA** / POR (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / PHX (TEAM_FADE)
+- **NBA** / CHA (TEAM_FADE)
   - Fade angle: team total UNDER
