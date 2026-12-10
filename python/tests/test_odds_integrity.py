@@ -2029,3 +2029,35 @@ def test_players_listed_out_are_benched_before_any_projection(tmp_path, monkeypa
     # stale file (older than 36 h) -> nobody benched on old news
     assert rs.players_out("nhl", now + dt.timedelta(hours=40)) == {}
     assert rs.players_out("nba", now) == {}                            # no file -> nobody benched
+
+
+def test_nfl_inputs_roll_to_next_week_once_this_one_is_played(monkeypatch):
+    """(audit 12/9) On Tuesdays ESPN's default NFL scoreboard still lists the finished week, so the inputs file
+    had no games (empty matchup panel, no archive row on 12/1 and 12/8). It now asks for the next week."""
+    import nfl_inputs as ni
+    ev = lambda i, state: {"id": str(i), "status": {"type": {"state": state}}}
+    calls = []
+
+    def fake(url):
+        calls.append(url)
+        if url.endswith("/scoreboard"):
+            return {"week": {"number": 13}, "season": {"type": 2}, "events": [ev(1, "post"), ev(2, "post")]}
+        return {"events": [ev(3, "pre"), ev(4, "pre")]}
+    monkeypatch.setattr(ni, "_get", fake)
+    assert [e["id"] for e in ni.upcoming_events()] == ["3", "4"]
+    assert calls[-1].endswith("scoreboard?seasontype=2&week=14")
+    # mid-week: a game still to play -> this week's list, no second request
+    calls.clear()
+    monkeypatch.setattr(ni, "_get", lambda url: calls.append(url) or {"week": {"number": 14}, "season": {"type": 2}, "events": [ev(5, "post"), ev(6, "pre")]})
+    assert [e["id"] for e in ni.upcoming_events()] == ["5", "6"] and len(calls) == 1
+    # after week 18 the next games are the postseason's first round
+    calls.clear()
+
+    def last_week(url):
+        calls.append(url)
+        return {"week": {"number": 18}, "season": {"type": 2}, "events": [ev(7, "post")]} if url.endswith("/scoreboard") else {"events": [ev(8, "pre")]}
+    monkeypatch.setattr(ni, "_get", last_week)
+    assert [e["id"] for e in ni.upcoming_events()] == ["8"] and calls[-1].endswith("scoreboard?seasontype=3&week=1")
+    # ESPN gives no week number: keep what it returned rather than guess
+    monkeypatch.setattr(ni, "_get", lambda url: {"events": [ev(9, "post")]})
+    assert [e["id"] for e in ni.upcoming_events()] == ["9"]

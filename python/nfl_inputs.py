@@ -70,6 +70,26 @@ def injuries_by_team() -> dict:
     return out
 
 
+def upcoming_events() -> list:
+    """This week's games, or next week's when every game ESPN's default scoreboard lists is already played.
+    (12/9 audit) ESPN keeps showing the finished week until Wednesday, so on Tuesdays this file had no games:
+    the matchup panel was empty, no snapshot was archived (12/1 and 12/8 are missing) and nobody listed out
+    was benched. Regular season runs 18 weeks (season type 2); after it, the postseason is type 3."""
+    sb = _get(f"{BASE}/scoreboard")
+    events = sb.get("events") or []
+    is_pre = lambda ev: ((ev.get("status") or {}).get("type") or {}).get("state") == "pre"
+    if any(is_pre(ev) for ev in events):
+        return events
+    try:
+        week, stype = int((sb.get("week") or {}).get("number")), int((sb.get("season") or {}).get("type"))
+    except (TypeError, ValueError):
+        return events
+    if stype == 2 and week >= 18:
+        stype, week = 3, 0
+    nxt = _get(f"{BASE}/scoreboard?seasontype={stype}&week={week + 1}")
+    return (nxt.get("events") or []) or events
+
+
 def run() -> dict:
     try:
         inj, inj_ok = injuries_by_team(), True
@@ -78,11 +98,11 @@ def run() -> dict:
         inj, inj_ok = {}, False
     cache, games = {}, []
     try:
-        sb = _get(f"{BASE}/scoreboard")                      # the current NFL week
+        events = upcoming_events()                           # this NFL week, or the next once this one is played
     except Exception as e:                                   # noqa: BLE001
         print(f"[nfl_inputs] scoreboard unavailable: {e}")
-        sb = {}
-    for ev in sb.get("events") or []:
+        events = []
+    for ev in events:
         c = (ev.get("competitions") or [{}])[0]
         state = ((ev.get("status") or {}).get("type") or {}).get("state")
         if state != "pre":
