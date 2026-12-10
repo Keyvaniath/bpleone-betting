@@ -75,6 +75,29 @@ bpleone-site/
   with the session; GitHub cron runs 5-7 h late. The Worker dispatcher (TODO_BRANDON.md s.0) is
   the durable fix. Tests 121 (node tests: slate, news, book, leaders, standings).
 
+- **2026-12-09 — AUDIT AFTER TEN UNATTENDED DAYS (detail in docs/ODDS-INTEGRITY.md, two 12/9 entries).**
+  SCHEDULER: GitHub delivered 1-3 of 12 scheduled heartbeats a day; locks landed hours late and
+  11/30 + 12/7 got none. `tools/pacer.py` (+ tests) is a wall-clock scheduler that runs INSIDE Actions
+  with the built-in token; it is NOT ACTIVE: the harness refused to let the assistant create
+  `.github/workflows/pacer.yml`, so that file needs Brandon's explicit yes (TODO_BRANDON.md s.0,
+  option A). Do not create it without that yes. The push gate now lives at
+  `C:/Dev/edgestat-ops/gate_push.sh` (the scratchpad copy was wiped). `ops_loop.sh` end date is
+  2026-12-23; edit it when restarting.
+  NFL DESK: live board picks 16-23, -12.12u; +200 or longer 0-8. `tools/longshot_study.py`
+  (pre-registered): the long-price bucket was not a loser in the backtest, so NO cap.
+  `tools/live_vs_backtest.py`: the backtest's whole profit predates the live test (73 picks before
+  11/15: 41-32 +20u); out-of-sample it is -7.3% on 53 bets; quote that, not the in-sample +18.9%.
+  22 of 39 live picks had no edge left at the close but did no worse than the rest: no
+  re-check rule. Proposed stop rule (Brandon's call, due at 50 settled, ~48 after 12/14): CLV <= 0
+  and units < 0 -> NFL desk picks become information only.
+  CLV STANDARD: `game_lines_desk.forward_test` now excludes closes taken > 60 min before the
+  start (`CLOSE_STALE_MIN`, same as the board record), reports the median and lists games with
+  both sides logged. Board picks' CLV is about zero; the desk's wider log (picks taken 1-2 weeks
+  ahead) shows +2.2 pts on 35, carried by four picks: unproven, worth its own forward test.
+  ODDS BOARD: a game on today's scoreboard with no DraftKings line is listed "off the board"
+  (`noline`); `EdgeBook._dayCount` + the `edgebook:day` event give pages today's games/bets as the
+  table shows them (the board file's counts drop a game once it starts). Tests 131.
+
 - **2026-11-13 — THE BOARD, SHARP PASS (all on main; detail in docs/ODDS-INTEGRITY.md).**
   Leans capped at -200 (product call: no -283 chalk as the featured play; 5 lean rules
   backtested, none beats the market, none chosen for its record). A/B scores = risk-adjusted

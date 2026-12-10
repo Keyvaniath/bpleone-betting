@@ -22,6 +22,23 @@ for 10:07 AM-12:29 PM ET at **3:35-6:54 PM ET every day** (a 5-7 hour queue dela
 12 of 33 closing prices were taken 1-5 hours before the start (now excluded from CLV as early closes). More
 GitHub crons cannot fix a queue delay; a dispatcher outside GitHub (the Worker) can.
 
+**Measured 11/15-12/9:** GitHub delivered **1 to 3 of the heartbeat's 12 scheduled runs a day** and about 2 of
+close-capture's 36. The Alpha list locked at 5:50 PM (12/1), 3:59 PM (12/4), 4:50 PM (12/6) and 1:24 PM (12/9);
+11/30 and 12/7 got no lock at all (no run after 11:00 AM ET); 52 of 144 closing prices were taken more than an
+hour early and are excluded from CLV.
+
+### Option A (new 12/9, no token, no Cloudflare): say "yes" to the pacer workflow
+`tools/pacer.py` is written and tested (python/tests/test_pacer.py). It is a job that keeps time inside GitHub
+Actions and dispatches the heartbeat (hourly at :05, 8 AM-2 AM ET) and close-capture (every 20 minutes,
+11 AM-11:40 PM ET) with the repo's own built-in token, the same way `alpha-lock-trigger.yml` already does,
+then starts a fresh copy of itself before GitHub's 6-hour job limit. It needs one file that the assistant was
+not allowed to create on its own: `.github/workflows/pacer.yml`. Tell the assistant "yes, add the pacer
+workflow" and it is live in one push.
+- Cost: nothing (public repo). It does keep one GitHub runner busy around the clock, which GitHub's terms
+  allow for a project's own automation but could, in principle, be throttled. That is the trade-off.
+- Stop it any time: `gh workflow disable pacer.yml`
+
+### Option B: the Cloudflare Worker dispatcher (outside GitHub, the most robust)
 1. GitHub → your avatar → **Settings → Developer settings → Fine-grained tokens → Generate new token**.
    Repository access: **Only select repositories → bpleone-betting**. Permissions → Repository →
    **Actions: Read and write** (nothing else). Expiry: your choice.
