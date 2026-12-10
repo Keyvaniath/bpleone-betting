@@ -1223,3 +1223,38 @@ from leans. Cards already flag B2B and the Alpha card warns on the pick's side (
 5 PM on game day an NBA lean is a HOLD on the board: not a bet, not logged, not eligible for the Alpha
 list. From 5 PM it is a normal grade-C lean at the then-current price. That day's already-locked Alpha
 (GS, MEM, HOU, MIN NBA leans, locked 12:29 PM) is unchanged: locked days are never edited.
+
+## 2026-12-09 -- desk picks at long prices: 0-8 live, and why there is still no cap
+
+**What happened.** Through 12/8 the board's NFL desk picks (grade B, forward test) are 16-23, -12.12u.
+The picks at +200 or longer are 0-8, -8.00u (TEN +320, ARI +625, IND +350, BAL +220, ARI +256, IND +276,
+MIA +228, DAL +270). A cap at +200 was put to Brandon on 11/23 (0-3) and 11/29 (0-4), undecided.
+
+**The test (tools/longshot_study.py; the read was written into the script before it ran).** Eight bets prove
+nothing, so the same pick rule (blend at the fitted weight, EV >= 4%) was applied to all 192 DraftKings-priced
+NFL games in this season's walk-forward backtest and split by the price taken. Pre-registered: cap only if the
++200-or-longer bucket ALSO loses in the backtest with fewer wins than its prices imply.
+
+| price taken | bets | W-L | units | wins: actual / price implies / model claimed |
+|---|---|---|---|---|
+| +200 or longer | 18 | 5-13 | +2.60 | 5 / 4.6 / 5.5 |
+| +100 to +199 | 43 | 23-20 | +11.25 | 23 / 18.0 / 20.2 |
+| -101 to -199 | 23 | 16-7 | +4.78 | 16 / 13.3 / 14.8 |
+| -200 or shorter | 10 | 7-3 | -0.88 | 7 / 7.6 / 8.0 |
+
+**Result: no cap.** The long-price bucket was not a loser in the backtest (5 wins against 4.6 implied), so by the
+pre-registered read the rule stays as it is. At those prices 0-8 has about an 8% chance of happening by luck.
+A second cut by the size of the claimed edge (EV 4-8%, 8-15%, 15-30%, 30%+) found no bucket to filter either:
+live picks are negative in every one, the backtest's profit sits in the 8-15% bucket.
+
+**What is still open, honestly.** The backtest shows +18.9% (90% CI -2% to +40%, and its blend weight is fitted
+in-sample, which flatters it); the live forward test is 16-23 with closing line value of -0.08 points over the 26
+bets whose close was captured within an hour of the start. The two differ in ways that matter: the backtest
+bets at the close with the quarterback who actually started, while a live pick is logged the first time the
+board shows the edge, often days earlier, on a projected quarterback. Nothing in the live record says the
+desk beats DraftKings. Its verdict stays UNPROVEN and its picks stay labelled forward test.
+
+**Proposed, Brandon's call (not applied):** a stop rule written before the sample completes. At 50 settled live
+desk picks: if average CLV on properly captured closes is at or below zero AND units are negative, NFL desk
+picks become information only (the model's side shown, grade D, not logged as bets) until a new backtest on
+live-style prices says otherwise.
