@@ -89,6 +89,12 @@
   const etT = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }) + " ET"; };
   const utc = (s) => Date.parse(String(s || "").replace(" ", "T") + (/[zZ]|[+-]\d\d:?\d\d$/.test(String(s || "")) ? "" : "Z"));
 
+  // today's games and bets as the odds table counts them (started games included); the board file's own
+  // counts are the fallback until the table has drawn
+  let day = null;
+  const todayTxt = (d) => `${d.bets} bet${d.bets === 1 ? "" : "s"} · ${d.games} game${d.games === 1 ? "" : "s"}`;
+  document.addEventListener("edgebook:day", (e) => { day = e.detail; const el = document.getElementById("recToday"); if (el && day) el.textContent = todayTxt(day); });
+
   function record(B) {
     const R = B.results || {}, A = R.alpha || {}, X = R.all_bets || {};
     const clv = (L) => L.n_clv ? `<span class="${L.avg_clv_pts > 0 ? "pos" : L.avg_clv_pts < 0 ? "neg" : ""}">${L.avg_clv_pts > 0 ? "+" : L.avg_clv_pts < 0 ? "−" : ""}${Math.abs(L.avg_clv_pts).toFixed(1)} pts</span>` : "—";
@@ -98,7 +104,7 @@
       ["Alpha picks", `${A.wins || 0}-${A.losses || 0} ${u(A.net_units)}`, `the day's locked top bets`],
       ["Every bet", `${X.wins || 0}-${X.losses || 0} ${u(X.net_units)}`, `grades A, B and C · ${X.n_pending || 0} open`],
       ["Closing line value", clv(X), X.n_clv ? `beat the close ${Math.round(X.beat_close_pct)}% of ${X.n_clv}` : "no closes yet"],
-      ["Today", `${(B.counts || {}).bets_today || 0} bet${(B.counts || {}).bets_today === 1 ? "" : "s"} · ${(B.counts || {}).games_today || 0} games`, lockTxt],
+      ["Today", `<span id="recToday">${todayTxt(day && day.day === B.date_et ? day : { bets: (B.counts || {}).bets_today || 0, games: (B.counts || {}).games_today || 0 })}</span>`, lockTxt],
     ];
     document.getElementById("rec").innerHTML = cells.map(([l, v, s]) => `<div><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("") +
       `<div style="flex:0 1 auto;align-self:center;border-right:0;"><a href="track-record.html" style="font-size:12px;color:var(--text-2);white-space:nowrap;">Since ${esc(R.first_date || "")} →</a></div>`;

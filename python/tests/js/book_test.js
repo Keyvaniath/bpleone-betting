@@ -38,6 +38,27 @@ assert.ok(P.rows.some((r) => r.id === "n9" && r.started));           // a final 
 assert.ok(P.rows.some((r) => r.id === "n2" && !r.started));          // not started: still the board's priced row
 assert.strictEqual(P.count("NFL"), 3);
 
+// the summary count is what the table shows: started games stay in today's count, and a bet on a started
+// game still counts (the board file alone would say 1 game / 0 bets here)
+const dayCount = window.EdgeBook._dayCount;
+assert.deepStrictEqual(dayCount(B, {}, []), { day: "2026-11-29", games: 3, bets: 1 });
+assert.deepStrictEqual(dayCount(B, live, [{ sport: "NFL", matchup: "n1", team: "H" }]), { day: "2026-11-29", games: 4, bets: 1 });
+assert.deepStrictEqual(dayCount(B, live, []), { day: "2026-11-29", games: 4, bets: 0 });
+
+// a game on today's scoreboard that DraftKings has not priced: listed as off the board (no prices, no pick),
+// counted once, and it never appears twice once the board file picks it up
+const live2 = { NBA: [Object.assign(g("NBA", "b1", "2026-11-29"), { started: false, state: "pre" }),
+                      Object.assign(g("NBA", "b7", "2026-11-29"), { started: false, state: "pre" })] };
+P = plan(B, live2, "NBA");
+const b7 = P.rows.filter((r) => r.id === "b7");
+assert.strictEqual(b7.length, 1); assert.strictEqual(b7[0].noline, true); assert.strictEqual(b7[0].pick, undefined); assert.strictEqual(b7[0].odds, undefined);
+assert.strictEqual(P.rows.filter((r) => r.id === "b1").length, 1); assert.strictEqual(P.rows.find((r) => r.id === "b1").noline, undefined);
+assert.strictEqual(P.count("NBA"), 2);
+assert.ok(plan(B, live2, "ALL").rows.some((r) => r.id === "b7" && r.noline));
+assert.ok(!plan(B, live2, "NFL").rows.some((r) => r.id === "b7"));
+// tomorrow's unpriced game is not invented from a stale scoreboard day
+assert.ok(!plan(B, { NBA: [Object.assign(g("NBA", "b8", "2026-11-28"), { started: false })] }, "NBA").rows.some((r) => r.id === "b8"));
+
 // nothing today for the majors: ALL falls forward to the next day with games
 const B2 = { date_et: "2026-11-28", games: [g("NHL", "h1", "2026-11-30"), g("NFL", "n3", "2026-12-03")] };
 assert.deepStrictEqual(plan(B2, {}, "ALL").days, ["2026-11-30"]);

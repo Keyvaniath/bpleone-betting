@@ -27,6 +27,7 @@
   const cell2 = (a, b) => `<div class="bk-num">${a || na}<br>${b || na}</div>`;
 
   function sideCell(g, bet) {
+    if (g.noline) return `<div class="bk-side"><span class="sub">off the board · no DraftKings line yet</span></div>`;
     // a started game: our bet and how it stands
     if (g.started) {
       if (!bet) return `<div class="bk-side"><span class="sub">no bet</span></div>`;
@@ -34,6 +35,7 @@
       const res = { win: "won", loss: "lost" }[bet.result] || bet.result;
       let st, cls = "";
       if (res === "won" || res === "lost" || res === "push") { st = res.toUpperCase(); cls = res === "won" ? "pos" : res === "lost" ? "neg" : ""; }
+      else if (g.ppd) { st = String(g.detail || "postponed").toLowerCase() + " · bet stays open"; }
       else { const d = mine - theirs; st = g.done ? (d > 0 ? "won · grading" : d < 0 ? "lost · grading" : "tied · grading") : (d > 0 ? `leading by ${d}` : d < 0 ? `trailing by ${-d}` : "tied"); cls = d > 0 ? "pos" : d < 0 ? "neg" : ""; }
       return `<div class="bk-side"><span class="bk-g ${esc(bet.grade || "")}">${esc(bet.grade || "·")}</span><span class="pk">${esc(bet.team)} <span class="px">${am(bet.price)}</span></span>` +
         (bet.alpha ? `<span class="al">ALPHA${bet.alpha === "✓" ? "" : " " + esc(bet.alpha)}</span>` : "") + `<span class="sub ${cls}">${esc(st)}</span></div>`;
@@ -56,9 +58,9 @@
     const o = g.odds || {}, mv = o.move || {}, pk = g.pick || (g.started && bet ? { team: bet.team } : null);
     const dot = (t) => pk && pk.team === t ? `<span class="us" title="our side"></span>` : "";
     const sp = showSport ? `<span class="spt">${esc(g.sport)}</span>` : "";
-    const sc = (v) => g.started ? `<span class="sc">${esc(v)}</span>` : "";
+    const sc = (v) => g.started && !g.ppd ? `<span class="sc">${esc(v)}</span>` : "";
     const time = g.started
-      ? (g.done ? `<div class="bk-time">Final</div>` : `<div class="bk-time"><span class="lv">LIVE</span><br>${esc(g.detail || "")}</div>`)
+      ? (g.done ? `<div class="bk-time">Final</div>` : g.ppd ? `<div class="bk-time">${esc(g.detail || "Postponed")}</div>` : `<div class="bk-time"><span class="lv">LIVE</span><br>${esc(g.detail || "")}</div>`)
       : `<div class="bk-time">${esc(etTime(g.start))}<br><span style="color:var(--text-3)">ET</span></div>`;
     const teams = `<div class="bk-teams"><div class="t">${sp}${esc(g.away)}${dot(g.away)}${sc(g.as)}</div><div class="t">${sp ? `<span class="spt"></span>` : ""}${esc(g.home)}${dot(g.home)}${sc(g.hs)}</div></div>`;
     let spread = cell2("", ""), money = cell2("", ""), total = cell2("", "");
@@ -75,6 +77,7 @@
     // the expandable detail
     const more = [];
     if (g.reason) more.push(`<div>${esc(g.reason)}</div>`);
+    if (g.noline) more.push(`<div>On today's schedule, but ESPN carries no DraftKings line for it yet (often a late game waiting on an injury report). It is graded like every other game once a price is posted; with no price there is no bet.</div>`);
     if (mv.open_ml_home != null && !g.started) more.push(`<div><span class="k">Line</span>opened ${esc(g.away)} ${am(mv.open_ml_away)} / ${esc(g.home)} ${am(mv.open_ml_home)}` +
       (mv.open_spread_home != null ? `, ${esc(g.home)} ${ln(mv.open_spread_home)}` : "") + (mv.open_total != null ? `, total ${esc(mv.open_total)}` : "") +
       ` · now ${am(o.ml_away)} / ${am(o.ml_home)}${o.hold_pct != null ? ` · hold ${Number(o.hold_pct).toFixed(1)}%` : ""}</div>`);
@@ -93,7 +96,8 @@
       const H = f("home"), A = f("away"), st = (e.status || {}).type || {};
       return { sport, id: String(e.id), date: day, start: e.date, away: (A.team || {}).abbreviation, home: (H.team || {}).abbreviation,
                matchup: `${(A.team || {}).abbreviation} @ ${(H.team || {}).abbreviation}`, as: A.score, hs: H.score,
-               state: st.state, detail: st.shortDetail, done: !!st.completed, started: st.state !== "pre" };
+               state: st.state, detail: st.shortDetail, done: !!st.completed, started: st.state !== "pre",
+               ppd: st.state === "post" && !st.completed };
     });
   }
 
@@ -103,11 +107,12 @@
        refreshes hourly, kickoff does not wait for it
      - "ALL" = the three majors, today only (or the next day with games when today has none);
        a sport tab = every upcoming day of that sport
-     - a tab's count is today's games (board + started), each game once */
+     - a game on today's scoreboard that DraftKings has not priced yet is listed as "off the board"
+     - a tab's count is today's games (board + scoreboard), each game once */
   function plan(B, live, sport) {
     const today = B.date_et, games = B.games || [];
     const count = (s) => { const ids = new Set(games.filter((g) => g.sport === s && g.date === today).map((g) => g.id));
-      (live[s] || []).forEach((g) => { if (g.started) ids.add(g.id); }); return ids.size; };
+      (live[s] || []).forEach((g) => { if (g.started || g.date === today) ids.add(g.id); }); return ids.size; };
     const tabs = ["ALL"].concat(MAJOR, COLLEGE.filter((s) => games.some((g) => g.sport === s)));
     const nextDay = (s) => { const d = games.filter((g) => g.sport === s && g.date > today).map((g) => g.date).sort()[0]; return d ? Number(d.slice(5, 7)) + "/" + Number(d.slice(8, 10)) : 0; };
     const want = (g) => sport === "ALL" ? MAJOR.includes(g.sport) : g.sport === sport;
@@ -117,9 +122,23 @@
     const rows = games.filter(want).filter((g) => !started.has(g.sport + "|" + g.id)).map((g) => Object.assign({}, g, {
       open_bets: openRows.filter((r) => r.sport === g.sport && r.matchup === g.matchup && r.date === g.date && !(g.pick && g.pick.team === r.team && g.pick.book_american === r.book_american)) }));
     Object.keys(live).forEach((s) => (live[s] || []).forEach((g) => { if (g.started && want(g) && !rows.some((x) => x.sport === g.sport && x.id === g.id)) rows.push(g); }));
+    // on today's scoreboard, not started, and not on the board file: DraftKings has no line up yet. A book
+    // lists that game as off the board; leaving it out would understate the slate
+    Object.keys(live).forEach((s) => (live[s] || []).forEach((g) => { if (!g.started && g.date === today && want(g) && !games.some((x) => x.sport === g.sport && x.id === g.id))
+      rows.push(Object.assign({}, g, { noline: true })); }));
     let days = Array.from(new Set(rows.map((g) => g.date))).sort();
     if (sport === "ALL") days = days.filter((d) => d === today).concat(days.filter((d) => d > today).slice(0, days.some((d) => d === today) ? 0 : 1));
     return { today, tabs, count, nextDay, rows, days };
+  }
+
+  /* TODAY'S COUNT for the page's summary line (pure, tested). The board file's own counts drop a game
+     the moment it starts, so at 8 PM a three-game night read "1 game, 1 bet" above a table showing three.
+     This counts what the table shows: every NFL / NBA / NHL game today, and every one of them we have a
+     bet on (a listed pick before the start, a logged bet after it). */
+  function dayCount(B, live, bets) {
+    const P = plan(B, live || {}, "ALL"), rs = P.rows.filter((g) => g.date === P.today);
+    return { day: P.today, games: rs.length,
+             bets: rs.filter((g) => g.pick || (g.started && (bets || []).some((b) => b.sport === g.sport && b.matchup === g.matchup))).length };
   }
 
   async function mount(el, opts) {
@@ -151,6 +170,9 @@
         ${body || `<div class="bk-empty">No ${sport === "ALL" ? "NFL, NBA or NHL" : esc(sport)} games on the board.</div>`}
         <div class="bk-foot"><span>Grades: <b>A</b> proven desk pick · <b>B</b> forward-test desk pick · <b>C</b> lean, not an edge · <b>D</b> no bet · <b>HOLD</b> waiting on a lineup</span>
           <span>${liveErr ? "Live scores unavailable (ESPN did not answer). " : ""}Prices are DraftKings' as recorded; tap a game for the detail.</span></div></div>`;
+      const dc = dayCount(B, live, betsFor(B.date_et));
+      if (opts.onDay) opts.onDay(dc);
+      try { document.dispatchEvent(new CustomEvent("edgebook:day", { detail: dc })); } catch (e) { /* old browser: the page keeps the board file's count */ }
       el.querySelectorAll(".bk-tab").forEach((b) => b.addEventListener("click", () => { sport = b.dataset.s; draw(); if (opts.onSport) opts.onSport(sport); }));
       el.querySelectorAll(".bk-game").forEach((g) => { if (open.has(g.dataset.id)) g.classList.add("open");
         const r = g.querySelector(".bk-row"), tog = () => { g.classList.toggle("open"); const on = g.classList.contains("open"); r.setAttribute("aria-expanded", on ? "true" : "false"); on ? open.add(g.dataset.id) : open.delete(g.dataset.id); };
@@ -175,5 +197,5 @@
     return { setSport(s) { sport = s; draw(); }, board: () => B };
   }
 
-  window.EdgeBook = { mount, _plan: plan };
+  window.EdgeBook = { mount, _plan: plan, _dayCount: dayCount };
 })();
