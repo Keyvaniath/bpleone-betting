@@ -56,11 +56,13 @@
     const ev = f.avg_clv_ev;
     const evLine = ev == null ? "" : `<div style="margin-top:6px; font-size:12px; font-weight:700; color:${ev > 0 ? "#58c878" : "#e35a5a"};">
         Played games, logged price vs the no-vig DraftKings close: average EV ${ev > 0 ? "+" : ev < 0 ? "−" : ""}${Math.abs(ev * 100).toFixed(2)}% per bet over ${f.n_clv} picks —
-        ${ev > 0 ? "the close says these were +EV bets." : "the close says these were −EV bets (worse than a fair price), whatever the W-L shows."}
+        ${ev > 0 ? "on average the close says these were +EV bets; the median below shows how much a few picks carry that." : "the close says these were −EV bets (worse than a fair price), whatever the W-L shows."}
       </div>`;
     return `${evLine}<div class="muted" style="margin-top:6px; font-family:'JetBrains Mono',monospace; font-size:11px;">
         ${bm && Object.keys(f.by_model).length > 1 ? "By model version — " + bm + "<br>" : ""}Forward test: ${f.n_logged} picks logged · settled ${f.settled_w}-${f.settled_l} (${sg(f.units)}u, small sample) ·
-        played games vs the DK close (${f.n_clv}): avg ${sg(f.avg_clv_pts)} implied-prob pts, beat ${f.beat_close_pct ?? "—"}%, flat ${f.flat_close_pct ?? "—"}%${fin}
+        played games vs the DK close (${f.n_clv}): avg ${sg(f.avg_clv_pts)} implied-prob pts${f.median_clv_pts != null ? `, median ${sg(f.median_clv_pts)}` : ""}, beat ${f.beat_close_pct ?? "—"}%, flat ${f.flat_close_pct ?? "—"}%` +
+        (f.n_clv_early_close ? `<br>Not counted: ${f.n_clv_early_close} played pick${f.n_clv_early_close === 1 ? "" : "s"} whose last DraftKings snapshot was taken more than ${f.close_stale_min || 60} minutes before the start (a scheduler gap, not a closing line)` : "") +
+        ((f.both_sides || []).length ? `<br>Both sides logged on ${f.both_sides.length} game${f.both_sides.length === 1 ? "" : "s"} (the quarterback picture changed between logs; each pick is scored on its own): ${f.both_sides.map(esc).join(", ")}` : "") + `${fin}
       </div>`;
   };
   // NFL (2026-10-29): projected starting QB + his edge over the team's usual

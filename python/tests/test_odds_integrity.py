@@ -1288,11 +1288,41 @@ def test_desk_clv_headline_counts_played_games_only(tmp_path, monkeypatch):
         {"source": "nfl_game_ml", "event_id": "1", "market": "ML_HOME", "book_american": -150, "settled": True, "result": "lost"},
         {"source": "nfl_game_ml", "event_id": "2", "market": "ML_HOME", "book_american": 110, "settled": False}]}))
     monkeypatch.setattr(gld, "DATA_DIR", str(tmp_path))
-    lines = {"1": {"commence": past, "close": {"ml_home": -150, "ml_away": 130}},        # played: flat to the close
+    at = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2, minutes=5)).strftime("%Y-%m-%dT%H:%M:%S")   # 5 min before the start
+    lines = {"1": {"commence": past, "close": {"ml_home": -150, "ml_away": 130, "at": at}},        # played: flat to the close
              "2": {"commence": future, "close": {"ml_home": -155, "ml_away": 130}}}     # open: market moved our way
     f = gld.forward_test("nfl", lines)
     assert f["n_clv"] == 1 and f["avg_clv_pts"] == 0.0                                 # the open pick does not inflate it
     assert f["open"]["n"] == 1 and f["open"]["avg_pts_vs_current"] > 10 and f["open"]["ahead"] == 1
+
+
+def test_desk_clv_excludes_a_close_taken_hours_before_the_start(tmp_path, monkeypatch):
+    """(audit 12/9) The board record has excluded stale closes since 11/23; the desk's own forward test did not:
+    30 of the NFL desk's 65 played picks were scored against a "close" taken more than an hour before kickoff.
+    Same standard now: those are counted apart and never averaged; both-sides games are listed."""
+    import game_lines_desk as gld
+    now = dt.datetime.now(dt.timezone.utc)
+    start = now - dt.timedelta(days=2)
+    iso = lambda d: d.strftime("%Y-%m-%dT%H:%MZ")
+    stamp = lambda d: d.strftime("%Y-%m-%dT%H:%M:%S")
+    (tmp_path / "all_picks_ledger.json").write_text(json.dumps({"picks": [
+        {"source": "nfl_game_ml", "event_id": "1", "date": "2026-12-06", "player_or_matchup": "A @ B", "market": "ML_HOME", "book_american": -110, "settled": True, "result": "won"},
+        {"source": "nfl_game_ml", "event_id": "2", "date": "2026-12-06", "player_or_matchup": "C @ D", "market": "ML_HOME", "book_american": 100, "settled": True, "result": "lost"},
+        {"source": "nfl_game_ml", "event_id": "3", "date": "2026-12-06", "player_or_matchup": "E @ F", "market": "ML_HOME", "book_american": -120, "settled": True, "result": "won"},
+        {"source": "nfl_game_ml", "event_id": "3", "date": "2026-12-06", "player_or_matchup": "E @ F", "market": "ML_AWAY", "book_american": 115, "settled": True, "result": "lost"}]}))
+    monkeypatch.setattr(gld, "DATA_DIR", str(tmp_path))
+    lines = {"1": {"commence": iso(start), "close": {"ml_home": -130, "ml_away": 110, "at": stamp(start - dt.timedelta(minutes=12))}},   # a real close: +4.1 pts
+             "2": {"commence": iso(start), "close": {"ml_home": -400, "ml_away": 300, "at": stamp(start - dt.timedelta(hours=7))}},     # 7 h early: +30 pts that must not count
+             "3": {"commence": iso(start), "close": {"ml_home": -120, "ml_away": 100, "at": stamp(start - dt.timedelta(minutes=59))}}}  # inside the hour: counts
+    f = gld.forward_test("nfl", lines)
+    assert f["n_clv"] == 3 and f["n_clv_early_close"] == 1 and f["n_close_final"] == 3
+    assert f["avg_clv_pts"] < 5                                          # the +30 point stale "close" is not in the average
+    assert f["avg_clv_pts_early_close"] == 30.0 and f["close_stale_min"] == 60
+    assert f["median_clv_pts"] == 3.49                                    # of 0.0, +3.49, +4.14
+    assert f["both_sides"] == ["2026-12-06 E @ F"]
+    early = [p for p in f["picks"] if p["close_early"]]
+    assert len(early) == 1 and early[0]["event_id"] == "2"
+    assert gld._close_early({"commence": iso(start), "close": {"ml_home": -110}}) is True      # no timestamp is not a close
 
 
 def test_review_1113_alpha_grade_spread_pairing_and_event_keyed_desk_picks(tmp_path, monkeypatch):

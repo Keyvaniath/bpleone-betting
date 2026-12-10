@@ -1258,3 +1258,50 @@ desk beats DraftKings. Its verdict stays UNPROVEN and its picks stay labelled fo
 desk picks: if average CLV on properly captured closes is at or below zero AND units are negative, NFL desk
 picks become information only (the model's side shown, grade D, not logged as bets) until a new backtest on
 live-style prices says otherwise.
+
+## 2026-12-09 (evening) -- why the live NFL desk trails its backtest; a correction to this morning's entry
+
+**The question.** Live board desk picks are 16-23 (-12.12u). The backtest quoted this morning shows 51-43
+(+17.75u). Same model, same rule. Where does the gap come from?
+
+**Test 1: reconcile every live pick against the backtest (tools/live_vs_backtest.py; reads written first).**
+
+| what the backtest did on the same game, at the close | live picks | W-L | units | wins the logged prices imply |
+|---|---|---|---|---|
+| bet the same side | 16 | 5-11 | -7.64 | 8.2 |
+| no bet (the edge was gone by kickoff) | 22 | 11-11 | -3.49 | 11.4 |
+| bet the other side | 1 | 0-1 | -1.00 | 0.6 |
+
+Of the backtest's 94 picks this season, 73 came before the first live pick (11/15) and went 41-32, +20.09u.
+Since 11/15 the backtest's own picks are the 16 above (5-11) plus 4 the live desk never logged (4-0).
+**The backtest's profit is entirely from the weeks before the live test began.** Over the weeks both cover,
+they are the same bets with the same bad result.
+
+**Test 2: the out-of-sample number, which is the fair one.** The +18.9% uses a blend weight fitted on the
+whole season (0.55). Fitted on the first half only (0.80) and applied to the second half: 53 bets, 27-26,
+-3.88u, **-7.3%**. That is in data/game_lines_desk.json and it is why the verdict reads UNPROVEN.
+This morning's entry led with +18.9% and a caveat; the -7.3% belongs beside it. Corrected here.
+
+**What did not hold up.** The pre-registered read was that picks the model withdraws by kickoff (22 of 39,
+the average model probability fell from 0.569 when logged to 0.529 at the close) are the ones to stop.
+They went 11-11, no worse than the confirmed picks (5-11). A "re-check at the close and void" rule would
+not have helped. Not proposed.
+
+**Correction on closing line value.** This morning: "Nothing in the live record says the desk beats
+DraftKings." More exactly, there are two logs and they disagree:
+- board desk picks (39, since 11/12), real closes only: **-0.08 pts** over 26, beat the close 12 of 26.
+- the desk's wider log (77 picks since 10/29, including picks logged one to two weeks ahead that the board
+  never carried), real closes only: **+2.23 pts** over 35, median +0.83, beat the close 19 of 35, t about 1.8.
+  Four picks with moves of 10+ points carry the mean (NE +205 logged 11/18, closed -178); without moves
+  over 10 points it is +0.69 over 30.
+So: no closing-line edge on what the board bets; a possible one on prices taken a week or more ahead, on a
+sample too small to call. Worth a dedicated forward test before anyone leans on it.
+
+**Fixed (measurement, not rules).** The NFL desk page showed "+1.74 pts over 65 picks"; 30 of those 65 were
+scored against a last snapshot taken more than an hour before kickoff (up to 10.8 hours). The desk's forward
+test now uses the board's standard (game_lines_desk.CLOSE_STALE_MIN = 60): early closes are counted apart
+and never averaged, the median is shown next to the mean, and the four games where the desk logged one side
+and later the other (MIA @ IND, MIN @ GB, LAC @ BAL, NE @ LAC) are listed on the page.
+
+**Where this leaves the decision.** The stop rule proposed this morning stands and comes due soon: 39 settled
+plus 9 open picks for 12/10-12/14 puts the desk at about 48. Brandon's call.

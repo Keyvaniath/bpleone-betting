@@ -715,6 +715,23 @@ def move_signals(sport: str, board_rows: List[Dict[str, Any]], lines: Dict[str, 
             "since": min((s.get("seen_at") or "" for s in sigs.values() if s.get("sport") == sport.upper()), default=None)}
 
 
+CLOSE_STALE_MIN = 60     # same standard as the board record (all_picks_tracker.CLOSE_STALE_MIN)
+
+
+def _close_early(ev: Dict[str, Any]) -> bool:
+    """True when the event's "close" snapshot was taken more than CLOSE_STALE_MIN before the start (or has
+    no timestamp): GitHub's scheduler skips runs, so the last snapshot can be hours old. That is not a
+    closing line, and CLV against it is not CLV."""
+    try:
+        st = dt.datetime.fromisoformat(str(ev.get("commence")).replace("Z", "+00:00"))
+        at = dt.datetime.fromisoformat(str((ev.get("close") or {}).get("at")).replace("Z", "+00:00"))
+        st = st if st.tzinfo else st.replace(tzinfo=dt.timezone.utc)
+        at = at if at.tzinfo else at.replace(tzinfo=dt.timezone.utc)
+        return (st - at).total_seconds() / 60 > CLOSE_STALE_MIN
+    except Exception:
+        return True
+
+
 def forward_test(sport: str, lines: Dict[str, Any]) -> Dict[str, Any]:
     """Score the desk's LOGGED picks (ledger source <sport>_game_ml) two ways:
     W-L/units at the logged DK price, and closing-line value -- the logged
@@ -746,9 +763,10 @@ def forward_test(sport: str, lines: Dict[str, Any]) -> Dict[str, Any]:
             pf = fair_h if side == "home" else 1 - fair_h
             clv = round(pf * dd - 1, 4)                     # EV of our price at the no-vig close (vig included)
             pts = round((1 / dc - 1 / dd) * 100, 2)          # implied-prob points we beat the close by
-            clvs.append((clv, pts, started))
+            early = started and _close_early(ev)
+            clvs.append((clv, pts, started, early))
             beat += pts > 0
-            if started:                                      # versions are compared on played games only
+            if started and not early:                        # versions are compared on played games with a real close
                 bm = by_model.setdefault(p.get("desk_model") or "v1", {"n": 0, "sum_pts": 0.0, "beat": 0})
                 bm["n"] += 1
                 bm["sum_pts"] += pts
@@ -764,24 +782,41 @@ def forward_test(sport: str, lines: Dict[str, Any]) -> Dict[str, Any]:
                     "event_id": str(p.get("event_id") or "") or None,
                     "logged_price": p.get("book_american"),
                     "close_price": c.get("ml_home") if side == "home" else c.get("ml_away"),
-                    "close_final": started, "clv_ev": clv, "clv_pts": pts, "result": res})
+                    "close_final": started, "close_early": bool(started and clv is not None and _close_early(ev)),
+                    "clv_ev": clv, "clv_pts": pts, "result": res})
     # (2026-11-13 correction) The headline CLV is over STARTED games only. It used to average
     # open picks too, whose "close" is merely today's line: on 11/13 that read +1.76 pts over
     # 31 picks while the 18 played games averaged -0.02 pts (EV at the close -2.5%) -- the
     # whole gain was open picks the market had moved toward. Open picks are reported apart.
-    done = [c for c in clvs if c[2]]
+    # (2026-12-09) Same standard as the board record: a "close" snapshot taken more than CLOSE_STALE_MIN
+    # before the start is excluded from the averages and counted apart (30 of the NFL desk's 65 played
+    # picks on 12/9). The median is reported because a few picks logged a week or more ahead carry the mean.
+    done = [c for c in clvs if c[2] and not c[3]]
+    early_done = [c for c in clvs if c[2] and c[3]]
     live = [c for c in clvs if not c[2]]
     n = len(done)
+    _pts = sorted(c[1] for c in done)
+    median = None if not n else round(_pts[n // 2] if n % 2 else (_pts[n // 2 - 1] + _pts[n // 2]) / 2, 2)
+    # a game where the desk logged one side and, later, the other (the quarterback picture changed)
+    _sides: Dict[Any, set] = {}
+    for p in rows:
+        _sides.setdefault((str(p.get("date"))[:10], p.get("player_or_matchup")), set()).add(str(p.get("market", "")).upper())
+    both = sorted(f"{k[0]} {k[1]}" for k, v in _sides.items() if len(v) > 1)
     return {"n_logged": len(rows), "settled_w": w, "settled_l": l_, "units": round(units, 2),
             "avg_clv_ev": round(sum(c[0] for c in done) / n, 4) if n else None,
             "avg_clv_pts": round(sum(c[1] for c in done) / n, 2) if n else None,
             "beat_close_pct": round(sum(1 for c in done if c[1] > 0) / n * 100, 1) if n else None,
             "flat_close_pct": round(sum(1 for c in done if c[1] == 0) / n * 100, 1) if n else None, "n_clv": n,
+            "median_clv_pts": median,
+            "n_clv_early_close": len(early_done),
+            "avg_clv_pts_early_close": round(sum(c[1] for c in early_done) / len(early_done), 2) if early_done else None,
+            "close_stale_min": CLOSE_STALE_MIN,
+            "both_sides": both,
             "open": {"n": len(live),
                      "avg_pts_vs_current": round(sum(c[1] for c in live) / len(live), 2) if live else None,
                      "ahead": sum(1 for c in live if c[1] > 0), "behind": sum(1 for c in live if c[1] < 0),
                      "note": "open picks against TODAY's line, not a close: the market can still move back"},
-            "n_close_final": sum(1 for r in out if r["close_final"] and r["clv_ev"] is not None),
+            "n_close_final": sum(1 for r in out if r["close_final"] and r["clv_ev"] is not None and not r["close_early"]),
             "by_model": {k: {"n": v["n"], "avg_clv_pts": round(v["sum_pts"] / v["n"], 2),
                              "beat_close_pct": round(v["beat"] / v["n"] * 100, 1)} for k, v in by_model.items()},
             "picks": out[-40:]}
