@@ -1,21 +1,21 @@
-# EdgeStat Daily Summary — 2026-12-10
+# EdgeStat Daily Summary — 2026-12-11
 
-## 🏥 Model Health: 59.4/100 [OK]
+## 🏥 Model Health: 56.1/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 100.0/100
+  - 🟢 Calibration Freshness: 99.9/100
   - 🔴 Hit Rate Trend: 44.2/100
   - 🔴 Brier Trend: 2.9/100
   - 🟢 Pipeline Audit: 100.0/100
-  - 🟢 Data Health: 100.0/100
+  - 🟢 Data Health: 83.3/100
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** BALANCED (avg P(home)=0.514)
-- **Total games on board:** 63
-- **Strong home favorites:** 12 | **Strong road dogs:** 12
+- **Regime today:** BALANCED (avg P(home)=0.55)
+- **Total games on board:** 43
+- **Strong home favorites:** 10 | **Strong road dogs:** 3
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 20 model-only projections excluded (LOL 6, NBA 4, EPL 4, UCL 4, NFL 1, NCAAF 1).
+- No best bet today: a best bet needs a real sportsbook price — 12 model-only projections excluded (LOL 6, EPL 4, NFL 1, NCAAF 1).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -29,41 +29,36 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 13 desk verdict NO EDGE; NHL: 11 desk verdict NO EDGE; WNBA: 1 not pre-game; MLS: 2 no validated model probability (not from the game-lines desk); EPL: 4 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 15 desk verdict UNPROVEN; NCAAF: 1 no validated model probability (not from the game-lines desk); NCAAB: 3 not pre-game; CWS: 17 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 13 not pre-game; NHL: 11 not pre-game; WNBA: 1 not pre-game; MLS: 2 no validated model probability (not from the game-lines desk); EPL: 4 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 14 desk verdict UNPROVEN; NCAAF: 1 no validated model probability (not from the game-lines desk); NCAAB: 19 not pre-game; CWS: 17 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
-- Hot teams: **9** | Cold teams: **15** | Over-heavy: 0 | Under-heavy: 30
+- Hot teams: **8** | Cold teams: **14** | Over-heavy: 0 | Under-heavy: 42
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (61)
+## ⚠️ Anomaly Detector (43)
+- RESIDUAL_DIVERGENCE: **7**
 - STREAK_MISMATCH: **2**
-- RESIDUAL_DIVERGENCE: **15**
-- STEAM_MOVE: **44**
-  - New York Knicks (NBA): New York Knicks on L5 streak but model still favors them (64%) -- may be overvalued
-  - Orlando Magic (NBA): Orlando Magic OUTPERFORMING expected margin by 7.0pts in recent games -- model bias may persist
-  - Chicago Bulls (NBA): Chicago Bulls UNDERPERFORMING expected margin by 21.7pts in recent games -- model bias may persist
-  - Indiana Pacers (NBA): Indiana Pacers OUTPERFORMING expected margin by 11.5pts in recent games -- model bias may persist
-  - Miami Heat (NBA): Miami Heat UNDERPERFORMING expected margin by 10.2pts in recent games -- model bias may persist
+- STEAM_MOVE: **34**
+  - Houston Rockets (NBA): Houston Rockets OUTPERFORMING expected margin by 10.3pts in recent games -- model bias may persist
+  - Boston Celtics (NBA): Boston Celtics OUTPERFORMING expected margin by 14.7pts in recent games -- model bias may persist
+  - Detroit Red Wings (NHL): Detroit Red Wings on L5 streak but model still favors them (57%) -- may be overvalued
+  - Philadelphia Flyers (NHL): Philadelphia Flyers on L5 streak but model still favors them (62%) -- may be overvalued
+  - Los Angeles Kings (NHL): Los Angeles Kings UNDERPERFORMING expected margin by 8.9pts in recent games -- model bias may persist
 
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (11 games with 2+ signals) — research, not picks
+## 🎯 Signal stacking (18 games with 2+ signals) — research, not picks
   - Detroit Red Wings @ New Jersey Devils : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, HEAT_COLD)
   - Chicago Bulls @ Orlando Magic : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
   - Minnesota Timberwolves @ Sacramento Kings : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
   - Houston Rockets @ LA Clippers : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Newcastle United @ Ipswich Town : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
+  - Edmonton Oilers @ Buffalo Sabres : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
 
-## 🏀 NBA Player Heat (15 HOT / 10 COLD)
-  - 🔥 **Scottie Barnes** (TOR): L5 39.8/5.4/6.6 vs season 26.5/6.8/5.4 [PTS +13.3]
-  - 🔥 **Coby White** (CHA): L5 25.0/3.0/3.8 vs season 17.5/2.8/3.9 [PTS +7.5]
-  - 🔥 **Kel'el Ware** (MIL): L5 16.6/10.6/2.2 vs season 10.6/7.8/1.1 [PTS +6.0, REB +2.8]
-  - 🔥 **Scoot Henderson** (POR): L5 18.0/4.0/3.6 vs season 12.1/2.7/2.3 [PTS +5.9]
-  - 🔥 **Cormac Ryan** (MIL): L5 20.2/4.8/2.4 vs season 14.3/2.5/1.7 [PTS +5.9, REB +2.3]
-  - ❄️ **Shaedon Sharpe** (POR): L5 7.2 vs season 20.8 [PTS -13.6, REB -2.7, AST -2.0]
-  - ❄️ **Andrew Nembhard** (IND): L5 8.6 vs season 14.8 [PTS -6.2]
-  - ❄️ **Kyrie Irving** (DAL): L5 14.6 vs season 20.3 [PTS -5.7]
+## 🏀 NBA Player Heat (0 HOT / 3 COLD)
+  - ❄️ **Paul George** (BOS): L5 13.2 vs season 18.3 [PTS -5.1]
+  - ❄️ **Keldon Johnson** (SA): L5 8.2 vs season 9.1 [REB -2.0]
+  - ❄️ **Neemias Queta** (BOS): L5 10.8 vs season 10.4 [REB -2.1]
 
 ## 🥊 UFC Fight Matchups (UFC 335: Oliveira vs. Lopes) — model projection — unvalidated, no sportsbook price, not a recommendation
   - model favourite **Quentin Pasley** (4-0-0) vs Junior Tafa
@@ -72,7 +67,14 @@
   - model favourite **Sergei Pavlovich** (21-3-0) vs Alex Pereira
   - model favourite **Ethyn Ewing** (10-2-0) vs Kyler Phillips
 
-## 📈 Streaks (11) — record facts, not picks
+## ⛳ Golf Player Heat (from PGA Tour Q-School presented by Korn Ferry)
+  - 🔥 T1 **Travis Trace** (USA): -6 total -- finished T1
+  - 🔥 T2 **John Pak** (USA): -6 total -- finished T2
+  - 🔥 T3 **Adrien Dumont de Chassart** (Belgium): -6 total -- finished T3
+  - 🔥 T4 **Noah Goodwin** (USA): -5 total -- finished T4
+  - 🔥 T5 **Charlie Crockett** (England): -5 total -- finished T5
+
+## 📈 Streaks (19) — record facts, not picks
 - [NBA] New York Knicks on L5 L10 0-5
 - [NBA] Orlando Magic on W4 L10 4-0
 - [NBA] Indiana Pacers on W3 L10 3-2
@@ -87,7 +89,7 @@
   - ⚠️ batter_rbis (Brier Δ -0.0052)
 
 ## 🤖 Self-Training Status
-- **NBA**: n=72 games · hit rate 51.4% · bias +10.0pp
-- **NHL**: n=99 games · hit rate 57.6% · bias +0.9pp
-- **MLS**: n=25 games · hit rate 60.0% · bias -20.1pp
+- **NBA**: n=85 games · hit rate 49.4% · bias +9.0pp
+- **NHL**: n=110 games · hit rate 57.3% · bias +0.6pp
+- **MLS**: n=23 games · hit rate 60.9% · bias -23.4pp
 - **EPL**: n=40 games · hit rate 47.5% · bias -2.4pp
