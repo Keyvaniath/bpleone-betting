@@ -1,12 +1,12 @@
 # EdgeStat Daily Summary — 2026-12-11
 
-## 🏥 Model Health: 60.4/100 [OK]
+## 🏥 Model Health: 61.0/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 99.7/100
-  - 🔴 Hit Rate Trend: 50.3/100
-  - 🔴 Brier Trend: 6.1/100
+  - 🟢 Calibration Freshness: 100.0/100
+  - 🔴 Hit Rate Trend: 49.6/100
+  - 🔴 Brier Trend: 5.6/100
   - 🟢 Pipeline Audit: 100.0/100
-  - 🟢 Data Health: 95.8/100
+  - 🟢 Data Health: 100.0/100
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
@@ -35,10 +35,10 @@
 - Hot teams: **8** | Cold teams: **14** | Over-heavy: 0 | Under-heavy: 42
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (43)
+## ⚠️ Anomaly Detector (45)
 - RESIDUAL_DIVERGENCE: **7**
 - STREAK_MISMATCH: **2**
-- STEAM_MOVE: **34**
+- STEAM_MOVE: **36**
   - Boston Celtics (NBA): Boston Celtics OUTPERFORMING expected margin by 14.7pts in recent games -- model bias may persist
   - Detroit Red Wings (NHL): Detroit Red Wings on L5 streak but model still favors them (57%) -- may be overvalued
   - Philadelphia Flyers (NHL): Philadelphia Flyers on L5 streak but model still favors them (62%) -- may be overvalued

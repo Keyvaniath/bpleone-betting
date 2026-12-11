@@ -1,5 +1,5 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-11T07:08:41 UTC_
+_Generated 2026-12-11T11:31:46 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
@@ -32,11 +32,11 @@ _Generated 2026-12-11T07:08:41 UTC_
 ## Top Fades
 - **NBA** / SAS (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NHL** / ilya sorokin (GOALIE_FADE)
-  - Fade angle: saves UNDER + win NO
 - **NHL** / alex nedeljkovic (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO
 - **NHL** / joseph woll (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO
 - **NHL** / pyotr kochetkov (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
+- **NHL** / ilya sorokin (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO
