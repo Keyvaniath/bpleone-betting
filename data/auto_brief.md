@@ -2,11 +2,12 @@
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 12 model-only projections excluded (LOL 6, EPL 4, NFL 1, NCAAF 1)
+- **No best bet today:** a best bet needs a real sportsbook price — 16 model-only projections excluded (LOL 6, EPL 4, GOLF 4, NFL 1, NCAAF 1)
 
 ## Golf -- PGA Tour Q-School presented by Korn Ferry
 - **Leader:** Travis Trace (-6) at #1
 - **Field:** 161 players  |  Status: In Progress
+- **Model projection:** Travis Trace WIN (model 14.7%) — model projection — unvalidated, no sportsbook price, not a recommendation
 
 ## NBA -- REGULAR
 - 12/10 07:00 PM ET: New York Knicks @ Charlotte Hornets (13-11 vs 5-17) 114-103 | no DK price | no validated model probability | Final

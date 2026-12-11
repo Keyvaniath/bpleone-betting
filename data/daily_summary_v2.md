@@ -1,21 +1,21 @@
 # EdgeStat Daily Summary — 2026-12-11
 
-## 🏥 Model Health: 56.1/100 [OK]
+## 🏥 Model Health: 60.4/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 99.9/100
-  - 🔴 Hit Rate Trend: 44.2/100
-  - 🔴 Brier Trend: 2.9/100
+  - 🟢 Calibration Freshness: 99.7/100
+  - 🔴 Hit Rate Trend: 50.3/100
+  - 🔴 Brier Trend: 6.1/100
   - 🟢 Pipeline Audit: 100.0/100
-  - 🟢 Data Health: 83.3/100
+  - 🟢 Data Health: 95.8/100
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** BALANCED (avg P(home)=0.55)
+- **Regime today:** BALANCED (avg P(home)=0.549)
 - **Total games on board:** 43
 - **Strong home favorites:** 10 | **Strong road dogs:** 3
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 12 model-only projections excluded (LOL 6, EPL 4, NFL 1, NCAAF 1).
+- No best bet today: a best bet needs a real sportsbook price — 16 model-only projections excluded (LOL 6, EPL 4, GOLF 4, NFL 1, NCAAF 1).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -39,21 +39,21 @@
 - RESIDUAL_DIVERGENCE: **7**
 - STREAK_MISMATCH: **2**
 - STEAM_MOVE: **34**
-  - Houston Rockets (NBA): Houston Rockets OUTPERFORMING expected margin by 10.3pts in recent games -- model bias may persist
   - Boston Celtics (NBA): Boston Celtics OUTPERFORMING expected margin by 14.7pts in recent games -- model bias may persist
   - Detroit Red Wings (NHL): Detroit Red Wings on L5 streak but model still favors them (57%) -- may be overvalued
   - Philadelphia Flyers (NHL): Philadelphia Flyers on L5 streak but model still favors them (62%) -- may be overvalued
   - Los Angeles Kings (NHL): Los Angeles Kings UNDERPERFORMING expected margin by 8.9pts in recent games -- model bias may persist
+  - Vancouver Whitecaps (MLS): Vancouver Whitecaps UNDERPERFORMING expected margin by 6.7pts in recent games -- model bias may persist
 
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (18 games with 2+ signals) — research, not picks
-  - Detroit Red Wings @ New Jersey Devils : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, HEAT_COLD)
-  - Chicago Bulls @ Orlando Magic : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
-  - Minnesota Timberwolves @ Sacramento Kings : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Houston Rockets @ LA Clippers : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Edmonton Oilers @ Buffalo Sabres : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+## 🎯 Signal stacking (23 games with 2+ signals) — research, not picks
+  - San Antonio Spurs @ Boston Celtics : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+  - New York Rangers @ Detroit Red Wings : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Houston Rockets @ LA Clippers : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
+  - Edmonton Oilers @ Buffalo Sabres : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
+  - Calgary Flames @ New York Islanders : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
 
 ## 🏀 NBA Player Heat (0 HOT / 3 COLD)
   - ❄️ **Paul George** (BOS): L5 13.2 vs season 18.3 [PTS -5.1]
@@ -74,12 +74,16 @@
   - 🔥 T4 **Noah Goodwin** (USA): -5 total -- finished T4
   - 🔥 T5 **Charlie Crockett** (England): -5 total -- finished T5
 
-## 📈 Streaks (19) — record facts, not picks
-- [NBA] New York Knicks on L5 L10 0-5
-- [NBA] Orlando Magic on W4 L10 4-0
-- [NBA] Indiana Pacers on W3 L10 3-2
-- [NBA] Dallas Mavericks on L3 L10 1-3
-- [NBA] Sacramento Kings on L4 L10 0-4
+## 😴 Back-to-back flags (2) — schedule fact, not a pick
+- [NHL] Calgary Flames @ Philadelphia Flyers (2026-12-11): home team on a back-to-back
+- [NHL] New York Islanders @ Carolina Hurricanes (2026-12-11): home team on a back-to-back
+
+## 📈 Streaks (10) — record facts, not picks
+- [NBA] Boston Celtics on W4 L10 4-1
+- [NBA] San Antonio Spurs on W3 L10 4-1
+- [NHL] Detroit Red Wings on L5 L10 0-5
+- [NHL] New York Rangers on L3 L10 1-4
+- [NHL] Philadelphia Flyers on L5 L10 0-5
 
 ## 📉 Walk-Forward Trajectory (n_windows=3d × 8 markets)
 - 📈 Improving: **1** · ➖ Flat: 4 · 📉 Degrading: **3**

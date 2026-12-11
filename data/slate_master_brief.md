@@ -1,19 +1,19 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-11T06:24:14 UTC_
+_Generated 2026-12-11T07:08:41 UTC_
 
 ## Slate Quality
-- **Tier:** STRONG_NIGHT
-- **Score:** 74
-- **Advisory:** Solid slate. Pick top STRONG/LOCK picks; consider Kelly 25-50% sizing.
+- **Tier:** NO_ACTION_NIGHT
+- **Score:** -74
+- **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
-- **Total STRONG:** 47
-- **Total FADES:** 114
+- **Total STRONG:** 13
+- **Total FADES:** 126
 
 ## Top 5 Curated Picks
-1. **GOLF / Travis Trace** (GOLF_PLAYER, score=132.43)
+1. **GOLF / Travis Trace** (GOLF_PLAYER, score=114.14)
    - Play: Travis Trace (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / John Pak** (GOLF_PLAYER, score=130.5)
+2. **GOLF / John Pak** (GOLF_PLAYER, score=113.21)
    - Play: John Pak (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
 
@@ -32,9 +32,9 @@ _Generated 2026-12-11T06:24:14 UTC_
 ## Top Fades
 - **NBA** / SAS (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NHL** / alex nedeljkovic (GOALIE_FADE)
-  - Fade angle: saves UNDER + win NO
 - **NHL** / ilya sorokin (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
+- **NHL** / alex nedeljkovic (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO
 - **NHL** / joseph woll (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO
