@@ -1,18 +1,18 @@
 # EdgeStat Daily Summary — 2026-12-12
 
-## 🏥 Model Health: 68.1/100 [OK]
+## 🏥 Model Health: 67.3/100 [OK]
 - Operational but room to improve - check yellow components
   - 🟢 Calibration Freshness: 99.6/100
   - 🟡 Hit Rate Trend: 70.8/100
   - 🔴 Brier Trend: 20.1/100
   - 🟢 Pipeline Audit: 100.0/100
-  - 🟢 Data Health: 100.0/100
+  - 🟢 Data Health: 95.8/100
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** BALANCED (avg P(home)=0.538)
-- **Total games on board:** 71
-- **Strong home favorites:** 13 | **Strong road dogs:** 7
+- **Regime today:** BALANCED (avg P(home)=0.533)
+- **Total games on board:** 72
+- **Strong home favorites:** 12 | **Strong road dogs:** 7
 
 ## 🎯 Best Bets (sportsbook-priced only)
 - No best bet today: a best bet needs a real sportsbook price — 17 model-only projections excluded (LOL 6, EPL 4, GOLF 4, NFL 1, NCAAF 1, NHL 1).
@@ -29,31 +29,31 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 8 desk verdict NO EDGE; NHL: 13 desk verdict NO EDGE; WNBA: 1 not pre-game; MLS: 2 no validated model probability (not from the game-lines desk); EPL: 4 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 14 desk verdict UNPROVEN; NCAAF: 1 no validated model probability (not from the game-lines desk); NCAAB: 1 not pre-game; CWS: 28 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 8 desk verdict NO EDGE; NHL: 13 desk verdict NO EDGE; WNBA: 1 not pre-game; MLS: 2 no validated model probability (not from the game-lines desk); EPL: 4 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 14 desk verdict UNPROVEN; NCAAF: 1 no validated model probability (not from the game-lines desk); NCAAB: 1 not pre-game; CWS: 30 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
 - Hot teams: **10** | Cold teams: **15** | Over-heavy: 0 | Under-heavy: 27
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (45)
-- RESIDUAL_DIVERGENCE: **9**
-- STREAK_MISMATCH: **1**
-- STEAM_MOVE: **35**
-  - Boston Celtics (NBA): Boston Celtics OUTPERFORMING expected margin by 7.9pts in recent games -- model bias may persist
-  - Detroit Red Wings (NHL): Detroit Red Wings OUTPERFORMING expected margin by 6.8pts in recent games -- model bias may persist
-  - Philadelphia Flyers (NHL): Philadelphia Flyers on L5 streak but model still favors them (89%) -- may be overvalued
-  - New York Islanders (NHL): New York Islanders UNDERPERFORMING expected margin by 6.5pts in recent games -- model bias may persist
-  - San Jose Sharks (NHL): San Jose Sharks OUTPERFORMING expected margin by 8.1pts in recent games -- model bias may persist
+## ⚠️ Anomaly Detector (66)
+- RESIDUAL_DIVERGENCE: **22**
+- STREAK_MISMATCH: **2**
+- STEAM_MOVE: **42**
+  - Milwaukee Bucks (NBA): Milwaukee Bucks UNDERPERFORMING expected margin by 9.0pts in recent games -- model bias may persist
+  - Philadelphia 76ers (NBA): Philadelphia 76ers UNDERPERFORMING expected margin by 12.3pts in recent games -- model bias may persist
+  - Denver Nuggets (NBA): Denver Nuggets UNDERPERFORMING expected margin by 6.3pts in recent games -- model bias may persist
+  - Portland Trail Blazers (NBA): Portland Trail Blazers UNDERPERFORMING expected margin by 12.0pts in recent games -- model bias may persist
+  - New Jersey Devils (NHL): New Jersey Devils UNDERPERFORMING expected margin by 6.9pts in recent games -- model bias may persist
 
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (8 games with 2+ signals) — research, not picks
-  - Calgary Flames @ Philadelphia Flyers : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
-  - San Antonio Spurs @ Boston Celtics : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
-  - New York Rangers @ Detroit Red Wings : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Newcastle United @ Ipswich Town : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
-  - New York Islanders @ Carolina Hurricanes : 2 signals (HEAT_COLD, ANOMALY)
+## 🎯 Signal stacking (18 games with 2+ signals) — research, not picks
+  - Washington Capitals @ Colorado Avalanche : 5 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Vancouver Canucks @ Los Angeles Kings : 5 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+  - New York Islanders @ Carolina Hurricanes : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, HEAT_COLD)
+  - Los Angeles Kings @ San Jose Sharks : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
+  - New Jersey Devils @ Boston Bruins : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
 
 ## 🏀 NBA Player Heat (11 HOT / 11 COLD)
   - 🔥 **Coby White** (CHA): L5 27.0/3.0/4.4 vs season 17.7/2.9/4.1 [PTS +9.3]
@@ -83,15 +83,15 @@
   - ❄️ **Jack Lundin** (USA): Sunday +4.5 vs tourney avg
 
 ## 😴 Back-to-back flags (2) — schedule fact, not a pick
-- [NHL] Calgary Flames @ Philadelphia Flyers (2026-12-11): home team on a back-to-back
-- [NHL] New York Islanders @ Carolina Hurricanes (2026-12-11): home team on a back-to-back
+- [NHL] Florida Panthers @ Detroit Red Wings (2026-12-12): away team on a back-to-back
+- [NHL] Vancouver Canucks @ Los Angeles Kings (2026-12-12): away team on a back-to-back
 
-## 📈 Streaks (10) — record facts, not picks
-- [NBA] Boston Celtics on W4 L10 4-1
-- [NBA] San Antonio Spurs on W3 L10 4-1
-- [NHL] Detroit Red Wings on L5 L10 0-5
-- [NHL] New York Rangers on L3 L10 1-4
-- [NHL] Philadelphia Flyers on L5 L10 0-5
+## 📈 Streaks (16) — record facts, not picks
+- [NBA] Charlotte Hornets on L3 L10 1-4
+- [NHL] New Jersey Devils on W6 L10 5-0
+- [NHL] Columbus Blue Jackets on W5 L10 5-0
+- [NHL] Montreal Canadiens on L3 L10 1-4
+- [NHL] Tampa Bay Lightning on L3 L10 2-3
 
 ## 📉 Walk-Forward Trajectory (n_windows=3d × 8 markets)
 - 📈 Improving: **1** · ➖ Flat: 4 · 📉 Degrading: **3**
