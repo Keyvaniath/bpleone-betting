@@ -1,13 +1,13 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-11T11:31:46 UTC_
+_Generated 2026-12-12T02:09:24 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -74
+- **Score:** -57
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
 - **Total STRONG:** 13
-- **Total FADES:** 126
+- **Total FADES:** 109
 
 ## Top 5 Curated Picks
 1. **GOLF / Travis Trace** (GOLF_PLAYER, score=114.14)
@@ -32,11 +32,11 @@ _Generated 2026-12-11T11:31:46 UTC_
 ## Top Fades
 - **NBA** / SAS (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NHL** / alex nedeljkovic (GOALIE_FADE)
-  - Fade angle: saves UNDER + win NO
 - **NHL** / joseph woll (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO
 - **NHL** / pyotr kochetkov (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO
 - **NHL** / ilya sorokin (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
+- **NHL** / alex nedeljkovic (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO

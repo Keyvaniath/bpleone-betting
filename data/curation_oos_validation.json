@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-11T11:31:32",
-  "n_settled": 18848,
+  "generated_at": "2026-12-12T02:09:11",
+  "n_settled": 18849,
   "span": [
     "2026-07-06",
-    "2026-12-10"
+    "2026-12-11"
   ],
-  "n_days": 156,
+  "n_days": 157,
   "in_sample": {
     "raw_roi": -8.7,
-    "raw_n": 18843,
+    "raw_n": 18844,
     "curated_roi": 3.9,
     "curated_n": 7693,
     "curated_hit": 71.6,
@@ -24,21 +24,21 @@
     {
       "split": "60/40",
       "train_start": "2026-07-06",
-      "train_end": "2026-10-08",
-      "test_end": "2026-12-10",
-      "train_n": 7195,
+      "train_end": "2026-10-10",
+      "test_end": "2026-12-11",
+      "train_n": 7198,
       "families_cut": 23,
-      "test_raw_roi": -2.0,
+      "test_raw_roi": -1.9,
       "test_oos_roi": -1.3,
       "test_oos_hit": 68.4,
-      "test_oos_n": 9715,
+      "test_oos_n": 9713,
       "test_leak_roi": 3.2
     },
     {
       "split": "70/30",
       "train_start": "2026-07-06",
       "train_end": "2026-10-25",
-      "test_end": "2026-12-10",
+      "test_end": "2026-12-11",
       "train_n": 7659,
       "families_cut": 24,
       "test_raw_roi": -1.8,
@@ -50,15 +50,15 @@
     {
       "split": "80/20",
       "train_start": "2026-07-06",
-      "train_end": "2026-11-09",
-      "test_end": "2026-12-10",
-      "train_n": 12427,
+      "train_end": "2026-11-10",
+      "test_end": "2026-12-11",
+      "train_n": 12638,
       "families_cut": 39,
-      "test_raw_roi": -1.7,
-      "test_oos_roi": -2.4,
-      "test_oos_hit": 68.3,
-      "test_oos_n": 3997,
-      "test_leak_roi": 1.9
+      "test_raw_roi": -1.9,
+      "test_oos_roi": -2.9,
+      "test_oos_hit": 67.9,
+      "test_oos_n": 3853,
+      "test_leak_roi": 1.3
     }
   ],
   "holdout_70_ci": {
@@ -77,7 +77,7 @@
     "n_cut": 24,
     "kept_losing": 6,
     "flipped": 3,
-    "test_net_of_cuts": -54.0,
+    "test_net_of_cuts": -53.0,
     "worst": [
       {
         "family": "top",
@@ -187,10 +187,10 @@
     "note": "Concentrated: the top 2 of 54 surviving families produced +63u; the other 52 combined LOST 209u. No surviving family trips the small-sample flag at current thresholds."
   },
   "caveats": [
-    "Sample: 156 settled days (2026-07-06 to 2026-12-10), one season. The held-out tail is unseen but adjacent in time -- not a cross-season test.",
+    "Sample: 157 settled days (2026-07-06 to 2026-12-11), one season. The held-out tail is unseen but adjacent in time -- not a cross-season test.",
     "Held-out 95% CI [-3.2%, -0.2%] is entirely below zero: the curated set loses money out of sample. There is no proven edge.",
     "Units are mixed price classes: most rows are graded at the model's own fair odds (calibration, not a betting ROI); only sportsbook-priced rows are a betting ROI. PrizePicks rows are excluded.",
     "The CI treats picks as independent; same-slate correlation makes the true interval wider than shown."
   ],
-  "headline": "Curation does not hold up out of sample: the curated set returns -1.7% on the unseen later window (95% CI entirely below zero), though the families it cut lost 54u there."
+  "headline": "Curation does not hold up out of sample: the curated set returns -1.7% on the unseen later window (95% CI entirely below zero), though the families it cut lost 53u there."
 }

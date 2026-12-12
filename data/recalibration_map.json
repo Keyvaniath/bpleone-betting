@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-11T11:32:07",
-  "n_settled": 17164,
+  "generated_at": "2026-12-12T02:09:43",
+  "n_settled": 17165,
   "n_families_transformed": 65,
   "n_families_bucketed": 41,
   "ece_before": 0.0445,
   "ece_after": 0.0083,
   "ece_improvement": 0.0362,
-  "brier_before": 0.21037,
-  "brier_after": 0.2004,
+  "brier_before": 0.21036,
+  "brier_after": 0.20039,
   "method_note": "Per market family, a monotonic (isotonic) curve maps the model's predicted probability to the realized hit rate, learned from settled outcomes. Bucketed for well-sampled families (preserves ranking), a family-average Bayesian blend for mid-sample, identity below that. ECE = expected calibration error (lower = the displayed % is truer). This makes the model honest at the source; it does not create edge (that needs a market price).",
   "families": [
     {
@@ -931,6 +931,52 @@
       }
     },
     {
+      "family": "mlb_hit_1.5_over",
+      "n": 725,
+      "method": "bucketed",
+      "avg_pred_raw": 0.6405,
+      "avg_pred_calibrated": 0.6409,
+      "realized": 0.64,
+      "ece_raw": 0.0668,
+      "ece_calibrated": 0.0256,
+      "transform": {
+        "anchors": [
+          [
+            0.4476,
+            0.3046
+          ],
+          [
+            0.5807,
+            0.5683
+          ],
+          [
+            0.6367,
+            0.6902
+          ],
+          [
+            0.6532,
+            0.6902
+          ],
+          [
+            0.672,
+            0.7041
+          ],
+          [
+            0.6898,
+            0.7041
+          ],
+          [
+            0.7093,
+            0.7041
+          ],
+          [
+            0.7347,
+            0.7555
+          ]
+        ]
+      }
+    },
+    {
       "family": "rec_over",
       "n": 230,
       "method": "bucketed",
@@ -972,52 +1018,6 @@
           [
             0.7968,
             0.843
-          ]
-        ]
-      }
-    },
-    {
-      "family": "mlb_hit_1.5_over",
-      "n": 724,
-      "method": "bucketed",
-      "avg_pred_raw": 0.6404,
-      "avg_pred_calibrated": 0.6408,
-      "realized": 0.6395,
-      "ece_raw": 0.0664,
-      "ece_calibrated": 0.0262,
-      "transform": {
-        "anchors": [
-          [
-            0.4474,
-            0.3075
-          ],
-          [
-            0.5794,
-            0.5627
-          ],
-          [
-            0.6367,
-            0.6902
-          ],
-          [
-            0.6532,
-            0.6902
-          ],
-          [
-            0.672,
-            0.7041
-          ],
-          [
-            0.6898,
-            0.7041
-          ],
-          [
-            0.7094,
-            0.7041
-          ],
-          [
-            0.7349,
-            0.7531
           ]
         ]
       }

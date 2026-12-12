@@ -1,5 +1,5 @@
 **EdgeStat -- Tonight's Slate**
-_NO_ACTION_NIGHT_ | L:0 S:13 F:126
+_NO_ACTION_NIGHT_ | L:0 S:13 F:109
 
 :dart: **Top Picks:**
 1. [GOLF] Travis Trace -- Travis Trace (PLAYER_STRONG)

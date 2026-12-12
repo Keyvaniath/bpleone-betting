@@ -1,21 +1,21 @@
-# EdgeStat Daily Summary — 2026-12-11
+# EdgeStat Daily Summary — 2026-12-12
 
-## 🏥 Model Health: 61.0/100 [OK]
+## 🏥 Model Health: 58.5/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 100.0/100
+  - 🟢 Calibration Freshness: 99.9/100
   - 🔴 Hit Rate Trend: 49.6/100
   - 🔴 Brier Trend: 5.6/100
   - 🟢 Pipeline Audit: 100.0/100
-  - 🟢 Data Health: 100.0/100
+  - 🟢 Data Health: 87.5/100
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
 - **Regime today:** BALANCED (avg P(home)=0.549)
-- **Total games on board:** 43
-- **Strong home favorites:** 10 | **Strong road dogs:** 3
+- **Total games on board:** 44
+- **Strong home favorites:** 10 | **Strong road dogs:** 5
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 16 model-only projections excluded (LOL 6, EPL 4, GOLF 4, NFL 1, NCAAF 1).
+- No best bet today: a best bet needs a real sportsbook price — 19 model-only projections excluded (LOL 6, EPL 4, GOLF 4, NHL 2, NFL 1, NCAAF 1, NCAAB 1).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -29,19 +29,19 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 13 not pre-game; NHL: 11 not pre-game; WNBA: 1 not pre-game; MLS: 2 no validated model probability (not from the game-lines desk); EPL: 4 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 14 desk verdict UNPROVEN; NCAAF: 1 no validated model probability (not from the game-lines desk); NCAAB: 19 not pre-game; CWS: 17 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 1 not pre-game; NHL: 3 not pre-game; WNBA: 1 not pre-game; MLS: 2 no validated model probability (not from the game-lines desk); EPL: 4 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 14 desk verdict UNPROVEN; NCAAF: 1 no validated model probability (not from the game-lines desk); NCAAB: 1 started or no start time; CWS: 17 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
-- Hot teams: **8** | Cold teams: **14** | Over-heavy: 0 | Under-heavy: 42
+- Hot teams: **10** | Cold teams: **15** | Over-heavy: 0 | Under-heavy: 24
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (45)
+## ⚠️ Anomaly Detector (50)
 - RESIDUAL_DIVERGENCE: **7**
 - STREAK_MISMATCH: **2**
-- STEAM_MOVE: **36**
+- STEAM_MOVE: **41**
   - Boston Celtics (NBA): Boston Celtics OUTPERFORMING expected margin by 14.7pts in recent games -- model bias may persist
   - Detroit Red Wings (NHL): Detroit Red Wings on L5 streak but model still favors them (57%) -- may be overvalued
-  - Philadelphia Flyers (NHL): Philadelphia Flyers on L5 streak but model still favors them (62%) -- may be overvalued
+  - Philadelphia Flyers (NHL): Philadelphia Flyers on L5 streak but model still favors them (61%) -- may be overvalued
   - Los Angeles Kings (NHL): Los Angeles Kings UNDERPERFORMING expected margin by 8.9pts in recent games -- model bias may persist
   - Vancouver Whitecaps (MLS): Vancouver Whitecaps UNDERPERFORMING expected margin by 6.7pts in recent games -- model bias may persist
 
@@ -68,11 +68,14 @@
   - model favourite **Ethyn Ewing** (10-2-0) vs Kyler Phillips
 
 ## ⛳ Golf Player Heat (from PGA Tour Q-School presented by Korn Ferry)
-  - 🔥 T1 **Travis Trace** (USA): -6 total -- finished T1
-  - 🔥 T2 **John Pak** (USA): -6 total -- finished T2
-  - 🔥 T3 **Adrien Dumont de Chassart** (Belgium): -6 total -- finished T3
-  - 🔥 T4 **Noah Goodwin** (USA): -5 total -- finished T4
-  - 🔥 T5 **Charlie Crockett** (England): -5 total -- finished T5
+  - 🔥 T1 **Davis Riley** (USA): -8 total -- finished T1, Sunday -1.0 vs tourney avg
+  - 🔥 T2 **Travis Trace** (USA): -8 total -- finished T2
+  - 🔥 T3 **Rico Hoey** (Philippines): -7 total -- finished T3, Sunday -1.5 vs tourney avg
+  - 🔥 T4 **John Marshall Butler** (USA): -6 total -- finished T4, Sunday -2.0 vs tourney avg
+  - 🔥 T5 **Thomas Ponder** (USA): -6 total -- finished T5, Sunday -1.0 vs tourney avg
+  - ❄️ **Chris Korte** (USA): Sunday +7.0 vs tourney avg
+  - ❄️ **Ford Clegg** (USA): Sunday +5.0 vs tourney avg
+  - ❄️ **Jack Lundin** (USA): Sunday +4.5 vs tourney avg
 
 ## 😴 Back-to-back flags (2) — schedule fact, not a pick
 - [NHL] Calgary Flames @ Philadelphia Flyers (2026-12-11): home team on a back-to-back
@@ -93,7 +96,7 @@
   - ⚠️ batter_rbis (Brier Δ -0.0052)
 
 ## 🤖 Self-Training Status
-- **NBA**: n=85 games · hit rate 49.4% · bias +9.0pp
-- **NHL**: n=110 games · hit rate 57.3% · bias +0.6pp
+- **NBA**: n=74 games · hit rate 54.0% · bias +4.7pp
+- **NHL**: n=95 games · hit rate 62.1% · bias -5.8pp
 - **MLS**: n=23 games · hit rate 60.9% · bias -23.4pp
 - **EPL**: n=40 games · hit rate 47.5% · bias -2.4pp
