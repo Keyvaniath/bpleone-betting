@@ -2,21 +2,26 @@
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 19 model-only projections excluded (LOL 6, EPL 4, GOLF 4, NHL 2, NFL 1, NCAAF 1, NCAAB 1)
+- **No best bet today:** a best bet needs a real sportsbook price — 17 model-only projections excluded (LOL 6, EPL 4, GOLF 4, NFL 1, NCAAF 1, NHL 1)
 
 ## Golf -- PGA Tour Q-School presented by Korn Ferry
 - **Leader:** Davis Riley (-8) at #1
 - **Field:** 161 players  |  Status: In Progress
-- **Model projection:** Travis Trace WIN (model 14.7%) — model projection — unvalidated, no sportsbook price, not a recommendation
+- **Model projection:** Bronson Burgoon TOP5 (model 14.2%) — model projection — unvalidated, no sportsbook price, not a recommendation
 
 ## NBA -- REGULAR
-- 12/11 08:00 PM ET: San Antonio Spurs @ Boston Celtics (0-0 vs 0-0) 29-42 | no DK price | no validated model probability | In Progress
+- 12/11 08:00 PM ET: San Antonio Spurs @ Boston Celtics (0-0 vs 0-0) 84-94 | no DK price | no validated model probability | Final
+- 12/12 05:00 PM ET: Milwaukee Bucks @ Memphis Grizzlies (5-20 vs 16-9)  | no DK price | desk P(home) 75.7% (NO EDGE) | Scheduled
+- 12/12 07:00 PM ET: Charlotte Hornets @ Washington Wizards (5-17 vs 9-15)  | no DK price | desk P(home) 50.0% (NO EDGE) | Scheduled
+- 12/12 07:30 PM ET: Orlando Magic @ Philadelphia 76ers (11-11 vs 18-7)  | no DK price | desk P(home) 57.4% (NO EDGE) | Scheduled
+- 12/12 08:00 PM ET: Golden State Warriors @ Cleveland Cavaliers (13-10 vs 10-14)  | no DK price | desk P(home) 57.1% (NO EDGE) | Scheduled
 
 ## NHL -- REGULAR
-- 12/11 07:00 PM ET: New York Rangers @ Detroit Red Wings (15-14-2 vs 10-17-3) 4-3 | no DK price | no validated model probability | End of Period
-- 12/11 07:00 PM ET: Calgary Flames @ Philadelphia Flyers (14-17-2 vs 10-17-6) 0-3 | no DK price | no validated model probability | In Progress
-- 12/11 07:00 PM ET: New York Islanders @ Carolina Hurricanes (14-11-6 vs 23-4-3) 2-1 | no DK price | no validated model probability | End of Period
-- 12/11 10:00 PM ET: Los Angeles Kings @ San Jose Sharks (13-13-2 vs 14-18-3)  | DK -135/+114 | desk P(home) 44.9% (NO EDGE) | Scheduled
+- 12/11 07:00 PM ET: New York Rangers @ Detroit Red Wings (0-0-0 vs 0-0-0) 5-4 | no DK price | no validated model probability | Final
+- 12/11 07:00 PM ET: Calgary Flames @ Philadelphia Flyers (0-0-0 vs 0-0-0) 0-4 | no DK price | no validated model probability | Final
+- 12/11 07:00 PM ET: New York Islanders @ Carolina Hurricanes (0-0-0 vs 0-0-0) 2-3 | no DK price | no validated model probability | Final
+- 12/11 10:00 PM ET: Los Angeles Kings @ San Jose Sharks (0-0-0 vs 0-0-0) 2-5 | no DK price | no validated model probability | Final
+- 12/12 01:00 PM ET: New Jersey Devils @ Boston Bruins (24-8-0 vs 18-11-1)  | DK -155/+130 | desk P(home) 41.7% (NO EDGE) | Scheduled
 
 ## LoL Esports -- 0 live, 30 upcoming — model projection — unvalidated, no sportsbook price, not a recommendation
 - [LEC] 01/15 11:00 AM ET: Team Vitality vs GIANTX BO3 | model P(A) 58.5%

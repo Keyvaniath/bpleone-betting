@@ -1,21 +1,21 @@
 # EdgeStat Daily Summary — 2026-12-12
 
-## 🏥 Model Health: 58.5/100 [OK]
+## 🏥 Model Health: 68.1/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 99.9/100
-  - 🔴 Hit Rate Trend: 49.6/100
-  - 🔴 Brier Trend: 5.6/100
+  - 🟢 Calibration Freshness: 99.6/100
+  - 🟡 Hit Rate Trend: 70.8/100
+  - 🔴 Brier Trend: 20.1/100
   - 🟢 Pipeline Audit: 100.0/100
-  - 🟢 Data Health: 87.5/100
+  - 🟢 Data Health: 100.0/100
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** BALANCED (avg P(home)=0.549)
-- **Total games on board:** 44
-- **Strong home favorites:** 10 | **Strong road dogs:** 5
+- **Regime today:** BALANCED (avg P(home)=0.538)
+- **Total games on board:** 71
+- **Strong home favorites:** 13 | **Strong road dogs:** 7
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 19 model-only projections excluded (LOL 6, EPL 4, GOLF 4, NHL 2, NFL 1, NCAAF 1, NCAAB 1).
+- No best bet today: a best bet needs a real sportsbook price — 17 model-only projections excluded (LOL 6, EPL 4, GOLF 4, NFL 1, NCAAF 1, NHL 1).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -29,36 +29,41 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 1 not pre-game; NHL: 3 not pre-game; WNBA: 1 not pre-game; MLS: 2 no validated model probability (not from the game-lines desk); EPL: 4 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 14 desk verdict UNPROVEN; NCAAF: 1 no validated model probability (not from the game-lines desk); NCAAB: 1 started or no start time; CWS: 17 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 8 desk verdict NO EDGE; NHL: 13 desk verdict NO EDGE; WNBA: 1 not pre-game; MLS: 2 no validated model probability (not from the game-lines desk); EPL: 4 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 14 desk verdict UNPROVEN; NCAAF: 1 no validated model probability (not from the game-lines desk); NCAAB: 1 not pre-game; CWS: 28 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
-- Hot teams: **10** | Cold teams: **15** | Over-heavy: 0 | Under-heavy: 24
+- Hot teams: **10** | Cold teams: **15** | Over-heavy: 0 | Under-heavy: 27
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (50)
-- RESIDUAL_DIVERGENCE: **7**
-- STREAK_MISMATCH: **2**
-- STEAM_MOVE: **41**
-  - Boston Celtics (NBA): Boston Celtics OUTPERFORMING expected margin by 14.7pts in recent games -- model bias may persist
-  - Detroit Red Wings (NHL): Detroit Red Wings on L5 streak but model still favors them (57%) -- may be overvalued
-  - Philadelphia Flyers (NHL): Philadelphia Flyers on L5 streak but model still favors them (61%) -- may be overvalued
-  - Los Angeles Kings (NHL): Los Angeles Kings UNDERPERFORMING expected margin by 8.9pts in recent games -- model bias may persist
-  - Vancouver Whitecaps (MLS): Vancouver Whitecaps UNDERPERFORMING expected margin by 6.7pts in recent games -- model bias may persist
+## ⚠️ Anomaly Detector (45)
+- RESIDUAL_DIVERGENCE: **9**
+- STREAK_MISMATCH: **1**
+- STEAM_MOVE: **35**
+  - Boston Celtics (NBA): Boston Celtics OUTPERFORMING expected margin by 7.9pts in recent games -- model bias may persist
+  - Detroit Red Wings (NHL): Detroit Red Wings OUTPERFORMING expected margin by 6.8pts in recent games -- model bias may persist
+  - Philadelphia Flyers (NHL): Philadelphia Flyers on L5 streak but model still favors them (89%) -- may be overvalued
+  - New York Islanders (NHL): New York Islanders UNDERPERFORMING expected margin by 6.5pts in recent games -- model bias may persist
+  - San Jose Sharks (NHL): San Jose Sharks OUTPERFORMING expected margin by 8.1pts in recent games -- model bias may persist
 
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (23 games with 2+ signals) — research, not picks
-  - San Antonio Spurs @ Boston Celtics : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
-  - New York Rangers @ Detroit Red Wings : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Houston Rockets @ LA Clippers : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
-  - Edmonton Oilers @ Buffalo Sabres : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
-  - Calgary Flames @ New York Islanders : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+## 🎯 Signal stacking (8 games with 2+ signals) — research, not picks
+  - Calgary Flames @ Philadelphia Flyers : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+  - San Antonio Spurs @ Boston Celtics : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - New York Rangers @ Detroit Red Wings : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Newcastle United @ Ipswich Town : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
+  - New York Islanders @ Carolina Hurricanes : 2 signals (HEAT_COLD, ANOMALY)
 
-## 🏀 NBA Player Heat (0 HOT / 3 COLD)
-  - ❄️ **Paul George** (BOS): L5 13.2 vs season 18.3 [PTS -5.1]
-  - ❄️ **Keldon Johnson** (SA): L5 8.2 vs season 9.1 [REB -2.0]
-  - ❄️ **Neemias Queta** (BOS): L5 10.8 vs season 10.4 [REB -2.1]
+## 🏀 NBA Player Heat (11 HOT / 11 COLD)
+  - 🔥 **Coby White** (CHA): L5 27.0/3.0/4.4 vs season 17.7/2.9/4.1 [PTS +9.3]
+  - 🔥 **Bones Hyland** (MIN): L5 20.2/3.8/4.0 vs season 11.4/1.9/3.1 [PTS +8.8]
+  - 🔥 **Dillon Brooks** (PHX): L5 24.6/2.8/1.0 vs season 17.6/3.6/2.2 [PTS +7.0]
+  - 🔥 **Kel'el Ware** (MIL): L5 17.0/11.2/2.0 vs season 10.6/7.8/1.1 [PTS +6.4, REB +3.4]
+  - 🔥 **Cormac Ryan** (MIL): L5 20.2/4.8/2.4 vs season 14.3/2.5/1.7 [PTS +5.9, REB +2.3]
+  - ❄️ **Shaedon Sharpe** (POR): L5 7.2 vs season 20.8 [PTS -13.6, REB -2.7, AST -2.0]
+  - ❄️ **Ty Jerome** (MEM): L5 14.6 vs season 21.4 [PTS -6.8]
+  - ❄️ **Anthony Black** (ORL): L5 7.2 vs season 13.9 [PTS -6.7]
 
 ## 🥊 UFC Fight Matchups (UFC 335: Oliveira vs. Lopes) — model projection — unvalidated, no sportsbook price, not a recommendation
   - model favourite **Quentin Pasley** (4-0-0) vs Junior Tafa
@@ -96,7 +101,7 @@
   - ⚠️ batter_rbis (Brier Δ -0.0052)
 
 ## 🤖 Self-Training Status
-- **NBA**: n=74 games · hit rate 54.0% · bias +4.7pp
-- **NHL**: n=95 games · hit rate 62.1% · bias -5.8pp
+- **NBA**: n=75 games · hit rate 54.7% · bias +4.0pp
+- **NHL**: n=99 games · hit rate 61.6% · bias -7.0pp
 - **MLS**: n=23 games · hit rate 60.9% · bias -23.4pp
 - **EPL**: n=40 games · hit rate 47.5% · bias -2.4pp
