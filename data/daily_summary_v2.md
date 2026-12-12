@@ -1,21 +1,21 @@
 # EdgeStat Daily Summary — 2026-12-12
 
-## 🏥 Model Health: 67.3/100 [OK]
+## 🏥 Model Health: 68.2/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 99.6/100
+  - 🟢 Calibration Freshness: 100.0/100
   - 🟡 Hit Rate Trend: 70.8/100
   - 🔴 Brier Trend: 20.1/100
   - 🟢 Pipeline Audit: 100.0/100
-  - 🟢 Data Health: 95.8/100
+  - 🟢 Data Health: 100.0/100
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** BALANCED (avg P(home)=0.533)
+- **Regime today:** BALANCED (avg P(home)=0.523)
 - **Total games on board:** 72
-- **Strong home favorites:** 12 | **Strong road dogs:** 7
+- **Strong home favorites:** 11 | **Strong road dogs:** 9
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 17 model-only projections excluded (LOL 6, EPL 4, GOLF 4, NFL 1, NCAAF 1, NHL 1).
+- No best bet today: a best bet needs a real sportsbook price — 23 model-only projections excluded (LOL 6, EPL 4, NHL 4, GOLF 4, NBA 3, NFL 1, NCAAF 1).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -29,16 +29,16 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 8 desk verdict NO EDGE; NHL: 13 desk verdict NO EDGE; WNBA: 1 not pre-game; MLS: 2 no validated model probability (not from the game-lines desk); EPL: 4 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 14 desk verdict UNPROVEN; NCAAF: 1 no validated model probability (not from the game-lines desk); NCAAB: 1 not pre-game; CWS: 30 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 8 desk verdict NO EDGE; NHL: 11 desk verdict NO EDGE; WNBA: 1 not pre-game; MLS: 2 no validated model probability (not from the game-lines desk); EPL: 4 started or no start time; UCL: 9 not pre-game; NFL: 14 desk verdict UNPROVEN; NCAAF: 1 started or no start time; NCAAB: 1 not pre-game; CWS: 30 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
 - Hot teams: **10** | Cold teams: **15** | Over-heavy: 0 | Under-heavy: 27
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (66)
+## ⚠️ Anomaly Detector (98)
 - RESIDUAL_DIVERGENCE: **22**
 - STREAK_MISMATCH: **2**
-- STEAM_MOVE: **42**
+- STEAM_MOVE: **74**
   - Milwaukee Bucks (NBA): Milwaukee Bucks UNDERPERFORMING expected margin by 9.0pts in recent games -- model bias may persist
   - Philadelphia 76ers (NBA): Philadelphia 76ers UNDERPERFORMING expected margin by 12.3pts in recent games -- model bias may persist
   - Denver Nuggets (NBA): Denver Nuggets UNDERPERFORMING expected margin by 6.3pts in recent games -- model bias may persist
@@ -73,14 +73,11 @@
   - model favourite **Ethyn Ewing** (10-2-0) vs Kyler Phillips
 
 ## ⛳ Golf Player Heat (from PGA Tour Q-School presented by Korn Ferry)
-  - 🔥 T1 **Davis Riley** (USA): -8 total -- finished T1, Sunday -1.0 vs tourney avg
+  - 🔥 T1 **Davis Riley** (USA): -8 total -- finished T1
   - 🔥 T2 **Travis Trace** (USA): -8 total -- finished T2
-  - 🔥 T3 **Rico Hoey** (Philippines): -7 total -- finished T3, Sunday -1.5 vs tourney avg
-  - 🔥 T4 **John Marshall Butler** (USA): -6 total -- finished T4, Sunday -2.0 vs tourney avg
-  - 🔥 T5 **Thomas Ponder** (USA): -6 total -- finished T5, Sunday -1.0 vs tourney avg
-  - ❄️ **Chris Korte** (USA): Sunday +7.0 vs tourney avg
-  - ❄️ **Ford Clegg** (USA): Sunday +5.0 vs tourney avg
-  - ❄️ **Jack Lundin** (USA): Sunday +4.5 vs tourney avg
+  - 🔥 T3 **Rico Hoey** (Philippines): -7 total -- finished T3
+  - 🔥 T4 **John Marshall Butler** (USA): -6 total -- finished T4
+  - 🔥 T5 **Thomas Ponder** (USA): -6 total -- finished T5
 
 ## 😴 Back-to-back flags (2) — schedule fact, not a pick
 - [NHL] Florida Panthers @ Detroit Red Wings (2026-12-12): away team on a back-to-back

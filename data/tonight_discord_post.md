@@ -1,5 +1,5 @@
 **EdgeStat -- Tonight's Slate**
-_NO_ACTION_NIGHT_ | L:0 S:15 F:219
+_NO_ACTION_NIGHT_ | L:0 S:15 F:198
 
 :dart: **Top Picks:**
 1. [GOLF] Davis Riley -- Davis Riley (PLAYER_STRONG)
