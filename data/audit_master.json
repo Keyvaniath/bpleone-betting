@@ -1,7 +1,7 @@
 {
   "phases": {
     "imports": {
-      "duration_s": 3.1,
+      "duration_s": 2.7,
       "exit_code": 0,
       "summary": "SUMMARY: 637 import-ok / 0 import-fail",
       "stderr_truncated": ""
@@ -13,30 +13,30 @@
       "stderr_truncated": ""
     },
     "data": {
-      "duration_s": 2.9,
+      "duration_s": 2.8,
       "exit_code": 0,
-      "summary": "SUMMARY: 396 ok / 3 empty / 317 flagged / 0 stale24h / 0 stale72h",
+      "summary": "SUMMARY: 397 ok / 3 empty / 316 flagged / 0 stale24h / 0 stale72h",
       "stderr_truncated": ""
     },
     "data_health": {
-      "duration_s": 0.5,
+      "duration_s": 0.6,
       "exit_code": 0,
-      "summary": "[OK] desk_prices        | desk-page prices fresh (oldest, hours: no game in 12h)",
+      "summary": "[WARN] desk_prices        | nfl.html Kansas City Chiefs @ Cincinnati Bengals: DraftKings price 3.1h old | nfl.html Atlanta Falcons @ Cleveland Browns: DraftKings price 3.1h old | nfl.html Tennessee Titans @ Detroit Lions: DraftKings price 3.1h old | nfl.html Chicago Bears @ Miami Dolphins: DraftKings price 3.1h old | nfl.html Denver Broncos @ New York Jets: DraftKings price 3.1h old | nfl.html Indianapolis Colts @ Philadelphia Eagles: DraftKings price 3.1h old | nfl.html Houston Texans @ Washington Commanders: DraftKings price 3.1h old | nfl.html New Orleans Saints @ Carolina Panthers: DraftKings price 3.1h old | Desk pages show old prices: the heartbeat's nfl/nba/nhl_pipeline step may be failing.",
       "stderr_truncated": ""
     }
   },
-  "generated_at": "2026-12-13T05:42:24",
-  "total_duration_s": 6.5,
+  "generated_at": "2026-12-13T09:36:47",
+  "total_duration_s": 6.1,
   "artifacts": {
     "module_import_audit.json": {
-      "generated_at": "2026-12-13T05:42:21",
+      "generated_at": "2026-12-13T09:36:44",
       "n_total": 637,
       "n_ok": 637,
       "n_fail": 0,
       "failures": []
     },
     "html_audit.json": {
-      "generated_at": "2026-12-13T05:42:21",
+      "generated_at": "2026-12-13T09:36:44",
       "summary": {
         "ok": 0,
         "no_nav_js": 138,
@@ -354,14 +354,14 @@
       }
     },
     "data_stub_audit.json": {
-      "generated_at": "2026-12-13T05:42:24",
+      "generated_at": "2026-12-13T09:36:47",
       "summary": {
         "empty": 3,
         "stub_flagged": 0,
-        "zero_count": 317,
+        "zero_count": 316,
         "stale_24h": 0,
         "stale_72h": 0,
-        "ok": 396
+        "ok": 397
       },
       "empty": [
         [
@@ -475,10 +475,6 @@
           "n_stale_or_missing=0"
         ],
         [
-          "data_health.json",
-          "n_red=0"
-        ],
-        [
           "data_source_health.json",
           "contains 'sample'"
         ],
@@ -509,10 +505,6 @@
         [
           "fade_picks.json",
           "n_fades=0"
-        ],
-        [
-          "family_durability.json",
-          "n_families_evaluated=0"
         ],
         [
           "game_calibrated.json",
@@ -1423,6 +1415,10 @@
           "n_strong_edges=0"
         ],
         [
+          "soccer_extended_props.json",
+          "n_games=0; n_sweet_spot=0"
+        ],
+        [
           "soccer_first_half_alignment.json",
           "n_alignments=0; n_first_half_alignment=0"
         ],
@@ -1651,11 +1647,11 @@
       "stale_72h": []
     },
     "data_health.json": {
-      "generated_at": "2026-12-13T05:42:24",
-      "overall": "yellow",
-      "n_green": 11,
+      "generated_at": "2026-12-13T09:36:47",
+      "overall": "red",
+      "n_green": 10,
       "n_yellow": 1,
-      "n_red": 0,
+      "n_red": 1,
       "checks": [
         {
           "feed": "freshness",
@@ -1670,7 +1666,7 @@
             "sport_coverage.json": 0.0,
             "todays_top_plays.json": 0.0,
             "alpha_pick_of_day.json": 0.0,
-            "alerts_feed.json": 9.6,
+            "alerts_feed.json": 3.1,
             "calibration_map.json": 0.1,
             "espn_odds.json": 0.0
           }
@@ -1687,7 +1683,7 @@
           "upstream_final": 0,
           "local_count": 0,
           "local_live": 0,
-          "live_state_age_min": 9
+          "live_state_age_min": 10
         },
         {
           "feed": "nba",
@@ -1698,7 +1694,7 @@
           "upstream_count": 8,
           "local_count": 14,
           "upstream_live": 0,
-          "local_age_min": 8
+          "local_age_min": 9
         },
         {
           "feed": "wnba",
@@ -1709,7 +1705,7 @@
           "upstream_count": 1,
           "local_count": 1,
           "upstream_live": 0,
-          "local_age_min": 564
+          "local_age_min": 206
         },
         {
           "feed": "nhl",
@@ -1720,7 +1716,7 @@
           "upstream_count": 13,
           "local_count": 17,
           "upstream_live": 0,
-          "local_age_min": 8
+          "local_age_min": 9
         },
         {
           "feed": "mls",
@@ -1731,18 +1727,18 @@
           "upstream_count": 2,
           "local_count": 2,
           "upstream_live": 0,
-          "local_age_min": 577
+          "local_age_min": 186
         },
         {
           "feed": "epl",
-          "status": "green",
+          "status": "red",
           "findings": [
-            "4 events matched (0 live)"
+            "EPL: 5 of ESPN's 5 games missing locally"
           ],
-          "upstream_count": 4,
+          "upstream_count": 5,
           "local_count": 4,
           "upstream_live": 0,
-          "local_age_min": 577
+          "local_age_min": 186
         },
         {
           "feed": "pitcher_matchup",
@@ -1765,13 +1761,13 @@
         },
         {
           "feed": "golf",
-          "status": "yellow",
+          "status": "green",
           "findings": [
-            "golf data 577min stale during active tournament"
+            "161 golfers tracked (1 active events)"
           ],
           "upstream_players": 161,
           "local_players": 161,
-          "local_age_min": 577
+          "local_age_min": 186
         },
         {
           "feed": "desks",
@@ -1782,23 +1778,23 @@
           "n_stale": 0,
           "ages_h": {
             "tennis_state.json": 0.0,
-            "ufc_state.json": 9.4,
-            "f1_state.json": 9.4,
-            "kbo_state.json": 9.4,
-            "cs_state.json": 9.4,
-            "cws_state.json": 9.4,
+            "ufc_state.json": 3.9,
+            "f1_state.json": 3.9,
+            "kbo_state.json": 3.4,
+            "cs_state.json": 3.4,
+            "cws_state.json": 3.9,
             "worldcup_cards.json": 0.0,
             "cfb_model.json": 0.0,
             "cfb_ratings.json": 0.0,
-            "nfl_dfs.json": 9.4,
-            "nfl_dfs_receipts.json": 9.4,
-            "nfl_dfs_calibration.json": 9.4,
+            "nfl_dfs.json": 3.9,
+            "nfl_dfs_receipts.json": 3.9,
+            "nfl_dfs_calibration.json": 3.9,
             "player_stats_nba.json": 0.1,
             "player_stats_nhl.json": 0.1,
             "player_stats_wnba.json": 0.1,
             "alpha_email.json": 0.0,
             "recent_picks.json": 0.0,
-            "fix_scorecard.json": 9.4,
+            "fix_scorecard.json": 3.9,
             "board.json": 0.0,
             "game_lines_desk.json": 0.0,
             "play_of_day.json": 0.0
@@ -1806,12 +1802,24 @@
         },
         {
           "feed": "desk_prices",
-          "status": "green",
+          "status": "yellow",
           "findings": [
-            "desk-page prices fresh (oldest, hours: no game in 12h)"
+            "nfl.html Kansas City Chiefs @ Cincinnati Bengals: DraftKings price 3.1h old",
+            "nfl.html Atlanta Falcons @ Cleveland Browns: DraftKings price 3.1h old",
+            "nfl.html Tennessee Titans @ Detroit Lions: DraftKings price 3.1h old",
+            "nfl.html Chicago Bears @ Miami Dolphins: DraftKings price 3.1h old",
+            "nfl.html Denver Broncos @ New York Jets: DraftKings price 3.1h old",
+            "nfl.html Indianapolis Colts @ Philadelphia Eagles: DraftKings price 3.1h old",
+            "nfl.html Houston Texans @ Washington Commanders: DraftKings price 3.1h old",
+            "nfl.html New Orleans Saints @ Carolina Panthers: DraftKings price 3.1h old",
+            "Desk pages show old prices: the heartbeat's nfl/nba/nhl_pipeline step may be failing."
           ],
-          "n_stale": 0,
-          "worst_age_h": {}
+          "n_stale": 14,
+          "worst_age_h": {
+            "nfl": 3.1,
+            "nba": 3.1,
+            "nhl": 0.1
+          }
         }
       ]
     }

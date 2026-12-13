@@ -1,5 +1,5 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-13T05:42:00 UTC_
+_Generated 2026-12-13T09:36:25 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
@@ -10,10 +10,10 @@ _Generated 2026-12-13T05:42:00 UTC_
 - **Total FADES:** 92
 
 ## Top 5 Curated Picks
-1. **GOLF / Rico Hoey** (GOLF_PLAYER, score=208.71)
+1. **GOLF / Rico Hoey** (GOLF_PLAYER, score=214.21)
    - Play: Rico Hoey (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / Cole Hammer** (GOLF_PLAYER, score=170.07)
+2. **GOLF / Cole Hammer** (GOLF_PLAYER, score=165.14)
    - Play: Cole Hammer (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
 
@@ -30,13 +30,13 @@ _Generated 2026-12-13T05:42:00 UTC_
 - **Expected P&L on $100:** $0.0
 
 ## Top Fades
-- **NBA** / TOR (TEAM_FADE)
+- **NBA** / BKN (TEAM_FADE)
   - Fade angle: team total UNDER
 - **NBA** / SAS (TEAM_FADE)
   - Fade angle: team total UNDER
 - **NBA** / CHI (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / BKN (TEAM_FADE)
+- **NBA** / TOR (TEAM_FADE)
   - Fade angle: team total UNDER
 - **NBA** / DET (TEAM_FADE)
   - Fade angle: team total UNDER
