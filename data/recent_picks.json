@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-14T14:29:38",
+ "generated_at": "2026-12-14T21:36:04",
  "stake_assumption": "1u flat per pick",
  "total_picks": 20000,
- "n_settled": 30467,
- "n_pending": 370,
- "n_void": 0,
- "wins": 16145,
- "losses": 14311,
+ "n_settled": 30481,
+ "n_pending": 352,
+ "n_void": 4,
+ "wins": 16156,
+ "losses": 14314,
  "pushes": 11,
- "hit_rate": 0.5301,
- "net_units": -3573.536,
- "roi_pct": -11.73,
+ "hit_rate": 0.5302,
+ "net_units": -3571.687,
+ "roi_pct": -11.72,
  "n_calibrated_picks": 19969,
  "calibrated_reliability": {
-  "n": 19595,
-  "ece_raw": 0.0406,
-  "ece_calibrated": 0.0088,
-  "brier_raw": 0.21002,
-  "brier_calibrated": 0.20134,
+  "n": 19609,
+  "ece_raw": 0.0405,
+  "ece_calibrated": 0.0087,
+  "brier_raw": 0.20999,
+  "brier_calibrated": 0.20131,
   "note": "In-sample over the settled ledger (the isotonic transform is fit on these same outcomes); held-out 70/30 validation is in recalibration_map.json. p_predicted = raw model prob (kept untouched for the learning loop); p_calibrated = honest prob stamped per pick. Lower ECE/Brier on the calibrated column = the displayed % is truer."
  },
  "curated": {
@@ -457,7 +457,7 @@
    "losses": 38,
    "net_units": -1.835,
    "roi_pct": -1.85,
-   "n_pending": 0,
+   "n_pending": 2,
    "n_clv": 62,
    "n_clv_early_close": 37,
    "avg_clv_pts": -0.03,
@@ -631,7 +631,7 @@
      "losses": 0,
      "net_units": 0,
      "roi_pct": null,
-     "n_pending": 0,
+     "n_pending": 2,
      "n_clv": 0,
      "n_clv_early_close": 0,
      "avg_clv_pts": null,
@@ -1130,11 +1130,11 @@
     "date": "2026-12-14",
     "sport": "NHL",
     "grade": "C",
-    "is_alpha": false,
+    "is_alpha": true,
     "matchup": "UTA @ COL",
     "team": "COL",
     "market": "ML_HOME",
-    "book_american": -148,
+    "book_american": -155,
     "result": "pending",
     "payout_units": null,
     "close_price": null,
@@ -1147,11 +1147,11 @@
     "date": "2026-12-14",
     "sport": "NFL",
     "grade": "B",
-    "is_alpha": false,
+    "is_alpha": true,
     "matchup": "PIT @ JAX",
     "team": "PIT",
     "market": "ML_AWAY",
-    "book_american": 216,
+    "book_american": 220,
     "result": "pending",
     "payout_units": null,
     "close_price": null,
@@ -2033,11 +2033,11 @@
     "date": "2026-12-14",
     "sport": "NFL",
     "grade": "B",
-    "is_alpha": false,
+    "is_alpha": true,
     "matchup": "PIT @ JAX",
     "team": "PIT",
     "market": "ML_AWAY",
-    "book_american": 216,
+    "book_american": 220,
     "result": "pending",
     "payout_units": null,
     "close_price": null,
@@ -2050,11 +2050,11 @@
     "date": "2026-12-14",
     "sport": "NHL",
     "grade": "C",
-    "is_alpha": false,
+    "is_alpha": true,
     "matchup": "UTA @ COL",
     "team": "COL",
     "market": "ML_HOME",
-    "book_american": -148,
+    "book_american": -155,
     "result": "pending",
     "payout_units": null,
     "close_price": null,
@@ -2188,11 +2188,11 @@
  "by_price_class": {
   "all": {
    "C": {
-    "n": 29717,
-    "wins": 15741,
-    "losses": 13976,
-    "net_units": -3555.45,
-    "roi_pct": -11.96
+    "n": 29731,
+    "wins": 15752,
+    "losses": 13979,
+    "net_units": -3553.601,
+    "roi_pct": -11.95
    },
    "B": {
     "n": 562,
@@ -2241,11 +2241,11 @@
  "headline_basis": "all-time: working ledger + data/ledger_archive.json",
  "working_ledger_only": {
   "all": {
-   "n_settled": 19630,
-   "wins": 11458,
-   "losses": 8168,
-   "net_units": -1400.904,
-   "roi_pct": -7.14
+   "n_settled": 19644,
+   "wins": 11469,
+   "losses": 8171,
+   "net_units": -1399.055,
+   "roi_pct": -7.12
   },
   "curated": {
    "n_settled": 367,
@@ -2333,7 +2333,7 @@
  ],
  "stale_sources_skipped": [],
  "inactive_player_props_blocked": 2,
- "started_game_picks_blocked": 0,
+ "started_game_picks_blocked": 5,
  "past_dated_picks_blocked": 40,
  "unpriced_picks_blocked": 0,
  "restatement": {
@@ -2341,14 +2341,14 @@
   "note": "The headline became ALL-TIME on 2026-10-23. 5,946 settled picks that the old tail-cut eviction had destroyed (May-June 2026, the 07-06 erosion and the run-up to 09-03) were rebuilt from git history at each pick's final state, with today's duplicate-wager rule re-applied, and folded back in. They are mostly the raw May-June MLB prop firehose (2,961-2,983, -1,256.9u), so the firehose ROI fell; the curated record changed by the curated picks among them. Before this date the published numbers covered the working window only -- working_ledger_only keeps that basis.",
   "n_archived_in_headline": 10837
  },
- "n_added_this_run": 0,
- "n_newly_settled_this_run": 3,
+ "n_added_this_run": 1,
+ "n_newly_settled_this_run": 19,
  "n_resettled_this_run": 0,
  "n_voided_this_run": 0,
- "n_duplicates_collapsed_this_run": 1,
+ "n_duplicates_collapsed_this_run": 6,
  "n_duplicate_adds_blocked_this_run": 13,
  "n_reconciled_settled_voids": 0,
- "n_bootstrapped_from_locks_history": 5,
+ "n_bootstrapped_from_locks_history": 1,
  "by_source": {
   "mlb_3plus_tb_tb_3plus_yes": {
    "n": 1571,
@@ -2838,20 +2838,20 @@
    }
   },
   "soccer_clean_sheet_home_clean_sheet_no": {
-   "n": 505,
-   "wins": 364,
+   "n": 510,
+   "wins": 369,
    "losses": 141,
    "pushes": 0,
-   "net_units": -18.575,
-   "hit_rate": 0.7208,
-   "roi_pct": -3.68,
+   "net_units": -16.886,
+   "hit_rate": 0.7235,
+   "roi_pct": -3.31,
    "by_price_class": {
     "C": {
-     "n": 505,
-     "wins": 364,
+     "n": 510,
+     "wins": 369,
      "losses": 141,
-     "net_units": -18.603,
-     "roi_pct": -3.68
+     "net_units": -16.914,
+     "roi_pct": -3.32
     }
    },
    "sportsbook": {
@@ -2934,20 +2934,20 @@
    }
   },
   "soccer_cards_cards_under_5.0": {
-   "n": 269,
-   "wins": 158,
-   "losses": 111,
+   "n": 271,
+   "wins": 159,
+   "losses": 112,
    "pushes": 0,
-   "net_units": -35.089,
-   "hit_rate": 0.5874,
-   "roi_pct": -13.04,
+   "net_units": -35.691,
+   "hit_rate": 0.5867,
+   "roi_pct": -13.17,
    "by_price_class": {
     "C": {
-     "n": 269,
-     "wins": 158,
-     "losses": 111,
-     "net_units": -35.098,
-     "roi_pct": -13.05
+     "n": 271,
+     "wins": 159,
+     "losses": 112,
+     "net_units": -35.701,
+     "roi_pct": -13.17
     }
    },
    "sportsbook": {
@@ -2958,20 +2958,20 @@
    }
   },
   "soccer_total_total_under_3.5": {
-   "n": 236,
-   "wins": 151,
-   "losses": 85,
+   "n": 240,
+   "wins": 153,
+   "losses": 87,
    "pushes": 0,
-   "net_units": 2.758,
-   "hit_rate": 0.6398,
-   "roi_pct": 1.17,
+   "net_units": 2.016,
+   "hit_rate": 0.6375,
+   "roi_pct": 0.84,
    "by_price_class": {
     "C": {
-     "n": 236,
-     "wins": 151,
-     "losses": 85,
-     "net_units": 2.786,
-     "roi_pct": 1.18
+     "n": 240,
+     "wins": 153,
+     "losses": 87,
+     "net_units": 2.044,
+     "roi_pct": 0.85
     }
    },
    "sportsbook": {
@@ -5365,20 +5365,20 @@
    }
   },
   "soccer_btts_btts_yes": {
-   "n": 180,
-   "wins": 101,
+   "n": 182,
+   "wins": 103,
    "losses": 79,
    "pushes": 0,
-   "net_units": -22.467,
-   "hit_rate": 0.5611,
-   "roi_pct": -12.48,
+   "net_units": -21.244,
+   "hit_rate": 0.5659,
+   "roi_pct": -11.67,
    "by_price_class": {
     "C": {
-     "n": 180,
-     "wins": 101,
+     "n": 182,
+     "wins": 103,
      "losses": 79,
-     "net_units": -22.463,
-     "roi_pct": -12.48
+     "net_units": -21.24,
+     "roi_pct": -11.67
     }
    },
    "sportsbook": {
@@ -5732,20 +5732,20 @@
    }
   },
   "nfl_rec": {
-   "n": 1661,
-   "wins": 1191,
+   "n": 1662,
+   "wins": 1192,
    "losses": 470,
    "pushes": 0,
-   "net_units": -10.434,
-   "hit_rate": 0.717,
-   "roi_pct": -0.63,
+   "net_units": -10.151,
+   "hit_rate": 0.7172,
+   "roi_pct": -0.61,
    "by_price_class": {
     "C": {
-     "n": 1661,
-     "wins": 1191,
+     "n": 1662,
+     "wins": 1192,
      "losses": 470,
-     "net_units": -10.397,
-     "roi_pct": -0.63
+     "net_units": -10.114,
+     "roi_pct": -0.61
     }
    },
    "sportsbook": {
@@ -14357,12 +14357,12 @@
    "hit_rate": 0.3278
   },
   "home_clean_sheet_no": {
-   "n": 396,
-   "wins": 289,
+   "n": 401,
+   "wins": 294,
    "losses": 107,
    "pushes": 0,
-   "net_units": -9.204,
-   "hit_rate": 0.7298
+   "net_units": -7.515,
+   "hit_rate": 0.7332
   },
   "ml_player2": {
    "n": 14,
@@ -14381,20 +14381,20 @@
    "hit_rate": 0.8056
   },
   "cards_under": {
-   "n": 281,
-   "wins": 165,
-   "losses": 116,
+   "n": 283,
+   "wins": 166,
+   "losses": 117,
    "pushes": 0,
-   "net_units": -37.193,
-   "hit_rate": 0.5872
+   "net_units": -37.796,
+   "hit_rate": 0.5866
   },
   "total_under": {
-   "n": 194,
-   "wins": 128,
-   "losses": 66,
+   "n": 198,
+   "wins": 130,
+   "losses": 68,
    "pushes": 0,
-   "net_units": 9.117,
-   "hit_rate": 0.6598
+   "net_units": 8.375,
+   "hit_rate": 0.6566
   },
   "ast_under": {
    "n": 84,
@@ -14661,12 +14661,12 @@
    "hit_rate": 0.0
   },
   "btts_yes": {
-   "n": 163,
-   "wins": 92,
+   "n": 165,
+   "wins": 94,
    "losses": 71,
    "pushes": 0,
-   "net_units": -19.836,
-   "hit_rate": 0.5644
+   "net_units": -18.613,
+   "hit_rate": 0.5697
   },
   "oak_ml": {
    "n": 3,
@@ -14989,12 +14989,12 @@
    "hit_rate": 0.5263
   },
   "rec_under": {
-   "n": 971,
-   "wins": 698,
+   "n": 972,
+   "wins": 699,
    "losses": 273,
    "pushes": 0,
-   "net_units": 7.091,
-   "hit_rate": 0.7188
+   "net_units": 7.373,
+   "hit_rate": 0.7191
   },
   "longest_rec_under": {
    "n": 1024,
@@ -15215,12 +15215,12 @@
    "hit_rate": 0.3278
   },
   "home_clean_sheet_no": {
-   "n": 396,
-   "wins": 289,
+   "n": 401,
+   "wins": 294,
    "losses": 107,
    "pushes": 0,
-   "net_units": -9.204,
-   "hit_rate": 0.7298
+   "net_units": -7.515,
+   "hit_rate": 0.7332
   },
   "ml_player2": {
    "n": 14,
@@ -15239,20 +15239,20 @@
    "hit_rate": 0.8056
   },
   "cards_under": {
-   "n": 281,
-   "wins": 165,
-   "losses": 116,
+   "n": 283,
+   "wins": 166,
+   "losses": 117,
    "pushes": 0,
-   "net_units": -37.193,
-   "hit_rate": 0.5872
+   "net_units": -37.796,
+   "hit_rate": 0.5866
   },
   "total_under": {
-   "n": 194,
-   "wins": 128,
-   "losses": 66,
+   "n": 198,
+   "wins": 130,
+   "losses": 68,
    "pushes": 0,
-   "net_units": 9.117,
-   "hit_rate": 0.6598
+   "net_units": 8.375,
+   "hit_rate": 0.6566
   },
   "ast_under": {
    "n": 84,
@@ -15519,12 +15519,12 @@
    "hit_rate": 0.0
   },
   "btts_yes": {
-   "n": 163,
-   "wins": 92,
+   "n": 165,
+   "wins": 94,
    "losses": 71,
    "pushes": 0,
-   "net_units": -19.836,
-   "hit_rate": 0.5644
+   "net_units": -18.613,
+   "hit_rate": 0.5697
   },
   "oak_ml": {
    "n": 3,
@@ -15871,12 +15871,12 @@
    "hit_rate": 0.5263
   },
   "rec_under": {
-   "n": 971,
-   "wins": 698,
+   "n": 972,
+   "wins": 699,
    "losses": 273,
    "pushes": 0,
-   "net_units": 7.091,
-   "hit_rate": 0.7188
+   "net_units": 7.373,
+   "hit_rate": 0.7191
   },
   "longest_rec_under": {
    "n": 1024,
@@ -16033,13 +16033,13 @@
  },
  "by_sport": {
   "MLB": {
-   "n": 13787,
+   "n": 13788,
    "settled": 13787,
    "wins": 5016,
    "losses": 8760,
    "pushes": 11,
    "pending": 0,
-   "void": 0,
+   "void": 1,
    "net_units": -3620.589,
    "hit_rate": 0.3641,
    "roi_pct": -26.28,
@@ -16085,13 +16085,13 @@
    "markets": 4
   },
   "UFC": {
-   "n": 222,
+   "n": 220,
    "settled": 217,
    "wins": 82,
    "losses": 135,
    "pushes": 0,
-   "pending": 5,
-   "void": 0,
+   "pending": 0,
+   "void": 3,
    "net_units": 155.26,
    "hit_rate": 0.3779,
    "roi_pct": 71.55,
@@ -16151,15 +16151,15 @@
   },
   "EPL": {
    "n": 405,
-   "settled": 392,
-   "wins": 238,
-   "losses": 154,
+   "settled": 405,
+   "wins": 248,
+   "losses": 157,
    "pushes": 0,
-   "pending": 13,
+   "pending": 0,
    "void": 0,
-   "net_units": -36.599,
-   "hit_rate": 0.6071,
-   "roi_pct": -9.34,
+   "net_units": -35.03,
+   "hit_rate": 0.6123,
+   "roi_pct": -8.65,
    "markets": 5
   },
   "UCL": {
@@ -16190,13 +16190,13 @@
   },
   "NFL": {
    "n": 6998,
-   "settled": 6820,
-   "wins": 4935,
+   "settled": 6821,
+   "wins": 4936,
    "losses": 1885,
    "pushes": 0,
-   "pending": 178,
+   "pending": 177,
    "void": 0,
-   "net_units": -90.724,
+   "net_units": -90.442,
    "hit_rate": 0.7236,
    "roi_pct": -1.33,
    "markets": 12
@@ -16215,12 +16215,12 @@
    "markets": 12
   },
   "NBA": {
-   "n": 3894,
+   "n": 3895,
    "settled": 3759,
    "wins": 2465,
    "losses": 1294,
    "pushes": 0,
-   "pending": 135,
+   "pending": 136,
    "void": 0,
    "net_units": -59.163,
    "hit_rate": 0.6558,
@@ -16264,16 +16264,16 @@
    },
    "form_v3": {
     "n": 4504,
-    "settled": 4326,
-    "wins": 3175,
+    "settled": 4327,
+    "wins": 3176,
     "losses": 1151,
     "pushes": 0,
-    "pending": 178,
+    "pending": 177,
     "void": 0,
-    "net_units": 4.272,
-    "hit_rate": 0.7339,
-    "roi_pct": 0.1,
-    "n_with_p": 4264,
+    "net_units": 4.554,
+    "hit_rate": 0.734,
+    "roi_pct": 0.11,
+    "n_with_p": 4265,
     "avg_p_predicted": 0.7464,
     "label": "from 11/3 -- calibrated line selection (judged)"
    }
@@ -16281,447 +16281,13 @@
   "note": "NFL props are judged from 10/23 forward: the simulator's form rule changed, so earlier picks are a different model. They stay on the record as their own line and never feed a family verdict."
  },
  "last_7_days": {
-  "wins": 816,
-  "losses": 407,
-  "net_units": -24.277,
-  "hit_rate": 0.6672
+  "wins": 827,
+  "losses": 410,
+  "net_units": -22.428,
+  "hit_rate": 0.6686
  },
  "note": "Unified pick ledger -- records every pick the model surfaces (top_25 board, whales, consensus, unders, sharp action, locks, POD) and settles each against actual outcomes. Per-source W-L feeds back into calibration so the model learns which modules are reliable. THIS is the training signal.",
  "picks": [
-  {
-   "source": "nfl_rec",
-   "sport": "NFL",
-   "player_or_matchup": "marlin klein",
-   "market": "REC_UNDER_2.5",
-   "prob": 0.633,
-   "fair_american": -172,
-   "p_predicted": 0.669,
-   "matchup": "HOU @ WSH",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_rec|NFL|marlin_klein|REC_UNDER_2_5|2026-12-13",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5814,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6398,
-   "outcome": {
-    "stat": "rec",
-    "actual": 2,
-    "line": 2.5,
-    "side": "UNDER",
-    "verify": "marlin klein \u2014 rec = 2 (line 2.5, bet under) on 2026-12-13"
-   },
-   "settled_at": "2026-12-13T23:54:38"
-  },
-  {
-   "source": "nfl_pass_yds",
-   "sport": "NFL",
-   "player_or_matchup": "patrick mahomes",
-   "market": "PASS_YDS_OVER_199.5",
-   "prob": 0.632,
-   "fair_american": -172,
-   "p_predicted": 0.823,
-   "matchup": "KC @ CIN",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_pass_yds|NFL|patrick_mahomes|PASS_YDS_OVER_199_5|2026-12-13",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5814,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.7472,
-   "outcome": {
-    "stat": "pass_yds",
-    "actual": 243,
-    "line": 199.5,
-    "side": "OVER",
-    "verify": "patrick mahomes \u2014 pass_yds = 243 (line 199.5, bet over) on 2026-12-13"
-   },
-   "settled_at": "2026-12-13T23:54:38"
-  },
-  {
-   "source": "nfl_pass_yds",
-   "sport": "NFL",
-   "player_or_matchup": "jared goff",
-   "market": "PASS_YDS_OVER_199.5",
-   "prob": 0.631,
-   "fair_american": -171,
-   "p_predicted": 0.818,
-   "matchup": "TEN @ DET",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_pass_yds|NFL|jared_goff|PASS_YDS_OVER_199_5|2026-12-13",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5848,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.7459,
-   "outcome": {
-    "stat": "pass_yds",
-    "actual": 286,
-    "line": 199.5,
-    "side": "OVER",
-    "verify": "jared goff \u2014 pass_yds = 286 (line 199.5, bet over) on 2026-12-13"
-   },
-   "settled_at": "2026-12-13T23:54:38"
-  },
-  {
-   "source": "nfl_pass_cmp",
-   "sport": "NFL",
-   "player_or_matchup": "joe burrow",
-   "market": "PASS_CMP_UNDER_25.5",
-   "prob": 0.628,
-   "fair_american": -169,
-   "p_predicted": 0.511,
-   "matchup": "KC @ CIN",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_pass_cmp|NFL|joe_burrow|PASS_CMP_UNDER_25_5|2026-12-13",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5917,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.615,
-   "outcome": {
-    "stat": "pass_cmp",
-    "actual": 20,
-    "line": 25.5,
-    "side": "UNDER",
-    "verify": "joe burrow \u2014 pass_cmp = 20 (line 25.5, bet under) on 2026-12-13"
-   },
-   "settled_at": "2026-12-13T23:54:38"
-  },
-  {
-   "source": "nfl_pass_cmp",
-   "sport": "NFL",
-   "player_or_matchup": "baker mayfield",
-   "market": "PASS_CMP_UNDER_19.5",
-   "prob": 0.628,
-   "fair_american": -169,
-   "p_predicted": 0.64,
-   "matchup": "TB @ BAL",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_pass_cmp|NFL|baker_mayfield|PASS_CMP_UNDER_19_5|2026-12-13",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6189,
-   "outcome": {
-    "stat": "pass_cmp",
-    "actual": 35,
-    "line": 19.5,
-    "side": "UNDER",
-    "verify": "baker mayfield \u2014 pass_cmp = 35 (line 19.5, bet under) on 2026-12-13"
-   },
-   "settled_at": "2026-12-13T23:54:38"
-  },
-  {
-   "source": "nfl_rec",
-   "sport": "NFL",
-   "player_or_matchup": "darius cooper",
-   "market": "REC_UNDER_2.5",
-   "prob": 0.627,
-   "fair_american": -168,
-   "p_predicted": 0.664,
-   "matchup": "IND @ PHI",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_rec|NFL|darius_cooper|REC_UNDER_2_5|2026-12-13",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5952,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.639,
-   "outcome": {
-    "stat": "rec",
-    "actual": 2,
-    "line": 2.5,
-    "side": "UNDER",
-    "verify": "darius cooper \u2014 rec = 2 (line 2.5, bet under) on 2026-12-13"
-   },
-   "settled_at": "2026-12-13T23:54:38"
-  },
-  {
-   "source": "nfl_rec",
-   "sport": "NFL",
-   "player_or_matchup": "cooper kupp",
-   "market": "REC_UNDER_3.5",
-   "prob": 0.626,
-   "fair_american": -167,
-   "p_predicted": 0.663,
-   "matchup": "NYG @ SEA",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_rec|NFL|cooper_kupp|REC_UNDER_3_5|2026-12-13",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5988,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6388,
-   "outcome": {
-    "stat": "rec",
-    "actual": 1,
-    "line": 3.5,
-    "side": "UNDER",
-    "verify": "cooper kupp \u2014 rec = 1 (line 3.5, bet under) on 2026-12-13"
-   },
-   "settled_at": "2026-12-14T04:01:52"
-  },
-  {
-   "source": "nfl_pass_yds",
-   "sport": "NFL",
-   "player_or_matchup": "jordan love",
-   "market": "PASS_YDS_OVER_199.5",
-   "prob": 0.626,
-   "fair_american": -167,
-   "p_predicted": 0.797,
-   "matchup": "BUF @ GB",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_pass_yds|NFL|jordan_love|PASS_YDS_OVER_199_5|2026-12-13",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5988,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.7401,
-   "outcome": {
-    "stat": "pass_yds",
-    "actual": 282,
-    "line": 199.5,
-    "side": "OVER",
-    "verify": "jordan love \u2014 pass_yds = 282 (line 199.5, bet over) on 2026-12-13"
-   },
-   "settled_at": "2026-12-14T04:57:49"
-  },
-  {
-   "source": "nfl_rec",
-   "sport": "NFL",
-   "player_or_matchup": "bijan robinson",
-   "market": "REC_UNDER_3.5",
-   "prob": 0.625,
-   "fair_american": -167,
-   "p_predicted": 0.659,
-   "matchup": "ATL @ CLE",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_rec|NFL|bijan_robinson|REC_UNDER_3_5|2026-12-13",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5988,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6355,
-   "outcome": {
-    "stat": "rec",
-    "actual": 3,
-    "line": 3.5,
-    "side": "UNDER",
-    "verify": "bijan robinson \u2014 rec = 3 (line 3.5, bet under) on 2026-12-13"
-   },
-   "settled_at": "2026-12-13T23:54:38"
-  },
-  {
-   "source": "nfl_pass_yds",
-   "sport": "NFL",
-   "player_or_matchup": "cj stroud",
-   "market": "PASS_YDS_OVER_199.5",
-   "prob": 0.625,
-   "fair_american": -167,
-   "p_predicted": 0.793,
-   "matchup": "HOU @ WSH",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_pass_yds|NFL|cj_stroud|PASS_YDS_OVER_199_5|2026-12-13",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5988,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.739,
-   "outcome": {
-    "stat": "pass_yds",
-    "actual": 254,
-    "line": 199.5,
-    "side": "OVER",
-    "verify": "cj stroud \u2014 pass_yds = 254 (line 199.5, bet over) on 2026-12-13"
-   },
-   "settled_at": "2026-12-13T23:54:38"
-  },
-  {
-   "source": "nfl_rec",
-   "sport": "NFL",
-   "player_or_matchup": "travis etienne",
-   "market": "REC_UNDER_2.5",
-   "prob": 0.625,
-   "fair_american": -167,
-   "p_predicted": 0.659,
-   "matchup": "NO @ CAR",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_rec|NFL|travis_etienne|REC_UNDER_2_5|2026-12-13",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6355,
-   "outcome": {
-    "stat": "rec",
-    "actual": 3,
-    "line": 2.5,
-    "side": "UNDER",
-    "verify": "travis etienne \u2014 rec = 3 (line 2.5, bet under) on 2026-12-13"
-   },
-   "settled_at": "2026-12-13T23:54:38"
-  },
-  {
-   "source": "nfl_rec",
-   "sport": "NFL",
-   "player_or_matchup": "alvin kamara",
-   "market": "REC_UNDER_3.5",
-   "prob": 0.625,
-   "fair_american": -167,
-   "p_predicted": 0.66,
-   "matchup": "NO @ CAR",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_rec|NFL|alvin_kamara|REC_UNDER_3_5|2026-12-13",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5988,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6364,
-   "outcome": {
-    "stat": "rec",
-    "actual": 1,
-    "line": 3.5,
-    "side": "UNDER",
-    "verify": "alvin kamara \u2014 rec = 1 (line 3.5, bet under) on 2026-12-13"
-   },
-   "settled_at": "2026-12-13T23:54:38"
-  },
-  {
-   "source": "nfl_rec",
-   "sport": "NFL",
-   "player_or_matchup": "isaiah likely",
-   "market": "REC_UNDER_3.5",
-   "prob": 0.625,
-   "fair_american": -167,
-   "p_predicted": 0.66,
-   "matchup": "NYG @ SEA",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_rec|NFL|isaiah_likely|REC_UNDER_3_5|2026-12-13",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6364,
-   "outcome": {
-    "stat": "rec",
-    "actual": 7,
-    "line": 3.5,
-    "side": "UNDER",
-    "verify": "isaiah likely \u2014 rec = 7 (line 3.5, bet under) on 2026-12-13"
-   },
-   "settled_at": "2026-12-14T04:01:52"
-  },
-  {
-   "source": "nfl_rec",
-   "sport": "NFL",
-   "player_or_matchup": "dawson knox",
-   "market": "REC_UNDER_2.5",
-   "prob": 0.625,
-   "fair_american": -167,
-   "p_predicted": 0.66,
-   "matchup": "BUF @ GB",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_rec|NFL|dawson_knox|REC_UNDER_2_5|2026-12-13",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5988,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6364,
-   "outcome": {
-    "stat": "rec",
-    "actual": 2,
-    "line": 2.5,
-    "side": "UNDER",
-    "verify": "dawson knox \u2014 rec = 2 (line 2.5, bet under) on 2026-12-13"
-   },
-   "settled_at": "2026-12-14T04:57:49"
-  },
   {
    "source": "nfl_rec",
    "sport": "NFL",
@@ -16743,7 +16309,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6328,
+   "p_calibrated": 0.6287,
    "outcome": {
     "stat": "rec",
     "actual": 3,
@@ -16774,7 +16340,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6282,
+   "p_calibrated": 0.6247,
    "outcome": {
     "stat": "rec",
     "actual": 4,
@@ -16805,7 +16371,7 @@
    "result": "won",
    "payout_units": 0.6061,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6282,
+   "p_calibrated": 0.6247,
    "outcome": {
     "stat": "rec",
     "actual": 3,
@@ -16836,7 +16402,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6228,
+   "p_calibrated": 0.6199,
    "outcome": {
     "stat": "rec",
     "actual": 4,
@@ -16867,7 +16433,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6219,
+   "p_calibrated": 0.6191,
    "outcome": {
     "stat": "rec",
     "actual": 8,
@@ -16929,7 +16495,7 @@
    "result": "won",
    "payout_units": 0.6135,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6209,
+   "p_calibrated": 0.6182,
    "outcome": {
     "stat": "rec",
     "actual": 2,
@@ -16960,7 +16526,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6191,
+   "p_calibrated": 0.6166,
    "outcome": {
     "stat": "rec",
     "actual": 3,
@@ -17022,7 +16588,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6173,
+   "p_calibrated": 0.615,
    "outcome": {
     "stat": "rec",
     "actual": 6,
@@ -17084,7 +16650,7 @@
    "result": "won",
    "payout_units": 0.6211,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6109,
+   "p_calibrated": 0.6094,
    "outcome": {
     "stat": "rec",
     "actual": 0,
@@ -17115,7 +16681,7 @@
    "result": "won",
    "payout_units": 0.6211,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.61,
+   "p_calibrated": 0.6086,
    "outcome": {
     "stat": "rec",
     "actual": 1,
@@ -17146,7 +16712,7 @@
    "result": "won",
    "payout_units": 0.625,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6064,
+   "p_calibrated": 0.6053,
    "outcome": {
     "stat": "rec",
     "actual": 0,
@@ -17177,7 +16743,7 @@
    "result": "won",
    "payout_units": 0.6211,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6082,
+   "p_calibrated": 0.6069,
    "outcome": {
     "stat": "rec",
     "actual": 1,
@@ -17208,7 +16774,7 @@
    "result": "won",
    "payout_units": 0.6211,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6082,
+   "p_calibrated": 0.6069,
    "outcome": {
     "stat": "rec",
     "actual": 1,
@@ -17239,7 +16805,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6036,
+   "p_calibrated": 0.6029,
    "outcome": {
     "stat": "rec",
     "actual": 6,
@@ -17332,7 +16898,7 @@
    "result": "won",
    "payout_units": 0.6289,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.5982,
+   "p_calibrated": 0.5981,
    "outcome": {
     "stat": "rec",
     "actual": 2,
@@ -17425,7 +16991,7 @@
    "result": "won",
    "payout_units": 0.6289,
    "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6009,
+   "p_calibrated": 0.6005,
    "outcome": {
     "stat": "rec",
     "actual": 1,
@@ -18578,7 +18144,7 @@
    "result": "won",
    "payout_units": 0.2625,
    "recorded_at": "2026-12-11T06:23:35",
-   "p_calibrated": 0.7941,
+   "p_calibrated": 0.7933,
    "outcome": {
     "stat": "rec",
     "actual": 0,
@@ -18733,7 +18299,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-11T06:23:35",
-   "p_calibrated": 0.7615,
+   "p_calibrated": 0.7627,
    "outcome": {
     "stat": "longest_reception",
     "actual": 52,
@@ -18764,7 +18330,7 @@
    "result": "won",
    "payout_units": 0.33,
    "recorded_at": "2026-12-11T06:23:35",
-   "p_calibrated": 0.7581,
+   "p_calibrated": 0.7589,
    "outcome": {
     "stat": "longest_reception",
     "actual": 0,
@@ -18795,7 +18361,7 @@
    "result": "won",
    "payout_units": 0.3367,
    "recorded_at": "2026-12-11T06:23:35",
-   "p_calibrated": 0.7534,
+   "p_calibrated": 0.7564,
    "outcome": {
     "stat": "longest_reception",
     "actual": 0,
@@ -19012,7 +18578,7 @@
    "result": "won",
    "payout_units": 0.4292,
    "recorded_at": "2026-12-11T06:23:35",
-   "p_calibrated": 0.6648,
+   "p_calibrated": 0.6606,
    "outcome": {
     "stat": "rec",
     "actual": 2,
@@ -19043,7 +18609,7 @@
    "result": "won",
    "payout_units": 0.4292,
    "recorded_at": "2026-12-11T06:23:35",
-   "p_calibrated": 0.6675,
+   "p_calibrated": 0.6631,
    "outcome": {
     "stat": "rec",
     "actual": 0,
@@ -19074,7 +18640,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-11T06:23:35",
-   "p_calibrated": 0.6534,
+   "p_calibrated": 0.6542,
    "outcome": {
     "stat": "rec",
     "actual": 6,
@@ -19136,7 +18702,7 @@
    "result": "won",
    "payout_units": 0.5988,
    "recorded_at": "2026-12-11T06:23:35",
-   "p_calibrated": 0.6382,
+   "p_calibrated": 0.6336,
    "outcome": {
     "stat": "rec",
     "actual": 1,
@@ -19167,7 +18733,7 @@
    "result": "won",
    "payout_units": 0.6061,
    "recorded_at": "2026-12-11T06:23:35",
-   "p_calibrated": 0.6264,
+   "p_calibrated": 0.6231,
    "outcome": {
     "stat": "rec",
     "actual": 1,
@@ -19559,7 +19125,7 @@
    "result": "won",
    "payout_units": 0.6757,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.5325,
+   "p_calibrated": 0.5313,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T6",
@@ -19589,7 +19155,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.3389,
+   "p_calibrated": 0.3363,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T29",
@@ -19619,7 +19185,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.3389,
+   "p_calibrated": 0.3363,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T21",
@@ -19649,7 +19215,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.3389,
+   "p_calibrated": 0.3363,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T21",
@@ -19679,7 +19245,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.5272,
+   "p_calibrated": 0.5254,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T29",
@@ -19709,7 +19275,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.5325,
+   "p_calibrated": 0.5313,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T42",
@@ -19739,7 +19305,7 @@
    "result": "won",
    "payout_units": 0.9009,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.5087,
+   "p_calibrated": 0.5057,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T3",
@@ -19769,7 +19335,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.5325,
+   "p_calibrated": 0.5313,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T21",
@@ -19799,7 +19365,7 @@
    "result": "won",
    "payout_units": 0.9009,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.5075,
+   "p_calibrated": 0.5043,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T8",
@@ -19829,7 +19395,7 @@
    "result": "won",
    "payout_units": 0.8696,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.5198,
+   "p_calibrated": 0.5175,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T12",
@@ -22049,7 +21615,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T09:37:51",
-   "p_calibrated": 0.3389,
+   "p_calibrated": 0.3363,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T12",
@@ -22079,7 +21645,7 @@
    "result": "won",
    "payout_units": 0.7299,
    "recorded_at": "2026-12-13T09:37:51",
-   "p_calibrated": 0.5325,
+   "p_calibrated": 0.5313,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T12",
@@ -22109,7 +21675,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T09:37:51",
-   "p_calibrated": 0.5325,
+   "p_calibrated": 0.5313,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T21",
@@ -22367,7 +21933,7 @@
    "result": "won",
    "payout_units": 0.3226,
    "recorded_at": "2026-12-13T23:54:38",
-   "p_calibrated": 0.7577,
+   "p_calibrated": 0.7588,
    "outcome": {
     "stat": "longest_reception",
     "actual": 10,
@@ -22398,7 +21964,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T23:54:38",
-   "p_calibrated": 0.6391,
+   "p_calibrated": 0.6352,
    "outcome": {
     "stat": "rec",
     "actual": 4,
@@ -22428,7 +21994,7 @@
    "result": "won",
    "payout_units": 0.5682,
    "recorded_at": "2026-12-13T23:54:38",
-   "p_calibrated": 0.5237,
+   "p_calibrated": 0.5304,
    "outcome": {
     "stat": "ast",
     "actual": 5,
@@ -22437,6 +22003,505 @@
     "verify": "mike conley \u2014 ast = 5 (line 1.5, bet over) on 2026-12-13"
    },
    "settled_at": "2026-12-14T14:29:38"
+  },
+  {
+   "source": "nfl_rec",
+   "sport": "NFL",
+   "player_or_matchup": "jalen nailor",
+   "market": "REC_UNDER_2.5",
+   "prob": 0.78,
+   "fair_american": -354,
+   "p_predicted": 0.744,
+   "matchup": "LAC @ LV",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "nfl_rec|NFL|jalen_nailor|REC_UNDER_2_5|2026-12-13",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.2825,
+   "recorded_at": "2026-12-14T04:01:52",
+   "p_calibrated": 0.7933,
+   "outcome": {
+    "stat": "rec",
+    "actual": 1,
+    "line": 2.5,
+    "side": "UNDER",
+    "verify": "jalen nailor \u2014 rec = 1 (line 2.5, bet under) on 2026-12-13"
+   },
+   "settled_at": "2026-12-14T21:36:04"
+  },
+  {
+   "source": "soccer_cards_cards_under_5.0",
+   "sport": "EPL",
+   "player_or_matchup": "Nottingham Forest @ Sunderland",
+   "market": "CARDS_UNDER_5.0",
+   "prob": 0.684,
+   "fair_american": -216,
+   "p_predicted": 0.684,
+   "matchup": "Nottingham Forest @ Sunderland",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "soccer_cards_cards_under_5_0|EPL|Nottingham_Forest___Sunderland|CARDS_UNDER_5_0|2026-12-13",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-14T04:57:49",
+   "p_calibrated": 0.6322,
+   "outcome": {
+    "final_score": "Nottingham Forest 2-2 Sunderland",
+    "total_cards": 5,
+    "total_goals": 4,
+    "scorers": [
+     "wilson isidor",
+     "dan ndoye",
+     "liam delap",
+     "luke o'nien"
+    ],
+    "market": "CARDS_UNDER_5.0",
+    "verify": "Nottingham Forest 2-2 Sunderland: 5 cards (line 5.0) \u2014 CARDS_UNDER_5.0"
+   },
+   "settled_at": "2026-12-14T21:36:04"
+  },
+  {
+   "source": "soccer_cards_cards_under_5.0",
+   "sport": "EPL",
+   "player_or_matchup": "Manchester United @ Crystal Palace",
+   "market": "CARDS_UNDER_5.0",
+   "prob": 0.716,
+   "fair_american": -252,
+   "p_predicted": 0.716,
+   "matchup": "Manchester United @ Crystal Palace",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "soccer_cards_cards_under_5_0|EPL|Manchester_United___Crystal_Palace|CARDS_UNDER_5_0|2026-12-13",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3968,
+   "recorded_at": "2026-12-14T04:57:49",
+   "p_calibrated": 0.6322,
+   "outcome": {
+    "final_score": "Manchester United 1-2 Crystal Palace",
+    "total_cards": 3,
+    "total_goals": 3,
+    "scorers": [
+     "jean-philippe mateta",
+     "jean-philippe mateta",
+     "bryan mbeumo"
+    ],
+    "market": "CARDS_UNDER_5.0",
+    "verify": "Manchester United 1-2 Crystal Palace: 3 cards (line 5.0) \u2014 CARDS_UNDER_5.0"
+   },
+   "settled_at": "2026-12-14T21:36:04"
+  },
+  {
+   "source": "soccer_btts_btts_yes",
+   "sport": "EPL",
+   "player_or_matchup": "Nottingham Forest @ Sunderland",
+   "market": "BTTS_YES",
+   "prob": 0.621,
+   "fair_american": -164,
+   "p_predicted": 0.621,
+   "matchup": "Nottingham Forest @ Sunderland",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "soccer_btts_btts_yes|EPL|Nottingham_Forest___Sunderland|BTTS_YES|2026-12-13",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.6098,
+   "recorded_at": "2026-12-14T04:57:49",
+   "p_calibrated": 0.5245,
+   "outcome": {
+    "final_score": "Nottingham Forest 2-2 Sunderland",
+    "total_cards": 5,
+    "total_goals": 4,
+    "scorers": [
+     "wilson isidor",
+     "dan ndoye",
+     "liam delap",
+     "luke o'nien"
+    ],
+    "market": "BTTS_YES",
+    "verify": "Nottingham Forest 2-2 Sunderland: both scored = True \u2014 BTTS_YES"
+   },
+   "settled_at": "2026-12-14T21:36:04"
+  },
+  {
+   "source": "soccer_btts_btts_yes",
+   "sport": "EPL",
+   "player_or_matchup": "Manchester United @ Crystal Palace",
+   "market": "BTTS_YES",
+   "prob": 0.62,
+   "fair_american": -163,
+   "p_predicted": 0.62,
+   "matchup": "Manchester United @ Crystal Palace",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "soccer_btts_btts_yes|EPL|Manchester_United___Crystal_Palace|BTTS_YES|2026-12-13",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.6135,
+   "recorded_at": "2026-12-14T04:57:49",
+   "p_calibrated": 0.5245,
+   "outcome": {
+    "final_score": "Manchester United 1-2 Crystal Palace",
+    "total_cards": 3,
+    "total_goals": 3,
+    "scorers": [
+     "jean-philippe mateta",
+     "jean-philippe mateta",
+     "bryan mbeumo"
+    ],
+    "market": "BTTS_YES",
+    "verify": "Manchester United 1-2 Crystal Palace: both scored = True \u2014 BTTS_YES"
+   },
+   "settled_at": "2026-12-14T21:36:04"
+  },
+  {
+   "source": "soccer_total_total_under_3.5",
+   "sport": "EPL",
+   "player_or_matchup": "AFC Bournemouth @ Arsenal",
+   "market": "TOTAL_UNDER_3.5",
+   "prob": 0.614,
+   "fair_american": -159,
+   "p_predicted": 0.614,
+   "matchup": "AFC Bournemouth @ Arsenal",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "soccer_total_total_under_3_5|EPL|AFC_Bournemouth___Arsenal|TOTAL_UNDER_3_5|2026-12-13",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-14T04:57:49",
+   "p_calibrated": 0.6092,
+   "outcome": {
+    "final_score": "AFC Bournemouth 1-4 Arsenal",
+    "total_cards": 1,
+    "total_goals": 5,
+    "scorers": [
+     "kai havertz",
+     "james hill",
+     "martin \u00f8degaard",
+     "bruno guimar\u00e3es",
+     "martin \u00f8degaard"
+    ],
+    "market": "TOTAL_UNDER_3.5",
+    "verify": "AFC Bournemouth 1-4 Arsenal: 5 goals (line 3.5) \u2014 TOTAL_UNDER_3.5"
+   },
+   "settled_at": "2026-12-14T21:36:04"
+  },
+  {
+   "source": "soccer_total_total_under_3.5",
+   "sport": "EPL",
+   "player_or_matchup": "Everton @ Brighton & Hove Albion",
+   "market": "TOTAL_UNDER_3.5",
+   "prob": 0.614,
+   "fair_american": -159,
+   "p_predicted": 0.614,
+   "matchup": "Everton @ Brighton & Hove Albion",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "soccer_total_total_under_3_5|EPL|Everton___Brighton___Hove_Albion|TOTAL_UNDER_3_5|2026-12-13",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.6289,
+   "recorded_at": "2026-12-14T04:57:49",
+   "p_calibrated": 0.6092,
+   "outcome": {
+    "final_score": "Everton 1-2 Brighton & Hove Albion",
+    "total_cards": 5,
+    "total_goals": 3,
+    "scorers": [
+     "pascal gross",
+     "charalambos kostoulas",
+     "tyler dibling"
+    ],
+    "market": "TOTAL_UNDER_3.5",
+    "verify": "Everton 1-2 Brighton & Hove Albion: 3 goals (line 3.5) \u2014 TOTAL_UNDER_3.5"
+   },
+   "settled_at": "2026-12-14T21:36:04"
+  },
+  {
+   "source": "soccer_total_total_under_3.5",
+   "sport": "EPL",
+   "player_or_matchup": "Aston Villa @ Coventry City",
+   "market": "TOTAL_UNDER_3.5",
+   "prob": 0.614,
+   "fair_american": -159,
+   "p_predicted": 0.614,
+   "matchup": "Aston Villa @ Coventry City",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "soccer_total_total_under_3_5|EPL|Aston_Villa___Coventry_City|TOTAL_UNDER_3_5|2026-12-13",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-14T04:57:49",
+   "p_calibrated": 0.6092,
+   "outcome": {
+    "final_score": "Aston Villa 6-0 Coventry City",
+    "total_cards": 4,
+    "total_goals": 6,
+    "scorers": [
+     "nicolas jackson",
+     "johan manzambi",
+     "nicolas jackson",
+     "alysson",
+     "alysson",
+     "nicolas jackson"
+    ],
+    "market": "TOTAL_UNDER_3.5",
+    "verify": "Aston Villa 6-0 Coventry City: 6 goals (line 3.5) \u2014 TOTAL_UNDER_3.5"
+   },
+   "settled_at": "2026-12-14T21:36:04"
+  },
+  {
+   "source": "soccer_total_total_under_3.5",
+   "sport": "EPL",
+   "player_or_matchup": "Manchester United @ Crystal Palace",
+   "market": "TOTAL_UNDER_3.5",
+   "prob": 0.614,
+   "fair_american": -159,
+   "p_predicted": 0.614,
+   "matchup": "Manchester United @ Crystal Palace",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "soccer_total_total_under_3_5|EPL|Manchester_United___Crystal_Palace|TOTAL_UNDER_3_5|2026-12-13",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.6289,
+   "recorded_at": "2026-12-14T04:57:49",
+   "p_calibrated": 0.6092,
+   "outcome": {
+    "final_score": "Manchester United 1-2 Crystal Palace",
+    "total_cards": 3,
+    "total_goals": 3,
+    "scorers": [
+     "jean-philippe mateta",
+     "jean-philippe mateta",
+     "bryan mbeumo"
+    ],
+    "market": "TOTAL_UNDER_3.5",
+    "verify": "Manchester United 1-2 Crystal Palace: 3 goals (line 3.5) \u2014 TOTAL_UNDER_3.5"
+   },
+   "settled_at": "2026-12-14T21:36:04"
+  },
+  {
+   "source": "soccer_clean_sheet_home_clean_sheet_no",
+   "sport": "EPL",
+   "player_or_matchup": "AFC Bournemouth @ Arsenal",
+   "market": "HOME_CLEAN_SHEET_NO",
+   "prob": 0.749,
+   "fair_american": -298,
+   "p_predicted": 0.749,
+   "matchup": "AFC Bournemouth @ Arsenal",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "soccer_clean_sheet_home_clean_sheet_no|EPL|AFC_Bournemouth___Arsenal|HOME_CLEAN_SHEET_NO|2026-12-13",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3356,
+   "recorded_at": "2026-12-14T04:57:49",
+   "p_calibrated": 0.7486,
+   "outcome": {
+    "final_score": "AFC Bournemouth 1-4 Arsenal",
+    "total_cards": 1,
+    "total_goals": 5,
+    "scorers": [
+     "kai havertz",
+     "james hill",
+     "martin \u00f8degaard",
+     "bruno guimar\u00e3es",
+     "martin \u00f8degaard"
+    ],
+    "market": "HOME_CLEAN_SHEET_NO",
+    "verify": "AFC Bournemouth 1-4 Arsenal: home clean sheet = False \u2014 HOME_CLEAN_SHEET_NO"
+   },
+   "settled_at": "2026-12-14T21:36:04"
+  },
+  {
+   "source": "soccer_clean_sheet_home_clean_sheet_no",
+   "sport": "EPL",
+   "player_or_matchup": "Everton @ Brighton & Hove Albion",
+   "market": "HOME_CLEAN_SHEET_NO",
+   "prob": 0.743,
+   "fair_american": -289,
+   "p_predicted": 0.743,
+   "matchup": "Everton @ Brighton & Hove Albion",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "soccer_clean_sheet_home_clean_sheet_no|EPL|Everton___Brighton___Hove_Albion|HOME_CLEAN_SHEET_NO|2026-12-13",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.346,
+   "recorded_at": "2026-12-14T04:57:49",
+   "p_calibrated": 0.7486,
+   "outcome": {
+    "final_score": "Everton 1-2 Brighton & Hove Albion",
+    "total_cards": 5,
+    "total_goals": 3,
+    "scorers": [
+     "pascal gross",
+     "charalambos kostoulas",
+     "tyler dibling"
+    ],
+    "market": "HOME_CLEAN_SHEET_NO",
+    "verify": "Everton 1-2 Brighton & Hove Albion: home clean sheet = False \u2014 HOME_CLEAN_SHEET_NO"
+   },
+   "settled_at": "2026-12-14T21:36:04"
+  },
+  {
+   "source": "soccer_clean_sheet_home_clean_sheet_no",
+   "sport": "EPL",
+   "player_or_matchup": "Nottingham Forest @ Sunderland",
+   "market": "HOME_CLEAN_SHEET_NO",
+   "prob": 0.754,
+   "fair_american": -306,
+   "p_predicted": 0.754,
+   "matchup": "Nottingham Forest @ Sunderland",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "soccer_clean_sheet_home_clean_sheet_no|EPL|Nottingham_Forest___Sunderland|HOME_CLEAN_SHEET_NO|2026-12-13",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3268,
+   "recorded_at": "2026-12-14T04:57:49",
+   "p_calibrated": 0.7486,
+   "outcome": {
+    "final_score": "Nottingham Forest 2-2 Sunderland",
+    "total_cards": 5,
+    "total_goals": 4,
+    "scorers": [
+     "wilson isidor",
+     "dan ndoye",
+     "liam delap",
+     "luke o'nien"
+    ],
+    "market": "HOME_CLEAN_SHEET_NO",
+    "verify": "Nottingham Forest 2-2 Sunderland: home clean sheet = False \u2014 HOME_CLEAN_SHEET_NO"
+   },
+   "settled_at": "2026-12-14T21:36:04"
+  },
+  {
+   "source": "soccer_clean_sheet_home_clean_sheet_no",
+   "sport": "EPL",
+   "player_or_matchup": "Aston Villa @ Coventry City",
+   "market": "HOME_CLEAN_SHEET_NO",
+   "prob": 0.743,
+   "fair_american": -289,
+   "p_predicted": 0.743,
+   "matchup": "Aston Villa @ Coventry City",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "soccer_clean_sheet_home_clean_sheet_no|EPL|Aston_Villa___Coventry_City|HOME_CLEAN_SHEET_NO|2026-12-13",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.346,
+   "recorded_at": "2026-12-14T04:57:49",
+   "p_calibrated": 0.7486,
+   "outcome": {
+    "final_score": "Aston Villa 6-0 Coventry City",
+    "total_cards": 4,
+    "total_goals": 6,
+    "scorers": [
+     "nicolas jackson",
+     "johan manzambi",
+     "nicolas jackson",
+     "alysson",
+     "alysson",
+     "nicolas jackson"
+    ],
+    "market": "HOME_CLEAN_SHEET_NO",
+    "verify": "Aston Villa 6-0 Coventry City: home clean sheet = False \u2014 HOME_CLEAN_SHEET_NO"
+   },
+   "settled_at": "2026-12-14T21:36:04"
+  },
+  {
+   "source": "soccer_clean_sheet_home_clean_sheet_no",
+   "sport": "EPL",
+   "player_or_matchup": "Manchester United @ Crystal Palace",
+   "market": "HOME_CLEAN_SHEET_NO",
+   "prob": 0.75,
+   "fair_american": -299,
+   "p_predicted": 0.75,
+   "matchup": "Manchester United @ Crystal Palace",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "soccer_clean_sheet_home_clean_sheet_no|EPL|Manchester_United___Crystal_Palace|HOME_CLEAN_SHEET_NO|2026-12-13",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3344,
+   "recorded_at": "2026-12-14T04:57:49",
+   "p_calibrated": 0.7486,
+   "outcome": {
+    "final_score": "Manchester United 1-2 Crystal Palace",
+    "total_cards": 3,
+    "total_goals": 3,
+    "scorers": [
+     "jean-philippe mateta",
+     "jean-philippe mateta",
+     "bryan mbeumo"
+    ],
+    "market": "HOME_CLEAN_SHEET_NO",
+    "verify": "Manchester United 1-2 Crystal Palace: home clean sheet = False \u2014 HOME_CLEAN_SHEET_NO"
+   },
+   "settled_at": "2026-12-14T21:36:04"
   }
  ],
  "recent_window": 200,
@@ -22444,5 +22509,5 @@
   "2026-05-19",
   "2026-12-13"
  ],
- "digest_generated_at": "2026-12-14T14:29:45"
+ "digest_generated_at": "2026-12-14T21:36:11"
 }
