@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-14T10:05:03",
+ "generated_at": "2026-12-14T14:29:38",
  "stake_assumption": "1u flat per pick",
  "total_picks": 20000,
- "n_settled": 30464,
- "n_pending": 373,
+ "n_settled": 30467,
+ "n_pending": 370,
  "n_void": 0,
- "wins": 16143,
- "losses": 14310,
+ "wins": 16145,
+ "losses": 14311,
  "pushes": 11,
  "hit_rate": 0.5301,
- "net_units": -3573.427,
+ "net_units": -3573.536,
  "roi_pct": -11.73,
  "n_calibrated_picks": 19969,
  "calibrated_reliability": {
-  "n": 19592,
+  "n": 19595,
   "ece_raw": 0.0406,
-  "ece_calibrated": 0.008,
+  "ece_calibrated": 0.0088,
   "brier_raw": 0.21002,
-  "brier_calibrated": 0.20133,
+  "brier_calibrated": 0.20134,
   "note": "In-sample over the settled ledger (the isotonic transform is fit on these same outcomes); held-out 70/30 validation is in recalibration_map.json. p_predicted = raw model prob (kept untouched for the learning loop); p_calibrated = honest prob stamped per pick. Lower ECE/Brier on the calibrated column = the displayed % is truer."
  },
  "curated": {
@@ -2188,11 +2188,11 @@
  "by_price_class": {
   "all": {
    "C": {
-    "n": 29714,
-    "wins": 15739,
-    "losses": 13975,
-    "net_units": -3555.341,
-    "roi_pct": -11.97
+    "n": 29717,
+    "wins": 15741,
+    "losses": 13976,
+    "net_units": -3555.45,
+    "roi_pct": -11.96
    },
    "B": {
     "n": 562,
@@ -2241,11 +2241,11 @@
  "headline_basis": "all-time: working ledger + data/ledger_archive.json",
  "working_ledger_only": {
   "all": {
-   "n_settled": 19627,
-   "wins": 11454,
-   "losses": 8169,
-   "net_units": -1403.981,
-   "roi_pct": -7.15
+   "n_settled": 19630,
+   "wins": 11458,
+   "losses": 8168,
+   "net_units": -1400.904,
+   "roi_pct": -7.14
   },
   "curated": {
    "n_settled": 367,
@@ -2271,7 +2271,7 @@
    "label": "PrizePicks split out + flat 1u stakes",
    "n_repriced": 0,
    "n_voided": 0,
-   "counts_text": "587 PrizePicks props moved to their own line; 362 locks-history picks rescaled from a ~0.06u stake to the flat 1u",
+   "counts_text": "587 PrizePicks props moved to their own line; 366 locks-history picks rescaled from a ~0.06u stake to the flat 1u",
    "curated_before": "785-335 (+13.54%, +151.66u)",
    "curated_after": "290-243 (-0.74%, -3.92u)",
    "note": "The curated headline is now graded at real sportsbook prices only. 587 curated PrizePicks props (May 19 - July 9) had been graded at PrizePicks' per-leg break-even (-136, a 2-pick Power Play) -- not a sportsbook line, and a single leg cannot be bet alone -- and they were almost all of the curated profit. They keep their own labelled line (495-92, +271.97u at a flat 1u: 249 of them had been imported from the old locks history at a ~0.06u stake and were rescaled). Its 84% hit rate is far above anything else on the site and comes from that import; treat it as unverified."
@@ -2341,63 +2341,15 @@
   "note": "The headline became ALL-TIME on 2026-10-23. 5,946 settled picks that the old tail-cut eviction had destroyed (May-June 2026, the 07-06 erosion and the run-up to 09-03) were rebuilt from git history at each pick's final state, with today's duplicate-wager rule re-applied, and folded back in. They are mostly the raw May-June MLB prop firehose (2,961-2,983, -1,256.9u), so the firehose ROI fell; the curated record changed by the curated picks among them. Before this date the published numbers covered the working window only -- working_ledger_only keeps that basis.",
   "n_archived_in_headline": 10837
  },
- "n_added_this_run": 128,
- "n_newly_settled_this_run": 0,
+ "n_added_this_run": 0,
+ "n_newly_settled_this_run": 3,
  "n_resettled_this_run": 0,
  "n_voided_this_run": 0,
  "n_duplicates_collapsed_this_run": 1,
- "n_duplicate_adds_blocked_this_run": 14,
+ "n_duplicate_adds_blocked_this_run": 13,
  "n_reconciled_settled_voids": 0,
- "n_bootstrapped_from_locks_history": 1,
+ "n_bootstrapped_from_locks_history": 5,
  "by_source": {
-  "golf_top_20": {
-   "n": 584,
-   "wins": 282,
-   "losses": 302,
-   "pushes": 0,
-   "net_units": -70.124,
-   "hit_rate": 0.4829,
-   "roi_pct": -12.01,
-   "by_price_class": {
-    "C": {
-     "n": 584,
-     "wins": 282,
-     "losses": 302,
-     "net_units": -70.12,
-     "roi_pct": -12.01
-    }
-   },
-   "sportsbook": {
-    "wins": 0,
-    "losses": 0,
-    "net_units": 0,
-    "roi_pct": null
-   }
-  },
-  "mlb_hr_yn_to_hit_hr_yes": {
-   "n": 1780,
-   "wins": 249,
-   "losses": 1531,
-   "pushes": 0,
-   "net_units": -667.386,
-   "hit_rate": 0.1399,
-   "roi_pct": -37.49,
-   "by_price_class": {
-    "C": {
-     "n": 1780,
-     "wins": 249,
-     "losses": 1531,
-     "net_units": -667.386,
-     "roi_pct": -37.49
-    }
-   },
-   "sportsbook": {
-    "wins": 0,
-    "losses": 0,
-    "net_units": 0,
-    "roi_pct": null
-   }
-  },
   "mlb_3plus_tb_tb_3plus_yes": {
    "n": 1571,
    "wins": 351,
@@ -2516,6 +2468,30 @@
      "losses": 376,
      "net_units": -113.501,
      "roi_pct": -19.64
+    }
+   },
+   "sportsbook": {
+    "wins": 0,
+    "losses": 0,
+    "net_units": 0,
+    "roi_pct": null
+   }
+  },
+  "golf_top_20": {
+   "n": 584,
+   "wins": 282,
+   "losses": 302,
+   "pushes": 0,
+   "net_units": -70.124,
+   "hit_rate": 0.4829,
+   "roi_pct": -12.01,
+   "by_price_class": {
+    "C": {
+     "n": 584,
+     "wins": 282,
+     "losses": 302,
+     "net_units": -70.12,
+     "roi_pct": -12.01
     }
    },
    "sportsbook": {
@@ -3284,6 +3260,30 @@
      "losses": 360,
      "net_units": -139.168,
      "roi_pct": -21.58
+    }
+   },
+   "sportsbook": {
+    "wins": 0,
+    "losses": 0,
+    "net_units": 0,
+    "roi_pct": null
+   }
+  },
+  "mlb_hr_yn_to_hit_hr_yes": {
+   "n": 1780,
+   "wins": 249,
+   "losses": 1531,
+   "pushes": 0,
+   "net_units": -667.386,
+   "hit_rate": 0.1399,
+   "roi_pct": -37.49,
+   "by_price_class": {
+    "C": {
+     "n": 1780,
+     "wins": 249,
+     "losses": 1531,
+     "net_units": -667.386,
+     "roi_pct": -37.49
     }
    },
    "sportsbook": {
@@ -5732,20 +5732,20 @@
    }
   },
   "nfl_rec": {
-   "n": 1660,
+   "n": 1661,
    "wins": 1191,
-   "losses": 469,
+   "losses": 470,
    "pushes": 0,
-   "net_units": -9.434,
-   "hit_rate": 0.7175,
-   "roi_pct": -0.57,
+   "net_units": -10.434,
+   "hit_rate": 0.717,
+   "roi_pct": -0.63,
    "by_price_class": {
     "C": {
-     "n": 1660,
+     "n": 1661,
      "wins": 1191,
-     "losses": 469,
-     "net_units": -9.397,
-     "roi_pct": -0.57
+     "losses": 470,
+     "net_units": -10.397,
+     "roi_pct": -0.63
     }
    },
    "sportsbook": {
@@ -5780,20 +5780,20 @@
    }
   },
   "nfl_longest_reception": {
-   "n": 1418,
-   "wins": 1066,
+   "n": 1419,
+   "wins": 1067,
    "losses": 352,
    "pushes": 0,
-   "net_units": 8.754,
-   "hit_rate": 0.7518,
-   "roi_pct": 0.62,
+   "net_units": 9.077,
+   "hit_rate": 0.7519,
+   "roi_pct": 0.64,
    "by_price_class": {
     "C": {
-     "n": 1418,
-     "wins": 1066,
+     "n": 1419,
+     "wins": 1067,
      "losses": 352,
-     "net_units": 8.664,
-     "roi_pct": 0.61
+     "net_units": 8.987,
+     "roi_pct": 0.63
     }
    },
    "sportsbook": {
@@ -12243,20 +12243,20 @@
    }
   },
   "nba_ast_ast_over_1.5": {
-   "n": 11,
-   "wins": 4,
+   "n": 12,
+   "wins": 5,
    "losses": 7,
    "pushes": 0,
-   "net_units": -4.811,
-   "hit_rate": 0.3636,
-   "roi_pct": -43.74,
+   "net_units": -4.243,
+   "hit_rate": 0.4167,
+   "roi_pct": -35.36,
    "by_price_class": {
     "C": {
-     "n": 11,
-     "wins": 4,
+     "n": 12,
+     "wins": 5,
      "losses": 7,
-     "net_units": -4.81,
-     "roi_pct": -43.73
+     "net_units": -4.242,
+     "roi_pct": -35.35
     }
    },
    "sportsbook": {
@@ -14284,22 +14284,6 @@
   }
  },
  "by_market_family": {
-  "top": {
-   "n": 914,
-   "wins": 380,
-   "losses": 534,
-   "pushes": 0,
-   "net_units": -130.685,
-   "hit_rate": 0.4158
-  },
-  "to_hit_hr_yes": {
-   "n": 723,
-   "wins": 99,
-   "losses": 624,
-   "pushes": 0,
-   "net_units": -275.299,
-   "hit_rate": 0.1369
-  },
   "tb_3plus_yes": {
    "n": 828,
    "wins": 178,
@@ -14317,12 +14301,20 @@
    "hit_rate": 0.2766
   },
   "pp_batter_hrr": {
-   "n": 332,
-   "wins": 277,
-   "losses": 55,
+   "n": 336,
+   "wins": 280,
+   "losses": 56,
    "pushes": 0,
-   "net_units": 148.595,
-   "hit_rate": 0.8343
+   "net_units": 149.8,
+   "hit_rate": 0.8333
+  },
+  "top": {
+   "n": 911,
+   "wins": 379,
+   "losses": 532,
+   "pushes": 0,
+   "net_units": -129.706,
+   "hit_rate": 0.416
   },
   "home_total_over": {
    "n": 411,
@@ -14413,12 +14405,12 @@
    "hit_rate": 0.7619
   },
   "ast_over": {
-   "n": 58,
-   "wins": 29,
+   "n": 59,
+   "wins": 30,
    "losses": 29,
    "pushes": 0,
-   "net_units": -12.419,
-   "hit_rate": 0.5
+   "net_units": -11.851,
+   "hit_rate": 0.5085
   },
   "3pm_over": {
    "n": 54,
@@ -14451,6 +14443,14 @@
    "pushes": 0,
    "net_units": -82.459,
    "hit_rate": 0.3849
+  },
+  "to_hit_hr_yes": {
+   "n": 722,
+   "wins": 99,
+   "losses": 623,
+   "pushes": 0,
+   "net_units": -274.299,
+   "hit_rate": 0.1371
   },
   "under": {
    "n": 39,
@@ -14989,20 +14989,20 @@
    "hit_rate": 0.5263
   },
   "rec_under": {
-   "n": 970,
+   "n": 971,
    "wins": 698,
-   "losses": 272,
+   "losses": 273,
    "pushes": 0,
-   "net_units": 8.091,
-   "hit_rate": 0.7196
+   "net_units": 7.091,
+   "hit_rate": 0.7188
   },
   "longest_rec_under": {
-   "n": 1023,
-   "wins": 790,
+   "n": 1024,
+   "wins": 791,
    "losses": 233,
    "pushes": 0,
-   "net_units": 26.085,
-   "hit_rate": 0.7722
+   "net_units": 26.408,
+   "hit_rate": 0.7725
   },
   "rec_over": {
    "n": 241,
@@ -15142,22 +15142,6 @@
   }
  },
  "by_canonical": {
-  "top": {
-   "n": 914,
-   "wins": 380,
-   "losses": 534,
-   "pushes": 0,
-   "net_units": -130.685,
-   "hit_rate": 0.4158
-  },
-  "mlb_hr_0.5_over": {
-   "n": 723,
-   "wins": 99,
-   "losses": 624,
-   "pushes": 0,
-   "net_units": -275.299,
-   "hit_rate": 0.1369
-  },
   "mlb_tb_2.5_over": {
    "n": 828,
    "wins": 178,
@@ -15175,12 +15159,20 @@
    "hit_rate": 0.2766
   },
   "mlb_hrr_3.5_under": {
-   "n": 280,
-   "wins": 232,
-   "losses": 48,
+   "n": 283,
+   "wins": 234,
+   "losses": 49,
    "pushes": 0,
-   "net_units": 122.52,
-   "hit_rate": 0.8286
+   "net_units": 122.99,
+   "hit_rate": 0.8269
+  },
+  "top": {
+   "n": 911,
+   "wins": 379,
+   "losses": 532,
+   "pushes": 0,
+   "net_units": -129.706,
+   "hit_rate": 0.416
   },
   "home_total_over": {
    "n": 411,
@@ -15271,12 +15263,12 @@
    "hit_rate": 0.7619
   },
   "ast_over": {
-   "n": 58,
-   "wins": 29,
+   "n": 59,
+   "wins": 30,
    "losses": 29,
    "pushes": 0,
-   "net_units": -12.419,
-   "hit_rate": 0.5
+   "net_units": -11.851,
+   "hit_rate": 0.5085
   },
   "3pm_over": {
    "n": 54,
@@ -15309,6 +15301,14 @@
    "pushes": 0,
    "net_units": -82.459,
    "hit_rate": 0.3849
+  },
+  "mlb_hr_0.5_over": {
+   "n": 722,
+   "wins": 99,
+   "losses": 623,
+   "pushes": 0,
+   "net_units": -274.299,
+   "hit_rate": 0.1371
   },
   "under": {
    "n": 39,
@@ -15567,12 +15567,12 @@
    "hit_rate": 1.0
   },
   "mlb_hrr_2.5_under": {
-   "n": 7,
-   "wins": 4,
+   "n": 8,
+   "wins": 5,
    "losses": 3,
    "pushes": 0,
-   "net_units": -0.06,
-   "hit_rate": 0.5714
+   "net_units": 0.675,
+   "hit_rate": 0.625
   },
   "home ml": {
    "n": 9,
@@ -15871,20 +15871,20 @@
    "hit_rate": 0.5263
   },
   "rec_under": {
-   "n": 970,
+   "n": 971,
    "wins": 698,
-   "losses": 272,
+   "losses": 273,
    "pushes": 0,
-   "net_units": 8.091,
-   "hit_rate": 0.7196
+   "net_units": 7.091,
+   "hit_rate": 0.7188
   },
   "longest_rec_under": {
-   "n": 1023,
-   "wins": 790,
+   "n": 1024,
+   "wins": 791,
    "losses": 233,
    "pushes": 0,
-   "net_units": 26.085,
-   "hit_rate": 0.7722
+   "net_units": 26.408,
+   "hit_rate": 0.7725
   },
   "rec_over": {
    "n": 241,
@@ -16032,19 +16032,6 @@
   }
  },
  "by_sport": {
-  "GOLF": {
-   "n": 1262,
-   "settled": 1262,
-   "wins": 516,
-   "losses": 746,
-   "pushes": 0,
-   "pending": 0,
-   "void": 0,
-   "net_units": -160.36,
-   "hit_rate": 0.4089,
-   "roi_pct": -12.71,
-   "markets": 3
-  },
   "MLB": {
    "n": 13787,
    "settled": 13787,
@@ -16070,6 +16057,19 @@
    "hit_rate": 0.8365,
    "roi_pct": 45.13,
    "markets": 2
+  },
+  "GOLF": {
+   "n": 1262,
+   "settled": 1262,
+   "wins": 516,
+   "losses": 746,
+   "pushes": 0,
+   "pending": 0,
+   "void": 0,
+   "net_units": -160.361,
+   "hit_rate": 0.4089,
+   "roi_pct": -12.71,
+   "markets": 3
   },
   "WNBA": {
    "n": 468,
@@ -16190,15 +16190,15 @@
   },
   "NFL": {
    "n": 6998,
-   "settled": 6818,
-   "wins": 4934,
-   "losses": 1884,
+   "settled": 6820,
+   "wins": 4935,
+   "losses": 1885,
    "pushes": 0,
-   "pending": 180,
+   "pending": 178,
    "void": 0,
-   "net_units": -90.047,
-   "hit_rate": 0.7237,
-   "roi_pct": -1.32,
+   "net_units": -90.724,
+   "hit_rate": 0.7236,
+   "roi_pct": -1.33,
    "markets": 12
   },
   "NHL": {
@@ -16216,15 +16216,15 @@
   },
   "NBA": {
    "n": 3894,
-   "settled": 3758,
-   "wins": 2464,
+   "settled": 3759,
+   "wins": 2465,
    "losses": 1294,
    "pushes": 0,
-   "pending": 136,
+   "pending": 135,
    "void": 0,
-   "net_units": -59.73,
-   "hit_rate": 0.6557,
-   "roi_pct": -1.59,
+   "net_units": -59.163,
+   "hit_rate": 0.6558,
+   "roi_pct": -1.57,
    "markets": 18
   }
  },
@@ -16264,16 +16264,16 @@
    },
    "form_v3": {
     "n": 4504,
-    "settled": 4324,
-    "wins": 3174,
-    "losses": 1150,
+    "settled": 4326,
+    "wins": 3175,
+    "losses": 1151,
     "pushes": 0,
-    "pending": 180,
+    "pending": 178,
     "void": 0,
-    "net_units": 4.949,
-    "hit_rate": 0.734,
-    "roi_pct": 0.11,
-    "n_with_p": 4262,
+    "net_units": 4.272,
+    "hit_rate": 0.7339,
+    "roi_pct": 0.1,
+    "n_with_p": 4264,
     "avg_p_predicted": 0.7464,
     "label": "from 11/3 -- calibrated line selection (judged)"
    }
@@ -16281,106 +16281,13 @@
   "note": "NFL props are judged from 10/23 forward: the simulator's form rule changed, so earlier picks are a different model. They stay on the record as their own line and never feed a family verdict."
  },
  "last_7_days": {
-  "wins": 814,
-  "losses": 406,
-  "net_units": -24.168,
+  "wins": 816,
+  "losses": 407,
+  "net_units": -24.277,
   "hit_rate": 0.6672
  },
  "note": "Unified pick ledger -- records every pick the model surfaces (top_25 board, whales, consensus, unders, sharp action, locks, POD) and settles each against actual outcomes. Per-source W-L feeds back into calibration so the model learns which modules are reliable. THIS is the training signal.",
  "picks": [
-  {
-   "source": "nfl_rec",
-   "sport": "NFL",
-   "player_or_matchup": "oronde gadsden",
-   "market": "REC_UNDER_3.5",
-   "prob": 0.636,
-   "fair_american": -175,
-   "p_predicted": 0.67,
-   "matchup": "LAC @ LV",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_rec|NFL|oronde_gadsden|REC_UNDER_3_5|2026-12-13",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5714,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.64,
-   "outcome": {
-    "stat": "rec",
-    "actual": 2,
-    "line": 3.5,
-    "side": "UNDER",
-    "verify": "oronde gadsden \u2014 rec = 2 (line 3.5, bet under) on 2026-12-13"
-   },
-   "settled_at": "2026-12-14T04:01:52"
-  },
-  {
-   "source": "nfl_rec",
-   "sport": "NFL",
-   "player_or_matchup": "bucky irving",
-   "market": "REC_UNDER_3.5",
-   "prob": 0.635,
-   "fair_american": -174,
-   "p_predicted": 0.67,
-   "matchup": "TB @ BAL",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_rec|NFL|bucky_irving|REC_UNDER_3_5|2026-12-13",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.64,
-   "outcome": {
-    "stat": "rec",
-    "actual": 4,
-    "line": 3.5,
-    "side": "UNDER",
-    "verify": "bucky irving \u2014 rec = 4 (line 3.5, bet under) on 2026-12-13"
-   },
-   "settled_at": "2026-12-13T23:54:38"
-  },
-  {
-   "source": "nfl_pass_cmp",
-   "sport": "NFL",
-   "player_or_matchup": "sam darnold",
-   "market": "PASS_CMP_UNDER_19.5",
-   "prob": 0.634,
-   "fair_american": -173,
-   "p_predicted": 0.651,
-   "matchup": "NYG @ SEA",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-13",
-   "pick_id": "nfl_pass_cmp|NFL|sam_darnold|PASS_CMP_UNDER_19_5|2026-12-13",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.578,
-   "recorded_at": "2026-12-09T06:38:08",
-   "p_calibrated": 0.6252,
-   "outcome": {
-    "stat": "pass_cmp",
-    "actual": 14,
-    "line": 19.5,
-    "side": "UNDER",
-    "verify": "sam darnold \u2014 pass_cmp = 14 (line 19.5, bet under) on 2026-12-13"
-   },
-   "settled_at": "2026-12-14T04:01:52"
-  },
   {
    "source": "nfl_rec",
    "sport": "NFL",
@@ -18419,7 +18326,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-09T21:21:01",
-   "p_calibrated": 0.7506,
+   "p_calibrated": 0.7486,
    "outcome": {
     "final_score": "St. Louis CITY SC 0-2 Vancouver Whitecaps",
     "total_cards": 4,
@@ -19548,7 +19455,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:41:17",
-   "p_calibrated": 0.5042,
+   "p_calibrated": 0.5043,
    "outcome": {
     "final_score": "HOU 19 @ WSH 22",
     "total_points": 41,
@@ -19586,7 +19493,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:41:17",
-   "p_calibrated": 0.5294,
+   "p_calibrated": 0.5228,
    "outcome": {
     "final_score": "IND 27 @ PHI 0",
     "total_points": 27,
@@ -19624,7 +19531,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:41:17",
-   "p_calibrated": 0.5341,
+   "p_calibrated": 0.5275,
    "outcome": {
     "final_score": "LAC 41 @ LV 18",
     "total_points": 59,
@@ -19652,7 +19559,7 @@
    "result": "won",
    "payout_units": 0.6757,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.5258,
+   "p_calibrated": 0.5325,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T6",
@@ -19682,7 +19589,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.3274,
+   "p_calibrated": 0.3389,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T29",
@@ -19712,7 +19619,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.3274,
+   "p_calibrated": 0.3389,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T21",
@@ -19742,7 +19649,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.3274,
+   "p_calibrated": 0.3389,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T21",
@@ -19772,7 +19679,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.5244,
+   "p_calibrated": 0.5272,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T29",
@@ -19802,7 +19709,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.5258,
+   "p_calibrated": 0.5325,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T42",
@@ -19832,7 +19739,7 @@
    "result": "won",
    "payout_units": 0.9009,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.5016,
+   "p_calibrated": 0.5087,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T3",
@@ -19862,7 +19769,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.5258,
+   "p_calibrated": 0.5325,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T21",
@@ -19892,7 +19799,7 @@
    "result": "won",
    "payout_units": 0.9009,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.5001,
+   "p_calibrated": 0.5075,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T8",
@@ -19922,7 +19829,7 @@
    "result": "won",
    "payout_units": 0.8696,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.5153,
+   "p_calibrated": 0.5198,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T12",
@@ -20042,7 +19949,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.6847,
+   "p_calibrated": 0.683,
    "outcome": {
     "stat": "fg3m",
     "actual": 5,
@@ -20102,7 +20009,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.599,
+   "p_calibrated": 0.5933,
    "outcome": {
     "stat": "fg3m",
     "actual": 4,
@@ -20132,7 +20039,7 @@
    "result": "won",
    "payout_units": 0.4975,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.6518,
+   "p_calibrated": 0.6562,
    "outcome": {
     "stat": "fg3m",
     "actual": 2,
@@ -20162,7 +20069,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.6599,
+   "p_calibrated": 0.6629,
    "outcome": {
     "stat": "fg3m",
     "actual": 3,
@@ -20192,7 +20099,7 @@
    "result": "won",
    "payout_units": 0.4587,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.6847,
+   "p_calibrated": 0.683,
    "outcome": {
     "stat": "fg3m",
     "actual": 2,
@@ -20222,7 +20129,7 @@
    "result": "won",
    "payout_units": 0.4219,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.6847,
+   "p_calibrated": 0.683,
    "outcome": {
     "stat": "fg3m",
     "actual": 1,
@@ -20252,7 +20159,7 @@
    "result": "won",
    "payout_units": 0.4132,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.6888,
+   "p_calibrated": 0.6879,
    "outcome": {
     "stat": "fg3m",
     "actual": 1,
@@ -21722,7 +21629,7 @@
    "result": "won",
    "payout_units": 0.4237,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.7225,
+   "p_calibrated": 0.7224,
    "outcome": {
     "stat": "hits",
     "actual": 2,
@@ -21812,7 +21719,7 @@
    "result": "won",
    "payout_units": 0.4878,
    "recorded_at": "2026-12-13T05:43:46",
-   "p_calibrated": 0.7111,
+   "p_calibrated": 0.7113,
    "outcome": {
     "stat": "hits",
     "actual": 3,
@@ -22142,7 +22049,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T09:37:51",
-   "p_calibrated": 0.3274,
+   "p_calibrated": 0.3389,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T12",
@@ -22172,7 +22079,7 @@
    "result": "won",
    "payout_units": 0.7299,
    "recorded_at": "2026-12-13T09:37:51",
-   "p_calibrated": 0.5258,
+   "p_calibrated": 0.5325,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T12",
@@ -22202,7 +22109,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T09:37:51",
-   "p_calibrated": 0.5258,
+   "p_calibrated": 0.5325,
    "outcome": {
     "tournament": "PGA Tour Q-School presented by Korn Ferry",
     "finish": "T21",
@@ -22232,7 +22139,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-13T09:37:51",
-   "p_calibrated": 0.657,
+   "p_calibrated": 0.6556,
    "outcome": {
     "final_score": "BOS 115 @ BKN 105",
     "team_total": 105,
@@ -22262,7 +22169,7 @@
    "result": "won",
    "payout_units": 0.4464,
    "recorded_at": "2026-12-13T09:37:51",
-   "p_calibrated": 0.657,
+   "p_calibrated": 0.6556,
    "outcome": {
     "final_score": "TOR 110 @ OKC 116",
     "team_total": 116,
@@ -22292,7 +22199,7 @@
    "result": "won",
    "payout_units": 0.4464,
    "recorded_at": "2026-12-13T09:37:51",
-   "p_calibrated": 0.657,
+   "p_calibrated": 0.6556,
    "outcome": {
     "final_score": "DET 108 @ IND 122",
     "team_total": 122,
@@ -22322,7 +22229,7 @@
    "result": "won",
    "payout_units": 0.4464,
    "recorded_at": "2026-12-13T09:37:51",
-   "p_calibrated": 0.657,
+   "p_calibrated": 0.6556,
    "outcome": {
     "final_score": "HOU 107 @ CHI 115",
     "team_total": 115,
@@ -22352,7 +22259,7 @@
    "result": "won",
    "payout_units": 0.4464,
    "recorded_at": "2026-12-13T09:37:51",
-   "p_calibrated": 0.657,
+   "p_calibrated": 0.6556,
    "outcome": {
     "final_score": "LAC 106 @ SA 111",
     "team_total": 111,
@@ -22382,7 +22289,7 @@
    "result": "won",
    "payout_units": 0.4464,
    "recorded_at": "2026-12-13T09:37:51",
-   "p_calibrated": 0.657,
+   "p_calibrated": 0.6556,
    "outcome": {
     "final_score": "NO 122 @ SAC 110",
     "team_total": 110,
@@ -22429,7 +22336,7 @@
    "alpha_price": -185,
    "alpha_grade": "C",
    "alpha_score": 44,
-   "p_calibrated": 0.5093,
+   "p_calibrated": 0.5096,
    "outcome": {
     "final_score": "NO 122 @ SAC 110",
     "market": "ML_AWAY",
@@ -22438,6 +22345,98 @@
    },
    "settled_at": "2026-12-14T04:57:49",
    "settled_by": "event_id"
+  },
+  {
+   "source": "nfl_longest_reception",
+   "sport": "NFL",
+   "player_or_matchup": "josh cuevas",
+   "market": "LONGEST_REC_UNDER_24.5",
+   "prob": 0.756,
+   "fair_american": -310,
+   "p_predicted": 0.789,
+   "matchup": "TB @ BAL",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "nfl_longest_reception|NFL|josh_cuevas|LONGEST_REC_UNDER_24_5|2026-12-13",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3226,
+   "recorded_at": "2026-12-13T23:54:38",
+   "p_calibrated": 0.7577,
+   "outcome": {
+    "stat": "longest_reception",
+    "actual": 10,
+    "line": 24.5,
+    "side": "UNDER",
+    "verify": "josh cuevas \u2014 longest_reception = 10 (line 24.5, bet under) on 2026-12-13"
+   },
+   "settled_at": "2026-12-14T14:29:38"
+  },
+  {
+   "source": "nfl_rec",
+   "sport": "NFL",
+   "player_or_matchup": "josh cuevas",
+   "market": "REC_UNDER_2.5",
+   "prob": 0.638,
+   "fair_american": -177,
+   "p_predicted": 0.665,
+   "matchup": "TB @ BAL",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "nfl_rec|NFL|josh_cuevas|REC_UNDER_2_5|2026-12-13",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-13T23:54:38",
+   "p_calibrated": 0.6391,
+   "outcome": {
+    "stat": "rec",
+    "actual": 4,
+    "line": 2.5,
+    "side": "UNDER",
+    "verify": "josh cuevas \u2014 rec = 4 (line 2.5, bet under) on 2026-12-13"
+   },
+   "settled_at": "2026-12-14T14:29:38"
+  },
+  {
+   "source": "nba_ast_ast_over_1.5",
+   "sport": "NBA",
+   "player_or_matchup": "mike conley",
+   "market": "AST_OVER_1.5",
+   "prob": 0.638,
+   "fair_american": -176,
+   "p_predicted": 0.638,
+   "matchup": "BOS @ BKN",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-13",
+   "pick_id": "nba_ast_ast_over_1_5|NBA|mike_conley|AST_OVER_1_5|2026-12-13",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.5682,
+   "recorded_at": "2026-12-13T23:54:38",
+   "p_calibrated": 0.5237,
+   "outcome": {
+    "stat": "ast",
+    "actual": 5,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "mike conley \u2014 ast = 5 (line 1.5, bet over) on 2026-12-13"
+   },
+   "settled_at": "2026-12-14T14:29:38"
   }
  ],
  "recent_window": 200,
@@ -22445,5 +22444,5 @@
   "2026-05-19",
   "2026-12-13"
  ],
- "digest_generated_at": "2026-12-14T10:05:07"
+ "digest_generated_at": "2026-12-14T14:29:45"
 }
