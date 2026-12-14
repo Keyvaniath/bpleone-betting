@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-14T04:59:19",
+  "generated_at": "2026-12-14T06:00:35",
   "stake_assumption": "1u flat per pick",
   "total_picks": 20000,
   "n_settled": 30464,
-  "n_pending": 243,
+  "n_pending": 244,
   "n_void": 0,
   "wins": 16143,
   "losses": 14310,
@@ -13,11 +13,11 @@
   "roi_pct": -11.73,
   "n_calibrated_picks": 19967,
   "calibrated_reliability": {
-    "n": 19719,
+    "n": 19718,
     "ece_raw": 0.0411,
-    "ece_calibrated": 0.0079,
-    "brier_raw": 0.21006,
-    "brier_calibrated": 0.20129,
+    "ece_calibrated": 0.008,
+    "brier_raw": 0.21005,
+    "brier_calibrated": 0.20128,
     "note": "In-sample over the settled ledger (the isotonic transform is fit on these same outcomes); held-out 70/30 validation is in recalibration_map.json. p_predicted = raw model prob (kept untouched for the learning loop); p_calibrated = honest prob stamped per pick. Lower ECE/Brier on the calibrated column = the displayed % is truer."
   },
   "curated": {
@@ -65,9 +65,9 @@
     "losses": 14,
     "net_units": 8.09,
     "roi_pct": 15.26,
-    "n_pending": 0,
+    "n_pending": 1,
     "first_date": "2026-11-11",
-    "last_date": "2026-12-13",
+    "last_date": "2026-12-14",
     "by_sport": {
       "NBA": {
         "n_settled": 20,
@@ -83,10 +83,21 @@
         "losses": 6,
         "net_units": 9.47,
         "roi_pct": 28.7,
-        "n_pending": 0
+        "n_pending": 1
       }
     },
     "recent": [
+      {
+        "date": "2026-12-14",
+        "sport": "NHL",
+        "matchup": "UTA @ COL",
+        "team": "COL",
+        "market": "ML_HOME",
+        "book_american": -148,
+        "result": "pending",
+        "payout_units": null,
+        "final": null
+      },
       {
         "date": "2026-12-13",
         "sport": "NBA",
@@ -207,17 +218,6 @@
         "result": "won",
         "payout_units": 0.6173,
         "final": "WSH 10 @ CGY 3"
-      },
-      {
-        "date": "2026-12-05",
-        "sport": "NHL",
-        "matchup": "PHI @ MIN",
-        "team": "MIN",
-        "market": "ML_HOME",
-        "book_american": -198,
-        "result": "won",
-        "payout_units": 0.5051,
-        "final": "PHI 1 @ MIN 2"
       }
     ],
     "definition": "Model leans: the per-sport play on a day a desk has no pick with an edge -- the favourite its model and DraftKings both favour. Logged at the DraftKings price, graded on the final score. Not an edge (expected value is the book's margin) and never part of the curated record."
@@ -229,7 +229,7 @@
       "losses": 14,
       "net_units": 8.09,
       "roi_pct": 15.26,
-      "n_pending": 0
+      "n_pending": 1
     },
     "desk_picks": {
       "n_settled": 15,
@@ -237,10 +237,34 @@
       "losses": 7,
       "net_units": -1.467,
       "roi_pct": -9.78,
-      "n_pending": 0
+      "n_pending": 1
     },
     "first_date": "2026-11-11",
     "recent": [
+      {
+        "date": "2026-12-14",
+        "sport": "NHL",
+        "kind": "lean",
+        "matchup": "UTA @ COL",
+        "team": "COL",
+        "market": "ML_HOME",
+        "book_american": -148,
+        "result": "pending",
+        "payout_units": null,
+        "final": null
+      },
+      {
+        "date": "2026-12-14",
+        "sport": "NFL",
+        "kind": "desk pick",
+        "matchup": "PIT @ JAX",
+        "team": "PIT",
+        "market": "ML_AWAY",
+        "book_american": 257,
+        "result": "pending",
+        "payout_units": null,
+        "final": null
+      },
       {
         "date": "2026-12-13",
         "sport": "NFL",
@@ -408,30 +432,6 @@
         "result": "won",
         "payout_units": 1.64,
         "final": "HOU 10 @ PIT 13"
-      },
-      {
-        "date": "2026-12-05",
-        "sport": "NHL",
-        "kind": "lean",
-        "matchup": "WSH @ CGY",
-        "team": "WSH",
-        "market": "ML_AWAY",
-        "book_american": -162,
-        "result": "won",
-        "payout_units": 0.6173,
-        "final": "WSH 10 @ CGY 3"
-      },
-      {
-        "date": "2026-12-05",
-        "sport": "NHL",
-        "kind": "lean",
-        "matchup": "PHI @ MIN",
-        "team": "MIN",
-        "market": "ML_HOME",
-        "book_american": -198,
-        "result": "won",
-        "payout_units": 0.5051,
-        "final": "PHI 1 @ MIN 2"
       }
     ],
     "definition": "The play shown for each major sport on each day, graded at the DraftKings price it was logged at. 'desk pick' = a pick with an edge under the desk's rule; 'lean' = the favourite the model and DraftKings both favour on a day the desk has no pick (not an edge). The two are counted separately and are never summed."
@@ -443,7 +443,7 @@
       "losses": 75,
       "net_units": -15.015,
       "roi_pct": -8.78,
-      "n_pending": 7,
+      "n_pending": 8,
       "n_clv": 96,
       "n_clv_early_close": 75,
       "avg_clv_pts": -0.61,
@@ -500,7 +500,7 @@
         "losses": 51,
         "net_units": -6.299,
         "roi_pct": -5.04,
-        "n_pending": 0,
+        "n_pending": 1,
         "n_clv": 70,
         "n_clv_early_close": 55,
         "avg_clv_pts": -0.81,
@@ -530,7 +530,7 @@
         "losses": 55,
         "net_units": -7.031,
         "roi_pct": -5.29,
-        "n_pending": 2,
+        "n_pending": 3,
         "n_clv": 74,
         "n_clv_early_close": 59,
         "avg_clv_pts": -0.9,
@@ -602,7 +602,7 @@
         "losses": 32,
         "net_units": 0.111,
         "roi_pct": 0.13,
-        "n_pending": 0,
+        "n_pending": 1,
         "n_clv": 39,
         "n_clv_early_close": 46,
         "avg_clv_pts": -0.43,
@@ -612,6 +612,34 @@
       }
     },
     "by_day": {
+      "2026-12-14": {
+        "n_settled": 0,
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null,
+        "n_pending": 2,
+        "n_clv": 0,
+        "n_clv_early_close": 0,
+        "avg_clv_pts": null,
+        "beat_close_pct": null,
+        "avg_clv_ev_pct": null,
+        "median_close_min_before": null,
+        "alpha": {
+          "n_settled": 0,
+          "wins": 0,
+          "losses": 0,
+          "net_units": 0,
+          "roi_pct": null,
+          "n_pending": 0,
+          "n_clv": 0,
+          "n_clv_early_close": 0,
+          "avg_clv_pts": null,
+          "beat_close_pct": null,
+          "avg_clv_ev_pct": null,
+          "median_close_min_before": null
+        }
+      },
       "2026-12-13": {
         "n_settled": 10,
         "wins": 6,
@@ -975,34 +1003,6 @@
           "avg_clv_ev_pct": null,
           "median_close_min_before": null
         }
-      },
-      "2026-11-29": {
-        "n_settled": 11,
-        "wins": 3,
-        "losses": 8,
-        "net_units": -6.326,
-        "roi_pct": -57.51,
-        "n_pending": 0,
-        "n_clv": 11,
-        "n_clv_early_close": 0,
-        "avg_clv_pts": -0.75,
-        "beat_close_pct": 27.3,
-        "avg_clv_ev_pct": -4.19,
-        "median_close_min_before": -1,
-        "alpha": {
-          "n_settled": 5,
-          "wins": 1,
-          "losses": 4,
-          "net_units": -3.669,
-          "roi_pct": -73.38,
-          "n_pending": 0,
-          "n_clv": 5,
-          "n_clv_early_close": 0,
-          "avg_clv_pts": 0.44,
-          "beat_close_pct": 60.0,
-          "avg_clv_ev_pct": -3.32,
-          "median_close_min_before": -1
-        }
       }
     },
     "first_date": "2026-11-12",
@@ -1101,6 +1101,23 @@
         "team": "CLE",
         "market": "ML_AWAY",
         "book_american": 126,
+        "result": "pending",
+        "payout_units": null,
+        "close_price": null,
+        "clv_pts": null,
+        "close_early": false,
+        "close_min_before": null,
+        "final": null
+      },
+      {
+        "date": "2026-12-14",
+        "sport": "NHL",
+        "grade": "C",
+        "is_alpha": false,
+        "matchup": "UTA @ COL",
+        "team": "COL",
+        "market": "ML_HOME",
+        "book_american": -148,
         "result": "pending",
         "payout_units": null,
         "close_price": null,
@@ -2009,23 +2026,6 @@
         "close_early": true,
         "close_min_before": 134,
         "final": "BUF 6 @ VAN 4"
-      },
-      {
-        "date": "2026-12-03",
-        "sport": "NHL",
-        "grade": "C",
-        "is_alpha": true,
-        "matchup": "FLA @ TOR",
-        "team": "FLA",
-        "market": "ML_AWAY",
-        "book_american": -155,
-        "result": "won",
-        "payout_units": 0.6452,
-        "close_price": -155,
-        "clv_pts": 0.0,
-        "close_early": true,
-        "close_min_before": 144,
-        "final": "FLA 2 @ TOR 1"
       }
     ],
     "open": [
@@ -2038,6 +2038,23 @@
         "team": "PIT",
         "market": "ML_AWAY",
         "book_american": 216,
+        "result": "pending",
+        "payout_units": null,
+        "close_price": null,
+        "clv_pts": null,
+        "close_early": false,
+        "close_min_before": null,
+        "final": null
+      },
+      {
+        "date": "2026-12-14",
+        "sport": "NHL",
+        "grade": "C",
+        "is_alpha": false,
+        "matchup": "UTA @ COL",
+        "team": "COL",
+        "market": "ML_HOME",
+        "book_american": -148,
         "result": "pending",
         "payout_units": null,
         "close_price": null,
@@ -2207,10 +2224,10 @@
   "headline_basis": "all-time: working ledger + data/ledger_archive.json",
   "working_ledger_only": {
     "all": {
-      "n_settled": 19757,
+      "n_settled": 19756,
       "wins": 11500,
-      "losses": 8252,
-      "net_units": -1438.512,
+      "losses": 8251,
+      "net_units": -1437.512,
       "roi_pct": -7.28
     },
     "curated": {
@@ -2300,19 +2317,19 @@
   "stale_sources_skipped": [],
   "inactive_player_props_blocked": 0,
   "started_game_picks_blocked": 1,
-  "past_dated_picks_blocked": 25,
+  "past_dated_picks_blocked": 40,
   "unpriced_picks_blocked": 0,
   "restatement": {
     "date": "2026-10-23",
     "note": "The headline became ALL-TIME on 2026-10-23. 5,946 settled picks that the old tail-cut eviction had destroyed (May-June 2026, the 07-06 erosion and the run-up to 09-03) were rebuilt from git history at each pick's final state, with today's duplicate-wager rule re-applied, and folded back in. They are mostly the raw May-June MLB prop firehose (2,961-2,983, -1,256.9u), so the firehose ROI fell; the curated record changed by the curated picks among them. Before this date the published numbers covered the working window only -- working_ledger_only keeps that basis.",
-    "n_archived_in_headline": 10707
+    "n_archived_in_headline": 10708
   },
-  "n_added_this_run": 4,
-  "n_newly_settled_this_run": 2,
+  "n_added_this_run": 1,
+  "n_newly_settled_this_run": 0,
   "n_resettled_this_run": 0,
   "n_voided_this_run": 0,
-  "n_duplicates_collapsed_this_run": 3,
-  "n_duplicate_adds_blocked_this_run": 6,
+  "n_duplicates_collapsed_this_run": 1,
+  "n_duplicate_adds_blocked_this_run": 10,
   "n_reconciled_settled_voids": 0,
   "n_bootstrapped_from_locks_history": 1,
   "by_source": {
@@ -14251,12 +14268,12 @@
   },
   "by_market_family": {
     "walk_1plus_yes": {
-      "n": 128,
+      "n": 127,
       "wins": 54,
-      "losses": 74,
+      "losses": 73,
       "pushes": 0,
-      "net_units": -12.921,
-      "hit_rate": 0.4219
+      "net_units": -11.921,
+      "hit_rate": 0.4252
     },
     "to_hit_hr_yes": {
       "n": 736,
@@ -15109,12 +15126,12 @@
   },
   "by_canonical": {
     "mlb_walk_0.5_over": {
-      "n": 128,
+      "n": 127,
       "wins": 54,
-      "losses": 74,
+      "losses": 73,
       "pushes": 0,
-      "net_units": -12.921,
-      "hit_rate": 0.4219
+      "net_units": -11.921,
+      "hit_rate": 0.4252
     },
     "mlb_hr_0.5_over": {
       "n": 736,
@@ -16168,12 +16185,12 @@
       "markets": 12
     },
     "NHL": {
-      "n": 1807,
+      "n": 1808,
       "settled": 1803,
       "wins": 1207,
       "losses": 596,
       "pushes": 0,
-      "pending": 4,
+      "pending": 5,
       "void": 0,
       "net_units": 15.993,
       "hit_rate": 0.6694,
@@ -16255,38 +16272,6 @@
   "picks": [
     {
       "source": "mlb_bw_walk_1plus_yes",
-      "projection": 0.682,
-      "sport": "MLB",
-      "player_or_matchup": "Max Schuemann",
-      "market": "WALK_1PLUS_YES",
-      "prob": 0.494,
-      "fair_american": 102,
-      "p_predicted": 0.494,
-      "matchup": "NYY @ TBR",
-      "date": "2026-07-09",
-      "pick_id": "mlb_bw_walk_1plus_yes|MLB|Max_Schuemann|WALK_1PLUS_YES|2026-07-09",
-      "settled": true,
-      "result": "lost",
-      "payout_units": -1.0,
-      "recorded_at": "2026-07-09T17:50:43",
-      "p_calibrated": 0.4954,
-      "outcome": {
-        "stat": "bb",
-        "actual": 0,
-        "line": 0.5,
-        "side": "OVER/YES",
-        "verify": "Max Schuemann \u2014 bb = 0 (line 0.5, bet OVER/YES) on 2026-07-09",
-        "check": "verified"
-      },
-      "settled_at": "2026-07-11T14:18:30",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
-    {
-      "source": "mlb_bw_walk_1plus_yes",
       "projection": 0.576,
       "sport": "MLB",
       "player_or_matchup": "Trent Grisham",
@@ -16301,7 +16286,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-07-09T17:50:43",
-      "p_calibrated": 0.364,
+      "p_calibrated": 0.3703,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -24427,7 +24412,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-07-17T22:30:47",
-      "p_calibrated": 0.3587,
+      "p_calibrated": 0.3632,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -25044,7 +25029,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-07-17T23:11:25",
-      "p_calibrated": 0.4929,
+      "p_calibrated": 0.483,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -25893,7 +25878,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-07-18T15:18:01",
-      "p_calibrated": 0.5052,
+      "p_calibrated": 0.483,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -28296,7 +28281,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-07-19T15:18:42",
-      "p_calibrated": 0.3859,
+      "p_calibrated": 0.3965,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -30975,7 +30960,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-07-22T03:52:01",
-      "p_calibrated": 0.3499,
+      "p_calibrated": 0.3514,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -32152,7 +32137,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-07-22T17:10:15",
-      "p_calibrated": 0.3923,
+      "p_calibrated": 0.4019,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -32748,7 +32733,7 @@
       "result": "won",
       "payout_units": 1.26,
       "recorded_at": "2026-07-22T23:02:31",
-      "p_calibrated": 0.3728,
+      "p_calibrated": 0.382,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -35737,7 +35722,7 @@
       "result": "won",
       "payout_units": 1.04,
       "recorded_at": "2026-07-23T17:13:25",
-      "p_calibrated": 0.4937,
+      "p_calibrated": 0.483,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -35770,7 +35755,7 @@
       "result": "won",
       "payout_units": 1.12,
       "recorded_at": "2026-07-23T17:13:25",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -35803,7 +35788,7 @@
       "result": "won",
       "payout_units": 1.25,
       "recorded_at": "2026-07-23T17:13:25",
-      "p_calibrated": 0.3764,
+      "p_calibrated": 0.3868,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -39209,7 +39194,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-07-25T15:32:31",
-      "p_calibrated": 0.4992,
+      "p_calibrated": 0.483,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -39242,7 +39227,7 @@
       "result": "won",
       "payout_units": 1.24,
       "recorded_at": "2026-07-25T15:32:31",
-      "p_calibrated": 0.3859,
+      "p_calibrated": 0.3965,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -42441,7 +42426,7 @@
       "result": "won",
       "payout_units": 1.07,
       "recorded_at": "2026-07-26T15:33:31",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -42474,7 +42459,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-07-26T15:33:31",
-      "p_calibrated": 0.4243,
+      "p_calibrated": 0.4293,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -42507,7 +42492,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-07-26T15:33:31",
-      "p_calibrated": 0.3605,
+      "p_calibrated": 0.3655,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -43626,7 +43611,7 @@
       "result": "won",
       "payout_units": 1.21,
       "recorded_at": "2026-07-26T23:15:54",
-      "p_calibrated": 0.4243,
+      "p_calibrated": 0.4293,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -43659,7 +43644,7 @@
       "result": "won",
       "payout_units": 1.28,
       "recorded_at": "2026-07-26T23:15:54",
-      "p_calibrated": 0.3658,
+      "p_calibrated": 0.3726,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -45574,7 +45559,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-07-28T17:22:08",
-      "p_calibrated": 0.4942,
+      "p_calibrated": 0.483,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -47986,7 +47971,7 @@
       "result": "won",
       "payout_units": 0.8929,
       "recorded_at": "2026-07-29T17:08:25",
-      "p_calibrated": 0.506,
+      "p_calibrated": 0.483,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -48019,7 +48004,7 @@
       "result": "won",
       "payout_units": 0.9259,
       "recorded_at": "2026-07-29T17:08:25",
-      "p_calibrated": 0.506,
+      "p_calibrated": 0.483,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -51469,7 +51454,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-07-30T17:19:23",
-      "p_calibrated": 0.4115,
+      "p_calibrated": 0.4184,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -58346,7 +58331,7 @@
       "result": "won",
       "payout_units": 0.8333,
       "recorded_at": "2026-08-01T23:09:44",
-      "p_calibrated": 0.506,
+      "p_calibrated": 0.483,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -58379,7 +58364,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-01T23:09:44",
-      "p_calibrated": 0.498,
+      "p_calibrated": 0.483,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -58412,7 +58397,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-01T23:09:44",
-      "p_calibrated": 0.4954,
+      "p_calibrated": 0.483,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -58445,7 +58430,7 @@
       "result": "won",
       "payout_units": 1.04,
       "recorded_at": "2026-08-01T23:09:44",
-      "p_calibrated": 0.4937,
+      "p_calibrated": 0.483,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -58478,7 +58463,7 @@
       "result": "won",
       "payout_units": 1.04,
       "recorded_at": "2026-08-01T23:09:44",
-      "p_calibrated": 0.4937,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -58510,7 +58495,7 @@
       "result": "won",
       "payout_units": 1.1,
       "recorded_at": "2026-08-01T23:09:44",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -58542,7 +58527,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-01T23:09:44",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -58574,7 +58559,7 @@
       "result": "won",
       "payout_units": 1.14,
       "recorded_at": "2026-08-01T23:09:44",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -58606,7 +58591,7 @@
       "result": "won",
       "payout_units": 1.15,
       "recorded_at": "2026-08-01T23:09:44",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 2,
@@ -58638,7 +58623,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-01T23:09:44",
-      "p_calibrated": 0.3464,
+      "p_calibrated": 0.3467,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -60476,7 +60461,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-02T15:32:29",
-      "p_calibrated": 0.506,
+      "p_calibrated": 0.483,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -60509,7 +60494,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-02T15:32:29",
-      "p_calibrated": 0.4179,
+      "p_calibrated": 0.4238,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -61680,7 +61665,7 @@
       "result": "won",
       "payout_units": 1.09,
       "recorded_at": "2026-08-02T23:16:08",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "voided": false,
       "outcome": {
         "stat": "bb",
@@ -61713,7 +61698,7 @@
       "result": "won",
       "payout_units": 1.16,
       "recorded_at": "2026-08-02T23:16:08",
-      "p_calibrated": 0.4883,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 2,
@@ -70703,7 +70688,7 @@
       "result": "won",
       "payout_units": 0.9524,
       "recorded_at": "2026-08-08T22:50:49",
-      "p_calibrated": 0.5035,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 2,
@@ -70735,7 +70720,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-08T22:50:49",
-      "p_calibrated": 0.4563,
+      "p_calibrated": 0.4567,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -76969,7 +76954,7 @@
       "result": "won",
       "payout_units": 1.08,
       "recorded_at": "2026-08-10T22:55:17",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -77001,7 +76986,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-10T22:55:17",
-      "p_calibrated": 0.4499,
+      "p_calibrated": 0.4512,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -77033,7 +77018,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-10T22:55:17",
-      "p_calibrated": 0.3859,
+      "p_calibrated": 0.3965,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -77065,7 +77050,7 @@
       "result": "won",
       "payout_units": 1.31,
       "recorded_at": "2026-08-10T22:55:17",
-      "p_calibrated": 0.3534,
+      "p_calibrated": 0.3561,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -77097,7 +77082,7 @@
       "result": "won",
       "payout_units": 1.32,
       "recorded_at": "2026-08-10T22:55:17",
-      "p_calibrated": 0.3517,
+      "p_calibrated": 0.3538,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -82586,7 +82571,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-11T23:03:02",
-      "p_calibrated": 0.4937,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -82618,7 +82603,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-11T23:03:02",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -82650,7 +82635,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-11T23:03:02",
-      "p_calibrated": 0.4627,
+      "p_calibrated": 0.4622,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -82682,7 +82667,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-11T23:03:02",
-      "p_calibrated": 0.3987,
+      "p_calibrated": 0.4074,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -82714,7 +82699,7 @@
       "result": "won",
       "payout_units": 1.23,
       "recorded_at": "2026-08-11T23:03:02",
-      "p_calibrated": 0.3987,
+      "p_calibrated": 0.4074,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -82746,7 +82731,7 @@
       "result": "won",
       "payout_units": 1.26,
       "recorded_at": "2026-08-11T23:03:02",
-      "p_calibrated": 0.3728,
+      "p_calibrated": 0.382,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -82778,7 +82763,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-11T23:03:02",
-      "p_calibrated": 0.3728,
+      "p_calibrated": 0.382,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -89355,7 +89340,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-12T22:59:41",
-      "p_calibrated": 0.5047,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -89387,7 +89372,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-12T22:59:41",
-      "p_calibrated": 0.4959,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -89419,7 +89404,7 @@
       "result": "won",
       "payout_units": 1.06,
       "recorded_at": "2026-08-12T22:59:41",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 2,
@@ -89451,7 +89436,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-12T22:59:41",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -89483,7 +89468,7 @@
       "result": "won",
       "payout_units": 1.21,
       "recorded_at": "2026-08-12T22:59:41",
-      "p_calibrated": 0.4243,
+      "p_calibrated": 0.4293,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -89515,7 +89500,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-12T22:59:41",
-      "p_calibrated": 0.3923,
+      "p_calibrated": 0.4019,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -89547,7 +89532,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-12T22:59:41",
-      "p_calibrated": 0.3552,
+      "p_calibrated": 0.3585,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -92705,7 +92690,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-13T15:18:45",
-      "p_calibrated": 0.4959,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -92737,7 +92722,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-13T15:18:45",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -92769,7 +92754,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-13T15:18:45",
-      "p_calibrated": 0.3795,
+      "p_calibrated": 0.391,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -94468,7 +94453,7 @@
       "result": "won",
       "payout_units": 0.9259,
       "recorded_at": "2026-08-13T23:00:33",
-      "p_calibrated": 0.506,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -94500,7 +94485,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-13T23:00:33",
-      "p_calibrated": 0.5001,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -94532,7 +94517,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-13T23:00:33",
-      "p_calibrated": 0.3534,
+      "p_calibrated": 0.3561,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -103142,7 +103127,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-15T22:38:57",
-      "p_calibrated": 0.5039,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -103174,7 +103159,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-15T22:38:57",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -103206,7 +103191,7 @@
       "result": "won",
       "payout_units": 1.07,
       "recorded_at": "2026-08-15T22:38:57",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -103238,7 +103223,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-15T22:38:57",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -103270,7 +103255,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-15T22:38:57",
-      "p_calibrated": 0.3587,
+      "p_calibrated": 0.3632,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -107087,7 +107072,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-16T22:41:16",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -107119,7 +107104,7 @@
       "result": "won",
       "payout_units": 1.23,
       "recorded_at": "2026-08-16T22:41:16",
-      "p_calibrated": 0.3987,
+      "p_calibrated": 0.4074,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -115647,7 +115632,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-18T22:44:55",
-      "p_calibrated": 0.506,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -115679,7 +115664,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-18T22:44:55",
-      "p_calibrated": 0.5009,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -115711,7 +115696,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-18T22:44:55",
-      "p_calibrated": 0.5001,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -115743,7 +115728,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-18T22:44:55",
-      "p_calibrated": 0.4942,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -115775,7 +115760,7 @@
       "result": "won",
       "payout_units": 1.1,
       "recorded_at": "2026-08-18T22:44:55",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 2,
@@ -115807,7 +115792,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-18T22:44:55",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -115839,7 +115824,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-18T22:44:55",
-      "p_calibrated": 0.4819,
+      "p_calibrated": 0.4786,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -115871,7 +115856,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-18T22:44:55",
-      "p_calibrated": 0.4307,
+      "p_calibrated": 0.4348,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -115903,7 +115888,7 @@
       "result": "won",
       "payout_units": 1.25,
       "recorded_at": "2026-08-18T22:44:55",
-      "p_calibrated": 0.3746,
+      "p_calibrated": 0.3844,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -115935,7 +115920,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-18T22:44:55",
-      "p_calibrated": 0.364,
+      "p_calibrated": 0.3703,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -115967,7 +115952,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-18T22:44:55",
-      "p_calibrated": 0.3552,
+      "p_calibrated": 0.3585,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -122632,7 +122617,7 @@
       "result": "won",
       "payout_units": 1.06,
       "recorded_at": "2026-08-19T22:45:29",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -122664,7 +122649,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-19T22:45:29",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -122696,7 +122681,7 @@
       "result": "won",
       "payout_units": 1.2,
       "recorded_at": "2026-08-19T22:45:29",
-      "p_calibrated": 0.4371,
+      "p_calibrated": 0.4403,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -122728,7 +122713,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-19T22:45:29",
-      "p_calibrated": 0.3693,
+      "p_calibrated": 0.3773,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -128728,7 +128713,7 @@
       "result": "won",
       "payout_units": 0.813,
       "recorded_at": "2026-08-20T22:48:25",
-      "p_calibrated": 0.506,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 2,
@@ -128760,7 +128745,7 @@
       "result": "won",
       "payout_units": 0.9804,
       "recorded_at": "2026-08-20T22:48:25",
-      "p_calibrated": 0.4997,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -128792,7 +128777,7 @@
       "result": "won",
       "payout_units": 1.12,
       "recorded_at": "2026-08-20T22:48:25",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -132804,7 +132789,7 @@
       "result": "won",
       "payout_units": 0.9434,
       "recorded_at": "2026-08-21T22:45:11",
-      "p_calibrated": 0.5043,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -132836,7 +132821,7 @@
       "result": "won",
       "payout_units": 1.16,
       "recorded_at": "2026-08-21T22:45:11",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -132868,7 +132853,7 @@
       "result": "won",
       "payout_units": 1.17,
       "recorded_at": "2026-08-21T22:45:11",
-      "p_calibrated": 0.4755,
+      "p_calibrated": 0.4731,
       "outcome": {
         "stat": "bb",
         "actual": 2,
@@ -132900,7 +132885,7 @@
       "result": "won",
       "payout_units": 1.18,
       "recorded_at": "2026-08-21T22:45:11",
-      "p_calibrated": 0.4563,
+      "p_calibrated": 0.4567,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -132932,7 +132917,7 @@
       "result": "won",
       "payout_units": 1.31,
       "recorded_at": "2026-08-21T22:45:11",
-      "p_calibrated": 0.3552,
+      "p_calibrated": 0.3585,
       "outcome": {
         "stat": "bb",
         "actual": 2,
@@ -132964,7 +132949,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-21T22:45:11",
-      "p_calibrated": 0.3534,
+      "p_calibrated": 0.3561,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -139028,7 +139013,7 @@
       "result": "won",
       "payout_units": 1.11,
       "recorded_at": "2026-08-22T22:42:23",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -139060,7 +139045,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-22T22:42:23",
-      "p_calibrated": 0.3764,
+      "p_calibrated": 0.3868,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -142650,7 +142635,7 @@
       "result": "won",
       "payout_units": 1.32,
       "recorded_at": "2026-08-23T22:42:14",
-      "p_calibrated": 0.3499,
+      "p_calibrated": 0.3514,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -142682,7 +142667,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-23T22:42:14",
-      "p_calibrated": 0.3499,
+      "p_calibrated": 0.3514,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -145128,7 +145113,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-24T22:47:30",
-      "p_calibrated": 0.506,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -145160,7 +145145,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-24T22:47:30",
-      "p_calibrated": 0.5009,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -145192,7 +145177,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-24T22:47:30",
-      "p_calibrated": 0.4929,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -145224,7 +145209,7 @@
       "result": "won",
       "payout_units": 1.14,
       "recorded_at": "2026-08-24T22:47:30",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -145256,7 +145241,7 @@
       "result": "won",
       "payout_units": 1.23,
       "recorded_at": "2026-08-24T22:47:30",
-      "p_calibrated": 0.3987,
+      "p_calibrated": 0.4074,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -147241,7 +147226,7 @@
       "result": "won",
       "payout_units": 0.9009,
       "recorded_at": "2026-08-25T13:15:23",
-      "p_calibrated": 0.506,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -147273,7 +147258,7 @@
       "result": "won",
       "payout_units": 0.9709,
       "recorded_at": "2026-08-25T13:15:23",
-      "p_calibrated": 0.5009,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -147305,7 +147290,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-25T13:15:23",
-      "p_calibrated": 0.4929,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -147337,7 +147322,7 @@
       "result": "won",
       "payout_units": 1.14,
       "recorded_at": "2026-08-25T13:15:23",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 1,
@@ -147369,7 +147354,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-25T13:15:23",
-      "p_calibrated": 0.3987,
+      "p_calibrated": 0.4074,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -149959,7 +149944,7 @@
       "result": "won",
       "payout_units": 0.9009,
       "recorded_at": "2026-08-26T03:28:34",
-      "p_calibrated": 0.506,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 2,
@@ -149999,7 +149984,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-26T03:28:34",
-      "p_calibrated": 0.5009,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -150031,7 +150016,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-26T03:28:34",
-      "p_calibrated": 0.4929,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -150063,7 +150048,7 @@
       "result": "won",
       "payout_units": 1.14,
       "recorded_at": "2026-08-26T03:28:34",
-      "p_calibrated": 0.4921,
+      "p_calibrated": 0.483,
       "outcome": {
         "stat": "bb",
         "actual": 2,
@@ -150095,7 +150080,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-26T03:28:34",
-      "p_calibrated": 0.3987,
+      "p_calibrated": 0.4074,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -158622,7 +158607,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-02T21:07:47",
-      "p_calibrated": 0.4627,
+      "p_calibrated": 0.4622,
       "outcome": {
         "stat": "bb",
         "actual": 0,
@@ -558602,7 +558587,9 @@
       "recorded_at": "2026-12-02T12:24:52",
       "p_calibrated": 0.4614,
       "also_sources": [
-        "board_pick"
+        "board_pick",
+        "pod",
+        "sport_play"
       ],
       "board_price": 216,
       "board_grade": "B",
@@ -638979,6 +638966,41 @@
       "payout_units": null,
       "recorded_at": "2026-12-14T04:59:19",
       "p_calibrated": 0.6778
+    },
+    {
+      "source": "sport_lean",
+      "sport": "NHL",
+      "player_or_matchup": "UTA @ COL",
+      "market": "ML_HOME",
+      "prob": 0.6262,
+      "edge_pct": -4.14,
+      "fair_american": -134,
+      "book_american": -148,
+      "event_id": "401892929",
+      "desk_verdict": "lean",
+      "pod_tier": 4,
+      "price_provenance": {
+        "inferred": false,
+        "class": "A",
+        "kind": "book_snapshot",
+        "book": "draftkings",
+        "observed_at": "2026-12-14T06:00:19",
+        "snapshot_id": "espn_odds@2026-12-14T06:00:19#401892929",
+        "event_id": "401892929"
+      },
+      "date": "2026-12-14",
+      "pick_id": "sport_lean|NHL|UTA___COL|ML_HOME|2026-12-14",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-14T06:00:35",
+      "also_sources": [
+        "board_pick"
+      ],
+      "board_price": -148,
+      "board_grade": "C",
+      "board_score": 42,
+      "p_calibrated": 0.535
     }
   ],
   "note": "Unified pick ledger -- records every pick the model surfaces (top_25 board, whales, consensus, unders, sharp action, locks, POD) and settles each against actual outcomes. Per-source W-L feeds back into calibration so the model learns which modules are reliable. THIS is the training signal."
