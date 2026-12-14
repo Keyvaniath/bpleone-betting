@@ -2,7 +2,7 @@
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 13 model-only projections excluded (LOL 6, NCAAF 3, NBA 2, NHL 2)
+- **No best bet today:** a best bet needs a real sportsbook price — 10 model-only projections excluded (LOL 6, NCAAF 3, NFL 1)
 
 ## NBA -- REGULAR
 - 12/13 03:00 PM ET: Boston Celtics @ Brooklyn Nets (17-8 vs 8-16) 115-105 | no DK price | no validated model probability | Final

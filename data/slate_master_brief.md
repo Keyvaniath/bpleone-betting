@@ -1,27 +1,27 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-14T04:11:35 UTC_
+_Generated 2026-12-14T04:58:18 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -1
+- **Score:** 7
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
-- **Total STRONG:** 12
-- **Total FADES:** 49
+- **Total STRONG:** 5
+- **Total FADES:** 13
 
 ## Top 5 Curated Picks
-1. **GOLF / Rico Hoey** (GOLF_PLAYER, score=214.21)
+1. **GOLF / Rico Hoey** (GOLF_PLAYER, score=219.29)
    - Play: Rico Hoey (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / Cole Hammer** (GOLF_PLAYER, score=165.14)
-   - Play: Cole Hammer (PLAYER_STRONG)
+2. **GOLF / Matthew Watkins** (GOLF_PLAYER, score=219.29)
+   - Play: Matthew Watkins (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
 
 ## Top Events Board
 - **GOLF** / ? (TOURNAMENT_STRONG)
   - Rico Hoey top 10 finish
-  - Cole Hammer top 10 finish
-  - Greyson Sigg top 10 finish
+  - Matthew Watkins top 10 finish
+  - Thomas Ponder top 10 finish
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -30,13 +30,13 @@ _Generated 2026-12-14T04:11:35 UTC_
 - **Expected P&L on $100:** $0.0
 
 ## Top Fades
-- **GOLF** / Ryan Cole (PLAYER_FADE)
-  - Fade angle: miss cut YES + high round score
-- **GOLF** / Brett Roberts (PLAYER_FADE)
-  - Fade angle: miss cut YES + high round score
-- **GOLF** / Quentin Debove (PLAYER_FADE)
-  - Fade angle: miss cut YES + high round score
-- **GOLF** / Chandler Blanchet (PLAYER_FADE)
-  - Fade angle: miss cut YES + high round score
-- **GOLF** / Justin Biwer (PLAYER_FADE)
-  - Fade angle: miss cut YES + high round score
+- **F1** / logan sargeant (DRIVER_FADE)
+  - Fade angle: non-podium / outside top 10
+- **F1** / oliver bearman (DRIVER_FADE)
+  - Fade angle: non-podium / outside top 10
+- **F1** / guanyu zhou (DRIVER_FADE)
+  - Fade angle: non-podium / outside top 10
+- **F1** / lance stroll (DRIVER_FADE)
+  - Fade angle: non-podium / outside top 10
+- **F1** / daniel ricciardo (DRIVER_FADE)
+  - Fade angle: non-podium / outside top 10
