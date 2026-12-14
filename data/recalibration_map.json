@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-14T04:58:34",
-  "n_settled": 17692,
+  "generated_at": "2026-12-14T10:04:09",
+  "n_settled": 17688,
   "n_families_transformed": 65,
   "n_families_bucketed": 42,
   "ece_before": 0.0424,
   "ece_after": 0.0087,
   "ece_improvement": 0.0337,
-  "brier_before": 0.21019,
+  "brier_before": 0.21018,
   "brier_after": 0.20074,
   "method_note": "Per market family, a monotonic (isotonic) curve maps the model's predicted probability to the realized hit rate, learned from settled outcomes. Bucketed for well-sampled families (preserves ranking), a family-average Bayesian blend for mid-sample, identity below that. ECE = expected calibration error (lower = the displayed % is truer). This makes the model honest at the source; it does not create edge (that needs a market price).",
   "families": [
@@ -1192,6 +1192,40 @@
       }
     },
     {
+      "family": "mlb_walk_0.5_over",
+      "n": 126,
+      "method": "bucketed",
+      "avg_pred_raw": 0.4674,
+      "avg_pred_calibrated": 0.4403,
+      "realized": 0.4286,
+      "ece_raw": 0.0389,
+      "ece_calibrated": 0.0117,
+      "transform": {
+        "anchors": [
+          [
+            0.4272,
+            0.3548
+          ],
+          [
+            0.4453,
+            0.3877
+          ],
+          [
+            0.4628,
+            0.4875
+          ],
+          [
+            0.485,
+            0.4875
+          ],
+          [
+            0.5171,
+            0.4875
+          ]
+        ]
+      }
+    },
+    {
       "family": "home_plus",
       "n": 153,
       "method": "bucketed",
@@ -1381,40 +1415,6 @@
           [
             0.7115,
             0.6675
-          ]
-        ]
-      }
-    },
-    {
-      "family": "mlb_walk_0.5_over",
-      "n": 130,
-      "method": "bucketed",
-      "avg_pred_raw": 0.4684,
-      "avg_pred_calibrated": 0.4414,
-      "realized": 0.4308,
-      "ece_raw": 0.0376,
-      "ece_calibrated": 0.0168,
-      "transform": {
-        "anchors": [
-          [
-            0.4275,
-            0.3455
-          ],
-          [
-            0.4457,
-            0.3776
-          ],
-          [
-            0.4636,
-            0.4921
-          ],
-          [
-            0.4861,
-            0.4921
-          ],
-          [
-            0.519,
-            0.506
           ]
         ]
       }

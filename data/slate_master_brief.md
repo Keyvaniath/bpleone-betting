@@ -1,27 +1,33 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-14T04:58:18 UTC_
+_Generated 2026-12-14T10:03:49 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** 7
+- **Score:** -53
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
-- **Total STRONG:** 5
-- **Total FADES:** 13
+- **Total STRONG:** 7
+- **Total FADES:** 81
 
 ## Top 5 Curated Picks
-1. **GOLF / Rico Hoey** (GOLF_PLAYER, score=219.29)
-   - Play: Rico Hoey (PLAYER_STRONG)
-   - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / Matthew Watkins** (GOLF_PLAYER, score=219.29)
+1. **GOLF / Matthew Watkins** (GOLF_PLAYER, score=219.29)
    - Play: Matthew Watkins (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
+2. **GOLF / Rico Hoey** (GOLF_PLAYER, score=219.29)
+   - Play: Rico Hoey (PLAYER_STRONG)
+   - Rationale: Cross-sport top pick (GOLF_PLAYER)
+3. **NBA / BOS** (NBA_TEAM, score=70.0)
+   - Play: BOS (TEAM_STRONG)
+   - Rationale: Cross-sport top pick (NBA_TEAM)
+4. **NBA / PHX** (NBA_TEAM, score=60.0)
+   - Play: PHX (TEAM_STRONG)
+   - Rationale: Cross-sport top pick (NBA_TEAM)
 
 ## Top Events Board
 - **GOLF** / ? (TOURNAMENT_STRONG)
-  - Rico Hoey top 10 finish
   - Matthew Watkins top 10 finish
-  - Thomas Ponder top 10 finish
+  - Rico Hoey top 10 finish
+  - Adrien Dumont de Chassart top 10 finish
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -30,13 +36,13 @@ _Generated 2026-12-14T04:58:18 UTC_
 - **Expected P&L on $100:** $0.0
 
 ## Top Fades
-- **F1** / logan sargeant (DRIVER_FADE)
-  - Fade angle: non-podium / outside top 10
-- **F1** / oliver bearman (DRIVER_FADE)
-  - Fade angle: non-podium / outside top 10
-- **F1** / guanyu zhou (DRIVER_FADE)
-  - Fade angle: non-podium / outside top 10
-- **F1** / lance stroll (DRIVER_FADE)
-  - Fade angle: non-podium / outside top 10
-- **F1** / daniel ricciardo (DRIVER_FADE)
-  - Fade angle: non-podium / outside top 10
+- **NBA** / NYK (TEAM_FADE)
+  - Fade angle: team total UNDER
+- **NBA** / ORL (TEAM_FADE)
+  - Fade angle: team total UNDER
+- **NBA** / HOU (TEAM_FADE)
+  - Fade angle: team total UNDER
+- **NBA** / PHI (TEAM_FADE)
+  - Fade angle: team total UNDER
+- **NBA** / UTA (TEAM_FADE)
+  - Fade angle: team total UNDER

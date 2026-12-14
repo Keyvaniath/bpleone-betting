@@ -1,9 +1,10 @@
 **EdgeStat -- Tonight's Slate**
-_NO_ACTION_NIGHT_ | L:0 S:5 F:13
+_NO_ACTION_NIGHT_ | L:0 S:7 F:81
 
 :dart: **Top Picks:**
-1. [GOLF] Rico Hoey -- Rico Hoey (PLAYER_STRONG)
-2. [GOLF] Matthew Watkins -- Matthew Watkins (PLAYER_STRONG)
+1. [GOLF] Matthew Watkins -- Matthew Watkins (PLAYER_STRONG)
+2. [GOLF] Rico Hoey -- Rico Hoey (PLAYER_STRONG)
+3. [NBA] BOS -- BOS (TEAM_STRONG)
 
 :coin: Bankroll Advisory: STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 
