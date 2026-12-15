@@ -461,6 +461,7 @@
     $("mktNotes").hidden = !items.length;
   }
 
+  let showRest = false;
   function render() {
     if (!B) return;
     chips();
@@ -548,10 +549,17 @@
     }
     // ---- games
     let gs = B.games.filter((g) => g.date === day && (sport === "ALL" ? !g.college : g.sport === sport));
-    if ($("betsOnly").checked) gs = gs.filter((g) => g.pick);
+    // (2026-12-15) leans are info only: a bet is a pick with a bet grade (A or B), and the Board lists
+    // bets first, then holds, then leans; games with no bet fold under a button
+    const BETG = B.bet_grades || ["A", "B", "C"];
+    const isBet = (g) => !!g.pick && BETG.includes(g.grade);
+    const isLean = (g) => !!g.pick && !isBet(g);
+    const tier = (g) => isBet(g) ? 0 : g.grade === "HOLD" ? 1 : isLean(g) ? 2 : 3;
+    if ($("betsOnly").checked) gs = gs.filter(isBet);
     // (2026-11-13) team search across the selected day and sport (abbreviation or matchup text)
     const q = ($("teamQ").value || "").trim().toLowerCase();
     if (q) gs = gs.filter((g) => [g.away, g.home, g.matchup].some((x) => String(x || "").toLowerCase().includes(q)));
+    if ($("sortSel").value === "time") gs = gs.slice().sort((a, b) => tier(a) - tier(b) || String(a.start).localeCompare(String(b.start)));
     if ($("sortSel").value === "score") gs = gs.slice().sort((a, b) => (b.score || 0) - (a.score || 0) || String(a.start).localeCompare(String(b.start)));
     const ra = (g) => (g.pick && g.pick.risk && g.pick.risk.risk_adj != null) ? g.pick.risk.risk_adj : -9;
     if ($("sortSel").value === "risk") gs = gs.slice().sort((a, b) => ra(b) - ra(a) || String(a.start).localeCompare(String(b.start)));
@@ -565,9 +573,16 @@
       return px != null && (fv === "fav" ? px < 0 : px > 0);
     });
     $("gamesTitle").textContent = (sport === "ALL" ? "All games" : sport + " games") + " · " + dayLabel(day, today);
-    $("gamesMeta").textContent = gs.length + " game" + (gs.length === 1 ? "" : "s") + " · " + gs.filter((g) => g.pick).length + " bet" + (gs.filter((g) => g.pick).length === 1 ? "" : "s");
-    $("games").innerHTML = gs.length ? gs.map(gameCard).join("")
+    const nBet = gs.filter(isBet).length, nLean = gs.filter(isLean).length;
+    $("gamesMeta").textContent = gs.length + " game" + (gs.length === 1 ? "" : "s") + " · " + nBet + " bet" + (nBet === 1 ? "" : "s") +
+      (nLean ? " · " + nLean + " lean" + (nLean === 1 ? "" : "s") + " (info only)" : "");
+    const rest = gs.filter((g) => tier(g) === 3);
+    const fold = !showRest && !q && rest.length > 0 && rest.length < gs.length;
+    const shown = fold ? gs.filter((g) => tier(g) < 3) : gs;
+    $("games").innerHTML = gs.length ? shown.map(gameCard).join("") +
+      (fold ? `<button id="showRest" class="empty" style="grid-column:1/-1;cursor:pointer;border:1px dashed var(--line-soft);background:none;color:inherit;">Show the other ${rest.length} game${rest.length === 1 ? "" : "s"} (no bet, model side for information)</button>` : "")
       : `<div class="empty" style="grid-column:1/-1;">${sport !== "ALL" && B.sports[sport] && B.sports[sport].status !== "on" ? esc(sport) + ": " + esc(B.sports[sport].status) + (B.sports[sport].status === "games under way" ? ". Live scores and our bets are in Today's slate above." : ".") : "No games match this view."}</div>`;
+    if ($("showRest")) $("showRest").addEventListener("click", () => { showRest = true; render(); });
     document.querySelectorAll(".side[data-g], .add[data-g]").forEach((b) => b.addEventListener("click", () => {
       const g = B.games.find((x) => x.id === b.dataset.g); if (g) toggle(g, b.dataset.side);
     }));

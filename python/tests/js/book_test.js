@@ -6,7 +6,7 @@ require("../../../js/book.js");
 const plan = window.EdgeBook._plan;
 const g = (sport, id, date, extra) => Object.assign({ sport, id, date, start: date + "T18:00Z", matchup: id, away: "A", home: "H" }, extra || {});
 const B = { date_et: "2026-11-29", games: [
-  g("NFL", "n1", "2026-11-29", { pick: { team: "H", book_american: -150 } }), g("NFL", "n2", "2026-11-29"), g("NFL", "n3", "2026-12-03"),
+  g("NFL", "n1", "2026-11-29", { grade: "B", pick: { team: "H", book_american: -150 } }), g("NFL", "n2", "2026-11-29"), g("NFL", "n3", "2026-12-03"),
   g("NBA", "b1", "2026-11-29"), g("NHL", "h1", "2026-11-30"), g("NCAAF", "c1", "2026-12-04", { college: true }) ],
   results: { open: [{ sport: "NFL", matchup: "n2", date: "2026-11-29", team: "A", book_american: 200, grade: "B" },
                     { sport: "NFL", matchup: "n1", date: "2026-11-29", team: "H", book_american: -150, grade: "B" }] } };
@@ -44,6 +44,9 @@ const dayCount = window.EdgeBook._dayCount;
 assert.deepStrictEqual(dayCount(B, {}, []), { day: "2026-11-29", games: 3, bets: 1 });
 assert.deepStrictEqual(dayCount(B, live, [{ sport: "NFL", matchup: "n1", team: "H" }]), { day: "2026-11-29", games: 4, bets: 1 });
 assert.deepStrictEqual(dayCount(B, live, []), { day: "2026-11-29", games: 4, bets: 0 });
+// (2026-12-15) leans are info only: with bet_grades A/B, a C pick on the board is not counted as a bet
+const BL = Object.assign({}, B, { bet_grades: ["A", "B"], games: B.games.map((x) => x.id === "n1" ? Object.assign({}, x, { grade: "C" }) : x) });
+assert.deepStrictEqual(dayCount(BL, {}, []), { day: "2026-11-29", games: 3, bets: 0 });
 
 // a game on today's scoreboard that DraftKings has not priced: listed as off the board (no prices, no pick),
 // counted once, and it never appears twice once the board file picks it up

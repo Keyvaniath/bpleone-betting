@@ -138,7 +138,8 @@
   function dayCount(B, live, bets) {
     const P = plan(B, live || {}, "ALL"), rs = P.rows.filter((g) => g.date === P.today);
     return { day: P.today, games: rs.length,
-             bets: rs.filter((g) => g.pick || (g.started && (bets || []).some((b) => b.sport === g.sport && b.matchup === g.matchup))).length };
+             // (2026-12-15) leans are info only: a bet is a pick with a bet grade (A or B)
+             bets: rs.filter((g) => (g.pick && (B.bet_grades || ["A", "B", "C"]).includes(g.grade)) || (g.started && (bets || []).some((b) => b.sport === g.sport && b.matchup === g.matchup))).length };
   }
 
   async function mount(el, opts) {

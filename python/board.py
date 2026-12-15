@@ -834,7 +834,9 @@ def run(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
         d = (gld.get("sports") or {}).get(sp.lower()) or {}
         gs = [g for g in games if g["sport"] == sp and g["date"] == today_et]
         sports[sp] = {
-            "games_today": len(gs), "bets_today": sum(1 for g in gs if g.get("pick")),
+            # (2026-12-15) leans are info only (PR #54): a bet is a pick with a bet grade (A or B)
+            "games_today": len(gs), "bets_today": sum(1 for g in gs if _is_bet(g)),
+            "leans_today": sum(1 for g in gs if g.get("pick") and not _is_bet(g)),
             "verdict": str(d.get("verdict") or "").split(":")[0].strip().upper() or None,
             "status": ("off-season" if sp == "MLB" and (t.get("no_games") or not (t.get("games") or [])) else
                        "on" if gs else
@@ -862,8 +864,10 @@ def run(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
                        "for risk-adjusted EV: expected profit per unit of risk, so a longshot's bigger EV is weighed against "
                        "its bigger swings). "
                        "C = model lean, the favourite model and DraftKings agree on (40 to 60, by how strongly they "
-                       "agree); not an edge. D = no bet (model side shown for information). HOLD = waiting on a lineup "
-                       "question. Only A, B and C are bets; only they are logged and graded."),
+                       "agree); not an edge, shown for information only. D = no bet (model side shown for information). "
+                       "HOLD = waiting on a lineup question or the day's NBA/NHL news. Only A and B are bets; only they "
+                       "are logged and graded."),
+        "bet_grades": list(ALPHA_GRADES),
         "sports": sports,
         "days": days,
         "alpha": dict(alpha, post=alpha_post(alpha, today_et, odds.get("generated_at"))),
@@ -879,7 +883,9 @@ def run(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
         "week_post": week_post((_load("ledger_summary.json") or {}).get("board"), today_et),
         "counts": {"games": len(games), "games_today": sum(1 for g in games if g["date"] == today_et and not g.get("college")),
                    "college_today": sum(1 for g in games if g["date"] == today_et and g.get("college")),
-                   "bets": len(picks), "bets_today": sum(1 for p in picks if p["game_date"] == today_et)},
+                   "bets": sum(1 for p in picks if p.get("grade") in ALPHA_GRADES),
+                   "bets_today": sum(1 for p in picks if p["game_date"] == today_et and p.get("grade") in ALPHA_GRADES),
+                   "leans_today": sum(1 for p in picks if p["game_date"] == today_et and p.get("grade") not in ALPHA_GRADES)},
     }
     os.makedirs(DATA_DIR, exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
@@ -899,6 +905,12 @@ def _signal_summary() -> Dict[str, Any]:
         d["sum"] += float(s["clv_pts"])
         d["beat"] += 1 if float(s["clv_pts"]) > 0 else 0
     return {k: {"n": v["n"], "avg_clv_pts": round(v["sum"] / v["n"], 2), "beat_close": v["beat"]} for k, v in out.items()}
+
+
+def _is_bet(g: Dict[str, Any]) -> bool:
+    """(2026-12-15) A board game is a bet only when it has a pick with a bet grade. ALPHA_GRADES is read at
+    call time, so the tests that still treat leans as bets (monkeypatched to A/B/C) count them."""
+    return bool(g.get("pick")) and g.get("grade") in ALPHA_GRADES
 
 
 def _desk_min_edge() -> float:
