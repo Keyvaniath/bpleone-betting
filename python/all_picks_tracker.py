@@ -462,6 +462,10 @@ def _collect_picks_from_sources() -> List[Dict[str, Any]]:
             pk = r.get("pick")
             if not pk or not r.get("game_date"):
                 continue
+            # (2026-12-15) an NBA / NHL desk pick is logged only once the day's news is out (play_of_day.news_pending);
+            # until then the board shows it as HOLD. The NFL desk is not gated: it bets when its edge appears.
+            if _news_pending(_sp, r.get("game_date"), r.get("commence") or (r.get("quote") or {}).get("scheduled_start")):
+                continue
             out.append({
                 "source": f"{_sp}_game_ml",
                 "sport": _sp.upper(),
@@ -3348,6 +3352,12 @@ LEANS_ARE_BETS = False
 def _bet_grades() -> tuple:
     """The Board grades that are bets (read at call time, so the switch is one line)."""
     return ("A", "B", "C") if LEANS_ARE_BETS else ("A", "B")
+
+def _news_pending(sport, game_date, commence=None, now=None) -> bool:
+    """play_of_day.news_pending, imported late (play_of_day is a page builder, not a ledger dependency)."""
+    import play_of_day as _pod
+    return _pod.news_pending(sport, game_date, commence, now)
+
 
 CLOSE_STALE_MIN = 60     # a close snapshot older than this before the start is not counted as the closing line
 
