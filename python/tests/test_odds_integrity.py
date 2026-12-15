@@ -2061,3 +2061,33 @@ def test_nfl_inputs_roll_to_next_week_once_this_one_is_played(monkeypatch):
     # ESPN gives no week number: keep what it returned rather than guess
     monkeypatch.setattr(ni, "_get", lambda url: {"events": [ev(9, "post")]})
     assert [e["id"] for e in ni.upcoming_events()] == ["9"]
+
+
+def test_board_close_counts_split_better_same_worse(tmp_path, monkeypatch):
+    # (2026-12-15) a close at our exact price is "same", not a miss: beat_close_pct alone read 32% when
+    # 28% of bets closed unchanged. beat_when_moved_pct counts only bets whose price moved.
+    import all_picks_tracker as t
+    started = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).strftime("%Y-%m-%dT%H:%MZ")
+    (tmp_path / "dk_lines_nhl.json").write_text(json.dumps({"events": {
+        "1": {"commence": started, "close": {"ml_home": -150, "ml_away": 130}},     # took -130: better
+        "2": {"commence": started, "close": {"ml_home": -140, "ml_away": 120}},     # took -140: same
+        "3": {"commence": started, "close": {"ml_home": -120, "ml_away": 100}},     # took -140: worse
+        "4": {"commence": started, "close": {"ml_home": -160, "ml_away": 140}}}}))  # took -150: better
+    for sp in ("nfl", "nba"):
+        (tmp_path / f"dk_lines_{sp}.json").write_text(json.dumps({"events": {}}))
+    monkeypatch.setattr(t, "DATA_DIR", str(tmp_path))
+    h = [{"source": "board_pick", "sport": "NHL", "player_or_matchup": f"A{i} @ B{i}", "market": "ML_HOME",
+          "event_id": str(i), "book_american": px, "board_price": px, "date": "2026-12-01", "settled": True, "result": "won"}
+         for i, px in ((1, -130), (2, -140), (3, -140), (4, -150))]
+    a = t._board_block(h)["all_bets"]
+    assert (a["n_clv"], a["n_clv_better"], a["n_clv_same"], a["n_clv_worse"]) == (4, 2, 1, 1)
+    assert a["beat_close_pct"] == 50.0 and a["beat_when_moved_pct"] == 66.7
+
+
+def test_weekly_scorecard_says_better_same_worse():
+    import weekly_scorecard as ws
+    s = ws._fmt_clv({"n_clv": 6, "avg_clv_pts": 0.14, "n_clv_better": 3, "n_clv_same": 2, "n_clv_worse": 1,
+                     "beat_close_pct": 50.0, "n_clv_early_close": 4})
+    assert s == "CLV +0.14 pts, vs the close 3 better, 2 same, 1 worse (4 early closes left out)"
+    old = ws._fmt_clv({"n_clv": 2, "avg_clv_pts": -1.0, "beat_close_pct": 50.0})   # a card built before the split
+    assert old == "CLV -1.0 pts, beat the close 50.0% of 2"

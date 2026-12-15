@@ -71,11 +71,11 @@
   var C = function(l){ if(!l.n_clv) return '–'; var p=l.avg_clv_pts; var c=p>0?'pos':(p<0?'neg':''); return '<span class="'+c+'">'+(p>=0?'+':'')+p+'</span>'; };
   var P = function(v){ return v==null?'–':v+'%'; };
   function table(id, rows){
-    var h = '<tr><th>Sport</th><th>W-L</th><th>Units</th><th>ROI</th><th>CLV pts</th><th>Beat close</th><th>Closes counted</th></tr>';
+    var h = '<tr><th>Sport</th><th>W-L</th><th>Units</th><th>ROI</th><th>CLV pts</th><th>Better / same / worse than close</th><th>Closes counted</th></tr>';
     var keys = Object.keys(rows||{}).filter(function(k){ return (rows[k]||{}).n_settled; });
     if(!keys.length){ document.getElementById(id).innerHTML = h + '<tr><td colspan="7">No settled board bets.</td></tr>'; return; }
     document.getElementById(id).innerHTML = h + keys.map(function(k){ var l=rows[k];
-      return '<tr><td>'+E(k)+'</td><td>'+l.wins+'-'+l.losses+'</td><td>'+U(l.net_units)+'</td><td>'+P(l.roi_pct)+'</td><td>'+C(l)+'</td><td>'+P(l.beat_close_pct)+'</td><td>'+(l.n_clv||0)+' of '+((l.n_clv||0)+(l.n_clv_early_close||0))+'</td></tr>';
+      return '<tr><td>'+E(k)+'</td><td>'+l.wins+'-'+l.losses+'</td><td>'+U(l.net_units)+'</td><td>'+P(l.roi_pct)+'</td><td>'+C(l)+'</td><td>'+(l.n_clv_better!=null ? l.n_clv_better+' / '+l.n_clv_same+' / '+l.n_clv_worse : P(l.beat_close_pct))+'</td><td>'+(l.n_clv||0)+' of '+((l.n_clv||0)+(l.n_clv_early_close||0))+'</td></tr>';
     }).join('');
   }
   fetch('data/weekly_scorecard.json?t='+Date.now(),{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){

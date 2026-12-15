@@ -3426,6 +3426,15 @@ def _board_block(history: List[Dict[str, Any]]) -> Dict[str, Any]:
                 "n_clv_early_close": len(cl_all) - len(cl),
                 "avg_clv_pts": round(sum(x["clv_pts"] for x in cl) / len(cl), 2) if cl else None,
                 "beat_close_pct": round(sum(1 for x in cl if x["clv_pts"] > 0) / len(cl) * 100, 1) if cl else None,
+                # (2026-12-15) beat_close_pct counts a close at our exact price as a miss: 28% of board bets
+                # closed unchanged, so 32% "beat" read worse than it was. Better / same / worse, and the share
+                # of the bets whose price moved that moved our way.
+                "n_clv_better": sum(1 for x in cl if x["clv_pts"] > 0),
+                "n_clv_same": sum(1 for x in cl if x["clv_pts"] == 0),
+                "n_clv_worse": sum(1 for x in cl if x["clv_pts"] < 0),
+                "beat_when_moved_pct": (round(sum(1 for x in cl if x["clv_pts"] > 0)
+                                              / sum(1 for x in cl if x["clv_pts"] != 0) * 100, 1)
+                                        if any(x["clv_pts"] != 0 for x in cl) else None),
                 "avg_clv_ev_pct": round(sum(x["clv_ev"] for x in cl) / len(cl) * 100, 2) if cl else None,
                 "median_close_min_before": (sorted(x["close_min_before"] for x in cl if x.get("close_min_before") is not None)
                                             or [None])[len([x for x in cl if x.get("close_min_before") is not None]) // 2]}
