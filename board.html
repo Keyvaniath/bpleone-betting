@@ -482,7 +482,7 @@
         if (!a) { el.hidden = true; return; }
         const u = a.net_units, col = u > 0 ? "var(--accent)" : u < 0 ? "var(--red)" : "inherit";
         el.innerHTML = `Last graded Alpha day (${esc(dayLabel(d, B.date_et))}): <b>${a.wins}-${a.losses}</b>, <b style="color:${col};">${units(u)}</b>` +
-          (a.n_clv ? ` · beat the DraftKings close on ${Math.round(a.beat_close_pct * a.n_clv / 100)} of ${a.n_clv}` : "") +
+          (a.n_clv ? (a.n_clv_better != null ? ` · vs the DraftKings close: ${a.n_clv_better} better, ${a.n_clv_same} same, ${a.n_clv_worse} worse` : ` · beat the DraftKings close on ${Math.round(a.beat_close_pct * a.n_clv / 100)} of ${a.n_clv}`) : "") +
           ` · <a href="#results" style="color:#7fb0e8;">every result</a>`;
         el.hidden = false;
       })(B.results);
@@ -591,7 +591,7 @@
 
   function results() {
     const R = B.results;
-    const clvTxt = (x) => (x && x.n_clv) ? ` · CLV <b style="color:${x.avg_clv_pts > 0 ? "var(--accent)" : x.avg_clv_pts < 0 ? "var(--red)" : "inherit"};">${x.avg_clv_pts > 0 ? "+" : x.avg_clv_pts < 0 ? "−" : ""}${Math.abs(x.avg_clv_pts).toFixed(1)} pts</b>, beat close ${Math.round(x.beat_close_pct)}%` +
+    const clvTxt = (x) => (x && x.n_clv) ? ` · CLV <b style="color:${x.avg_clv_pts > 0 ? "var(--accent)" : x.avg_clv_pts < 0 ? "var(--red)" : "inherit"};">${x.avg_clv_pts > 0 ? "+" : x.avg_clv_pts < 0 ? "−" : ""}${Math.abs(x.avg_clv_pts).toFixed(1)} pts</b>, ` + (x.n_clv_better != null ? `vs close ${x.n_clv_better} better / ${x.n_clv_same} same / ${x.n_clv_worse} worse` : `beat close ${Math.round(x.beat_close_pct)}%`) +
       (x.n_clv_early_close ? ` <span class="muted" title="Closes captured more than 60 minutes before the start are not closing lines; they are excluded from CLV.">(${x.n_clv} closes; ${x.n_clv_early_close} early, excluded)</span>` : "") : "";
     const line = (x, name) => (x && (x.n_settled || x.n_pending)) ? `<span class="bd-pill">${name} <b>${x.wins}-${x.losses}</b> <b style="color:${x.net_units > 0 ? "var(--accent)" : x.net_units < 0 ? "var(--red)" : "inherit"};">${units(x.net_units)}</b>${x.n_pending ? " · " + x.n_pending + " pending" : ""}${clvTxt(x)}</span>` : "";
     if (!R || !(R.recent || []).length) {

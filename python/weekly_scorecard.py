@@ -55,8 +55,13 @@ def _fmt_clv(line: Dict[str, Any]) -> str:
     if not line.get("n_clv"):
         return f"no CLV ({early} closes taken too early to count)" if early else "no CLV yet"
     pts = line.get("avg_clv_pts")
-    out = (f"CLV {'+' if (pts or 0) >= 0 else ''}{pts} pts, beat the close "
-           f"{line.get('beat_close_pct')}% of {line.get('n_clv')}")
+    if line.get("n_clv_better") is not None:
+        # better / same / worse than the close: a close at our exact price is not a miss
+        out = (f"CLV {'+' if (pts or 0) >= 0 else ''}{pts} pts, vs the close {line.get('n_clv_better')} better, "
+               f"{line.get('n_clv_same')} same, {line.get('n_clv_worse')} worse")
+    else:
+        out = (f"CLV {'+' if (pts or 0) >= 0 else ''}{pts} pts, beat the close "
+               f"{line.get('beat_close_pct')}% of {line.get('n_clv')}")
     return out + (f" ({early} early closes left out)" if early else "")
 
 

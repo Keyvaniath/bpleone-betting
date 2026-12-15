@@ -63,7 +63,7 @@
     const tile = (lab, L, note) => `<div style="flex:1 1 220px;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;">
         <div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;">${lab}</div>
         <div style="font-size:22px;font-weight:800;margin:4px 0;">${L.wins}-${L.losses} ${u(L.net_units)}</div>
-        <div class="muted" style="font-size:12px;">ROI ${pc(L.roi_pct)} · ${L.n_pending} open · CLV ${clv(L.avg_clv_pts)} avg, beat the close ${L.beat_close_pct == null ? "—" : L.beat_close_pct.toFixed(0) + "%"} (n=${L.n_clv})</div>
+        <div class="muted" style="font-size:12px;">ROI ${pc(L.roi_pct)} · ${L.n_pending} open · CLV ${clv(L.avg_clv_pts)} avg, ${L.n_clv_better != null ? `vs the close ${L.n_clv_better} better, ${L.n_clv_same} same, ${L.n_clv_worse} worse` : `beat the close ${L.beat_close_pct == null ? "—" : L.beat_close_pct.toFixed(0) + "%"} (n=${L.n_clv})`}</div>
         ${note ? `<div class="muted" style="font-size:11px;margin-top:4px;">${note}</div>` : ""}</div>`;
     const G = R.by_grade || {};
     const grades = ["A", "B", "C"].filter((g) => G[g] && (G[g].n_settled || G[g].n_pending)).map((g) =>

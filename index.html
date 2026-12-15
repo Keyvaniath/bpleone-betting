@@ -103,7 +103,7 @@
     const cells = [
       ["Alpha picks", `${A.wins || 0}-${A.losses || 0} ${u(A.net_units)}`, `the day's locked top bets`],
       ["Every bet", `${X.wins || 0}-${X.losses || 0} ${u(X.net_units)}`, `grades A, B and C · ${X.n_pending || 0} open`],
-      ["Closing line value", clv(X), X.n_clv ? `beat the close ${Math.round(X.beat_close_pct)}% of ${X.n_clv}` : "no closes yet"],
+      ["Closing line value", clv(X), X.n_clv ? (X.n_clv_better != null ? `${X.n_clv_better} better, ${X.n_clv_same} same, ${X.n_clv_worse} worse than the close` : `beat the close ${Math.round(X.beat_close_pct)}% of ${X.n_clv}`) : "no closes yet"],
       ["Today", `<span id="recToday">${todayTxt(day && day.day === B.date_et ? day : { bets: (B.counts || {}).bets_today || 0, games: (B.counts || {}).games_today || 0 })}</span>`, lockTxt],
     ];
     document.getElementById("rec").innerHTML = cells.map(([l, v, s]) => `<div><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("") +
