@@ -112,8 +112,8 @@ def parse_pbp(pbp: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                 if prev is not None and 0 <= t - prev[0] <= 4:
                     if prev[3] == "shot-on-goal" and prev[1] == owner and t - prev[0] <= 3:
                         rebound = 1
-                    elif prev[2] is not None and s * prev[2] < 25:
-                        rush = 1        # last event was outside this team's offensive zone
+                    elif prev[2] is not None and s * prev[2] < 25 <= s * x:
+                        rush = 1        # an offensive-zone attempt right after play outside the zone
                 shots.append({
                     "home": int(is_home), "per": per, "t": t,
                     "dist": round(dist, 1), "angle": round(angle, 1),
