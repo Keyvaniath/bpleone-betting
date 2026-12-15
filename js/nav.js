@@ -112,6 +112,7 @@ window.etStamp = function (v) {
     { href: "calibration-map.html",     label: "🎯 Model Calibration" },
     { href: "strategy-sim.html",        label: "🎛️ Strategy Simulator" },
     { href: "clv.html",                 label: "🎯 Closing Line Value" },
+    { href: "scorecard.html",           label: "📬 Weekly Scorecard" },
     { section: "Lab" },
     { href: "methodology.html",         label: "📐 Methodology" },
     { href: "ml-lab.html",              label: "ML Lab" },
