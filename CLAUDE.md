@@ -41,6 +41,12 @@ bpleone-site/
 
 ## Current deployment state (LIVE)
 
+- **2026-12-15 (latest) — MLB SPRING GATE ON LIVE PAGES + OPENING DAY DRY RUN
+- Live alert modules (k_pace_alerts, live_total_drift, live_props, scratch_alerts, bullpen_warming, live_games) now wrap their schedule fetch in mlb_season.drop_uncounted, so spring/exhibition games never reach live pages.
+- ESPN MLB board rows (espn_odds.fetch_sport) and the line shop (multi_book_lines._fetch_espn_mlb) drop events via mlb_season.espn_event_counts (ESPN season type 1, or ET date in the spring window).
+- props_pipeline.build_props returns an empty payload (season_state=spring_training) in the spring window: no spring props, no paid Odds API credits.
+- python/mlb_opening_dry_run.py + .github/workflows/mlb-dry-run.yml (manual only, read-only, no secrets): 11 readiness checks for the first real slate. Run about Mar 19-20, 2027. Add each new season's opener to mlb_season.MLB_OPENERS.
+
 - **2026-12-15 (later) — MLB SPRING-TRAINING GATE + PACER IS LIVE.**
   (1) Spring Training 2027 starts 2/19; Opening Night is 3/24 (Opening Day 3/25). `/schedule?sportId=1`
   returns spring ("S") and exhibition ("E") games, and NOTHING filtered them: the slate would have

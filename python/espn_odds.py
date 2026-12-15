@@ -199,6 +199,11 @@ def fetch_sport(sport: str, only_date: Optional[str] = None) -> List[Dict[str, A
             seen.add(k)
             ordered.append(last[k])
     events = list(reversed(ordered))
+    if sport == "mlb":
+        # (2026-12-15) spring training / exhibitions stay off the board: ESPN
+        # season type 1 or a date before the opener (mlb_season.MLB_OPENERS).
+        from mlb_season import espn_event_counts
+        events = [e for e in events if espn_event_counts(e)]
     out: List[Dict[str, Any]] = []
     for e in events:
         comp = (e.get("competitions") or [{}])[0]

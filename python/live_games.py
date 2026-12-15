@@ -27,6 +27,7 @@ import json
 import math
 import datetime as dt
 from typing import Any, Dict, List, Optional
+from mlb_season import drop_uncounted  # spring training / exhibitions stay off live pages
 
 
 def _nz(v, d):
@@ -175,6 +176,7 @@ def list_in_progress_games() -> List[int]:
         ).json()
     except Exception:
         return []
+    sched = drop_uncounted(sched)
     pks = []
     for d in sched.get("dates", []):
         for g in d.get("games", []):

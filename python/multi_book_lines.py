@@ -228,6 +228,8 @@ def _fetch_espn_mlb() -> Dict[str, Dict[str, Any]]:
     if not data: return {}
     out = {}
     events = data.get("events") or []
+    from mlb_season import espn_event_counts   # spring games stay off the line shop
+    events = [e for e in events if isinstance(e, dict) and espn_event_counts(e)]
     for ev in events:
         comp = (ev.get("competitions") or [{}])[0]
         teams = comp.get("competitors") or []

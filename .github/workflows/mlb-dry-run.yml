@@ -1,0 +1,49 @@
+name: MLB Opening Day Dry Run
+
+# Read-only readiness check for the first real MLB slate (python/mlb_opening_dry_run.py).
+# Manual only: run it a few days before the opener (2027: about Mar 19-20,
+# Opening Night Wed Mar 24). No schedule, no secrets, no paid odds credits,
+# no commits -- the report goes to the run summary and an artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      opener:
+        description: "Opener date YYYY-MM-DD (blank = mlb_season.MLB_OPENERS)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Install deps
+        run: pip install -r python/requirements.txt
+      - name: Dry run
+        working-directory: python
+        env:
+          OPENER: ${{ inputs.opener }}
+        run: |
+          set -o pipefail
+          args="--json $RUNNER_TEMP/mlb_dry_run.json"
+          if [ -n "$OPENER" ]; then args="$args --opener $OPENER"; fi
+          python mlb_opening_dry_run.py $args | tee "$RUNNER_TEMP/out.txt"
+      - name: Summary
+        if: always()
+        run: |
+          { echo '```'; cat "$RUNNER_TEMP/out.txt" 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mlb-dry-run
+          path: ${{ runner.temp }}/mlb_dry_run.json
+          if-no-files-found: ignore

@@ -26,6 +26,7 @@ import json
 import datetime as dt
 import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
+from mlb_season import drop_uncounted  # spring training / exhibitions stay off live pages
 
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
@@ -60,7 +61,7 @@ def _http_json(url: str) -> Optional[Dict[str, Any]]:
 def _schedule_today() -> List[Dict[str, Any]]:
     """All MLB games for today with gamePk + status."""
     today = dt.date.today().isoformat()
-    data = _http_json(f"{MLB}/schedule?sportId=1&date={today}") or {}
+    data = drop_uncounted(_http_json(f"{MLB}/schedule?sportId=1&date={today}") or {})
     games = []
     for d in data.get("dates", []):
         for g in d.get("games", []):
