@@ -41,6 +41,15 @@ bpleone-site/
 
 ## Current deployment state (LIVE)
 
+- **2026-12-15 — NHL DESK v3 (xG + GSAx) AND NBA DESK v3 (LINEUP VALUE), both pre-registered, one run each.**
+  (1) NHL: `python/nhl_xg.py` = shot-level xG from the free NHL play-by-play (fit 2024-25 only, AUC 0.75;
+  holds 0.74 on 2025-26 and 2026-27), store data/nhl_xg_games.json grown each run (fail-soft). Team xG form +
+  goalie GSAx replaced shots + save%. docs/NHL-XG-STUDY.md: known-starter blend 0.6509 vs 0.6510 -> v3 live,
+  verdict still UNPROVEN. V1/V3 scored better but were not the primary: forward-test candidates next season,
+  do NOT switch on this season's result. (2) NBA: `nba_avail.AvailState.lineup_value` = expected minutes x
+  (Game Score/min - replacement) of the players who take the floor, capped at 240 min, rated wherever they
+  played. docs/NBA-LINEUP-STUDY.md: model LL 0.6406 -> 0.6137, blend 0.6028 vs DK 0.6029 -> v3 live, verdict
+  NO EDGE -> UNPROVEN. No second round on either this season. NFL desk unchanged (Brandon: keep it running).
 - **2026-11-29 — SPORTSBOOK REDESIGN (Brandon: "simpler, minimalist ... like a Vegas sports book").**
   `index.html` IS THE ODDS BOARD now (`js/book.js`: a table, one row per game: time, teams, spread,
   moneyline, total at DraftKings prices from `data/board.json`, plus OUR SIDE = grade + bet + price;
