@@ -57,7 +57,7 @@ MIN_BACKTEST_N = 60      # below this, w stays 0 (not enough evidence to lean on
 # Stamped on every logged pick (ledger `desk_model`) so the forward test can
 # score each model version on its own picks. Picks logged before a version
 # existed carry none -> "v1".
-MODEL_VERSION = {"nfl": "v2-qb (2026-10-29)", "nhl": "v2-goalie-shots-rest (2026-10-28)",
+MODEL_VERSION = {"nfl": "v2-qb (2026-10-29)", "nhl": "v3-xg-gsax-rest (2026-12-15)",
                  "nba": "v2-availability-rest (2026-11-11)", "ncaab": "v1-elo (2026-11-13, research only)"}
 
 
@@ -285,15 +285,25 @@ def nhl_goalie_model(finals: List[Dict[str, Any]], params: Dict[str, float], sea
     already knows who starts). Returns per-game logit adjustments over Elo for
     the backtest plus the state for today's board."""
     import nhl_goalies as ng
+    import nhl_xg as nx
     grown = ng.grow()
+    xg_grown = nx.grow()
     games = ng.ordered_games()
     feats, state = ng.history_features(games)
+    # v3 (2026-12-15, docs/NHL-XG-STUDY.md): shot quality. Team xG form replaces the raw
+    # shots-on-goal EWMA and goalie GSAx (vs expected goals) replaces GSAA (vs save %).
+    xg_rows = nx.ordered()
+    xfeats, xstate, _ = nx.history_features(xg_rows, games)
+    zero = {"xg": 0.0, "xg5": 0.0, "gsax_proj": 0.0, "gsax_known": 0.0, "has_xg": 0}
+    for k, f in feats.items():
+        f.update(xfeats.get(k, zero))
+    state.xg = xstate
     pre = pregame_elo("nhl", finals, params)
     last_start = f"{int(season_start[:4]) - 1}-11-01"   # skip October: goalie/usage state still thin
     cols = {"proj": "goalie_proj", "known": "goalie_known"}
 
     def x_of(L, f, v):
-        return [L, f["shots"], f[cols[v]], f["rest"], 1.0]
+        return [L, f["xg"], f[f"gsax_{v}"], f["rest"], 1.0]
 
     rows = {v: [] for v in cols}
     for g in finals:
@@ -320,7 +330,7 @@ def nhl_goalie_model(finals: List[Dict[str, Any]], params: Dict[str, float], sea
     return {"betas": {v: [round(x, 4) for x in b] for v, b in betas.items()},
             "fit_n": len(rows["proj"]), "fit_logloss": {v: fit_ll(v) for v in rows},
             "adj": {v: make(v) for v in betas}, "z": z, "state": state, "n_grown": grown,
-            "n_goalie_games": len(games)}
+            "n_goalie_games": len(games), "n_xg_games": len(xg_rows), "n_xg_added_today": xg_grown}
 
 
 # ------------------------------------------------- NBA availability ----
@@ -853,16 +863,19 @@ def run_sport(sport: str) -> Dict[str, Any]:
         keys = ("n", "logloss_market", "logloss_elo", "logloss_blend", "w_fitted", "logloss_gain_vs_market",
                 "logloss_gain_ci90", "sim_out_of_sample")
         extra["goalie_model"] = {
-            "method": ("Logistic model on walk-forward Elo + EWMA shot differential + goalie edge (GSAA/shot, "
-                       "3,000-shot prior, vs the team's last-20-starts average, x 28.5 shots) + back-to-back rest, "
-                       "fitted on last season only. Picks only once ESPN lists BOTH starters as Confirmed, priced "
+            "method": ("Logistic model on walk-forward Elo + EWMA expected-goals differential (shot-level xG "
+                       "from the NHL play-by-play, fitted on 2024-25) + goalie edge (goals saved above expected per "
+                       "xG faced, 60-xG prior, vs the team's last-20-starts average, x league xG faced per game) + "
+                       "back-to-back rest, fitted on last season only (v3, 2026-12-15; v2 used shots on goal and "
+                       "save-% GSAA -- docs/NHL-XG-STUDY.md). Picks only once ESPN lists BOTH starters as Confirmed, priced "
                        "with the known-starter model (the headline backtest); until then the board shows the "
                        "projected model (ESPN's Expected goalie, else the team's primary by P(start))."),
             "betas_projected": gm["betas"]["proj"], "betas_known_starter": gm["betas"]["known"],
-            "beta_labels": ["logit(Elo)", "per 10 shots of EWMA shot differential", "per goal of goalie edge",
+            "beta_labels": ["logit(Elo)", "per goal of EWMA xG differential", "per goal of goalie GSAx edge",
                             "per back-to-back advantage", "intercept"],
             "fit_n_last_season": gm["fit_n"], "fit_logloss_last_season": gm["fit_logloss"],
             "n_goalie_games": gm["n_goalie_games"], "n_boxscores_added_today": gm["n_grown"],
+            "n_xg_games": gm["n_xg_games"], "n_xg_games_added_today": gm["n_xg_added_today"],
             "backtest_elo_only": {k: bt_base.get(k) for k in keys},
             "backtest_projected": {k: bt_proj.get(k) for k in keys},
             "starters_source": "ESPN NHL scoreboard probableStartingGoalie (Expected / Confirmed)",
@@ -1062,11 +1075,18 @@ def run_sport(sport: str) -> Dict[str, Any]:
             hs = st.side(h, game_date, expected=gid["home"] if named["home"].get("status") == "expected" else None)
             as_ = st.side(a, game_date, expected=gid["away"] if named["away"].get("status") == "expected" else None)
             rest, shots = int(as_["b2b"]) - int(hs["b2b"]), st.shots(h, a)
+            import nhl_xg as nx
+            xs = st.xg
+            gx = {sd: nx.gsax_side(xs, st, team, game_date, xs.per_game, starter=gid[sd],
+                                   expected=gid[sd] if named[sd].get("status") == "expected" else None,
+                                   expected_p=ng.EXPECTED_P)
+                  for sd, team in (("home", h), ("away", a))}
+            xg_diff = xs.team_xg(h, a)
             if confirmed and gm["betas"]["known"]:
-                f = {"goalie_known": st.known(h, gid["home"]) - st.known(a, gid["away"]), "rest": rest, "shots": shots}
+                f = {"gsax_known": gx["home"]["known"] - gx["away"]["known"], "rest": rest, "xg": xg_diff}
                 p_elo = _sig(gm["z"]("known", _logit(p_elo), f))
             elif gm["betas"]["proj"]:
-                f = {"goalie_proj": hs["proj_goals"] - as_["proj_goals"], "rest": rest, "shots": shots}
+                f = {"gsax_proj": gx["home"]["proj"] - gx["away"]["proj"], "rest": rest, "xg": xg_diff}
                 p_elo = _sig(gm["z"]("proj", _logit(p_elo), f))
             if not confirmed:
                 may_pick, blocked = False, "waiting on both starters to be confirmed"
@@ -1075,16 +1095,18 @@ def run_sport(sport: str) -> Dict[str, Any]:
                 nm, stt = named[side].get("name"), named[side].get("status")
                 if stt == "confirmed":
                     g_out = {"projected": nm, "status": "confirmed", "p_start": 1.0,
-                             "edge_goals": round(st.known(team, gid[side]), 3), "known_goalie": gid[side] is not None}
+                             "edge_goals": round(gx[side]["known"], 3), "known_goalie": gid[side] is not None}
                 elif stt == "expected":
                     g_out = {"projected": nm, "status": "expected", "p_start": x["p_primary"],
-                             "edge_goals": round(x["proj_goals"], 3), "known_goalie": gid[side] is not None}
+                             "edge_goals": round(gx[side]["proj"], 3), "known_goalie": gid[side] is not None}
                 else:
                     likely_primary = x["p_primary"] >= 0.5 or not x["backup"]
                     g_out = {"projected": x["primary"] if likely_primary else x["backup"], "status": "model",
                              "p_start": x["p_primary"] if likely_primary else round(1 - x["p_primary"], 3),
-                             "edge_goals": round(x["proj_goals"], 3)}
-                g_out.update({"primary": x["primary"], "backup": x["backup"], "back_to_back": x["b2b"]})
+                             "edge_goals": round(gx[side]["proj"], 3)}
+                g_out.update({"primary": x["primary"], "backup": x["backup"], "back_to_back": x["b2b"],
+                              "edge_basis": "GSAx (goals saved above expected) vs the team's usual starters",
+                              "team_xg_form": round((xs.diff.get(team, 0.0)), 3)})
                 goalies[side] = g_out
         p = _sig(_logit(p_mkt) + w * (_logit(p_elo) - _logit(p_mkt)))
         row = {"event_id": g.get("event_id"), "matchup": f"{a} @ {h}", "commence": g.get("commence_time"),

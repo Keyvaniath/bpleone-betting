@@ -34,7 +34,7 @@
     const acc = gm.espn_starter_accuracy || {}, ac = acc.confirmed || {};
     return `<div class="muted" style="margin-top:6px; font-family:'JetBrains Mono',monospace; font-size:11px;">
         Model ladder (log loss, lower = better): Elo only ${eo.logloss_elo ?? "—"} →
-        + shots, projected goalie, rest ${pj.logloss_elo ?? "—"} →
+        + shot quality (xG), projected goalie (GSAx), rest ${pj.logloss_elo ?? "—"} →
         with confirmed starters ${bt.logloss_elo ?? "—"} · DraftKings close ${bt.logloss_market ?? "—"}
         ${ac.n ? `· ESPN "Confirmed" starter right ${ac.correct}/${ac.n}` : ""}
       </div>`;

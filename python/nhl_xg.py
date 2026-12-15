@@ -302,55 +302,64 @@ class XgState:
             self.ga[gid] += r["ga"]
 
 
+def gsax_side(xs: "XgState", gs: Any, team: str, date: str, per_game: float,
+              starter=None, expected=None, expected_p: Optional[float] = None) -> Dict[str, float]:
+    """Goalie edge in goals for one side: (q(goalie) - the team's last-20-starts average q) x the
+    league's xG faced per team-game. `proj` uses GoalieState's primary / backup / P(start) (or
+    ESPN's Expected goalie at expected_p, as the desk does), `known` the actual starter."""
+    base_ids = list(gs.starts[team])
+    if not base_ids:
+        return {"proj": 0.0, "known": 0.0}
+    base = sum(xs.q(i) for i in base_ids) / len(base_ids)
+
+    def e(gid):
+        return (xs.q(gid) - base) * per_game if gid is not None else -base * per_game
+
+    prim, backup, share = gs._primary_backup(team)
+    pp = gs.p_primary(share, gs.b2b(team, date))
+    if expected is not None:
+        if expected != prim:
+            prim, backup = expected, (prim if prim is not None else backup)
+        if expected_p is not None:
+            pp = expected_p
+    if prim is None:
+        proj = 0.0
+    elif backup is None:
+        proj = e(prim)
+    else:
+        proj = pp * e(prim) + (1 - pp) * e(backup)
+    return {"proj": proj, "known": e(starter) if starter is not None else 0.0}
+
+
 def history_features(xg_games: List[Dict[str, Any]], goalie_games: List[Dict[str, Any]],
                      alpha: float = XG_ALPHA) -> Tuple[Dict[Tuple[str, str, str], Dict[str, float]], XgState, Any]:
-    """Pre-game xG features keyed (date, away, home) for every game in BOTH stores:
+    """Pre-game xG features keyed (date, away, home) for every game in the goalie store:
       xg      home-minus-away EWMA xG differential (goals per game)
       xg5     the same at 5-on-5
-      gsax_proj / gsax_known  goalie edge in goals: (q(starter) - team's last-20-starts q) x
-              the league's xG faced per team-game, projected starter (GoalieState's primary /
-              backup / P(start)) or the actual starter.
-    The goalie store drives the order and the starter identities; xG rows join by NHL id."""
+      gsax_proj / gsax_known  home-minus-away goalie edge in goals (gsax_side).
+    The goalie store drives the order and the starter identities; xG rows join by NHL id.
+    The returned XgState carries `per_game` (league xG faced per team-game) for live use."""
     import nhl_goalies as ng
     by_id = {str(g["nhl_id"]): g for g in xg_games}
     gs = ng.GoalieState()
     xs = XgState(alpha)
     lg_xga, lg_n = 0.0, 0
     out = {}
-
-    def edge(team, gid, base_ids, per_game):
-        base = sum(xs.q(i) for i in base_ids) / len(base_ids) if base_ids else 0.0
-        return (xs.q(gid) - base) * per_game
-
     for g in goalie_games:
         k = (g["date"], g["away"], g["home"])
         row = by_id.get(str(g["nhl_id"]))
         per_game = (lg_xga / lg_n) if lg_n > 200 else 2.9
         f = {"xg": xs.team_xg(g["home"], g["away"]), "xg5": xs.team_xg(g["home"], g["away"], True),
              "has_xg": int(row is not None)}
-        for kind in ("proj", "known"):
-            tot = 0.0
-            for side, sign in (("home", 1), ("away", -1)):
-                team = g[side]
-                base_ids = list(gs.starts[team])
-                if kind == "known":
-                    gid = ng.starter_of(g, side)
-                    e = edge(team, gid, base_ids, per_game) if base_ids else 0.0
-                else:
-                    prim, backup, share = gs._primary_backup(team)
-                    pp = gs.p_primary(share, gs.b2b(team, g["date"]))
-                    if prim is None:
-                        e = 0.0
-                    elif backup is None:
-                        e = edge(team, prim, base_ids, per_game)
-                    else:
-                        e = pp * edge(team, prim, base_ids, per_game) + (1 - pp) * edge(team, backup, base_ids, per_game)
-                tot += sign * e
-            f[f"gsax_{kind}"] = tot
+        hs = gsax_side(xs, gs, g["home"], g["date"], per_game, starter=ng.starter_of(g, "home"))
+        as_ = gsax_side(xs, gs, g["away"], g["date"], per_game, starter=ng.starter_of(g, "away"))
+        f["gsax_proj"] = hs["proj"] - as_["proj"]
+        f["gsax_known"] = hs["known"] - as_["known"]
         out[k] = f
         gs.observe(g)
         if row is not None:
             xs.observe(row)
             lg_xga += row["home_xg"] + row["away_xg"]
             lg_n += 2
+    xs.per_game = (lg_xga / lg_n) if lg_n > 200 else 2.9
     return out, xs, gs

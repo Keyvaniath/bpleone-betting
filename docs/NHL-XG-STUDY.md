@@ -34,4 +34,24 @@ headline (that is what the desk bets); projected variant reported alongside.
   same season.
 
 ## Result
-(filled in after the single run)
+Run once on 2026-12-15 (`tools/nhl_xg_study.py`, output `data/nhl_xg_study.json`).
+xG coverage: 1,214 of 1,214 last-season games and 532 of 532 this-season games.
+Scored on the 531 games with a DraftKings close. Market log loss 0.6511.
+
+| Variant | Elo+model LL (known starter) | Blend LL | w | Gain CI90 | In-sample bets | OOS bets |
+|---|---|---|---|---|---|---|
+| V0 current | 0.6549 | 0.6510 | 0.15 | (-0.0010, 0.0012) | 1 | 0 |
+| V1 xG for shots | 0.6526 | 0.6504 | 0.35 | (-0.0020, 0.0033) | 19 (+20%) | 0 |
+| **V2 xG + GSAx (primary)** | **0.6539** | **0.6509** | **0.20** | **(-0.0012, 0.0016)** | **1** | **0** |
+| V3 all | 0.6525 | 0.6503 | 0.40 | (-0.0023, 0.0037) | 33 (+25%) | 0 |
+
+Decision, per the rule above: V2's known-starter log loss (0.6509) is lower than
+V0's (0.6510), so V2 replaces V0 as the live NHL model (`v3-xg-gsax-rest`).
+The gain is tiny and its interval straddles zero, so the verdict stays
+**UNPROVEN** and the desk still rarely makes a pick.
+
+V1 and V3 scored better than V2 on this season, but they were not the
+pre-registered primary, so they are not chosen on this result. Neither has a
+single out-of-sample bet, and their in-sample ROI comes from 19-33 bets, which
+is noise at this size. They are candidates for a forward test next season, not
+a switch now. No second round on this season.
