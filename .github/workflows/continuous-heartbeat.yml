@@ -137,6 +137,8 @@ jobs:
           python all_picks_tracker.py || echo "all_picks_tracker.py" >> "$RUNNER_TEMP/failed_steps.txt"
           # (2026-11-13) the board's results block, from the ledger summary just written
           python board.py --results-only || echo "board.py --results-only" >> "$RUNNER_TEMP/failed_steps.txt"
+          # (2026-12-15) NBA/NHL near misses: paper record of the game closest to the desk's bar each day
+          python near_miss.py || echo "near_miss.py" >> "$RUNNER_TEMP/failed_steps.txt"
           # (2026-11-16) board prices vs ESPN right now: a home/away swap or a bet on a team not in its game fails the run
           python ../tools/board_price_check.py || echo "board_price_check.py" >> "$RUNNER_TEMP/failed_steps.txt"
           # (2026-11-16) the Data Health page was only refreshed by the rarely-scheduled daily/live runs

@@ -179,6 +179,12 @@
       <span class="muted">the most recent 60 board bets, with price, close, CLV and result (the full record is the ledger file data/all_picks_ledger.json)</span></p>
   </section>
 
+  <section class="card" style="margin-top:18px;" id="nmSec" hidden>
+    <div class="card-head"><span>NBA and NHL near misses</span><span class="muted">paper only, never a bet</span></div>
+    <p class="muted" style="font-size:12.5px;margin:4px 2px 8px;">The NBA and NHL desks only bet a game at 4% or more expected value. Each day after the 5 PM ET news, the game that came closest is logged here at the DraftKings price then, so you can see whether the desks would win if the bar were lower.</p>
+    <div id="nmBody" style="font-size:13px;"></div>
+  </section>
+
   <section class="card" style="margin-top:18px;">
     <div class="card-head"><span>How a grade is set</span><span class="muted">fixed by rule, written before any result</span></div>
     <div style="font-size:13px;line-height:1.7;color:var(--text-2);">
@@ -749,6 +755,22 @@
     $("alphaSec").style.display = "none";
     $("results").innerHTML = "";
   });
+})();
+</script>
+<script>
+(function () {
+  const esc = (x) => String(x == null ? "" : x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const amer = (a) => (a > 0 ? "+" + a : String(a));
+  const line = (r, label) => r && r.n ? `<div><b>${label}:</b> ${r.wins}-${r.losses}${r.pending ? `, ${r.pending} pending` : ""}, ${r.units >= 0 ? "+" : ""}${r.units}u · on average ${r.avg_short_of_bar_pts} pts short of the bar</div>` : "";
+  fetch("data/near_miss_record.json?t=" + Date.now(), { cache: "no-cache" }).then((r) => r.json()).then((d) => {
+    const ps = (d.picks || []).slice(-10).reverse();
+    if (!ps.length) return;
+    const S = d.summary || {};
+    const rows = ps.map((p) => `<tr><td>${esc(p.game_date)}</td><td>${esc(p.sport)}</td><td>${esc(p.team)} ${esc(amer(p.book_american))}</td><td>${esc(p.ev_pct)}%</td><td>${p.result ? esc(p.result) + " " + (p.units >= 0 ? "+" : "") + esc(p.units) + "u" : "pending"}</td></tr>`).join("");
+    document.getElementById("nmBody").innerHTML = line(S.NBA, "NBA") + line(S.NHL, "NHL") +
+      `<table style="width:100%;margin-top:8px;border-collapse:collapse;font-size:12.5px;"><tr class="muted"><td>Day</td><td>Desk</td><td>Side</td><td>EV</td><td>Result</td></tr>${rows}</table>`;
+    document.getElementById("nmSec").hidden = false;
+  }).catch(() => {});
 })();
 </script>
 <script src="js/nav_badge.js"></script>
