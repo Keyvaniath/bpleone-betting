@@ -1,0 +1,39 @@
+"""Weekly EdgeStat scorecard (2026-12-15). Run: python -m pytest python/tests -q"""
+import datetime as dt
+
+import weekly_scorecard as ws
+
+
+def test_last_full_week_is_previous_monday_to_sunday():
+    assert ws.last_full_week(dt.date(2026, 12, 15)) == (dt.date(2026, 12, 7), dt.date(2026, 12, 13))
+    assert ws.last_full_week(dt.date(2026, 12, 14)) == (dt.date(2026, 12, 7), dt.date(2026, 12, 13))   # Monday
+    assert ws.last_full_week(dt.date(2026, 12, 13)) == (dt.date(2026, 11, 30), dt.date(2026, 12, 6))   # Sunday
+
+
+def _bet(date, sport, result, price=-110, src="board_pick"):
+    return {"source": src, "sport": sport, "date": date, "settled": result != "pending",
+            "result": result, "book_american": price, "player_or_matchup": "AAA @ BBB",
+            "market": "ML_HOME", "event_id": "x"}
+
+
+def test_build_week_and_all_time_by_sport():
+    hist = [_bet("2026-12-08", "NHL", "won", 100), _bet("2026-12-09", "NHL", "lost"),
+            _bet("2026-12-10", "NFL", "won", 150), _bet("2026-12-01", "NFL", "lost"),
+            _bet("2026-12-14", "NBA", "won"),                       # this week: not in last full week
+            _bet("2026-12-08", "NHL", "won", src="nhl_skater_hits"),  # not a board bet
+            dict(_bet("2026-12-08", "NHL", "won"), voided=True)]
+    c = ws.build(hist, dt.date(2026, 12, 15))
+    assert c["week"] == {"start": "2026-12-07", "end": "2026-12-13", "id": "2026-W50",
+                         "label": "Dec 7 to Dec 13, 2026"}
+    assert c["n_week_settled"] == 3
+    assert c["week_by_sport"]["NHL"]["wins"] == 1 and c["week_by_sport"]["NHL"]["net_units"] == 0.0
+    assert c["week_by_sport"]["NFL"]["net_units"] == 1.5
+    assert "NBA" not in c["week_by_sport"]
+    assert c["all_time_by_sport"]["NFL"]["losses"] == 1
+    assert "- NFL: 1-0, +1.50u" in c["text"] and "Week total: All: 2-1, +1.50u" in c["text"]
+
+
+def test_empty_week_says_so():
+    c = ws.build([_bet("2026-11-02", "NFL", "won")], dt.date(2026, 12, 15))
+    assert c["n_week_settled"] == 0
+    assert "No board bets settled this week." in c["text"]

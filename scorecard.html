@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EdgeStat">
+<meta name="description" content="Weekly Scorecard · EdgeStat — quantitative sports-betting analytics: model edges, calibrated probabilities, and an honest settled track record across MLB, NBA, NHL, golf, tennis, soccer and more. Informational only, 21+.">
+<link rel="canonical" href="https://betting.bpleone.com/scorecard.html">
+<meta name="theme-color" content="#0d1017">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EdgeStat">
+<meta property="og:title" content="Weekly Scorecard | EdgeStat">
+<meta property="og:description" content="Weekly Scorecard · EdgeStat — quantitative sports-betting analytics: model edges, calibrated probabilities, and an honest settled track record across MLB, NBA, NHL, golf, tennis, soccer and more. Informational only, 21+.">
+<meta property="og:url" content="https://betting.bpleone.com/scorecard.html">
+<meta property="og:image" content="https://betting.bpleone.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://betting.bpleone.com/assets/og-card.png">
+<meta name="twitter:title" content="Weekly Scorecard | EdgeStat">
+<meta name="twitter:description" content="Weekly Scorecard · EdgeStat — quantitative sports-betting analytics: model edges, calibrated probabilities, and an honest settled track record across MLB, NBA, NHL, golf, tennis, soccer and more. Informational only, 21+.">
+<title>Weekly Scorecard | EdgeStat</title>
+<link rel="stylesheet" href="css/style.css?v=20261129">
+<style>
+  .wrap { max-width: 880px; margin: 0 auto; padding: 26px 22px 10px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 26px 0 8px; }
+  .sub { color: var(--muted,#8a93a6); font-size: 13px; margin-bottom: 18px; line-height:1.5; }
+  .tot { display:flex; gap:22px; flex-wrap:wrap; border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:16px 20px; }
+  .tot .k { color:var(--muted,#8a93a6); font-size:11px; text-transform:uppercase; letter-spacing:.4px; }
+  .tot .v { font-size:22px; font-weight:700; font-family:'JetBrains Mono',monospace; }
+  table { width:100%; border-collapse:collapse; font-family:'JetBrains Mono',monospace; font-size:12.5px; }
+  th, td { text-align:right; padding:7px 8px; border-bottom:1px solid rgba(255,255,255,.07); }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--muted,#8a93a6); font-weight:600; font-size:11px; text-transform:uppercase; }
+  .pos { color:#58c878; } .neg { color:#e35a5a; }
+  .meta { color:var(--muted,#8a93a6); font-size:11px; margin-top:16px; font-family:'JetBrains Mono',monospace; line-height:1.6; }
+</style>
+<script src="js/nav.js?v=20261129"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="logo"><span class="logo-mark">⟁</span><span class="logo-text">Edge<span class="accent">Stat</span></span></a>
+    <span class="tagline">by bpleone</span>
+  </div>
+  <nav class="mainnav"><!-- nav.js injects here --></nav>
+  <div class="topbar-actions"><div class="ticker">SCORECARD</div></div>
+</header>
+
+<main class="wrap">
+  <h1>Weekly Scorecard</h1>
+  <div class="sub" id="sub">Board bets for the last full week (Monday to Sunday, US Eastern), at the DraftKings price shown, 1 unit each. Closing-line value (CLV) shows whether those prices beat the market's last pre-game number.</div>
+  <div class="tot" id="tot">Loading…</div>
+  <h2>This week by sport</h2>
+  <table id="week"></table>
+  <h2>All time by sport</h2>
+  <table id="all"></table>
+  <div class="meta" id="meta"></div>
+</main>
+
+<script>
+(function(){
+  var E = function(s){ return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); };
+  var U = function(u){ if(u==null) return '–'; var c = u>0?'pos':(u<0?'neg':''); return '<span class="'+c+'">'+(u>=0?'+':'')+Number(u).toFixed(2)+'u</span>'; };
+  var C = function(l){ if(!l.n_clv) return '–'; var p=l.avg_clv_pts; var c=p>0?'pos':(p<0?'neg':''); return '<span class="'+c+'">'+(p>=0?'+':'')+p+'</span>'; };
+  var P = function(v){ return v==null?'–':v+'%'; };
+  function table(id, rows){
+    var h = '<tr><th>Sport</th><th>W-L</th><th>Units</th><th>ROI</th><th>CLV pts</th><th>Beat close</th><th>Closes counted</th></tr>';
+    var keys = Object.keys(rows||{}).filter(function(k){ return (rows[k]||{}).n_settled; });
+    if(!keys.length){ document.getElementById(id).innerHTML = h + '<tr><td colspan="7">No settled board bets.</td></tr>'; return; }
+    document.getElementById(id).innerHTML = h + keys.map(function(k){ var l=rows[k];
+      return '<tr><td>'+E(k)+'</td><td>'+l.wins+'-'+l.losses+'</td><td>'+U(l.net_units)+'</td><td>'+P(l.roi_pct)+'</td><td>'+C(l)+'</td><td>'+P(l.beat_close_pct)+'</td><td>'+(l.n_clv||0)+' of '+((l.n_clv||0)+(l.n_clv_early_close||0))+'</td></tr>';
+    }).join('');
+  }
+  fetch('data/weekly_scorecard.json?t='+Date.now(),{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+    var w = d.week||{}, t = d.week_total||{}, a = d.all_time_total||{};
+    document.getElementById('sub').insertAdjacentHTML('afterbegin','<b>Week of '+E(w.label)+'.</b> ');
+    document.getElementById('tot').innerHTML =
+      '<div><div class="k">Week record</div><div class="v">'+(t.wins||0)+'-'+(t.losses||0)+'</div></div>'+
+      '<div><div class="k">Week units</div><div class="v">'+U(t.net_units)+'</div></div>'+
+      '<div><div class="k">Week CLV</div><div class="v">'+C(t)+'</div></div>'+
+      '<div><div class="k">All-time units</div><div class="v">'+U(a.net_units)+'</div></div>';
+    table('week', d.week_by_sport); table('all', d.all_time_by_sport);
+    document.getElementById('meta').innerHTML = E(d.note||'')+'<br>CLV counts only closing snapshots taken within an hour of the start; the rest are listed as not counted. Updated '+E((d.generated_at||'').replace('T',' ').slice(0,16))+' UTC. Informational only, 21+.';
+  }).catch(function(){ document.getElementById('tot').textContent = 'Scorecard data unavailable.'; });
+})();
+</script>
+</body>
+</html>

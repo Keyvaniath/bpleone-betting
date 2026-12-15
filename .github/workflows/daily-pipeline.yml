@@ -668,6 +668,44 @@ jobs:
       - name: Weekly receipts thread (rolling trailing-week, ready to post any day)
         working-directory: python
         run: python weekly_receipts_thread.py || echo "weekly_receipts_thread.py" >> "$RUNNER_TEMP/failed_steps.txt"
+      # WEEKLY SCORECARD (Brandon, 2026-12-15): units + CLV per sport for the last full
+      # week (Mon-Sun ET). Composed every run (scorecard.html reads it); emailed to the
+      # owner ONCE per week via a comment on one issue, same password-free path as the
+      # daily Alpha email above. Skipped when no board bet settled that week.
+      - name: Weekly scorecard (compose)
+        working-directory: python
+        run: python weekly_scorecard.py || echo "weekly_scorecard.py" >> "$RUNNER_TEMP/failed_steps.txt"
+      - name: Weekly scorecard email via GitHub issue (one comment per week)
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let d;
+            try { d = JSON.parse(fs.readFileSync('data/weekly_scorecard.json', 'utf8')); }
+            catch (e) { core.warning('no weekly_scorecard.json: ' + e.message); return; }
+            if (!d || !d.week || !d.week.id || !d.text) { core.info('no composed scorecard'); return; }
+            if (!d.n_week_settled) { core.info('no settled board bets in ' + d.week.id + ': nothing posted'); return; }
+            const NL = String.fromCharCode(10);
+            const marker = '<!-- scorecard-week:' + d.week.id + ' -->';
+            const title = '📬 EdgeStat weekly scorecard';
+            const { owner, repo } = context.repo;
+            const open = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', per_page: 100 });
+            let issue = open.find(i => i.title === title && !i.pull_request);
+            if (!issue) {
+              const body = [
+                '@' + owner + ' -- the weekly scorecard (units and closing-line value per sport) lands here once a week; each comment is emailed to you.',
+                '',
+                'Composed by python/weekly_scorecard.py from the same Board record as track-record.html. Informational only, 21+.',
+              ].join(NL);
+              issue = (await github.rest.issues.create({ owner, repo, title, body })).data;
+              core.info('created issue #' + issue.number);
+            }
+            const cs = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: issue.number, per_page: 100 });
+            if (cs.some(c => (c.body || '').includes(marker))) { core.info('already posted ' + d.week.id); return; }
+            const body = ['**' + d.subject + '**', '', d.text, '', marker].join(NL);
+            await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body });
+            core.info('posted ' + d.week.id + ' to #' + issue.number);
       - name: World Cup model report card (accuracy + calibration from settled picks)
         working-directory: python
         run: python worldcup_accuracy.py || echo "worldcup_accuracy.py" >> "$RUNNER_TEMP/failed_steps.txt"

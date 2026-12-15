@@ -41,6 +41,10 @@ bpleone-site/
 
 ## Current deployment state (LIVE)
 
+- **2026-12-15 — WEEKLY SCORECARD
+- python/weekly_scorecard.py -> data/weekly_scorecard.json, rendered by scorecard.html: Board bets (all_picks_tracker._board_block) for the last full Mon-Sun ET week, units + CLV per sport, next to all-time.
+- daily-pipeline posts it ONCE per ISO week as a comment on the '📬 EdgeStat weekly scorecard' issue (GitHub emails the owner; same path as the daily Alpha email). Skipped when no board bet settled that week.
+
 - **2026-12-15 (latest) — MLB SPRING GATE ON LIVE PAGES + OPENING DAY DRY RUN
 - Live alert modules (k_pace_alerts, live_total_drift, live_props, scratch_alerts, bullpen_warming, live_games) now wrap their schedule fetch in mlb_season.drop_uncounted, so spring/exhibition games never reach live pages.
 - ESPN MLB board rows (espn_odds.fetch_sport) and the line shop (multi_book_lines._fetch_espn_mlb) drop events via mlb_season.espn_event_counts (ESPN season type 1, or ET date in the spring window).
