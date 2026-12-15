@@ -156,7 +156,7 @@ fetch("data/board.json?t=" + Date.now(), { cache: "no-cache" }).then(r => r.json
       · grade <strong>${esc(g.grade || "—")}</strong>${ar ? ` · <span style="color:#fbbf24;">★ Alpha #${ar}</span>` : ""}
       ${big ? ` · moved <strong>${esc(mv.move_home_pts > 0 ? g.home : g.away)} ${Math.abs(mv.move_home_pts).toFixed(1)} pts</strong> since DK opened ${esc(g.away)} ${am(mv.open_ml_away)} / ${esc(g.home)} ${am(mv.open_ml_home)}` : ""}
       ${flag ? `<br><span style="font-size:11px;color:#fbbf24;">⚠ ${flag}</span>` : ""}</div>`;
-  }).join("") + `<p class="muted" style="font-size:11px;padding:6px 14px;">Grades, prices and every game: <a href="board.html">The Board →</a>. A grade C is a model lean, not an edge.</p>`
+  }).join("") + `<p class="muted" style="font-size:11px;padding:6px 14px;">Grades, prices and every game: <a href="board.html">The Board →</a>. A grade C is a model lean, shown for information only: not an edge and not a bet.</p>`
     : `<p class="muted" style="padding:14px;">No major-sport game left to start today: live scores and finals are just below. <a href="board.html">The Board</a> has the next slate.</p>`;
   // line moves (from DraftKings' own opener where ESPN carries it)
   const sbx = document.getElementById("sharpBox");

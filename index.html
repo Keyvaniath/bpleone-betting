@@ -50,7 +50,7 @@
     <div>
       <div id="book"><div class="bk"><div class="bk-empty">Loading the board…</div></div></div>
       <p class="muted" style="font-size:12px;line-height:1.6;margin:12px 2px 0;max-width:820px;">
-        EdgeStat models each game, compares its number with DraftKings' posted price and grades the gap. Every A, B and C bet is logged
+        EdgeStat models each game, compares its number with DraftKings' posted price and grades the gap. Every A and B bet is logged
         at the price shown and graded on the final, losses included. No edge is proven yet: the record above is small and currently
         negative, and we say so. <a href="methodology.html">How it works</a> · <a href="track-record.html">Full record</a> ·
         <a href="dashboard.html">Research dashboard</a>. Informational only, not betting advice. 21+.
@@ -102,7 +102,7 @@
     const lockTxt = lk.status === "locked" && !isNaN(t) ? "locked " + etT(new Date(t).toISOString()) : "locks at 11:00 AM ET";
     const cells = [
       ["Alpha picks", `${A.wins || 0}-${A.losses || 0} ${u(A.net_units)}`, `the day's locked top bets`],
-      ["Every bet", `${X.wins || 0}-${X.losses || 0} ${u(X.net_units)}`, `grades A, B and C · ${X.n_pending || 0} open`],
+      ["Every bet", `${X.wins || 0}-${X.losses || 0} ${u(X.net_units)}`, `grades A and B · ${X.n_pending || 0} open`],
       ["Closing line value", clv(X), X.n_clv ? (X.n_clv_better != null ? `${X.n_clv_better} better, ${X.n_clv_same} same, ${X.n_clv_worse} worse than the close` : `beat the close ${Math.round(X.beat_close_pct)}% of ${X.n_clv}`) : "no closes yet"],
       ["Today", `<span id="recToday">${todayTxt(day && day.day === B.date_et ? day : { bets: (B.counts || {}).bets_today || 0, games: (B.counts || {}).games_today || 0 })}</span>`, lockTxt],
     ];

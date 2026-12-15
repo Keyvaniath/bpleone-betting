@@ -13,7 +13,7 @@ def test_last_full_week_is_previous_monday_to_sunday():
 def _bet(date, sport, result, price=-110, src="board_pick"):
     return {"source": src, "sport": sport, "date": date, "settled": result != "pending",
             "result": result, "book_american": price, "player_or_matchup": "AAA @ BBB",
-            "market": "ML_HOME", "event_id": "x"}
+            "market": "ML_HOME", "event_id": "x", "board_grade": "B"}
 
 
 def test_build_week_and_all_time_by_sport():

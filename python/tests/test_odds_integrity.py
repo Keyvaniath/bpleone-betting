@@ -19,6 +19,17 @@ import quotes  # noqa: E402
 NOW = dt.datetime(2026, 11, 3, 18, 0, tzinfo=dt.timezone.utc)
 
 
+@pytest.fixture
+def leans_as_bets(monkeypatch):
+    """(2026-12-15) Leans became info only. Tests written when a grade C lean was a bet use lean rows
+    as ordinary board bets; this puts the switch back for them, so their price, CLV and lock checks
+    still run. The info-only behaviour has its own tests below."""
+    import all_picks_tracker as t
+    import board as bd
+    monkeypatch.setattr(t, "LEANS_ARE_BETS", True)
+    monkeypatch.setattr(bd, "ALPHA_GRADES", ("A", "B", "C"))
+
+
 def _snap(**over):
     g = {"sport": "NBA", "event_id": "401", "matchup": "PHI @ DET", "away": "PHI", "home": "DET",
          "commence_time": "2026-11-04T00:00Z", "status": "pre", "provider": "DraftKings",
@@ -838,7 +849,7 @@ def test_each_major_sport_gets_a_play_and_a_lean_is_featured_only_as_a_last_reso
     assert out["play"] is None and out["sport_plays"] == []
 
 
-def test_a_lean_is_logged_under_its_own_source_and_never_as_the_curated_pod(tmp_path, monkeypatch):
+def test_a_lean_is_logged_under_its_own_source_and_never_as_the_curated_pod(tmp_path, monkeypatch, leans_as_bets):
     import all_picks_tracker as t
     import play_of_day as pod
     today = "2026-11-08"
@@ -890,7 +901,7 @@ def test_lean_forward_record_counts_only_live_settled_leans():
     assert "never part of the curated record" in b["definition"]
 
 
-def test_sport_plays_history_separates_desk_picks_from_leans(tmp_path, monkeypatch):
+def test_sport_plays_history_separates_desk_picks_from_leans(tmp_path, monkeypatch, leans_as_bets):
     import all_picks_tracker as t
     import play_of_day as pod
     h = [{"source": "nfl_game_ml", "also_sources": ["pod", "sport_play"], "sport": "NFL", "player_or_matchup": "HOU @ CLE",
@@ -1006,7 +1017,7 @@ def test_board_grades_every_game_by_rule_and_only_abc_are_bets(tmp_path, monkeyp
                for x in out["games"])                                    # an old price backs neither a bet nor a "no bet"
 
 
-def test_alpha_is_the_top_scored_bets_and_locks_at_eleven(tmp_path, monkeypatch):
+def test_alpha_is_the_top_scored_bets_and_locks_at_eleven(tmp_path, monkeypatch, leans_as_bets):
     board, now = _board_fixture(tmp_path, monkeypatch)                 # 10:00 ET
     out = board.run(now=now)
     a = out["alpha"]
@@ -1029,7 +1040,7 @@ def test_alpha_is_the_top_scored_bets_and_locks_at_eleven(tmp_path, monkeypatch)
     assert [(p["team"], p["book_american"]) for p in out["alpha"]["picks"]] == [("NYJ", 440), ("MIA", -200)]
 
 
-def test_board_bets_are_logged_on_game_day_only_never_curated_and_never_calibration_evidence(tmp_path, monkeypatch):
+def test_board_bets_are_logged_on_game_day_only_never_curated_and_never_calibration_evidence(tmp_path, monkeypatch, leans_as_bets):
     import all_picks_tracker as t
     import prob_calibration as pc
     board, now = _board_fixture(tmp_path, monkeypatch)
@@ -1081,7 +1092,7 @@ def test_board_bets_are_logged_on_game_day_only_never_curated_and_never_calibrat
 
 
 # ---------------------------------------------------------------- independent review fixes (2026-11-12)
-def test_board_record_uses_the_price_the_board_showed_not_an_earlier_logged_price():
+def test_board_record_uses_the_price_the_board_showed_not_an_earlier_logged_price(leans_as_bets):
     import all_picks_tracker as t
     # a desk pick logged days earlier at +440; the board showed +380 on game day and locked it as Alpha at +360
     h = [{"source": "nfl_game_ml", "also_sources": ["board_pick", "board_alpha"], "desk_verdict": "unproven", "sport": "NFL",
@@ -1126,7 +1137,7 @@ def test_alpha_lock_fails_closed_and_a_non_draftkings_quote_is_never_a_bet(tmp_p
     assert out["days"][0] == "2026-11-08" and out["counts"]["games_today"] == 0
 
 
-def test_alpha_tag_carries_the_locked_price_not_the_current_line(tmp_path, monkeypatch):
+def test_alpha_tag_carries_the_locked_price_not_the_current_line(tmp_path, monkeypatch, leans_as_bets):
     import all_picks_tracker as t
     board, now = _board_fixture(tmp_path, monkeypatch)
     out = board.run(now=now + dt.timedelta(hours=2))                       # locks MIA at -200
@@ -1149,7 +1160,7 @@ def test_alpha_tag_carries_the_locked_price_not_the_current_line(tmp_path, monke
     assert not [r for r in t._collect_picks_from_sources() if r["source"] == "board_alpha"]
 
 
-def test_alpha_post_is_offered_only_for_a_locked_list_and_names_each_grade(tmp_path, monkeypatch):
+def test_alpha_post_is_offered_only_for_a_locked_list_and_names_each_grade(tmp_path, monkeypatch, leans_as_bets):
     import re
     board, now = _board_fixture(tmp_path, monkeypatch)
     out = board.run(now=now)                                            # 10:00 ET: provisional
@@ -1182,7 +1193,7 @@ def test_play_of_day_ranks_edges_by_risk_adjusted_ev_not_raw_ev():
     assert pod.risk_adj(0.5, None) is None and abs(pod.risk_adj(0.889, -440) - 0.2362) < 1e-3
 
 
-def test_board_results_carry_closing_line_value_only_after_the_start(tmp_path, monkeypatch):
+def test_board_results_carry_closing_line_value_only_after_the_start(tmp_path, monkeypatch, leans_as_bets):
     import all_picks_tracker as t
     started = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).strftime("%Y-%m-%dT%H:%MZ")
     later = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5)).strftime("%Y-%m-%dT%H:%MZ")
@@ -1325,7 +1336,7 @@ def test_desk_clv_excludes_a_close_taken_hours_before_the_start(tmp_path, monkey
     assert gld._close_early({"commence": iso(start), "close": {"ml_home": -110}}) is True      # no timestamp is not a close
 
 
-def test_review_1113_alpha_grade_spread_pairing_and_event_keyed_desk_picks(tmp_path, monkeypatch):
+def test_review_1113_alpha_grade_spread_pairing_and_event_keyed_desk_picks(tmp_path, monkeypatch, leans_as_bets):
     import all_picks_tracker as t
     import espn_odds as eo
     import board
@@ -1522,7 +1533,7 @@ def test_review3_signals_use_the_open_price_research_desk_is_no_prior_and_et_dat
 
 
 
-def test_board_results_split_by_price_taken():
+def test_board_results_split_by_price_taken(leans_as_bets):
     import all_picks_tracker as t
     assert [t._price_bucket(x) for x in (-283, -200, -199, -101, -100, 150, 199, 200, 860, None)] == \
         ["heavy_fav", "heavy_fav", "fav", "fav", "dog", "dog", "dog", "longshot", "longshot", None]
@@ -1756,7 +1767,7 @@ def test_started_today_counts_games_under_way(tmp_path, monkeypatch):
     assert pod.started_today("NBA", "2026-11-16", now) == 0            # no file -> 0
 
 
-def test_board_block_open_lists_every_unsettled_bet():
+def test_board_block_open_lists_every_unsettled_bet(leans_as_bets):
     """(audit 11/16) every open board bet is listed, uncapped, whatever the board shows now."""
     import all_picks_tracker as apt
     hist = []
@@ -1844,7 +1855,7 @@ def test_nfl_moneyline_tie_is_a_push():
     assert apt._grade_nfl_pick(dict(pk, market="ML_HOME"), {}, [won]) == "lost"
 
 
-def test_early_close_is_flagged_and_excluded_from_clv(monkeypatch):
+def test_early_close_is_flagged_and_excluded_from_clv(monkeypatch, leans_as_bets):
     """(audit 11/23) a 'close' taken > 60 min before the start is not a closing line: flagged, kept on the row,
     excluded from the CLV averages and counted separately."""
     import all_picks_tracker as apt
@@ -2063,7 +2074,7 @@ def test_nfl_inputs_roll_to_next_week_once_this_one_is_played(monkeypatch):
     assert [e["id"] for e in ni.upcoming_events()] == ["9"]
 
 
-def test_board_close_counts_split_better_same_worse(tmp_path, monkeypatch):
+def test_board_close_counts_split_better_same_worse(tmp_path, monkeypatch, leans_as_bets):
     # (2026-12-15) a close at our exact price is "same", not a miss: beat_close_pct alone read 32% when
     # 28% of bets closed unchanged. beat_when_moved_pct counts only bets whose price moved.
     import all_picks_tracker as t
@@ -2091,3 +2102,69 @@ def test_weekly_scorecard_says_better_same_worse():
     assert s == "CLV +0.14 pts, vs the close 3 better, 2 same, 1 worse (4 early closes left out)"
     old = ws._fmt_clv({"n_clv": 2, "avg_clv_pts": -1.0, "beat_close_pct": 50.0})   # a card built before the split
     assert old == "CLV -1.0 pts, beat the close 50.0% of 2"
+
+
+# ---------------------------------------------------------------- leans are info only (2026-12-15)
+def test_leans_info_only_a_lean_is_not_logged_but_desk_picks_still_are(tmp_path, monkeypatch):
+    import all_picks_tracker as t
+    import play_of_day as pod
+    assert t.LEANS_ARE_BETS is False
+    today = "2026-11-08"
+    monkeypatch.setattr(pod, "DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(pod, "OUT", str(tmp_path / "play_of_day.json"))
+    monkeypatch.setattr(pod, "_today_et", lambda: today)
+    out = pod.run(now=_lean_fixture(tmp_path, today, nfl_pick=True))
+    out.pop("generated_at")
+    (tmp_path / "play_of_day.json").write_text(json.dumps(out))
+    board, now = _board_fixture(tmp_path, monkeypatch)
+    b = board.run(now=now + dt.timedelta(hours=2))
+    b.pop("generated_at")
+    (tmp_path / "board.json").write_text(json.dumps(b))
+    monkeypatch.setattr(t, "DATA_DIR", str(tmp_path))
+    rows = t._collect_picks_from_sources()
+    assert not [r for r in rows if r.get("source") == "sport_lean"]                       # the lean is shown, not logged
+    assert not [r for r in rows if r.get("source") in ("board_pick", "board_alpha") and r.get("board_grade") == "C"]
+    assert not [r for r in rows if r.get("source") == "board_alpha" and r.get("alpha_grade") == "C"]
+    tagged = sorted((r["source"], r["player_or_matchup"]) for r in rows if r.get("source") in ("board_pick", "board_alpha"))
+    assert ("board_pick", "NYJ @ KC") in tagged and ("board_pick", "DAL @ IND") in tagged  # desk picks (B) unchanged
+    assert not [x for x in tagged if x[1] == "BOS @ MIA"]                                  # the NBA lean is not a bet
+
+
+def test_leans_info_only_alpha_list_is_bets_only(tmp_path, monkeypatch):
+    board, now = _board_fixture(tmp_path, monkeypatch)
+    out = board.run(now=now + dt.timedelta(hours=2))
+    assert [(p["team"], p["grade"]) for p in out["alpha"]["picks"]] == [("NYJ", "B")]
+    assert "not padded" in out["alpha"]["note"]
+    lean = next(p for p in out["picks"] if p["team"] == "MIA")
+    assert lean["grade"] == "C" and not lean["is_alpha"] and "information only" in lean["reason"]
+
+
+def test_leans_info_only_records_and_units_count_desk_picks_only():
+    import all_picks_tracker as t
+    h = [{"source": "nfl_game_ml", "also_sources": ["board_pick", "board_alpha"], "desk_verdict": "unproven", "sport": "NFL",
+          "player_or_matchup": "NYJ @ KC", "market": "ML_AWAY", "book_american": 440, "date": "2026-11-08", "settled": True,
+          "result": "won", "payout_units": 4.4},
+         {"source": "sport_lean", "also_sources": ["board_pick", "board_alpha"], "sport": "NBA", "player_or_matchup": "BOS @ MIA",
+          "market": "ML_HOME", "book_american": -200, "date": "2026-11-08", "settled": True, "result": "lost", "payout_units": -1.0},
+         {"source": "board_pick", "board_grade": "C", "sport": "NHL", "player_or_matchup": "WSH @ NJ", "market": "ML_HOME",
+          "book_american": -155, "date": "2026-11-09", "settled": False},
+         # a desk pick locked into an Alpha list as a C on another day: a B in the bet record, out of the Alpha record
+         {"source": "nhl_game_ml", "also_sources": ["board_pick", "board_alpha"], "desk_verdict": "unproven", "board_grade": "B",
+          "alpha_grade": "C", "sport": "NHL", "player_or_matchup": "A @ B", "market": "ML_HOME", "book_american": 120,
+          "date": "2026-11-09", "settled": True, "result": "lost", "payout_units": -1.0}]
+    b = t._board_block(h)
+    assert (b["all_bets"]["wins"], b["all_bets"]["losses"], b["all_bets"]["n_pending"], b["all_bets"]["net_units"]) == (1, 1, 0, 3.4)
+    assert (b["alpha"]["wins"], b["alpha"]["losses"]) == (1, 0)
+    assert set(b["by_sport"]) == {"NFL", "NHL"} and b["by_sport"]["NHL"]["losses"] == 1
+    assert b["by_grade"]["C"]["info_only"] is True and (b["by_grade"]["C"]["losses"], b["by_grade"]["C"]["n_pending"]) == (1, 1)
+    assert b["leans_are_bets"] is False and not [r for r in b["recent"] + b["open"] if r["grade"] == "C"]
+    assert "information only" in b["definition"]
+
+
+def test_leans_info_only_weekly_scorecard_leaves_leans_out():
+    import weekly_scorecard as ws
+    lean = {"source": "board_pick", "board_grade": "C", "sport": "NBA", "date": "2026-12-08", "settled": True, "result": "lost",
+            "book_american": -200, "player_or_matchup": "A @ B", "market": "ML_HOME", "event_id": "1"}
+    bet = dict(lean, board_grade="B", result="won", book_american=110, event_id="2")
+    c = ws.build([lean, bet], dt.date(2026, 12, 15))
+    assert c["n_week_settled"] == 1 and "Week total: All: 1-0, +1.10u" in c["text"]
