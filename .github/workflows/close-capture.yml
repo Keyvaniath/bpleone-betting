@@ -44,28 +44,12 @@ jobs:
         run: |
           git config user.name  "edgestat-bot"
           git config user.email "actions@github.com"
-          # commit only when a PRICE changed or a game was added: grow_lines restamps every
-          # close.at, and pushing 36 timestamp-only commits a day races the other workflows
-          CHANGED=$(python - <<'PY'
-          import json, subprocess, glob, os
-          def sig(doc):
-              out = {}
-              for eid, ev in (doc.get("events") or {}).items():
-                  c = {k: v for k, v in (ev.get("close") or {}).items() if k != "at"}
-                  out[eid] = json.dumps(c, sort_keys=True)
-              return out
-          changed = 0
-          for f in glob.glob("data/dk_lines_*.json"):
-              try:
-                  old = json.loads(subprocess.run(["git", "show", "HEAD:" + f.replace(os.sep, "/")], capture_output=True, text=True).stdout or "{}")
-              except Exception:
-                  old = {}
-              new = json.load(open(f, encoding="utf-8"))
-              changed += sig(old) != sig(new)
-          print(changed)
-          PY
-          )
-          echo "line files with a changed price or a new game: $CHANGED"
+          # commit when a PRICE changed or a game was added, or (2026-12-15) when a game starts within the
+          # hour and its committed close is over 15 minutes old: a line that sat still kept the time of
+          # its last change, so the Board called it an early close. grow_lines restamps every close.at,
+          # and pushing 36 timestamp-only commits a day races the other workflows, so only near a start.
+          CHANGED=$(python tools/close_commit_check.py data/dk_lines_*.json)
+          echo "line files with a changed price, a new game or a close to restamp: $CHANGED"
           if [ "${CHANGED:-0}" = "0" ]; then
             echo "No price changed -- nothing to commit."
             exit 0
