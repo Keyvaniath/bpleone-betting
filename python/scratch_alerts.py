@@ -29,6 +29,7 @@ import json
 import datetime as dt
 import urllib.request
 from typing import Any, Dict, List, Optional, Set, Tuple
+from mlb_season import drop_uncounted  # spring training / exhibitions stay off live pages
 
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
@@ -96,7 +97,7 @@ def _detect_in_game_removals() -> List[Dict[str, Any]]:
     matchups = _load(MATCHUPS_PATH)
     out: List[Dict[str, Any]] = []
     today = dt.date.today().isoformat()
-    sched = _http(f"{MLB}/schedule?sportId=1&date={today}") or {}
+    sched = drop_uncounted(_http(f"{MLB}/schedule?sportId=1&date={today}") or {})
     in_progress_pks = set()
     for d in sched.get("dates", []):
         for g in d.get("games", []):

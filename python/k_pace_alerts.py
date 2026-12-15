@@ -14,6 +14,7 @@ Output: data/k_pace.json
 from __future__ import annotations
 import os, json, datetime as dt, urllib.request
 from typing import Any, Dict, List, Optional
+from mlb_season import drop_uncounted  # spring training / exhibitions stay off live pages
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 PROPS_PATH = os.path.join(DATA_DIR, "props.json")
@@ -59,7 +60,7 @@ def run() -> Dict[str, Any]:
 
     # Schedule today
     today = dt.date.today().isoformat()
-    sched = _http(f"{MLB}/schedule?sportId=1&date={today}") or {}
+    sched = drop_uncounted(_http(f"{MLB}/schedule?sportId=1&date={today}") or {})
 
     alerts: List[Dict[str, Any]] = []
     for date_block in sched.get("dates", []):

@@ -77,3 +77,55 @@ def in_spring_window(date_iso: str) -> bool:
         return False
     w = spring_window(season)
     return bool(w) and w[0] <= d < w[1]
+
+
+# ---------------------------------------------------------------------------
+# Live-page layer (added 2026-12-15, later): the live alert modules
+# (k_pace_alerts, live_total_drift, live_props, scratch_alerts,
+# bullpen_warming, live_games), the props pipeline and the ESPN odds board
+# read MLB schedules on their own, not through data_fetcher. These helpers
+# keep spring training and exhibitions off those pages too.
+# ---------------------------------------------------------------------------
+
+def today_et_iso() -> str:
+    """Today's date in US Eastern (MLB's calendar), ISO. Runners are on UTC,
+    so a 9 PM PT game would otherwise read as tomorrow."""
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    except Exception:
+        return (dt.datetime.utcnow() - dt.timedelta(hours=4)).date().isoformat()
+
+
+def drop_uncounted(payload: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Filter an MLB Stats API /schedule payload in place so every
+    dates[].games list holds only games that count. Returns the payload
+    ({} for None) so callers can wrap their fetch: drop_uncounted(_http(...))."""
+    if not isinstance(payload, dict):
+        return {}
+    for d in payload.get("dates") or []:
+        if isinstance(d, dict) and isinstance(d.get("games"), list):
+            d["games"] = [g for g in d["games"] if isinstance(g, dict) and is_counted_game(g)]
+    return payload
+
+
+def espn_event_counts(event: Dict[str, Any]) -> bool:
+    """True if an ESPN MLB scoreboard event is a real game: not ESPN season
+    type 1 (preseason) and not dated (US Eastern) inside the spring window.
+    Missing fields fail open (kept)."""
+    st = (event.get("season") or {}).get("type")
+    try:
+        if st is not None and int(st) == 1:
+            return False
+    except (TypeError, ValueError):
+        pass
+    raw = str(event.get("date") or "")
+    if not raw:
+        return True
+    try:
+        from zoneinfo import ZoneInfo
+        when = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        day = when.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+    except Exception:
+        day = raw[:10]
+    return not in_spring_window(day)

@@ -1012,6 +1012,21 @@ def build_props(markets: Optional[List[str]] = None, max_games: int = MAX_GAMES)
          player names -> MLB Stats API player IDs on the fly. Tagged book='bovada'.
     """
     markets = markets or DEFAULT_MARKETS
+    # (2026-12-15) MLB spring training / exhibitions: no props until the opener.
+    # Spring lines are priced off season-baseline rates (the flaw that retired
+    # NFL / NHL preseason picks) and would spend paid Odds API credits.
+    from mlb_season import in_spring_window, today_et_iso
+    if in_spring_window(today_et_iso()):
+        print("  [props] MLB spring training window -- no props until Opening Day")
+        return {
+            "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
+            "book": PROP_BOOK,
+            "markets": markets,
+            "games": [],
+            "top_edges": [],
+            "quota_note": "MLB spring training: props start on Opening Day.",
+            "season_state": "spring_training",
+        }
     use_bovada_fallback = False
     if not _api_key():
         print("  [!] ODDS_API_KEY not set -- attempting Bovada fallback")
