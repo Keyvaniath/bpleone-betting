@@ -587,7 +587,12 @@ def _collect_picks_from_sources() -> List[Dict[str, Any]]:
             "pod_tier": sp_play.get("tier"),
             "quote": sp_play.get("quote"),
         })
-    for sp_play in (pod2.get("sport_plays") or []):
+    # (2026-12-15, Brandon: "leans info only") a lean is shown on the site but is no longer
+    # logged as a bet: 125 of 126 leans had edge under 3% (they are priced at DraftKings'
+    # no-vig line, so their edge is about zero or negative by design). LEANS_ARE_BETS=False
+    # keeps new lean rows out of the ledger; rows logged before stay, and _board_block keeps
+    # them out of every bet record.
+    for sp_play in ((pod2.get("sport_plays") or []) if LEANS_ARE_BETS else []):
         if sp_play.get("tier") != 4 or not sp_play.get("game_date") or sp_play.get("book_american") is None:
             continue
         out.append({
@@ -621,7 +626,7 @@ def _collect_picks_from_sources() -> List[Dict[str, Any]]:
     for tag, rows_b in (("board_pick", board.get("picks") or []),
                         ("board_alpha", _alpha_rows)):
         for bp in rows_b:
-            if bp.get("grade") not in ("A", "B", "C") or not bp.get("game_date") or bp.get("book_american") is None:
+            if bp.get("grade") not in _bet_grades() or not bp.get("game_date") or bp.get("book_american") is None:
                 continue
             # WHEN a board bet is taken (2026-11-13, "think like a sharp"): a desk pick (A/B) is
             # an edge at the posted price, and a sharp bets when the edge appears -- the NFL desk
@@ -3335,6 +3340,15 @@ def _price_bucket(american) -> Optional[str]:
     return "dog"
 
 
+# (2026-12-15, Brandon: "Merge, leans info only") grade C leans are shown, not bet: not logged,
+# not counted in any bet record, unit total or weekly scorecard. A desk pick (A, B) is unchanged.
+LEANS_ARE_BETS = False
+
+
+def _bet_grades() -> tuple:
+    """The Board grades that are bets (read at call time, so the switch is one line)."""
+    return ("A", "B", "C") if LEANS_ARE_BETS else ("A", "B")
+
 CLOSE_STALE_MIN = 60     # a close snapshot older than this before the start is not counted as the closing line
 
 
@@ -3446,7 +3460,8 @@ def _board_block(history: List[Dict[str, Any]]) -> Dict[str, Any]:
         return parts[1] if str(p.get("market") or "").upper().endswith("HOME") else parts[0]
 
     def _row(p):
-        al = "board_alpha" in tags(p)
+        # (2026-12-15) an Alpha entry published as a C lean is not an Alpha bet: show the row as the desk pick it is
+        al = "board_alpha" in tags(p) and grade(p, True) in _bet_grades()
         return {"date": str(p.get("date") or "")[:10], "sport": p.get("sport"), "grade": grade(p, al),
                 "is_alpha": al, "matchup": p.get("player_or_matchup"), "team": team(p),
                 "market": p.get("market"), "book_american": price(p, al),
@@ -3458,7 +3473,13 @@ def _board_block(history: List[Dict[str, Any]]) -> Dict[str, Any]:
                 "close_min_before": (clv(p, al) or {}).get("close_min_before"),
                 "final": (p.get("outcome") or {}).get("final_score")}
 
-    alpha = [p for p in rows if "board_alpha" in tags(p)]
+    # (2026-12-15) leans are info only: every bet line counts A and B only, and the Alpha line counts what the
+    # locked list published as A or B. Leans logged before the switch keep their own line, by_grade["C"],
+    # marked info_only, and are never summed into a bet total.
+    BET_GRADES = _bet_grades()
+    leans = [p for p in rows if grade(p) not in BET_GRADES]
+    rows = [p for p in rows if grade(p) in BET_GRADES]
+    alpha = [p for p in rows if "board_alpha" in tags(p) and grade(p, True) in BET_GRADES]
     recent = sorted(rows, key=lambda p: (str(p.get("date") or ""), "board_alpha" in tags(p), str(p.get("sport") or "")),
                     reverse=True)[:60]
     days: Dict[str, Dict[str, Any]] = {}
@@ -3468,13 +3489,16 @@ def _board_block(history: List[Dict[str, Any]]) -> Dict[str, Any]:
     return {
         "all_bets": line(rows),
         "alpha": line(alpha, alpha=True),
-        "by_grade": {g: line([p for p in rows if grade(p) == g]) for g in ("A", "B", "C")},
+        "by_grade": dict({g: line([p for p in rows if grade(p) == g]) for g in BET_GRADES},
+                         **({} if "C" in BET_GRADES else {"C": dict(line(leans), info_only=True)})),
+        "leans_are_bets": LEANS_ARE_BETS,
         # (2026-11-13) by the price we took: is the record carried by heavy chalk?
         "by_price": {k: line([p for p in rows if _price_bucket(price(p)) == k]) for k in ("heavy_fav", "fav", "dog", "longshot")},
         "by_sport": {sp: line([p for p in rows if str(p.get("sport") or "").upper() == sp])
                      for sp in sorted({str(p.get("sport") or "").upper() for p in rows})},
         # (2026-11-16 review) today and earlier only: desk picks on future dates took 8 of the 14 slots
-        "by_day": {d: dict(line(ps), alpha=line([p for p in ps if "board_alpha" in tags(p)], alpha=True))
+        "by_day": {d: dict(line(ps), alpha=line([p for p in ps if "board_alpha" in tags(p)
+                                                 and grade(p, True) in BET_GRADES], alpha=True))
                    for d, ps in sorted(((d, ps) for d, ps in days.items() if d <= _et_today_str()), reverse=True)[:14]},
         "first_date": min((str(p.get("date"))[:10] for p in rows), default=None),
         "recent": [_row(p) for p in recent],
@@ -3482,11 +3506,12 @@ def _board_block(history: List[Dict[str, Any]]) -> Dict[str, Any]:
         # the bar leaves the board's live picks but stays open in the record, and must stay visible
         "open": [_row(p) for p in sorted((p for p in rows if not p.get("settled")),
                                          key=lambda p: (str(p.get("date") or ""), str(p.get("sport") or "")))],
-        "definition": ("Every bet on The Board (grades A, B, C), graded on the final score at the DraftKings price "
-                       "the board showed when it first listed the bet: a desk pick (A, B) when its edge first "
-                       "appeared, a lean (C) on game day; an Alpha pick at its locked price. Alpha = the day's locked "
-                       "top-scored picks. Grade C bets are model leans: not an edge, expected to run near the book's "
-                       "margin. None of this is part of the curated record."),
+        "definition": ("Every bet on The Board (grades A and B, the desk picks), graded on the final score at the "
+                       "DraftKings price the board showed when its edge first appeared; an Alpha pick at its locked "
+                       "price. Alpha = the day's locked top-scored bets. Grade C model leans are shown for "
+                       "information only since Dec 15, 2026: not an edge, not a bet, and not in any total here. "
+                       "Leans logged before then are listed on their own line. None of this is part of the curated "
+                       "record."),
     }
 
 

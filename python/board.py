@@ -67,6 +67,7 @@ ALPHA_LOG = os.path.join(DATA_DIR, "board_alpha_log.json")
 
 SPORTS = ("NFL", "NBA", "NHL", "MLB")
 ALPHA_MAX, ALPHA_MIN = 5, 3
+ALPHA_GRADES = ("A", "B")   # (2026-12-15) leans are info only, so never an Alpha pick
 ALPHA_LOCK_HOUR_ET = 11          # the day's Alpha list locks at the first run at or after 11:00 ET
 DAYS_AHEAD = 7
 ALPHA_LOG_KEEP_DAYS = 120
@@ -182,7 +183,8 @@ def _reason(c: Dict[str, Any]) -> str:
     p, dk, ev = c.get("model_prob"), c.get("dk_implied"), c.get("ev_pct")
     if c.get("tier") == 4:
         return (f"Model {p * 100:.0f}% and DraftKings {dk * 100:.0f}% both make {c.get('team')} the favourite. "
-                f"A lean, not an edge: expected value at this price is about {ev:+.1f}%.")
+                f"A lean, not an edge: expected value at this price is about {ev:+.1f}%. "
+                "Shown for information only, not a bet.")
     lab = "Validated desk pick" if c.get("tier") == 1 else "Forward-test desk pick"
     return (f"{lab}: desk {p * 100:.0f}% vs DraftKings {dk * 100:.0f}%, EV {ev:+.1f}% at the DraftKings price."
             + (" The desk has not yet proven this edge." if c.get("tier") == 2 else ""))
@@ -403,7 +405,7 @@ def build_games(gld: Dict[str, Any], odds: Dict[str, Any], now: dt.datetime, tod
                 # not eligible for the Alpha list until then
                 g.update(grade="HOLD", hold="NBA lean waits for the 5 PM ET injury report",
                          reason=f"On hold until the 5 PM ET injury report: model lean {c.get('team')} "
-                                f"{pod._amer(c.get('book_american'))}. NBA leans are logged after the report, "
+                                f"{pod._amer(c.get('book_american'))}. NBA leans are shown after the report, "
                                 "because rest news lands late (favourites on a back-to-back lose ~1.6 pts by the close).")
             elif not ok_game:
                 # no live pre-start quote: say so and grade nothing (a stale price cannot back a bet
@@ -600,7 +602,8 @@ def alpha_for_today(picks: List[Dict[str, Any]], today_et: str, now: dt.datetime
     bets that appear later in the day (a line posted late, a hold lifted)."""
     log, log_ok = _load_alpha_log()
     days = log.setdefault("days", {})
-    todays = sorted([p for p in picks if p["game_date"] == today_et], key=_rank)
+    # (2026-12-15, Brandon: "leans info only") only bets make the Alpha list: a grade C lean is shown, not bet
+    todays = sorted([p for p in picks if p["game_date"] == today_et and p.get("grade") in ALPHA_GRADES], key=_rank)
     et = _now_et(now)
     locked = days.get(today_et)
     keep = ("sport", "matchup", "team", "side", "market", "book_american", "model_prob", "dk_implied", "ev_pct", "kind",
