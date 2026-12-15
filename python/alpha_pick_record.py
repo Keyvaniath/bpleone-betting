@@ -599,7 +599,7 @@ def run() -> Dict[str, Any]:
     # the pool would be loosening the rule to manufacture output. So when the
     # MLB slate goes quiet in the autumn, Alpha says so plainly instead of
     # printing "no pick today" for five months, which reads as a broken page.
-    # Trigger: no MLB ledger day in the last 5 days AND it is Oct-Feb. Opening
+    # Trigger: no MLB ledger day in the last 5 days AND it is Oct-Feb or March before the opener. Opening
     # Day returns it automatically (new MLB days end the condition).
     # Voided rows don't count: a void means no real game was found (the DEMO
     # slate leaked phantom MLB picks onto off-days through October -- each
@@ -610,7 +610,12 @@ def run() -> Dict[str, Any]:
                        and not p.get("voided")})
     _last_mlb = mlb_days[-1] if mlb_days else None
     _quiet = (not _last_mlb) or (today - dt.date.fromisoformat(_last_mlb)).days > 5
-    season_state = "offseason" if (_quiet and today.month in (10, 11, 12, 1, 2)) else "in_season"
+    # March before the opener counts too (2026-12-15): spring games are gated
+    # out (mlb_season), so March has no MLB ledger days until Opening Night;
+    # without this Alpha would print "no pick" every day from 3/1 to the opener.
+    from mlb_season import in_spring_window
+    _off_calendar = today.month in (10, 11, 12, 1, 2) or in_spring_window(today.isoformat())
+    season_state = "offseason" if (_quiet and _off_calendar) else "in_season"
     if season_state == "offseason":
         todays = {"date": today.isoformat(), "offseason": True, "no_pick": True,
                   "last_mlb_slate": _last_mlb,

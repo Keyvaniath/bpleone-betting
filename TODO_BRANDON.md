@@ -7,7 +7,13 @@ impact. You have Cloudflare + GitHub open, so it's grouped by console._
 
 ---
 
-## 🔴 0. (2026-11-13) Make the board update on time: turn on the Worker dispatcher
+## ✅ 0. (DONE 2026-12-15) Board updates on time: the pacer workflow is live
+You said yes on 12/15; `.github/workflows/pacer.yml` has run since 02:55 UTC and hands off to a
+fresh copy every 5 hours (checked 07:56, 12:56, 17:57 UTC). Heartbeat and close-capture now fire on
+the clock. Stop it any time: Actions -> Pacer -> Disable workflow. Option B below (Worker
+dispatcher) is only needed if GitHub ever throttles the pacer. The history below is kept for context.
+
+### (history) Make the board update on time: turn on the Worker dispatcher
 **Why:** GitHub fires this repo's scheduled workflows about **three times a day** no matter
 what the schedule says (heartbeat "every 2 hours" fired ~01:10, ~09:40, ~17:50 UTC on 11/10-11/13;
 close-capture and alpha-lock-trigger never fired). So the board's DraftKings prices can be up to

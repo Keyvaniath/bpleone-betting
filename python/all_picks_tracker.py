@@ -3903,6 +3903,36 @@ def _void_preseason_nhl(history: List[Dict[str, Any]]) -> int:
     return n
 
 
+def _void_preseason_mlb(history: List[Dict[str, Any]]) -> int:
+    """Void MLB picks dated in a spring window (idempotent; 2026-12-15).
+
+    Same rule as _void_preseason_nfl / _void_preseason_nhl, set up BEFORE the
+    first spring EdgeStat has met: Feb 1 up to the day before that season's
+    opener (mlb_season.MLB_OPENERS; 2027 opener 3/24, Spring Training from
+    2/19). The schedule gate in data_fetcher stops the main slate, but other
+    MLB generators read the schedule on their own; this net catches whatever
+    they log. Applied regardless of result -- the rule is the window, never the
+    outcome. _reconcile_settled_voids keeps 'preseason' voids.
+    """
+    from mlb_season import in_spring_window
+    n = 0
+    now = dt.datetime.now().isoformat(timespec="seconds")
+    for p in history:
+        if str(p.get("sport") or "").upper() != "MLB":
+            continue
+        d = str(p.get("game_date") or p.get("date") or "")[:10]
+        if not in_spring_window(d):
+            continue
+        if str(p.get("voided_reason") or "").startswith(("preseason", "duplicate wager")):
+            continue
+        p["voided"] = True
+        p["voided_at"] = now
+        p["voided_reason"] = ("preseason: MLB spring training / exhibition window, priced off "
+                              "season-baseline rates; MLB picks start on Opening Day")
+        n += 1
+    return n
+
+
 def _reconcile_settled_voids(history: List[Dict[str, Any]]) -> int:
     """Clear a stale void from any pick that is now settled with a real outcome.
 
@@ -4516,6 +4546,7 @@ def run() -> Dict[str, Any]:
     except Exception as _e:
         print(f"  [warn] moneyline re-price skipped: {_e!r}")
     n_preseason_voided += _void_preseason_nhl(history)
+    n_preseason_voided += _void_preseason_mlb(history)
 
     # Retire the series-conflated RLM picks BEFORE settlement (2026-09-02,
     # idempotent): every rlm_strong pick dated on/before the fix never named a
