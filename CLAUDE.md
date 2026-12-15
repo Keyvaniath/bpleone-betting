@@ -41,6 +41,20 @@ bpleone-site/
 
 ## Current deployment state (LIVE)
 
+- **2026-12-15 (later) — MLB SPRING-TRAINING GATE + PACER IS LIVE.**
+  (1) Spring Training 2027 starts 2/19; Opening Night is 3/24 (Opening Day 3/25). `/schedule?sportId=1`
+  returns spring ("S") and exhibition ("E") games, and NOTHING filtered them: the slate would have
+  priced split squads off season-baseline rates from 2/19 (the NFL/NHL preseason flaw again; EdgeStat
+  went live May 2026, so it never met a spring). `python/mlb_season.py`: `is_counted_game` (R/F/D/L/W
+  only), `MLB_OPENERS` (ADD NEXT YEAR'S OPENER when MLB publishes it), `in_spring_window` (Feb 1 to
+  the day before the opener). `data_fetcher.parse_schedule` applies the gate (rows carry `game_type`);
+  `all_picks_tracker._void_preseason_mlb` voids any MLB pick dated in the window whatever made it
+  (other MLB generators read the schedule themselves; the window is the net); Alpha stays
+  "offseason" through March until the opener. Tests: python/tests/test_mlb_spring_gate.py.
+  Not gated (context only, no ledger): live alert modules (scratch/k-pace/bullpen/live totals) will
+  show spring games; the ESPN board may list spring rows with DK prices.
+  (2) `.github/workflows/pacer.yml` went live 12/15 02:55Z on Brandon's yes ("Add it"); 5-hour
+  handoffs verified (07:56Z, 12:56Z, 17:57Z). The "pacer NOT ACTIVE" notes below are history.
 - **2026-12-15 — NHL DESK v3 (xG + GSAx) AND NBA DESK v3 (LINEUP VALUE), both pre-registered, one run each.**
   (1) NHL: `python/nhl_xg.py` = shot-level xG from the free NHL play-by-play (fit 2024-25 only, AUC 0.75;
   holds 0.74 on 2025-26 and 2026-27), store data/nhl_xg_games.json grown each run (fail-soft). Team xG form +

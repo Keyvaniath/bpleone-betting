@@ -38,10 +38,23 @@ def fetch_today_schedule(date: Optional[str] = None) -> List[Dict[str, Any]]:
     url = f"{MLB_BASE}/schedule?sportId=1&date={date}"
     r = requests.get(url, timeout=15)
     r.raise_for_status()
-    payload = r.json()
+    return parse_schedule(r.json())
+
+
+def parse_schedule(payload: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Schedule payload -> slate rows, regular season + postseason only.
+
+    Spring training and exhibitions are dropped here (mlb_season.is_counted_game,
+    2026-12-15): the model prices off season-baseline rates and must never see
+    split squads or two-inning starters. An all-spring day returns [] -- the
+    same honest empty slate as an off-day.
+    """
+    from mlb_season import is_counted_game
     games = []
     for date_block in payload.get("dates", []):
         for g in date_block.get("games", []):
+            if not is_counted_game(g):
+                continue
             games.append({
                 "gamePk": g["gamePk"],
                 "time": g.get("gameDate"),
@@ -49,6 +62,7 @@ def fetch_today_schedule(date: Optional[str] = None) -> List[Dict[str, Any]]:
                 "away": g["teams"]["away"]["team"]["abbreviation"] if "abbreviation" in g["teams"]["away"]["team"] else g["teams"]["away"]["team"]["name"],
                 "venue": g["venue"]["name"],
                 "status": g["status"]["detailedState"],
+                "game_type": g.get("gameType"),
             })
     return games
 
