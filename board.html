@@ -577,7 +577,7 @@
     $("gamesMeta").textContent = gs.length + " game" + (gs.length === 1 ? "" : "s") + " · " + nBet + " bet" + (nBet === 1 ? "" : "s") +
       (nLean ? " · " + nLean + " lean" + (nLean === 1 ? "" : "s") + " (info only)" : "");
     const rest = gs.filter((g) => tier(g) === 3);
-    const fold = !showRest && !q && rest.length > 0 && rest.length < gs.length;
+    const fold = !showRest && !q && $("sortSel").value === "time" && rest.length > 0 && rest.length < gs.length;
     const shown = fold ? gs.filter((g) => tier(g) < 3) : gs;
     $("games").innerHTML = gs.length ? shown.map(gameCard).join("") +
       (fold ? `<button id="showRest" class="empty" style="grid-column:1/-1;cursor:pointer;border:1px dashed var(--line-soft);background:none;color:inherit;">Show the other ${rest.length} game${rest.length === 1 ? "" : "s"} (no bet, model side for information)</button>` : "")
