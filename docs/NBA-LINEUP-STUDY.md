@@ -33,4 +33,28 @@ verdict gate is unchanged (NO EDGE / UNPROVEN / PROMISING). V2 is reported but
 not chosen on its result. One run; no second round on this season.
 
 ## Result
-(filled in after the single run)
+Run once on 2026-12-15 (`tools/nba_lineup_study.py`, output `data/nba_lineup_study.json`).
+378 DraftKings-priced games this season (2026-10-20 to 2026-12-14). Market log loss 0.6029.
+V0 reproduces the live desk exactly.
+
+| Variant | Fit LL (2025-26) | Elo+model LL | Blend LL | w | Gain CI90 | OOS bets |
+|---|---|---|---|---|---|---|
+| V0 current | 0.5848 | 0.6406 | 0.6029 | 0.00 | (0, 0) | 0 |
+| **V1 lineup (primary)** | **0.5854** | **0.6137** | **0.6028** | **0.10** | **(-0.0013, 0.0013)** | **0** |
+| V2 both | 0.5835 | 0.6234 | 0.6029 | 0.00 | (0, 0) | 0 |
+
+Decision, per the rule above: V1's blend log loss (0.6028) is lower than V0's
+(0.6029), so V1 replaces V0 as the live NBA model (`v3-lineup-rest`).
+
+The model itself got much closer to the price (0.6406 -> 0.6137), which is the
+real finding: who takes the floor matters more than how a team's absences
+compare with its usual. It still does not beat DraftKings by a margin that
+counts. The verdict moves from NO EDGE to **UNPROVEN** (a forward test, never
+curated), and with w = 0.1 the desk will very rarely pick.
+
+V2 fitted last season best but did worse this season; it is not chosen on
+this result. No second round on this season.
+
+Known asymmetry: live, a player traded in counts for his new team only after
+his first appearance there (the roster is built from appearances); the backtest
+sees him from that first game too, so the two agree except on his debut.

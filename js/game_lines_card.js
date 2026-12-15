@@ -20,10 +20,10 @@
     }
     const am = s.avail_model;
     if (am) {
-      // NBA (2026-11-11): Elo -> + availability and rest, against the DK close
+      // NBA (2026-12-15): Elo -> + lineup value and rest, against the DK close
       const eo = am.backtest_elo_only || {}, fl = am.fit_logloss_last_season || {};
       return '<div class="muted" style="margin-top:6px; font-family:\'JetBrains Mono\',monospace; font-size:11px;">' +
-        'Model ladder (log loss, lower = better): Elo only ' + (eo.logloss_elo ?? "—") + ' → + availability and rest ' + (bt.logloss_elo ?? "—") +
+        'Model ladder (log loss, lower = better): Elo only ' + (eo.logloss_elo ?? "—") + ' → + lineup value and rest ' + (bt.logloss_elo ?? "—") +
         ' · DraftKings close ' + (bt.logloss_market ?? "—") +
         (fl.model != null ? ' · last season (fit): Elo ' + fl.elo + ' → ' + fl.model : '') +
         '</div><div class="muted" style="margin-top:4px; font-size:11px;">' + esc(am.finding_2026_11_11 || "") + '</div>';

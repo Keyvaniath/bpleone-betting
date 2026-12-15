@@ -56,6 +56,7 @@ ROSTER_GAMES = 45       # a player unseen for this many team games leaves the ro
 L_ALPHA = 0.08          # EWMA of a team's value missing
 DTD_WEIGHT = 0.5        # ESPN "Day-To-Day" counts as half out
 BLOCK_UNCERTAIN = 2.5   # Game Score points of Day-To-Day value that blocks a pick
+TEAM_MINUTES = 240.0    # 5 x 48: fixed by the game, not tuned (lineup value, 2026-12-15)
 
 
 def _season(date: str) -> int:
@@ -219,6 +220,14 @@ class AvailState:
         """Game Score points per game above a replacement playing the same minutes."""
         return self.exp_min(aid) * (self.rate(aid) - R_REPL)
 
+    def lineup_value(self, weights: Dict[str, float]) -> float:
+        """(2026-12-15) Value of the players who take the floor: sum of w * expected minutes *
+        (rate - replacement), scaled to TEAM_MINUTES when the expected minutes add up to more.
+        weights: athlete_id -> fraction present (1 = plays)."""
+        tot = sum(w * self.exp_min(a) for a, w in weights.items())
+        v = sum(w * self.value(a) for a, w in weights.items())
+        return v * min(1.0, TEAM_MINUTES / tot) if tot > 0 else 0.0
+
     def roster(self, team: str, season: int) -> List[str]:
         n = self.tg[(team, season)]
         return [a for a, s in self.p.items()
@@ -258,9 +267,10 @@ class AvailState:
         for side, team in ((1, g["h"]), (0, g["a"])):
             absent = {a: 1.0 for a in self.roster(team, season) if a not in played[side]}
             l_today = self.missing_value(team, season, absent)
-            out[side] = (l_today, self.abnormal(team, season, l_today), self.b2b(team, g["d"]))
+            out[side] = (l_today, self.abnormal(team, season, l_today), self.b2b(team, g["d"]),
+                         self.lineup_value({a: 1.0 for a in played[side]}))
         return {"avail": out[0][1] - out[1][1], "rest": float(out[0][2]) - float(out[1][2]),
-                "l_home": out[1][0], "l_away": out[0][0]}
+                "l_home": out[1][0], "l_away": out[0][0], "lineup": out[1][3] - out[0][3]}
 
     def update(self, g: Dict[str, Any]) -> None:
         season = _season(g["d"])
@@ -342,11 +352,12 @@ def project(state: AvailState, team: str, date: str, inj: Dict[str, Dict[str, An
         listed.append({"name": d.get("name") or state.names.get(aid) or aid, "status": d.get("status"),
                        "value": round(v, 2), "exp_min": round(state.exp_min(aid), 1)})
     l_today = state.missing_value(team, season, out_w)
+    lineup = state.lineup_value({a: 1.0 - out_w.get(a, 0.0) for a in ros})
     listed.sort(key=lambda x: -abs(x["value"]))
     return {"missing_value": round(l_today, 2), "abnormal": round(state.abnormal(team, season, l_today), 2),
             "usual_missing": round(state.l_ewma.get((team, season), 0.0), 2),
             "b2b": state.b2b(team, date), "uncertain_value": round(uncertain, 2),
-            "certain": uncertain < BLOCK_UNCERTAIN, "listed": listed[:6],
+            "certain": uncertain < BLOCK_UNCERTAIN, "listed": listed[:6], "lineup_value": round(lineup, 2),
             "n_roster": len(ros)}
 
 
