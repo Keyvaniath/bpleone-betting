@@ -134,6 +134,41 @@ def nba_lean_pending(game_date: Optional[str], now: Optional[dt.datetime] = None
     return bool(game_date) and (str(game_date) > today or (str(game_date) == today and e.hour < NBA_LEAN_HOUR_ET))
 
 
+# (2026-12-15, Brandon: "Build all three", idea 3) NBA and NHL desk picks wait for the day's news before they
+# are a bet: the NBA's ~5 PM ET injury report, and NHL starting goalies, which are confirmed through the
+# afternoon. Board bets logged 12-24 hours before the start closed worst (-1.20 pts CLV, Dec 15 review).
+# A held pick is shown as HOLD, not logged, and can join the Alpha list once the hold lifts. NFL is not gated.
+NEWS_HOUR_ET = {"NBA": 17, "NHL": 17}
+NEWS_HOLD_REASON = {"NBA": "nba_pick_before_injury_report", "NHL": "nhl_pick_before_goalie_news"}
+NEWS_MIN_BEFORE_START = 90   # an early start (a 1 PM matinee) lifts the hold 90 minutes before puck drop or tip
+
+
+def news_pending(sport: Optional[str], game_date: Optional[str], commence: Optional[str] = None,
+                 now: Optional[dt.datetime] = None) -> bool:
+    """True while an NBA or NHL desk pick for `game_date` must wait for the day's news: any earlier day, and
+    on game day until NEWS_HOUR_ET Eastern or NEWS_MIN_BEFORE_START minutes before the start, whichever is
+    first. Always False for any other sport."""
+    sp = str(sport or "").upper()
+    if sp not in NEWS_HOUR_ET or not game_date:
+        return False
+    e = _to_et(now)
+    today = e.date().isoformat()
+    if str(game_date) > today:
+        return True
+    if str(game_date) < today:
+        return False
+    lift = e.replace(hour=NEWS_HOUR_ET[sp], minute=0, second=0, microsecond=0)
+    if commence:
+        try:
+            st = dt.datetime.fromisoformat(str(commence).replace("Z", "+00:00"))
+            if st.tzinfo is None:
+                st = st.replace(tzinfo=dt.timezone.utc)
+            lift = min(lift, _to_et(st - dt.timedelta(minutes=NEWS_MIN_BEFORE_START)))
+        except Exception:
+            pass
+    return e < lift
+
+
 def _dk_only(q: Dict[str, Any], ok: bool, why: Optional[str]):
     """(2026-11-12 review) Every play, lean and board bet is described as a DraftKings
     price. ESPN's feed can name another provider for a game; such a quote is real but is
@@ -159,6 +194,8 @@ def _desk_candidates(gld: Dict[str, Any], now: dt.datetime) -> List[Dict[str, An
             q = dict(r.get("quote") or {}, american=price) if r.get("quote") else {}
             ok, why = _q.actionable(q, now=now) if q else (False, "no_quote")
             ok, why = _dk_only(q, ok, why)
+            if ok and news_pending(sport, r.get("game_date"), r.get("commence") or q.get("scheduled_start"), now):
+                ok, why = False, NEWS_HOLD_REASON[sport]
             implied = _q.no_vig_two_way(r.get("ml_home"), r.get("ml_away"))
             p_side = (r.get("p_home") if side == "home" else (1 - r["p_home"] if r.get("p_home") is not None else None))
             if pk.get("prob") is not None:

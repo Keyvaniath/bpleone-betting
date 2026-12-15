@@ -407,6 +407,14 @@ def build_games(gld: Dict[str, Any], odds: Dict[str, Any], now: dt.datetime, tod
                          reason=f"On hold until the 5 PM ET injury report: model lean {c.get('team')} "
                                 f"{pod._amer(c.get('book_american'))}. NBA leans are shown after the report, "
                                 "because rest news lands late (favourites on a back-to-back lose ~1.6 pts by the close).")
+            elif ok_game and c and c.get("not_actionable_reason") in pod.NEWS_HOLD_REASON.values():
+                # (2026-12-15) an NBA / NHL desk pick waits for the day's news: shown, not a bet, not logged,
+                # and it can join the Alpha list once the hold lifts
+                news = "the 5 PM ET injury report" if sport == "NBA" else "starting goalie news (5 PM ET)"
+                g.update(grade="HOLD", hold=f"{sport} desk pick waits for {news}",
+                         reason=f"On hold until {news}, or 90 minutes before the start if earlier: desk pick "
+                                f"{c.get('team')} {pod._amer(c.get('book_american'))}, EV {c.get('ev_pct'):+.1f}% now. "
+                                "It becomes a bet at the price then, because bets taken the day before closed worst.")
             elif not ok_game:
                 # no live pre-start quote: say so and grade nothing (a stale price cannot back a bet
                 # OR a "no bet" verdict -- the D text below describes today's price, not an old one)

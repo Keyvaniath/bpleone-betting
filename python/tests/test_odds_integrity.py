@@ -2168,3 +2168,55 @@ def test_leans_info_only_weekly_scorecard_leaves_leans_out():
     bet = dict(lean, board_grade="B", result="won", book_american=110, event_id="2")
     c = ws.build([lean, bet], dt.date(2026, 12, 15))
     assert c["n_week_settled"] == 1 and "Week total: All: 1-0, +1.10u" in c["text"]
+
+
+# ---------------------------------------------------------------- NBA / NHL picks wait for the day's news (2026-12-15)
+def test_news_pending_gates_nba_and_nhl_only():
+    import play_of_day as pod
+    et = lambda h, m=0: dt.datetime(2026, 12, 16, 5, tzinfo=dt.timezone.utc) + dt.timedelta(hours=h, minutes=m)   # Dec 16 ET (UTC-5)
+    for sp in ("NBA", "NHL"):
+        assert pod.news_pending(sp, "2026-12-17", None, et(20))                           # tomorrow's game: wait
+        assert pod.news_pending(sp, "2026-12-16", "2026-12-17T00:00Z", et(16, 59))         # game day, before 5 PM ET
+        assert not pod.news_pending(sp, "2026-12-16", "2026-12-17T00:00Z", et(17))         # 5 PM ET: news is out
+        assert not pod.news_pending(sp, "2026-12-15", None, et(9))                         # a past date is never held
+    # a 1 PM ET matinee lifts 90 minutes before the start, not at 5 PM
+    assert pod.news_pending("NHL", "2026-12-16", "2026-12-16T18:00Z", et(11, 29))
+    assert not pod.news_pending("NHL", "2026-12-16", "2026-12-16T18:00Z", et(11, 30))
+    for sp in ("NFL", "NCAAB", None):
+        assert not pod.news_pending(sp, "2026-12-17", None, et(9))                         # NFL desk unchanged
+
+
+def test_nba_desk_pick_is_held_until_the_news_then_a_bet(tmp_path, monkeypatch):
+    import all_picks_tracker as t
+    import play_of_day as pod
+    board, now = _board_fixture(tmp_path, monkeypatch)                                     # 10:00 ET on game day
+    gld = json.loads((tmp_path / "game_lines_desk.json").read_text())
+    row = next(r for r in gld["sports"]["nba"]["board"] if r["event_id"] == "21")
+    row["pick"] = {"side": "home", "market": "ML_HOME", "team": "DEN", "prob": 0.52, "book_american": 120,
+                   "fair_american": 92, "ev": 0.144}
+    (tmp_path / "game_lines_desk.json").write_text(json.dumps(gld))
+    monkeypatch.setattr(t, "DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(t, "_news_pending", lambda sp, gd, st=None: pod.news_pending(sp, gd, st, now))
+
+    def run():
+        out = board.run(now=now)
+        out.pop("generated_at")
+        (tmp_path / "board.json").write_text(json.dumps(out))
+        return out, t._collect_picks_from_sources()
+
+    out, rows = run()
+    g = next(x for x in out["games"] if x["matchup"] == "LAL @ DEN")
+    assert g["grade"] == "HOLD" and "injury report" in g["hold"] and "DEN" in g["reason"]
+    assert "DEN" not in [p["team"] for p in out["alpha"]["picks"]]
+    assert not [r for r in rows if r.get("source") == "nba_game_ml"]
+    assert not [r for r in rows if r.get("player_or_matchup") == "LAL @ DEN"]
+    nyj = next(x for x in out["games"] if x["matchup"] == "NYJ @ KC")
+    assert nyj["grade"] == "B"                                                              # the NFL pick is not held
+    assert [r for r in rows if r.get("source") == "nfl_game_ml" and r["player_or_matchup"] == "NYJ @ KC"]
+
+    monkeypatch.setattr(pod, "NEWS_HOUR_ET", {"NBA": 9, "NHL": 9})                          # the news is out
+    out, rows = run()
+    g = next(x for x in out["games"] if x["matchup"] == "LAL @ DEN")
+    assert g["grade"] in ("A", "B") and g["pick"]["team"] == "DEN"
+    assert "DEN" in [p["team"] for p in out["alpha"]["picks"]]
+    assert [r for r in rows if r.get("source") == "nba_game_ml" and r["player_or_matchup"] == "LAL @ DEN"]
