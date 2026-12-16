@@ -8,7 +8,7 @@
 - 12/16 07:00 PM ET: Washington Wizards @ Boston Celtics (9-17 vs 18-8)  | DK +409/-543 | desk P(home) 81.5% (UNPROVEN) | Scheduled
 - 12/16 07:00 PM ET: LA Clippers @ Charlotte Hornets (5-19 vs 7-17)  | DK +135/-160 | desk P(home) 59.3% (UNPROVEN) | Scheduled
 - 12/16 07:00 PM ET: Phoenix Suns @ Detroit Pistons (11-14 vs 15-10)  | DK +168/-202 | desk P(home) 63.7% (UNPROVEN) | Scheduled
-- 12/16 07:00 PM ET: Golden State Warriors @ Indiana Pacers (14-11 vs 10-15)  | DK +149/-178 | desk P(home) 61.2% (UNPROVEN) | Scheduled
+- 12/16 07:00 PM ET: Golden State Warriors @ Indiana Pacers (14-11 vs 10-15)  | DK +178/-214 | desk P(home) 65.2% (UNPROVEN) | Scheduled
 - 12/16 07:00 PM ET: Cleveland Cavaliers @ Orlando Magic (10-16 vs 13-11)  | DK +120/-142 | desk P(home) 57.2% (UNPROVEN) | Scheduled
 
 ## NHL -- REGULAR

@@ -1,10 +1,10 @@
 # EdgeStat Daily Summary — 2026-12-16
 
-## 🏥 Model Health: 65.7/100 [OK]
+## 🏥 Model Health: 67.4/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 100.0/100
-  - 🔴 Hit Rate Trend: 58.4/100
-  - 🔴 Brier Trend: 20.1/100
+  - 🟢 Calibration Freshness: 99.5/100
+  - 🟡 Hit Rate Trend: 61.6/100
+  - 🔴 Brier Trend: 25.9/100
   - 🟢 Pipeline Audit: 100.0/100
   - 🟢 Data Health: 100.0/100
   - 🔴 Edge Count: 0/100
@@ -35,9 +35,9 @@
 - Hot teams: **6** | Cold teams: **12** | Over-heavy: 0 | Under-heavy: 23
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (95)
+## ⚠️ Anomaly Detector (96)
 - RESIDUAL_DIVERGENCE: **21**
-- STEAM_MOVE: **74**
+- STEAM_MOVE: **75**
   - Boston Celtics (NBA): Boston Celtics OUTPERFORMING expected margin by 10.8pts in recent games -- model bias may persist
   - Washington Wizards (NBA): Washington Wizards UNDERPERFORMING expected margin by 6.4pts in recent games -- model bias may persist
   - LA Clippers (NBA): LA Clippers OUTPERFORMING expected margin by 8.9pts in recent games -- model bias may persist
@@ -47,12 +47,12 @@
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (20 games with 2+ signals) — research, not picks
+## 🎯 Signal stacking (12 games with 2+ signals) — research, not picks
   - Washington Wizards @ Boston Celtics : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
-  - San Antonio Spurs @ Cleveland Cavaliers : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
   - Milwaukee Bucks @ Houston Rockets : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
-  - Washington Capitals @ Dallas Stars : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
   - Vancouver Canucks @ Anaheim Ducks : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - New England Revolution @ Vancouver Whitecaps : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - LA Clippers @ Charlotte Hornets : 2 signals (HEAT_COLD, ANOMALY)
 
 ## 🏀 NBA Player Heat (14 HOT / 15 COLD)
   - 🔥 **Scottie Barnes** (TOR): L5 34.6/7.4/7.8 vs season 26.5/7.0/5.7 [PTS +8.1, AST +2.1]
