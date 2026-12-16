@@ -1,27 +1,33 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-15T16:07:17 UTC_
+_Generated 2026-12-16T07:07:08 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -109
+- **Score:** -44
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
-- **Total STRONG:** 5
-- **Total FADES:** 129
+- **Total STRONG:** 7
+- **Total FADES:** 72
 
 ## Top 5 Curated Picks
-1. **GOLF / Thomas Ponder** (GOLF_PLAYER, score=219.29)
-   - Play: Thomas Ponder (PLAYER_STRONG)
-   - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / Greyson Sigg** (GOLF_PLAYER, score=219.29)
+1. **GOLF / Greyson Sigg** (GOLF_PLAYER, score=219.29)
    - Play: Greyson Sigg (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
+2. **GOLF / Thomas Ponder** (GOLF_PLAYER, score=219.29)
+   - Play: Thomas Ponder (PLAYER_STRONG)
+   - Rationale: Cross-sport top pick (GOLF_PLAYER)
+3. **NBA / BOS** (NBA_TEAM, score=70.0)
+   - Play: BOS (TEAM_STRONG)
+   - Rationale: Cross-sport top pick (NBA_TEAM)
+4. **NBA / OKC** (NBA_TEAM, score=70.0)
+   - Play: OKC (TEAM_STRONG)
+   - Rationale: Cross-sport top pick (NBA_TEAM)
 
 ## Top Events Board
 - **GOLF** / ? (TOURNAMENT_STRONG)
-  - Thomas Ponder top 10 finish
   - Greyson Sigg top 10 finish
-  - Adrien Dumont de Chassart top 10 finish
+  - Thomas Ponder top 10 finish
+  - Matthew Watkins top 10 finish
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -32,11 +38,11 @@ _Generated 2026-12-15T16:07:17 UTC_
 ## Top Fades
 - **NBA** / victor wembanyama (PLAYER_FADE)
   - Fade angle: PTS UNDER + PRA UNDER (multi-prop)
+- **NBA** / SAC (TEAM_FADE)
+  - Fade angle: team total UNDER
 - **NBA** / SAS (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / POR (TEAM_FADE)
+- **NBA** / CLE (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NHL** / sergei bobrovsky (GOALIE_FADE)
-  - Fade angle: saves UNDER + win NO
-- **NHL** / filip gustavsson (GOALIE_FADE)
-  - Fade angle: saves UNDER + win NO
+- **NBA** / NOP (TEAM_FADE)
+  - Fade angle: team total UNDER

@@ -1,22 +1,22 @@
-# Tonight's Slate Brief — 2026-12-15
+# Tonight's Slate Brief — 2026-12-16
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 10 model-only projections excluded (LOL 6, NCAAF 2, NHL 2)
+- **No best bet today:** a best bet needs a real sportsbook price — 15 model-only projections excluded (LOL 6, NBA 4, EPL 3, NFL 1, NCAAF 1)
 
 ## NBA -- REGULAR
-- 12/14 07:00 PM ET: Toronto Raptors @ Charlotte Hornets (10-15 vs 7-17) 99-110 | no DK price | no validated model probability | Final
-- 12/14 07:00 PM ET: Brooklyn Nets @ Detroit Pistons (9-16 vs 15-10) 108-106 | no DK price | no validated model probability | Final
-- 12/14 07:00 PM ET: Philadelphia 76ers @ Orlando Magic (18-9 vs 13-11) 101-133 | no DK price | no validated model probability | Final
-- 12/14 07:30 PM ET: Washington Wizards @ Boston Celtics (9-17 vs 18-8) 103-134 | no DK price | no validated model probability | Final
-- 12/14 08:00 PM ET: Miami Heat @ Chicago Bulls (17-8 vs 10-15) 125-120 | no DK price | no validated model probability | Final
+- 12/15 08:00 PM ET: San Antonio Spurs @ Cleveland Cavaliers (22-5 vs 10-16) 117-113 | no DK price | no validated model probability | Final
+- 12/15 11:00 PM ET: Denver Nuggets @ Portland Trail Blazers (14-10 vs 15-11) 120-111 | no DK price | no validated model probability | Final
+- 12/16 07:00 PM ET: Washington Wizards @ Boston Celtics (9-17 vs 18-8)  | DK +447/-610 | desk P(home) 82.7% (UNPROVEN) | Scheduled
+- 12/16 07:00 PM ET: LA Clippers @ Charlotte Hornets (5-19 vs 7-17)  | DK +130/-154 | desk P(home) 58.5% (UNPROVEN) | Scheduled
+- 12/16 07:00 PM ET: Phoenix Suns @ Detroit Pistons (11-14 vs 15-10)  | DK +170/-203 | desk P(home) 64.1% (UNPROVEN) | Scheduled
 
 ## NHL -- REGULAR
-- 12/14 02:00 PM ET: Buffalo Sabres @ Ottawa Senators (0-0-0 vs 0-0-0) 4-3 | no DK price | no validated model probability | Final
-- 12/14 07:00 PM ET: Florida Panthers @ Philadelphia Flyers (0-0-0 vs 0-0-0) 3-4 | no DK price | no validated model probability | Final
-- 12/14 07:30 PM ET: Edmonton Oilers @ Montreal Canadiens (0-0-0 vs 0-0-0) 1-4 | no DK price | no validated model probability | Final
-- 12/14 09:00 PM ET: Utah Mammoth @ Colorado Avalanche (0-0-0 vs 0-0-0) 3-2 | no DK price | no validated model probability | Final
-- 12/14 10:00 PM ET: Vancouver Canucks @ San Jose Sharks (0-0-0 vs 0-0-0) 2-5 | no DK price | no validated model probability | Final
+- 12/15 07:00 PM ET: Florida Panthers @ Boston Bruins (0-0-0 vs 0-0-0) 3-4 | no DK price | no validated model probability | Final
+- 12/15 07:00 PM ET: Calgary Flames @ Buffalo Sabres (0-0-0 vs 0-0-0) 3-4 | no DK price | no validated model probability | Final
+- 12/15 07:00 PM ET: New York Rangers @ New Jersey Devils (0-0-0 vs 0-0-0) 3-2 | no DK price | no validated model probability | Final
+- 12/15 07:00 PM ET: Tampa Bay Lightning @ Pittsburgh Penguins (0-0-0 vs 0-0-0) 2-6 | no DK price | no validated model probability | Final
+- 12/15 07:00 PM ET: Carolina Hurricanes @ Columbus Blue Jackets (0-0-0 vs 0-0-0) 8-2 | no DK price | no validated model probability | Final
 
 ## LoL Esports -- 0 live, 30 upcoming — model projection — unvalidated, no sportsbook price, not a recommendation
 - [LEC] 01/15 11:00 AM ET: Team Vitality vs GIANTX BO3 | model P(A) 58.5%
