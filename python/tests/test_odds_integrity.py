@@ -1008,7 +1008,9 @@ def test_board_grades_every_game_by_rule_and_only_abc_are_bets(tmp_path, monkeyp
     # only A/B/C are bets: the flat list the guard checks and the ledger logs
     assert sorted((p["matchup"], p["grade"]) for p in out["picks"]) == [("BOS @ MIA", "C"), ("DAL @ IND", "B"), ("NYJ @ KC", "B")]
     assert all(vp.check_row(p, now) == [] for p in out["picks"])
-    assert out["sports"]["NBA"]["games_today"] == 4 and out["sports"]["NBA"]["bets_today"] == 1
+    # (2026-12-15) the NBA game with a pick is a C lean: info only, so 0 bets and 1 lean
+    assert out["sports"]["NBA"]["games_today"] == 4 and out["sports"]["NBA"]["bets_today"] == 0
+    assert out["sports"]["NBA"]["leans_today"] == 1 and out["bet_grades"] == ["A", "B"]
     assert out["sports"]["MLB"]["status"] == "off-season" and out["days"] == ["2026-11-08", "2026-11-09"]
     # a stale board has no bets at all (no live quote, no pick), and says nothing about alpha
     out = board.run(now=now + dt.timedelta(hours=9))
