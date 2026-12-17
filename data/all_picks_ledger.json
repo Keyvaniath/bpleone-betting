@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-17T18:06:26",
+  "generated_at": "2026-12-17T19:05:11",
   "stake_assumption": "1u flat per pick",
   "total_picks": 20000,
   "n_settled": 30874,
-  "n_pending": 981,
+  "n_pending": 985,
   "n_void": 0,
   "wins": 16424,
   "losses": 14439,
@@ -13,11 +13,11 @@
   "roi_pct": -11.56,
   "n_calibrated_picks": 19973,
   "calibrated_reliability": {
-    "n": 18988,
+    "n": 18984,
     "ece_raw": 0.0375,
     "ece_calibrated": 0.0082,
-    "brier_raw": 0.21013,
-    "brier_calibrated": 0.20211,
+    "brier_raw": 0.21011,
+    "brier_calibrated": 0.2021,
     "note": "In-sample over the settled ledger (the isotonic transform is fit on these same outcomes); held-out 70/30 validation is in recalibration_map.json. p_predicted = raw model prob (kept untouched for the learning loop); p_calibrated = honest prob stamped per pick. Lower ECE/Brier on the calibrated column = the displayed % is truer."
   },
   "curated": {
@@ -237,10 +237,22 @@
       "losses": 8,
       "net_units": -2.467,
       "roi_pct": -15.42,
-      "n_pending": 0
+      "n_pending": 1
     },
     "first_date": "2026-11-11",
     "recent": [
+      {
+        "date": "2026-12-17",
+        "sport": "NFL",
+        "kind": "desk pick",
+        "matchup": "SF @ LAC",
+        "team": "SF",
+        "market": "ML_AWAY",
+        "book_american": -562,
+        "result": "pending",
+        "payout_units": null,
+        "final": null
+      },
       {
         "date": "2026-12-15",
         "sport": "NHL",
@@ -420,18 +432,6 @@
         "result": "won",
         "payout_units": 0.6452,
         "final": "COL 2 @ NYI 1"
-      },
-      {
-        "date": "2026-12-06",
-        "sport": "NHL",
-        "kind": "lean",
-        "matchup": "WPG @ ANA",
-        "team": "ANA",
-        "market": "ML_HOME",
-        "book_american": -142,
-        "result": "won",
-        "payout_units": 0.7042,
-        "final": "WPG 3 @ ANA 4"
       }
     ],
     "definition": "The play shown for each major sport on each day, graded at the DraftKings price it was logged at. 'desk pick' = a pick with an edge under the desk's rule; 'lean' = the favourite the model and DraftKings both favour on a day the desk has no pick (not an edge). The two are counted separately and are never summed."
@@ -443,7 +443,7 @@
       "losses": 25,
       "net_units": -9.717,
       "roi_pct": -20.67,
-      "n_pending": 9,
+      "n_pending": 10,
       "n_clv": 26,
       "n_clv_early_close": 21,
       "avg_clv_pts": -0.08,
@@ -461,7 +461,7 @@
       "losses": 13,
       "net_units": -9.144,
       "roi_pct": -45.72,
-      "n_pending": 0,
+      "n_pending": 1,
       "n_clv": 15,
       "n_clv_early_close": 5,
       "avg_clv_pts": 0.57,
@@ -498,7 +498,7 @@
         "losses": 25,
         "net_units": -9.717,
         "roi_pct": -20.67,
-        "n_pending": 9,
+        "n_pending": 10,
         "n_clv": 26,
         "n_clv_early_close": 21,
         "avg_clv_pts": -0.08,
@@ -538,7 +538,7 @@
         "losses": 3,
         "net_units": 0.496,
         "roi_pct": 3.82,
-        "n_pending": 2,
+        "n_pending": 3,
         "n_clv": 7,
         "n_clv_early_close": 6,
         "avg_clv_pts": 1.29,
@@ -612,7 +612,7 @@
         "losses": 25,
         "net_units": -9.717,
         "roi_pct": -20.67,
-        "n_pending": 9,
+        "n_pending": 10,
         "n_clv": 26,
         "n_clv_early_close": 21,
         "avg_clv_pts": -0.08,
@@ -626,6 +626,42 @@
       }
     },
     "by_day": {
+      "2026-12-17": {
+        "n_settled": 0,
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null,
+        "n_pending": 1,
+        "n_clv": 0,
+        "n_clv_early_close": 0,
+        "avg_clv_pts": null,
+        "beat_close_pct": null,
+        "n_clv_better": 0,
+        "n_clv_same": 0,
+        "n_clv_worse": 0,
+        "beat_when_moved_pct": null,
+        "avg_clv_ev_pct": null,
+        "median_close_min_before": null,
+        "alpha": {
+          "n_settled": 0,
+          "wins": 0,
+          "losses": 0,
+          "net_units": 0,
+          "roi_pct": null,
+          "n_pending": 1,
+          "n_clv": 0,
+          "n_clv_early_close": 0,
+          "avg_clv_pts": null,
+          "beat_close_pct": null,
+          "n_clv_better": 0,
+          "n_clv_same": 0,
+          "n_clv_worse": 0,
+          "beat_when_moved_pct": null,
+          "avg_clv_ev_pct": null,
+          "median_close_min_before": null
+        }
+      },
       "2026-12-14": {
         "n_settled": 1,
         "wins": 0,
@@ -1093,42 +1129,6 @@
           "avg_clv_ev_pct": -2.46,
           "median_close_min_before": 6
         }
-      },
-      "2026-11-19": {
-        "n_settled": 1,
-        "wins": 0,
-        "losses": 1,
-        "net_units": -1.0,
-        "roi_pct": -100.0,
-        "n_pending": 0,
-        "n_clv": 0,
-        "n_clv_early_close": 1,
-        "avg_clv_pts": null,
-        "beat_close_pct": null,
-        "n_clv_better": 0,
-        "n_clv_same": 0,
-        "n_clv_worse": 0,
-        "beat_when_moved_pct": null,
-        "avg_clv_ev_pct": null,
-        "median_close_min_before": null,
-        "alpha": {
-          "n_settled": 1,
-          "wins": 0,
-          "losses": 1,
-          "net_units": -1.0,
-          "roi_pct": -100.0,
-          "n_pending": 0,
-          "n_clv": 0,
-          "n_clv_early_close": 1,
-          "avg_clv_pts": null,
-          "beat_close_pct": null,
-          "n_clv_better": 0,
-          "n_clv_same": 0,
-          "n_clv_worse": 0,
-          "beat_when_moved_pct": null,
-          "avg_clv_ev_pct": null,
-          "median_close_min_before": null
-        }
       }
     },
     "first_date": "2026-11-15",
@@ -1278,6 +1278,23 @@
         "team": "ARI",
         "market": "ML_HOME",
         "book_american": 184,
+        "result": "pending",
+        "payout_units": null,
+        "close_price": null,
+        "clv_pts": null,
+        "close_early": false,
+        "close_min_before": null,
+        "final": null
+      },
+      {
+        "date": "2026-12-17",
+        "sport": "NFL",
+        "grade": "B",
+        "is_alpha": true,
+        "matchup": "SF @ LAC",
+        "team": "SF",
+        "market": "ML_AWAY",
+        "book_american": -562,
         "result": "pending",
         "payout_units": null,
         "close_price": null,
@@ -2088,6 +2105,23 @@
     ],
     "open": [
       {
+        "date": "2026-12-17",
+        "sport": "NFL",
+        "grade": "B",
+        "is_alpha": true,
+        "matchup": "SF @ LAC",
+        "team": "SF",
+        "market": "ML_AWAY",
+        "book_american": -562,
+        "result": "pending",
+        "payout_units": null,
+        "close_price": null,
+        "clv_pts": null,
+        "close_early": false,
+        "close_min_before": null,
+        "final": null
+      },
+      {
         "date": "2026-12-20",
         "sport": "NFL",
         "grade": "B",
@@ -2299,10 +2333,10 @@
   "headline_basis": "all-time: working ledger + data/ledger_archive.json",
   "working_ledger_only": {
     "all": {
-      "n_settled": 19019,
-      "wins": 11357,
-      "losses": 7658,
-      "net_units": -1187.344,
+      "n_settled": 19015,
+      "wins": 11355,
+      "losses": 7656,
+      "net_units": -1186.16,
       "roi_pct": -6.24
     },
     "curated": {
@@ -2397,41 +2431,17 @@
   "restatement": {
     "date": "2026-10-23",
     "note": "The headline became ALL-TIME on 2026-10-23. 5,946 settled picks that the old tail-cut eviction had destroyed (May-June 2026, the 07-06 erosion and the run-up to 09-03) were rebuilt from git history at each pick's final state, with today's duplicate-wager rule re-applied, and folded back in. They are mostly the raw May-June MLB prop firehose (2,961-2,983, -1,256.9u), so the firehose ROI fell; the curated record changed by the curated picks among them. Before this date the published numbers covered the working window only -- working_ledger_only keeps that basis.",
-    "n_archived_in_headline": 11855
+    "n_archived_in_headline": 11859
   },
-  "n_added_this_run": 0,
+  "n_added_this_run": 3,
   "n_newly_settled_this_run": 0,
   "n_resettled_this_run": 0,
   "n_voided_this_run": 0,
   "n_duplicates_collapsed_this_run": 1,
-  "n_duplicate_adds_blocked_this_run": 70,
+  "n_duplicate_adds_blocked_this_run": 74,
   "n_reconciled_settled_voids": 0,
   "n_bootstrapped_from_locks_history": 1,
   "by_source": {
-    "soccer_cards_cards_under_5.0": {
-      "n": 272,
-      "wins": 159,
-      "losses": 113,
-      "pushes": 0,
-      "net_units": -36.693,
-      "hit_rate": 0.5846,
-      "roi_pct": -13.49,
-      "by_price_class": {
-        "C": {
-          "n": 272,
-          "wins": 159,
-          "losses": 113,
-          "net_units": -36.701,
-          "roi_pct": -13.49
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
     "soccer_total_total_under_3.5": {
       "n": 240,
       "wins": 153,
@@ -3222,6 +3232,30 @@
           "losses": 1,
           "net_units": 1.288,
           "roi_pct": 21.47
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "soccer_cards_cards_under_5.0": {
+      "n": 272,
+      "wins": 159,
+      "losses": 113,
+      "pushes": 0,
+      "net_units": -36.694,
+      "hit_rate": 0.5846,
+      "roi_pct": -13.49,
+      "by_price_class": {
+        "C": {
+          "n": 272,
+          "wins": 159,
+          "losses": 113,
+          "net_units": -36.701,
+          "roi_pct": -13.49
         }
       },
       "sportsbook": {
@@ -14366,14 +14400,6 @@
     }
   },
   "by_market_family": {
-    "cards_under": {
-      "n": 264,
-      "wins": 154,
-      "losses": 110,
-      "pushes": 0,
-      "net_units": -36.432,
-      "hit_rate": 0.5833
-    },
     "total_under": {
       "n": 175,
       "wins": 114,
@@ -14621,6 +14647,14 @@
       "pushes": 0,
       "net_units": -1.072,
       "hit_rate": 0.5
+    },
+    "cards_under": {
+      "n": 260,
+      "wins": 152,
+      "losses": 108,
+      "pushes": 0,
+      "net_units": -35.243,
+      "hit_rate": 0.5846
     },
     "total_games_under": {
       "n": 48,
@@ -15224,14 +15258,6 @@
     }
   },
   "by_canonical": {
-    "cards_under": {
-      "n": 264,
-      "wins": 154,
-      "losses": 110,
-      "pushes": 0,
-      "net_units": -36.432,
-      "hit_rate": 0.5833
-    },
     "total_under": {
       "n": 175,
       "wins": 114,
@@ -15479,6 +15505,14 @@
       "pushes": 0,
       "net_units": -1.072,
       "hit_rate": 0.5
+    },
+    "cards_under": {
+      "n": 260,
+      "wins": 152,
+      "losses": 108,
+      "pushes": 0,
+      "net_units": -35.243,
+      "hit_rate": 0.5846
     },
     "total_games_under": {
       "n": 48,
@@ -16122,7 +16156,7 @@
       "pushes": 0,
       "pending": 2,
       "void": 0,
-      "net_units": -16.922,
+      "net_units": -16.92,
       "hit_rate": 0.6811,
       "roi_pct": -3.05,
       "markets": 4
@@ -16258,12 +16292,12 @@
       "markets": 1
     },
     "NFL": {
-      "n": 7682,
+      "n": 7683,
       "settled": 6871,
       "wins": 4971,
       "losses": 1900,
       "pushes": 0,
-      "pending": 811,
+      "pending": 812,
       "void": 0,
       "net_units": -91.992,
       "hit_rate": 0.7235,
@@ -16284,12 +16318,12 @@
       "markets": 12
     },
     "NBA": {
-      "n": 4084,
+      "n": 4087,
       "settled": 3987,
       "wins": 2621,
       "losses": 1366,
       "pushes": 0,
-      "pending": 97,
+      "pending": 100,
       "void": 0,
       "net_units": -53.169,
       "hit_rate": 0.6574,
@@ -16345,12 +16379,12 @@
         "label": "10/23-11/2 -- season-to-date form (judged)"
       },
       "form_v3": {
-        "n": 5188,
+        "n": 5189,
         "settled": 4377,
         "wins": 3211,
         "losses": 1166,
         "pushes": 0,
-        "pending": 811,
+        "pending": 812,
         "void": 0,
         "net_units": 3.006,
         "hit_rate": 0.7336,
@@ -16369,140 +16403,6 @@
     "hit_rate": 0.6765
   },
   "picks": [
-    {
-      "source": "soccer_cards_cards_under_5.0",
-      "sport": "MLS",
-      "player_or_matchup": "FC Dallas @ LA Galaxy",
-      "market": "CARDS_UNDER_5.0",
-      "prob": 0.693,
-      "fair_american": -226,
-      "p_predicted": 0.693,
-      "matchup": "FC Dallas @ LA Galaxy",
-      "date": "2026-08-02",
-      "pick_id": "soccer_cards_cards_under_5_0|MLS|FC_Dallas___LA_Galaxy|CARDS_UNDER_5_0|2026-08-02",
-      "settled": true,
-      "result": "lost",
-      "payout_units": -1.0,
-      "recorded_at": "2026-08-01T15:06:11",
-      "p_calibrated": 0.6111,
-      "outcome": {
-        "final_score": "FC Dallas 0-0 LA Galaxy",
-        "total_cards": 6,
-        "total_goals": 0,
-        "scorers": [],
-        "market": "CARDS_UNDER_5.0",
-        "verify": "FC Dallas 0-0 LA Galaxy: 6 cards (line 5.0) \u2014 CARDS_UNDER_5.0"
-      },
-      "settled_at": "2026-08-02T06:48:24",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
-    {
-      "source": "soccer_cards_cards_under_5.0",
-      "sport": "MLS",
-      "player_or_matchup": "Charlotte FC @ Chicago Fire FC",
-      "market": "CARDS_UNDER_5.0",
-      "prob": 0.703,
-      "fair_american": -237,
-      "p_predicted": 0.703,
-      "matchup": "Charlotte FC @ Chicago Fire FC",
-      "date": "2026-08-02",
-      "pick_id": "soccer_cards_cards_under_5_0|MLS|Charlotte_FC___Chicago_Fire_FC|CARDS_UNDER_5_0|2026-08-02",
-      "settled": true,
-      "result": "won",
-      "payout_units": 0.4219,
-      "recorded_at": "2026-08-01T15:06:11",
-      "p_calibrated": 0.6111,
-      "outcome": {
-        "final_score": "Charlotte FC 1-2 Chicago Fire FC",
-        "total_cards": 3,
-        "total_goals": 3,
-        "scorers": [
-          "pep biel",
-          "robert lewandowski",
-          "robert lewandowski"
-        ],
-        "market": "CARDS_UNDER_5.0",
-        "verify": "Charlotte FC 1-2 Chicago Fire FC: 3 cards (line 5.0) \u2014 CARDS_UNDER_5.0"
-      },
-      "settled_at": "2026-08-02T03:58:06",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
-    {
-      "source": "soccer_cards_cards_under_5.0",
-      "sport": "MLS",
-      "player_or_matchup": "Real Salt Lake @ St. Louis CITY SC",
-      "market": "CARDS_UNDER_5.0",
-      "prob": 0.703,
-      "fair_american": -237,
-      "p_predicted": 0.703,
-      "matchup": "Real Salt Lake @ St. Louis CITY SC",
-      "date": "2026-08-02",
-      "pick_id": "soccer_cards_cards_under_5_0|MLS|Real_Salt_Lake___St__Louis_CITY_SC|CARDS_UNDER_5_0|2026-08-02",
-      "settled": true,
-      "result": "lost",
-      "payout_units": -1.0,
-      "recorded_at": "2026-08-01T15:06:11",
-      "p_calibrated": 0.6111,
-      "outcome": {
-        "final_score": "Real Salt Lake 1-1 St. Louis CITY SC",
-        "total_cards": 6,
-        "total_goals": 2,
-        "scorers": [
-          "sergi solans",
-          "marcel hartel"
-        ],
-        "market": "CARDS_UNDER_5.0",
-        "verify": "Real Salt Lake 1-1 St. Louis CITY SC: 6 cards (line 5.0) \u2014 CARDS_UNDER_5.0"
-      },
-      "settled_at": "2026-08-02T03:58:06",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
-    {
-      "source": "soccer_cards_cards_under_5.0",
-      "sport": "MLS",
-      "player_or_matchup": "Houston Dynamo FC @ Sporting Kansas City",
-      "market": "CARDS_UNDER_5.0",
-      "prob": 0.717,
-      "fair_american": -254,
-      "p_predicted": 0.717,
-      "matchup": "Houston Dynamo FC @ Sporting Kansas City",
-      "date": "2026-08-02",
-      "pick_id": "soccer_cards_cards_under_5_0|MLS|Houston_Dynamo_FC___Sporting_Kansas_City|CARDS_UNDER_5_0|2026-08-02",
-      "settled": true,
-      "result": "won",
-      "payout_units": 0.3937,
-      "recorded_at": "2026-08-01T15:06:11",
-      "p_calibrated": 0.6348,
-      "outcome": {
-        "final_score": "Houston Dynamo FC 2-0 Sporting Kansas City",
-        "total_cards": 3,
-        "total_goals": 2,
-        "scorers": [
-          "guilherme augusto",
-          "agust\u00edn bouzat"
-        ],
-        "market": "CARDS_UNDER_5.0",
-        "verify": "Houston Dynamo FC 2-0 Sporting Kansas City: 3 cards (line 5.0) \u2014 CARDS_UNDER_5.0"
-      },
-      "settled_at": "2026-08-02T03:58:06",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
     {
       "source": "soccer_total_total_under_3.5",
       "sport": "MLS",
@@ -25357,7 +25257,7 @@
       "result": "won",
       "payout_units": 0.4975,
       "recorded_at": "2026-08-07T22:57:41",
-      "p_calibrated": 0.6022,
+      "p_calibrated": 0.6036,
       "outcome": {
         "final_score": "Houston Dynamo FC 2-0 New England Revolution",
         "total_cards": 2,
@@ -45677,7 +45577,7 @@
       "result": "won",
       "payout_units": 0.4739,
       "recorded_at": "2026-08-12T06:58:44",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "FC Cincinnati 1-1 Orlando City SC",
         "total_cards": 3,
@@ -45711,7 +45611,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-08-12T06:58:44",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Inter Miami CF 1-4 Nashville SC",
         "total_cards": 4,
@@ -45748,7 +45648,7 @@
       "result": "won",
       "payout_units": 0.4464,
       "recorded_at": "2026-08-12T06:58:44",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Red Bull New York 1-2 Atlanta United FC",
         "total_cards": 4,
@@ -45783,7 +45683,7 @@
       "result": "won",
       "payout_units": 0.4464,
       "recorded_at": "2026-08-12T06:58:44",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "D.C. United 1-1 CF Montr\u00e9al",
         "total_cards": 3,
@@ -45817,7 +45717,7 @@
       "result": "won",
       "payout_units": 0.4464,
       "recorded_at": "2026-08-12T06:58:44",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Columbus Crew 1-3 Charlotte FC",
         "total_cards": 4,
@@ -45853,7 +45753,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-12T06:58:44",
-      "p_calibrated": 0.6196,
+      "p_calibrated": 0.6218,
       "outcome": {
         "final_score": "Sporting Kansas City 0-2 Colorado Rapids",
         "total_cards": 6,
@@ -65655,7 +65555,7 @@
       "result": "won",
       "payout_units": 0.4167,
       "recorded_at": "2026-08-16T05:30:16",
-      "p_calibrated": 0.6174,
+      "p_calibrated": 0.6199,
       "outcome": {
         "final_score": "St. Louis CITY SC 3-1 San Jose Earthquakes",
         "total_cards": 3,
@@ -65860,7 +65760,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-16T14:42:47",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "FC Dallas 2-1 Austin FC",
         "total_cards": 7,
@@ -65895,7 +65795,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-16T14:42:47",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Philadelphia Union 3-2 New York City FC",
         "total_cards": 7,
@@ -65932,7 +65832,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-08-16T14:42:47",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Vancouver Whitecaps 2-0 Seattle Sounders FC",
         "total_cards": 3,
@@ -65966,7 +65866,7 @@
       "result": "won",
       "payout_units": 0.4237,
       "recorded_at": "2026-08-16T14:42:47",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Portland Timbers 1-2 Chicago Fire FC",
         "total_cards": 4,
@@ -67836,7 +67736,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-17T06:04:32",
-      "p_calibrated": 0.5975,
+      "p_calibrated": 0.5978,
       "outcome": {
         "final_score": "CF Montr\u00e9al 2-1 Columbus Crew",
         "total_cards": 6,
@@ -67870,7 +67770,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-17T06:04:32",
-      "p_calibrated": 0.5975,
+      "p_calibrated": 0.5978,
       "outcome": {
         "final_score": "New York City FC 1-2 FC Cincinnati",
         "total_cards": 6,
@@ -67905,7 +67805,7 @@
       "result": "won",
       "payout_units": 0.5051,
       "recorded_at": "2026-08-17T06:04:32",
-      "p_calibrated": 0.5975,
+      "p_calibrated": 0.5978,
       "outcome": {
         "final_score": "St. Louis CITY SC 1-1 Sporting Kansas City",
         "total_cards": 4,
@@ -67939,7 +67839,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-17T06:04:32",
-      "p_calibrated": 0.6045,
+      "p_calibrated": 0.6065,
       "outcome": {
         "final_score": "LAFC 0-1 Colorado Rapids",
         "total_cards": 6,
@@ -67970,7 +67870,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-17T06:04:32",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Atlanta United FC 2-1 Minnesota United FC",
         "total_cards": 7,
@@ -68005,7 +67905,7 @@
       "result": "won",
       "payout_units": 0.4785,
       "recorded_at": "2026-08-17T06:04:32",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Houston Dynamo FC 1-0 Vancouver Whitecaps",
         "total_cards": 3,
@@ -68038,7 +67938,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-17T06:04:32",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "FC Dallas 4-3 Real Salt Lake",
         "total_cards": 6,
@@ -68077,7 +67977,7 @@
       "result": "won",
       "payout_units": 0.4237,
       "recorded_at": "2026-08-17T06:04:32",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "San Diego FC 1-3 Portland Timbers",
         "total_cards": 3,
@@ -85183,7 +85083,7 @@
       "result": "won",
       "payout_units": 0.5102,
       "recorded_at": "2026-08-20T05:24:29",
-      "p_calibrated": 0.5963,
+      "p_calibrated": 0.5964,
       "outcome": {
         "final_score": "LA Galaxy 2-2 CF Montr\u00e9al",
         "total_cards": 3,
@@ -85219,7 +85119,7 @@
       "result": "won",
       "payout_units": 0.5,
       "recorded_at": "2026-08-20T05:24:29",
-      "p_calibrated": 0.5999,
+      "p_calibrated": 0.6007,
       "outcome": {
         "final_score": "Real Salt Lake 1-2 Orlando City SC",
         "total_cards": 4,
@@ -85254,7 +85154,7 @@
       "result": "won",
       "payout_units": 0.4739,
       "recorded_at": "2026-08-20T05:24:29",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Seattle Sounders FC 1-1 FC Cincinnati",
         "total_cards": 3,
@@ -85288,7 +85188,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-20T05:24:29",
-      "p_calibrated": 0.6218,
+      "p_calibrated": 0.6236,
       "outcome": {
         "final_score": "FC Dallas 0-5 Vancouver Whitecaps",
         "total_cards": 5,
@@ -101815,7 +101715,7 @@
       "result": "won",
       "payout_units": 0.5076,
       "recorded_at": "2026-08-23T14:43:45",
-      "p_calibrated": 0.5963,
+      "p_calibrated": 0.5964,
       "outcome": {
         "final_score": "Sporting Kansas City 1-2 Atlanta United FC",
         "total_cards": 3,
@@ -113438,7 +113338,7 @@
       "result": "won",
       "payout_units": 0.5076,
       "recorded_at": "2026-08-27T23:50:36",
-      "p_calibrated": 0.5963,
+      "p_calibrated": 0.5964,
       "outcome": {
         "final_score": "Charlotte FC 2-0 Atlanta United FC",
         "total_cards": 2,
@@ -113472,7 +113372,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-27T23:50:36",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "LA Galaxy 1-3 San Diego FC",
         "total_cards": 7,
@@ -113508,7 +113408,7 @@
       "result": "won",
       "payout_units": 0.4587,
       "recorded_at": "2026-08-27T23:50:36",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Philadelphia Union 3-1 Red Bull New York",
         "total_cards": 3,
@@ -113544,7 +113444,7 @@
       "result": "won",
       "payout_units": 0.4444,
       "recorded_at": "2026-08-27T23:50:36",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "San Jose Earthquakes 0-0 Houston Dynamo FC",
         "total_cards": 1,
@@ -113575,7 +113475,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-27T23:50:36",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Orlando City SC 3-3 Minnesota United FC",
         "total_cards": 5,
@@ -113613,7 +113513,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-27T23:50:36",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Real Salt Lake 0-1 Colorado Rapids",
         "total_cards": 8,
@@ -113646,7 +113546,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-27T23:50:36",
-      "p_calibrated": 0.6239,
+      "p_calibrated": 0.6255,
       "outcome": {
         "final_score": "New York City FC 1-1 Toronto FC",
         "total_cards": 6,
@@ -113680,7 +113580,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-08-27T23:50:36",
-      "p_calibrated": 0.6239,
+      "p_calibrated": 0.6255,
       "outcome": {
         "final_score": "Austin FC 2-1 Portland Timbers",
         "total_cards": 5,
@@ -120969,7 +120869,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-09-03T00:20:52",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "LASK Linz 0-1 AEK Athens",
         "total_cards": 4,
@@ -121002,7 +120902,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-03T00:20:52",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Aston Villa 3-2 Club Brugge",
         "total_cards": 6,
@@ -121039,7 +120939,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-09-03T00:20:52",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Villarreal 2-3 Borussia Dortmund",
         "total_cards": 4,
@@ -121074,7 +120974,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-09-03T00:20:52",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Manchester City 2-0 FC Porto",
         "total_cards": 5,
@@ -121108,7 +121008,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-09-03T00:20:52",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Real Betis 3-2 Lille",
         "total_cards": 5,
@@ -121145,7 +121045,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-09-03T00:20:52",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Internazionale 1-2 Real Madrid",
         "total_cards": 4,
@@ -125680,7 +125580,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-05T15:19:48",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Atlanta United FC 2-2 Inter Miami CF",
         "total_cards": 9,
@@ -125716,7 +125616,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-05T15:19:48",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Houston Dynamo FC 0-0 Charlotte FC",
         "total_cards": 9,
@@ -125747,7 +125647,7 @@
       "result": "won",
       "payout_units": 0.4167,
       "recorded_at": "2026-09-05T15:19:48",
-      "p_calibrated": 0.6174,
+      "p_calibrated": 0.6199,
       "outcome": {
         "final_score": "Minnesota United FC 4-5 Portland Timbers",
         "total_cards": 4,
@@ -128317,7 +128217,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-06T15:32:29",
-      "p_calibrated": 0.5987,
+      "p_calibrated": 0.5993,
       "outcome": {
         "final_score": "Inter Miami CF 1-1 Chicago Fire FC",
         "total_cards": 5,
@@ -128351,7 +128251,7 @@
       "result": "won",
       "payout_units": 0.4902,
       "recorded_at": "2026-09-06T15:32:29",
-      "p_calibrated": 0.6057,
+      "p_calibrated": 0.6079,
       "outcome": {
         "final_score": "Red Bull New York 0-2 LAFC",
         "total_cards": 4,
@@ -128385,7 +128285,7 @@
       "result": "won",
       "payout_units": 0.4878,
       "recorded_at": "2026-09-06T15:32:29",
-      "p_calibrated": 0.6069,
+      "p_calibrated": 0.6093,
       "outcome": {
         "final_score": "Orlando City SC 3-2 Atlanta United FC",
         "total_cards": 3,
@@ -128420,7 +128320,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-06T15:32:29",
-      "p_calibrated": 0.6081,
+      "p_calibrated": 0.6108,
       "outcome": {
         "final_score": "St. Louis CITY SC 2-2 Portland Timbers",
         "total_cards": 5,
@@ -128456,7 +128356,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-06T15:32:29",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "San Jose Earthquakes 3-2 San Diego FC",
         "total_cards": 10,
@@ -128493,7 +128393,7 @@
       "result": "won",
       "payout_units": 0.4425,
       "recorded_at": "2026-09-06T15:32:29",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "FC Dallas 2-1 Minnesota United FC",
         "total_cards": 4,
@@ -128528,7 +128428,7 @@
       "result": "won",
       "payout_units": 0.4219,
       "recorded_at": "2026-09-06T15:32:29",
-      "p_calibrated": 0.6131,
+      "p_calibrated": 0.6162,
       "outcome": {
         "final_score": "Charlotte FC 2-1 CF Montr\u00e9al",
         "total_cards": 3,
@@ -128563,7 +128463,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-06T15:32:29",
-      "p_calibrated": 0.6152,
+      "p_calibrated": 0.618,
       "outcome": {
         "final_score": "Real Salt Lake 1-2 Houston Dynamo FC",
         "total_cards": 5,
@@ -148526,7 +148426,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-09-09T19:00:10",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Feyenoord Rotterdam 1-5 Barcelona",
         "total_cards": 2,
@@ -148564,7 +148464,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-09-09T19:00:10",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Viking FK 1-3 VfB Stuttgart",
         "total_cards": 3,
@@ -148600,7 +148500,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-09-09T19:00:10",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Atl\u00e9tico Madrid 1-2 Liverpool",
         "total_cards": 2,
@@ -148635,7 +148535,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-09-09T19:00:10",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Arsenal 1-0 Napoli",
         "total_cards": 3,
@@ -148668,7 +148568,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-09-09T19:00:10",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Slovan Bratislava 1-6 Paris Saint-Germain",
         "total_cards": 1,
@@ -148707,7 +148607,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-09T19:00:10",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Galatasaray 1-3 Sporting CP",
         "total_cards": 6,
@@ -150065,7 +149965,7 @@
       "result": "won",
       "payout_units": 0.4878,
       "recorded_at": "2026-09-10T16:30:53",
-      "p_calibrated": 0.6069,
+      "p_calibrated": 0.6093,
       "outcome": {
         "final_score": "Seattle Sounders FC 1-1 LA Galaxy",
         "total_cards": 2,
@@ -150099,7 +149999,7 @@
       "result": "won",
       "payout_units": 0.4717,
       "recorded_at": "2026-09-10T16:30:53",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "LAFC 1-3 Sporting Kansas City",
         "total_cards": 4,
@@ -150135,7 +150035,7 @@
       "result": "won",
       "payout_units": 0.4673,
       "recorded_at": "2026-09-10T16:30:53",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Minnesota United FC 2-4 St. Louis CITY SC",
         "total_cards": 3,
@@ -150173,7 +150073,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-10T16:30:53",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Houston Dynamo FC 0-1 San Jose Earthquakes",
         "total_cards": 5,
@@ -150206,7 +150106,7 @@
       "result": "won",
       "payout_units": 0.4464,
       "recorded_at": "2026-09-10T16:30:53",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Charlotte FC 3-3 FC Cincinnati",
         "total_cards": 3,
@@ -150244,7 +150144,7 @@
       "result": "won",
       "payout_units": 0.4444,
       "recorded_at": "2026-09-10T16:30:53",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "New York City FC 2-0 Real Salt Lake",
         "total_cards": 4,
@@ -150278,7 +150178,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-10T16:30:53",
-      "p_calibrated": 0.6326,
+      "p_calibrated": 0.6329,
       "outcome": {
         "final_score": "Atlanta United FC 0-0 D.C. United",
         "total_cards": 5,
@@ -151565,7 +151465,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-10T18:52:32",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "AS Roma 1-1 Fenerbahce",
         "total_cards": 6,
@@ -151599,7 +151499,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-10T18:52:32",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Shakhtar Donetsk 1-1 PSV Eindhoven",
         "total_cards": 10,
@@ -151633,7 +151533,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-09-10T18:52:32",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Bodo/Glimt 0-5 Bayern Munich",
         "total_cards": 2,
@@ -151670,7 +151570,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-09-10T18:52:32",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "RB Leipzig 1-4 Como",
         "total_cards": 5,
@@ -151707,7 +151607,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-09-10T18:52:32",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Sabah FK 0-4 Manchester United",
         "total_cards": 2,
@@ -151743,7 +151643,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-09-10T18:52:32",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Lens 3-2 Slavia Prague",
         "total_cards": 2,
@@ -158013,7 +157913,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-13T10:14:55",
-      "p_calibrated": 0.6305,
+      "p_calibrated": 0.6311,
       "outcome": {
         "final_score": "Hull City 2-2 Chelsea",
         "total_cards": 6,
@@ -158302,7 +158202,7 @@
       "result": "won",
       "payout_units": 0.4673,
       "recorded_at": "2026-09-13T16:26:12",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "New England Revolution 2-1 Chicago Fire FC",
         "total_cards": 4,
@@ -162551,7 +162451,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-15T17:06:23",
-      "p_calibrated": 0.6045,
+      "p_calibrated": 0.6065,
       "outcome": {
         "final_score": "Red Bull New York 1-0 New York City FC",
         "total_cards": 5,
@@ -189276,7 +189176,7 @@
       "result": "won",
       "payout_units": 0.4926,
       "recorded_at": "2026-09-19T17:19:19",
-      "p_calibrated": 0.6045,
+      "p_calibrated": 0.6065,
       "outcome": {
         "final_score": "Columbus Crew 2-0 CF Montr\u00e9al",
         "total_cards": 3,
@@ -189310,7 +189210,7 @@
       "result": "won",
       "payout_units": 0.4695,
       "recorded_at": "2026-09-19T17:19:19",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Atlanta United FC 1-0 Portland Timbers",
         "total_cards": 4,
@@ -189343,7 +189243,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-09-19T17:19:19",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Orlando City SC 2-4 New England Revolution",
         "total_cards": 4,
@@ -189381,7 +189281,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-19T17:19:19",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "LAFC 2-2 San Jose Earthquakes",
         "total_cards": 5,
@@ -189417,7 +189317,7 @@
       "result": "won",
       "payout_units": 0.4237,
       "recorded_at": "2026-09-19T17:19:19",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Chicago Fire FC 0-3 Nashville SC",
         "total_cards": 2,
@@ -189452,7 +189352,7 @@
       "result": "won",
       "payout_units": 0.4098,
       "recorded_at": "2026-09-19T17:19:19",
-      "p_calibrated": 0.6239,
+      "p_calibrated": 0.6255,
       "outcome": {
         "final_score": "Austin FC 0-0 FC Dallas",
         "total_cards": 4,
@@ -189483,7 +189383,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-19T17:19:19",
-      "p_calibrated": 0.6305,
+      "p_calibrated": 0.6311,
       "outcome": {
         "final_score": "Hull City 1-2 Newcastle United",
         "total_cards": 5,
@@ -189518,7 +189418,7 @@
       "result": "won",
       "payout_units": 0.4032,
       "recorded_at": "2026-09-19T17:19:19",
-      "p_calibrated": 0.6305,
+      "p_calibrated": 0.6311,
       "outcome": {
         "final_score": "Coventry City 1-0 Nottingham Forest",
         "total_cards": 2,
@@ -192842,7 +192742,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-20T16:14:45",
-      "p_calibrated": 0.6305,
+      "p_calibrated": 0.6311,
       "outcome": {
         "final_score": "Crystal Palace 0-0 Leeds United",
         "total_cards": 5,
@@ -192873,7 +192773,7 @@
       "result": "won",
       "payout_units": 0.4032,
       "recorded_at": "2026-09-20T16:14:45",
-      "p_calibrated": 0.6305,
+      "p_calibrated": 0.6311,
       "outcome": {
         "final_score": "Manchester United 1-1 Fulham",
         "total_cards": 3,
@@ -195983,7 +195883,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-09-21T19:21:06",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Real Salt Lake 0-2 Seattle Sounders FC",
         "total_cards": 6,
@@ -216464,7 +216364,7 @@
       "result": "won",
       "payout_units": 0.4808,
       "recorded_at": "2026-10-22T22:30:58",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Charlotte FC 2-3 Portland Timbers",
         "total_cards": 2,
@@ -216501,7 +216401,7 @@
       "result": "won",
       "payout_units": 0.463,
       "recorded_at": "2026-10-22T22:30:58",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Seattle Sounders FC 2-2 San Diego FC",
         "total_cards": 2,
@@ -216537,7 +216437,7 @@
       "result": "won",
       "payout_units": 0.4587,
       "recorded_at": "2026-10-22T22:30:58",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Vancouver Whitecaps 0-1 Colorado Rapids",
         "total_cards": 2,
@@ -216570,7 +216470,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-10-22T22:30:58",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Austin FC 2-1 Sporting Kansas City",
         "total_cards": 7,
@@ -216605,7 +216505,7 @@
       "result": "won",
       "payout_units": 0.4292,
       "recorded_at": "2026-10-22T22:30:58",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "FC Cincinnati 2-0 D.C. United",
         "total_cards": 3,
@@ -216639,7 +216539,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-10-22T22:30:58",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Chicago Fire FC 3-2 Atlanta United FC",
         "total_cards": 7,
@@ -216676,7 +216576,7 @@
       "result": "won",
       "payout_units": 0.4202,
       "recorded_at": "2026-10-22T22:30:58",
-      "p_calibrated": 0.6131,
+      "p_calibrated": 0.6162,
       "outcome": {
         "final_score": "New England Revolution 2-1 Philadelphia Union",
         "total_cards": 3,
@@ -216711,7 +216611,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-10-22T22:30:58",
-      "p_calibrated": 0.6218,
+      "p_calibrated": 0.6236,
       "outcome": {
         "final_score": "Minnesota United FC 0-0 Houston Dynamo FC",
         "total_cards": 5,
@@ -242168,7 +242068,7 @@
       "result": "won",
       "payout_units": 0.4032,
       "recorded_at": "2026-10-24T21:11:17",
-      "p_calibrated": 0.6305,
+      "p_calibrated": 0.6311,
       "outcome": {
         "final_score": "Fulham 1-0 Coventry City",
         "total_cards": 2,
@@ -242671,7 +242571,7 @@
       "result": "won",
       "payout_units": 0.5,
       "recorded_at": "2026-10-25T18:40:02",
-      "p_calibrated": 0.601,
+      "p_calibrated": 0.6021,
       "outcome": {
         "final_score": "LA Galaxy 2-2 LAFC",
         "total_cards": 2,
@@ -242707,7 +242607,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-10-25T18:40:02",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Newcastle United 2-0 Crystal Palace",
         "total_cards": 6,
@@ -242741,7 +242641,7 @@
       "result": "won",
       "payout_units": 0.4545,
       "recorded_at": "2026-10-25T18:40:02",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Brentford 1-1 Hull City",
         "total_cards": 1,
@@ -242775,7 +242675,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-10-25T18:40:02",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "AFC Bournemouth 3-0 Manchester United",
         "total_cards": 5,
@@ -246852,7 +246752,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-10-26T16:46:58",
-      "p_calibrated": 0.601,
+      "p_calibrated": 0.6021,
       "outcome": {
         "final_score": "Portland Timbers 3-2 St. Louis CITY SC",
         "total_cards": 5,
@@ -246889,7 +246789,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-10-26T16:46:58",
-      "p_calibrated": 0.601,
+      "p_calibrated": 0.6021,
       "outcome": {
         "final_score": "Colorado Rapids 2-2 San Jose Earthquakes",
         "total_cards": 9,
@@ -246925,7 +246825,7 @@
       "result": "won",
       "payout_units": 0.4831,
       "recorded_at": "2026-10-26T16:46:58",
-      "p_calibrated": 0.6104,
+      "p_calibrated": 0.6136,
       "outcome": {
         "final_score": "FC Cincinnati 2-2 Inter Miami CF",
         "total_cards": 3,
@@ -246961,7 +246861,7 @@
       "result": "won",
       "payout_units": 0.4785,
       "recorded_at": "2026-10-26T16:46:58",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Orlando City SC 2-2 Chicago Fire FC",
         "total_cards": 4,
@@ -246997,7 +246897,7 @@
       "result": "won",
       "payout_units": 0.4831,
       "recorded_at": "2026-10-26T16:46:58",
-      "p_calibrated": 0.6104,
+      "p_calibrated": 0.6136,
       "outcome": {
         "final_score": "Houston Dynamo FC 1-0 Seattle Sounders FC",
         "total_cards": 2,
@@ -247030,7 +246930,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-10-26T16:46:58",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Atlanta United FC 1-2 New York City FC",
         "total_cards": 6,
@@ -247065,7 +246965,7 @@
       "result": "won",
       "payout_units": 0.4484,
       "recorded_at": "2026-10-26T16:46:58",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Sporting Kansas City 1-3 Minnesota United FC",
         "total_cards": 4,
@@ -247101,7 +247001,7 @@
       "result": "won",
       "payout_units": 0.4329,
       "recorded_at": "2026-10-26T16:46:58",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "CF Montr\u00e9al 0-4 Charlotte FC",
         "total_cards": 3,
@@ -247137,7 +247037,7 @@
       "result": "won",
       "payout_units": 0.4167,
       "recorded_at": "2026-10-26T16:46:58",
-      "p_calibrated": 0.6174,
+      "p_calibrated": 0.6199,
       "outcome": {
         "final_score": "Real Salt Lake 2-1 Austin FC",
         "total_cards": 3,
@@ -271510,7 +271410,7 @@
       "result": "won",
       "payout_units": 0.4673,
       "recorded_at": "2026-10-28T16:43:01",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Fulham 1-1 Aston Villa",
         "total_cards": 4,
@@ -271543,7 +271443,7 @@
       "result": "won",
       "payout_units": 0.4608,
       "recorded_at": "2026-10-28T16:43:01",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Nottingham Forest 0-2 Brentford",
         "total_cards": 4,
@@ -271576,7 +271476,7 @@
       "result": "won",
       "payout_units": 0.4065,
       "recorded_at": "2026-10-28T16:43:01",
-      "p_calibrated": 0.6283,
+      "p_calibrated": 0.6292,
       "outcome": {
         "final_score": "Crystal Palace 0-2 Tottenham Hotspur",
         "total_cards": 3,
@@ -276507,7 +276407,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-10-28T19:34:20",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "VfB Stuttgart 0-2 Galatasaray",
         "total_cards": 8,
@@ -276541,7 +276441,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-10-28T19:34:20",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "price_provenance": {
         "inferred": true,
         "class": "C",
@@ -276576,7 +276476,7 @@
       "result": "won",
       "payout_units": 0.4202,
       "recorded_at": "2026-10-28T19:34:20",
-      "p_calibrated": 0.6131,
+      "p_calibrated": 0.6162,
       "price_provenance": {
         "inferred": true,
         "class": "C",
@@ -278421,7 +278321,7 @@
       "result": "won",
       "payout_units": 0.4831,
       "recorded_at": "2026-10-29T16:32:10",
-      "p_calibrated": 0.6092,
+      "p_calibrated": 0.6122,
       "outcome": {
         "final_score": "Real Salt Lake 1-2 San Jose Earthquakes",
         "total_cards": 4,
@@ -278456,7 +278356,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-10-29T16:32:10",
-      "p_calibrated": 0.6104,
+      "p_calibrated": 0.6136,
       "outcome": {
         "final_score": "Chicago Fire FC 4-2 Colorado Rapids",
         "total_cards": 6,
@@ -278494,7 +278394,7 @@
       "result": "won",
       "payout_units": 0.4673,
       "recorded_at": "2026-10-29T16:32:10",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Philadelphia Union 0-1 FC Cincinnati",
         "total_cards": 0,
@@ -278527,7 +278427,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-10-29T16:32:10",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "FC Dallas 1-1 Sporting Kansas City",
         "total_cards": 7,
@@ -278561,7 +278461,7 @@
       "result": "won",
       "payout_units": 0.4065,
       "recorded_at": "2026-10-29T16:32:10",
-      "p_calibrated": 0.6283,
+      "p_calibrated": 0.6292,
       "outcome": {
         "final_score": "San Diego FC 1-0 St. Louis CITY SC",
         "total_cards": 3,
@@ -292193,7 +292093,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-11-01T15:43:31",
-      "p_calibrated": 0.6092,
+      "p_calibrated": 0.6122,
       "outcome": {
         "final_score": "Minnesota United FC 3-1 LAFC",
         "total_cards": 7,
@@ -292229,7 +292129,7 @@
       "result": "won",
       "payout_units": 0.4525,
       "recorded_at": "2026-11-01T15:43:31",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Toronto FC 1-3 Atlanta United FC",
         "total_cards": 2,
@@ -299415,7 +299315,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-11-03T03:34:06",
-      "p_calibrated": 0.6152,
+      "p_calibrated": 0.618,
       "outcome": {
         "final_score": "Everton 1-0 Newcastle United",
         "total_cards": 7,
@@ -331578,7 +331478,7 @@
       "result": "won",
       "payout_units": 0.5025,
       "recorded_at": "2026-11-04T12:44:59",
-      "p_calibrated": 0.5999,
+      "p_calibrated": 0.6007,
       "outcome": {
         "final_score": "New York City FC 1-0 D.C. United",
         "total_cards": 3,
@@ -331611,7 +331511,7 @@
       "result": "won",
       "payout_units": 0.5,
       "recorded_at": "2026-11-04T12:44:59",
-      "p_calibrated": 0.5999,
+      "p_calibrated": 0.6007,
       "outcome": {
         "final_score": "Charlotte FC 3-3 Inter Miami CF",
         "total_cards": 2,
@@ -331649,7 +331549,7 @@
       "result": "won",
       "payout_units": 0.5025,
       "recorded_at": "2026-11-04T12:44:59",
-      "p_calibrated": 0.5999,
+      "p_calibrated": 0.6007,
       "outcome": {
         "final_score": "New York City FC 1-0 D.C. United",
         "total_cards": 3,
@@ -331682,7 +331582,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-11-04T12:44:59",
-      "p_calibrated": 0.6081,
+      "p_calibrated": 0.6108,
       "outcome": {
         "final_score": "Sporting Kansas City 1-0 San Diego FC",
         "total_cards": 5,
@@ -331715,7 +331615,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-11-04T12:44:59",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "San Jose Earthquakes 1-3 Minnesota United FC",
         "total_cards": 6,
@@ -331750,7 +331650,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-11-04T12:44:59",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "LA Galaxy 1-2 Real Salt Lake",
         "total_cards": 5,
@@ -331784,7 +331684,7 @@
       "result": "won",
       "payout_units": 0.4237,
       "recorded_at": "2026-11-04T12:44:59",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Portland Timbers 2-0 Austin FC",
         "total_cards": 1,
@@ -331818,7 +331718,7 @@
       "result": "won",
       "payout_units": 0.4098,
       "recorded_at": "2026-11-04T12:44:59",
-      "p_calibrated": 0.6261,
+      "p_calibrated": 0.6274,
       "outcome": {
         "final_score": "Toronto FC 1-4 Philadelphia Union",
         "total_cards": 4,
@@ -333024,7 +332924,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-11-04T20:18:51",
-      "p_calibrated": 0.6131,
+      "p_calibrated": 0.6162,
       "outcome": {
         "final_score": "Real Betis 1-2 Borussia Dortmund",
         "total_cards": 8,
@@ -333888,7 +333788,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-11-05T02:39:12",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Napoli 1-4 FC Porto",
         "total_cards": 6,
@@ -354119,7 +354019,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-11-07T18:43:22",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Tottenham Hotspur 0-1 Leeds United",
         "total_cards": 6,
@@ -354152,7 +354052,7 @@
       "result": "won",
       "payout_units": 0.4184,
       "recorded_at": "2026-11-07T18:43:22",
-      "p_calibrated": 0.6152,
+      "p_calibrated": 0.618,
       "outcome": {
         "final_score": "Newcastle United 1-1 Fulham",
         "total_cards": 2,
@@ -354969,7 +354869,7 @@
       "result": "won",
       "payout_units": 0.4016,
       "recorded_at": "2026-11-08T01:19:07",
-      "p_calibrated": 0.6326,
+      "p_calibrated": 0.6329,
       "outcome": {
         "final_score": "New England Revolution 0-1 Orlando City SC",
         "total_cards": 1,
@@ -355341,7 +355241,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-11-08T16:43:48",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "AFC Bournemouth 2-1 Ipswich Town",
         "total_cards": 5,
@@ -406819,7 +406719,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-11-14T19:13:10",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "FC Porto 1-0 Feyenoord Rotterdam",
         "total_cards": 6,
@@ -406850,7 +406750,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-11-14T19:13:10",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Lens 1-3 RB Leipzig",
         "total_cards": 6,
@@ -408599,7 +408499,7 @@
       "result": "won",
       "payout_units": 0.4808,
       "recorded_at": "2026-11-15T16:38:33",
-      "p_calibrated": 0.6104,
+      "p_calibrated": 0.6136,
       "outcome": {
         "final_score": "Sunderland 0-0 Aston Villa",
         "total_cards": 4,
@@ -408630,7 +408530,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-11-15T16:38:33",
-      "p_calibrated": 0.6104,
+      "p_calibrated": 0.6136,
       "outcome": {
         "final_score": "Ipswich Town 0-2 Tottenham Hotspur",
         "total_cards": 6,
@@ -408664,7 +408564,7 @@
       "result": "won",
       "payout_units": 0.4292,
       "recorded_at": "2026-11-15T16:38:33",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Nottingham Forest 0-2 AFC Bournemouth",
         "total_cards": 4,
@@ -408698,7 +408598,7 @@
       "result": "won",
       "payout_units": 0.4255,
       "recorded_at": "2026-11-15T16:38:33",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Crystal Palace 2-3 Coventry City",
         "total_cards": 4,
@@ -467635,7 +467535,7 @@
       "result": "won",
       "payout_units": 0.4292,
       "recorded_at": "2026-11-23T20:51:22",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Everton 0-4 Brentford",
         "total_cards": 2,
@@ -469945,7 +469845,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-11-24T23:38:14",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Aston Villa 0-1 Galatasaray",
         "total_cards": 7,
@@ -495625,7 +495525,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-11-25T23:16:26",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Viking FK 0-2 Atl\u00e9tico Madrid",
         "total_cards": 2,
@@ -495659,7 +495559,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-11-25T23:16:26",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Liverpool 3-0 Club Brugge",
         "total_cards": 1,
@@ -496971,7 +496871,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-11-26T04:16:24",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Bayern Munich 1-2 Lille",
         "total_cards": 2,
@@ -497005,7 +496905,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-11-26T04:16:24",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Fenerbahce 1-0 Shakhtar Donetsk",
         "total_cards": 3,
@@ -509239,7 +509139,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-11-29T16:27:58",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Tottenham Hotspur 2-0 Sunderland",
         "total_cards": 5,
@@ -513361,7 +513261,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-11-29T21:52:06",
-      "p_calibrated": 0.6152,
+      "p_calibrated": 0.618,
       "outcome": {
         "final_score": "Manchester City 2-2 Arsenal",
         "total_cards": 9,
@@ -539756,7 +539656,7 @@
       "result": "won",
       "payout_units": 0.4651,
       "recorded_at": "2026-12-02T17:25:52",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Paris Saint-Germain 1-1 Aston Villa",
         "total_cards": 4,
@@ -539790,7 +539690,7 @@
       "result": "won",
       "payout_units": 0.4902,
       "recorded_at": "2026-12-02T17:25:52",
-      "p_calibrated": 0.6057,
+      "p_calibrated": 0.6079,
       "outcome": {
         "final_score": "Nottingham Forest 1-1 Hull City",
         "total_cards": 4,
@@ -539824,7 +539724,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-12-02T17:25:52",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Everton 1-2 Aston Villa",
         "total_cards": 8,
@@ -539859,7 +539759,7 @@
       "result": "won",
       "payout_units": 0.4049,
       "recorded_at": "2026-12-02T17:25:52",
-      "p_calibrated": 0.6283,
+      "p_calibrated": 0.6292,
       "outcome": {
         "final_score": "Sunderland 1-2 Liverpool",
         "total_cards": 2,
@@ -546602,7 +546502,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-12-04T13:59:03",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Liverpool 0-3 Chelsea",
         "total_cards": 9,
@@ -546637,7 +546537,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-12-04T13:59:03",
-      "p_calibrated": 0.6196,
+      "p_calibrated": 0.6218,
       "outcome": {
         "final_score": "Crystal Palace 3-3 Aston Villa",
         "total_cards": 6,
@@ -551188,7 +551088,7 @@
       "result": "won",
       "payout_units": 0.4219,
       "recorded_at": "2026-12-05T22:33:43",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Hull City 2-0 AFC Bournemouth",
         "total_cards": 3,
@@ -551626,7 +551526,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-12-06T14:13:04",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Sunderland 1-0 Newcastle United",
         "total_cards": 6,
@@ -551659,7 +551559,7 @@
       "result": "won",
       "payout_units": 0.4115,
       "recorded_at": "2026-12-06T14:13:04",
-      "p_calibrated": 0.6239,
+      "p_calibrated": 0.6255,
       "outcome": {
         "final_score": "Fulham 2-2 Everton",
         "total_cards": 3,
@@ -579293,7 +579193,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-12-09T21:21:01",
-      "p_calibrated": 0.6022,
+      "p_calibrated": 0.6036,
       "outcome": {
         "final_score": "Newcastle United 3-0 Ipswich Town",
         "total_cards": 6,
@@ -579327,7 +579227,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-12-09T21:21:01",
-      "p_calibrated": 0.6057,
+      "p_calibrated": 0.6079,
       "outcome": {
         "final_score": "Chelsea 3-3 Manchester City",
         "total_cards": 6,
@@ -579364,7 +579264,7 @@
       "result": "won",
       "payout_units": 0.4566,
       "recorded_at": "2026-12-09T21:21:01",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Leeds United 0-0 Liverpool",
         "total_cards": 3,
@@ -579395,7 +579295,7 @@
       "result": "won",
       "payout_units": 0.4167,
       "recorded_at": "2026-12-09T21:21:01",
-      "p_calibrated": 0.6174,
+      "p_calibrated": 0.6199,
       "outcome": {
         "final_score": "Brentford 2-0 Fulham",
         "total_cards": 4,
@@ -598582,7 +598482,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-12-14T04:57:49",
-      "p_calibrated": 0.6111,
+      "p_calibrated": 0.6145,
       "outcome": {
         "final_score": "Nottingham Forest 2-2 Sunderland",
         "total_cards": 5,
@@ -602929,7 +602829,7 @@
       "result": "lost",
       "payout_units": -1.0,
       "recorded_at": "2026-12-15T02:57:22",
-      "p_calibrated": 0.6022,
+      "p_calibrated": 0.6036,
       "outcome": {
         "final_score": "Tottenham Hotspur 0-2 Hull City",
         "total_cards": 7,
@@ -622885,7 +622785,7 @@
       "result": "pending",
       "payout_units": null,
       "recorded_at": "2026-12-16T07:36:16",
-      "p_calibrated": 0.6111
+      "p_calibrated": 0.6145
     },
     {
       "source": "soccer_cards_cards_under_5.0",
@@ -622907,7 +622807,7 @@
       "result": "pending",
       "payout_units": null,
       "recorded_at": "2026-12-16T07:36:16",
-      "p_calibrated": 0.6111
+      "p_calibrated": 0.6145
     },
     {
       "source": "soccer_cards_cards_under_5.0",
@@ -622929,7 +622829,7 @@
       "result": "pending",
       "payout_units": null,
       "recorded_at": "2026-12-16T07:36:16",
-      "p_calibrated": 0.6111
+      "p_calibrated": 0.6145
     },
     {
       "source": "soccer_cards_cards_under_5.0",
@@ -631414,6 +631314,114 @@
       "result": "pending",
       "payout_units": null,
       "recorded_at": "2026-12-17T16:42:33",
+      "p_calibrated": 0.6549
+    },
+    {
+      "source": "nfl_game_ml",
+      "sport": "NFL",
+      "player_or_matchup": "SF @ LAC",
+      "market": "ML_AWAY",
+      "prob": 0.8879,
+      "edge_pct": 4.59,
+      "fair_american": -792,
+      "book_american": -562,
+      "event_id": "401873124",
+      "desk_verdict": "unproven",
+      "desk_model": "v2-qb (2026-10-29)",
+      "model_rule": "form_v3",
+      "price_provenance": {
+        "inferred": false,
+        "class": "A",
+        "kind": "book_snapshot",
+        "book": "draftkings",
+        "observed_at": "2026-12-17T19:02:49",
+        "snapshot_id": "espn_odds@2026-12-17T19:02:49#401873124",
+        "event_id": "401873124"
+      },
+      "date": "2026-12-17",
+      "pick_id": "nfl_game_ml|NFL|SF___LAC|ML_AWAY|2026-12-17",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-17T19:03:00",
+      "also_sources": [
+        "pod",
+        "sport_play",
+        "board_pick",
+        "board_alpha"
+      ],
+      "board_price": -562,
+      "board_grade": "B",
+      "board_score": 71,
+      "alpha_price": -562,
+      "alpha_grade": "B",
+      "alpha_score": 71,
+      "p_calibrated": 0.5184
+    },
+    {
+      "source": "nba_alts_home_total_over_109.7",
+      "sport": "NBA",
+      "player_or_matchup": "PORTLAND TRAIL BLAZERS @ INDIANA PACERS",
+      "market": "HOME_TOTAL_OVER_109.7",
+      "prob": 0.691,
+      "fair_american": -224,
+      "p_predicted": 0.691,
+      "matchup": "PORTLAND TRAIL BLAZERS @ INDIANA PACERS",
+      "price_provenance": {
+        "inferred": false,
+        "class": "C",
+        "kind": "model_fair"
+      },
+      "date": "2026-12-17",
+      "pick_id": "nba_alts_home_total_over_109_7|NBA|PORTLAND_TRAIL_BLAZERS___INDIANA_PACERS|HOME_TOTAL_OVER_109_7|2026-12-17",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-17T19:05:11",
+      "p_calibrated": 0.6549
+    },
+    {
+      "source": "nba_alts_home_total_over_109.7",
+      "sport": "NBA",
+      "player_or_matchup": "DALLAS MAVERICKS @ PHILADELPHIA 76ERS",
+      "market": "HOME_TOTAL_OVER_109.7",
+      "prob": 0.691,
+      "fair_american": -224,
+      "p_predicted": 0.691,
+      "matchup": "DALLAS MAVERICKS @ PHILADELPHIA 76ERS",
+      "price_provenance": {
+        "inferred": false,
+        "class": "C",
+        "kind": "model_fair"
+      },
+      "date": "2026-12-17",
+      "pick_id": "nba_alts_home_total_over_109_7|NBA|DALLAS_MAVERICKS___PHILADELPHIA_76ERS|HOME_TOTAL_OVER_109_7|2026-12-17",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-17T19:05:11",
+      "p_calibrated": 0.6549
+    },
+    {
+      "source": "nba_alts_home_total_over_109.7",
+      "sport": "NBA",
+      "player_or_matchup": "ATLANTA HAWKS @ DENVER NUGGETS",
+      "market": "HOME_TOTAL_OVER_109.7",
+      "prob": 0.691,
+      "fair_american": -224,
+      "p_predicted": 0.691,
+      "matchup": "ATLANTA HAWKS @ DENVER NUGGETS",
+      "price_provenance": {
+        "inferred": false,
+        "class": "C",
+        "kind": "model_fair"
+      },
+      "date": "2026-12-17",
+      "pick_id": "nba_alts_home_total_over_109_7|NBA|ATLANTA_HAWKS___DENVER_NUGGETS|HOME_TOTAL_OVER_109_7|2026-12-17",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-17T19:05:11",
       "p_calibrated": 0.6549
     }
   ],
