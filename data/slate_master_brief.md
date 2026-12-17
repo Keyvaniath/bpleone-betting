@@ -1,33 +1,33 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-16T22:20:28 UTC_
+_Generated 2026-12-17T02:26:55 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -44
+- **Score:** -35
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
 - **Total STRONG:** 7
-- **Total FADES:** 72
+- **Total FADES:** 63
 
 ## Top 5 Curated Picks
-1. **GOLF / Adrien Dumont de Chassart** (GOLF_PLAYER, score=219.29)
+1. **GOLF / Thomas Ponder** (GOLF_PLAYER, score=219.29)
+   - Play: Thomas Ponder (PLAYER_STRONG)
+   - Rationale: Cross-sport top pick (GOLF_PLAYER)
+2. **GOLF / Adrien Dumont de Chassart** (GOLF_PLAYER, score=219.29)
    - Play: Adrien Dumont de Chassart (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / Rico Hoey** (GOLF_PLAYER, score=219.29)
-   - Play: Rico Hoey (PLAYER_STRONG)
-   - Rationale: Cross-sport top pick (GOLF_PLAYER)
-3. **NBA / OKC** (NBA_TEAM, score=70.0)
-   - Play: OKC (TEAM_STRONG)
-   - Rationale: Cross-sport top pick (NBA_TEAM)
-4. **NBA / BOS** (NBA_TEAM, score=70.0)
+3. **NBA / BOS** (NBA_TEAM, score=70.0)
    - Play: BOS (TEAM_STRONG)
+   - Rationale: Cross-sport top pick (NBA_TEAM)
+4. **NBA / OKC** (NBA_TEAM, score=70.0)
+   - Play: OKC (TEAM_STRONG)
    - Rationale: Cross-sport top pick (NBA_TEAM)
 
 ## Top Events Board
 - **GOLF** / ? (TOURNAMENT_STRONG)
+  - Thomas Ponder top 10 finish
   - Adrien Dumont de Chassart top 10 finish
   - Rico Hoey top 10 finish
-  - Thomas Ponder top 10 finish
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -38,11 +38,11 @@ _Generated 2026-12-16T22:20:28 UTC_
 ## Top Fades
 - **NBA** / NOP (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / MIL (TEAM_FADE)
+- **NBA** / SAS (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / TOR (TEAM_FADE)
+- **NBA** / SAC (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / HOU (TEAM_FADE)
+- **NBA** / WAS (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / DET (TEAM_FADE)
+- **NBA** / CLE (TEAM_FADE)
   - Fade angle: team total UNDER
