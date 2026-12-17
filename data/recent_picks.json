@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-17T21:08:17",
+ "generated_at": "2026-12-17T22:07:27",
  "stake_assumption": "1u flat per pick",
  "total_picks": 20000,
  "n_settled": 30874,
- "n_pending": 985,
+ "n_pending": 987,
  "n_void": 0,
  "wins": 16424,
  "losses": 14439,
@@ -13,11 +13,11 @@
  "roi_pct": -11.56,
  "n_calibrated_picks": 19973,
  "calibrated_reliability": {
-  "n": 18984,
-  "ece_raw": 0.0375,
-  "ece_calibrated": 0.0082,
-  "brier_raw": 0.21011,
-  "brier_calibrated": 0.2021,
+  "n": 18982,
+  "ece_raw": 0.0374,
+  "ece_calibrated": 0.0081,
+  "brier_raw": 0.21009,
+  "brier_calibrated": 0.20207,
   "note": "In-sample over the settled ledger (the isotonic transform is fit on these same outcomes); held-out 70/30 validation is in recalibration_map.json. p_predicted = raw model prob (kept untouched for the learning loop); p_calibrated = honest prob stamped per pick. Lower ECE/Brier on the calibrated column = the displayed % is truer."
  },
  "curated": {
@@ -443,7 +443,7 @@
    "losses": 25,
    "net_units": -9.717,
    "roi_pct": -20.67,
-   "n_pending": 10,
+   "n_pending": 11,
    "n_clv": 26,
    "n_clv_early_close": 21,
    "avg_clv_pts": -0.08,
@@ -498,7 +498,7 @@
     "losses": 25,
     "net_units": -9.717,
     "roi_pct": -20.67,
-    "n_pending": 10,
+    "n_pending": 11,
     "n_clv": 26,
     "n_clv_early_close": 21,
     "avg_clv_pts": -0.08,
@@ -592,7 +592,7 @@
     "losses": 10,
     "net_units": -10.0,
     "roi_pct": -100.0,
-    "n_pending": 0,
+    "n_pending": 1,
     "n_clv": 6,
     "n_clv_early_close": 4,
     "avg_clv_pts": 0.78,
@@ -612,7 +612,7 @@
     "losses": 25,
     "net_units": -9.717,
     "roi_pct": -20.67,
-    "n_pending": 10,
+    "n_pending": 11,
     "n_clv": 26,
     "n_clv_early_close": 21,
     "avg_clv_pts": -0.08,
@@ -1133,6 +1133,23 @@
   },
   "first_date": "2026-11-15",
   "recent": [
+   {
+    "date": "2026-12-21",
+    "sport": "NFL",
+    "grade": "B",
+    "is_alpha": false,
+    "matchup": "NE @ KC",
+    "team": "NE",
+    "market": "ML_AWAY",
+    "book_american": 446,
+    "result": "pending",
+    "payout_units": null,
+    "close_price": null,
+    "clv_pts": null,
+    "close_early": false,
+    "close_min_before": null,
+    "final": null
+   },
    {
     "date": "2026-12-20",
     "sport": "NFL",
@@ -2273,6 +2290,23 @@
     "close_early": false,
     "close_min_before": null,
     "final": null
+   },
+   {
+    "date": "2026-12-21",
+    "sport": "NFL",
+    "grade": "B",
+    "is_alpha": false,
+    "matchup": "NE @ KC",
+    "team": "NE",
+    "market": "ML_AWAY",
+    "book_american": 446,
+    "result": "pending",
+    "payout_units": null,
+    "close_price": null,
+    "clv_pts": null,
+    "close_early": false,
+    "close_min_before": null,
+    "final": null
    }
   ],
   "definition": "Every bet on The Board (grades A and B, the desk picks), graded on the final score at the DraftKings price the board showed when its edge first appeared; an Alpha pick at its locked price. Alpha = the day's locked top-scored bets. Grade C model leans are shown for information only since Dec 15, 2026: not an edge, not a bet, and not in any total here. Leans logged before then are listed on their own line. None of this is part of the curated record."
@@ -2333,11 +2367,11 @@
  "headline_basis": "all-time: working ledger + data/ledger_archive.json",
  "working_ledger_only": {
   "all": {
-   "n_settled": 19015,
+   "n_settled": 19013,
    "wins": 11355,
-   "losses": 7656,
-   "net_units": -1186.16,
-   "roi_pct": -6.24
+   "losses": 7654,
+   "net_units": -1184.16,
+   "roi_pct": -6.23
   },
   "curated": {
    "n_settled": 313,
@@ -2431,14 +2465,14 @@
  "restatement": {
   "date": "2026-10-23",
   "note": "The headline became ALL-TIME on 2026-10-23. 5,946 settled picks that the old tail-cut eviction had destroyed (May-June 2026, the 07-06 erosion and the run-up to 09-03) were rebuilt from git history at each pick's final state, with today's duplicate-wager rule re-applied, and folded back in. They are mostly the raw May-June MLB prop firehose (2,961-2,983, -1,256.9u), so the firehose ROI fell; the curated record changed by the curated picks among them. Before this date the published numbers covered the working window only -- working_ledger_only keeps that basis.",
-  "n_archived_in_headline": 11859
+  "n_archived_in_headline": 11861
  },
- "n_added_this_run": 0,
+ "n_added_this_run": 2,
  "n_newly_settled_this_run": 0,
  "n_resettled_this_run": 0,
  "n_voided_this_run": 0,
  "n_duplicates_collapsed_this_run": 1,
- "n_duplicate_adds_blocked_this_run": 74,
+ "n_duplicate_adds_blocked_this_run": 75,
  "n_reconciled_settled_voids": 0,
  "n_bootstrapped_from_locks_history": 1,
  "by_source": {
@@ -14401,12 +14435,12 @@
  },
  "by_market_family": {
   "total_under": {
-   "n": 175,
+   "n": 173,
    "wins": 114,
-   "losses": 61,
+   "losses": 59,
    "pushes": 0,
-   "net_units": 6.639,
-   "hit_rate": 0.6514
+   "net_units": 8.639,
+   "hit_rate": 0.659
   },
   "home_clean_sheet_no": {
    "n": 365,
@@ -15259,12 +15293,12 @@
  },
  "by_canonical": {
   "total_under": {
-   "n": 175,
+   "n": 173,
    "wins": 114,
-   "losses": 61,
+   "losses": 59,
    "pushes": 0,
-   "net_units": 6.639,
-   "hit_rate": 0.6514
+   "net_units": 8.639,
+   "hit_rate": 0.659
   },
   "home_clean_sheet_no": {
    "n": 365,
@@ -16156,7 +16190,7 @@
    "pushes": 0,
    "pending": 2,
    "void": 0,
-   "net_units": -16.92,
+   "net_units": -16.917,
    "hit_rate": 0.6811,
    "roi_pct": -3.05,
    "markets": 4
@@ -16292,12 +16326,12 @@
    "markets": 1
   },
   "NFL": {
-   "n": 7683,
+   "n": 7685,
    "settled": 6871,
    "wins": 4971,
    "losses": 1900,
    "pushes": 0,
-   "pending": 812,
+   "pending": 814,
    "void": 0,
    "net_units": -91.992,
    "hit_rate": 0.7235,
@@ -16379,12 +16413,12 @@
     "label": "10/23-11/2 -- season-to-date form (judged)"
    },
    "form_v3": {
-    "n": 5189,
+    "n": 5191,
     "settled": 4377,
     "wins": 3211,
     "losses": 1166,
     "pushes": 0,
-    "pending": 812,
+    "pending": 814,
     "void": 0,
     "net_units": 3.006,
     "hit_rate": 0.7336,
@@ -22445,5 +22479,5 @@
   "2026-05-19",
   "2026-12-16"
  ],
- "digest_generated_at": "2026-12-17T21:08:25"
+ "digest_generated_at": "2026-12-17T22:07:34"
 }
