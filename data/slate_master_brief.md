@@ -1,33 +1,30 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-17T02:26:55 UTC_
+_Generated 2026-12-17T15:42:48 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -35
+- **Score:** -73
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
-- **Total STRONG:** 7
-- **Total FADES:** 63
+- **Total STRONG:** 6
+- **Total FADES:** 97
 
 ## Top 5 Curated Picks
 1. **GOLF / Thomas Ponder** (GOLF_PLAYER, score=219.29)
    - Play: Thomas Ponder (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / Adrien Dumont de Chassart** (GOLF_PLAYER, score=219.29)
-   - Play: Adrien Dumont de Chassart (PLAYER_STRONG)
+2. **GOLF / Greyson Sigg** (GOLF_PLAYER, score=219.29)
+   - Play: Greyson Sigg (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-3. **NBA / BOS** (NBA_TEAM, score=70.0)
-   - Play: BOS (TEAM_STRONG)
-   - Rationale: Cross-sport top pick (NBA_TEAM)
-4. **NBA / OKC** (NBA_TEAM, score=70.0)
-   - Play: OKC (TEAM_STRONG)
+3. **NBA / DEN** (NBA_TEAM, score=60.0)
+   - Play: DEN (TEAM_STRONG)
    - Rationale: Cross-sport top pick (NBA_TEAM)
 
 ## Top Events Board
 - **GOLF** / ? (TOURNAMENT_STRONG)
   - Thomas Ponder top 10 finish
-  - Adrien Dumont de Chassart top 10 finish
-  - Rico Hoey top 10 finish
+  - Greyson Sigg top 10 finish
+  - Matthew Watkins top 10 finish
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -36,13 +33,13 @@ _Generated 2026-12-17T02:26:55 UTC_
 - **Expected P&L on $100:** $0.0
 
 ## Top Fades
-- **NBA** / NOP (TEAM_FADE)
+- **NBA** / DAL (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / SAS (TEAM_FADE)
+- **NBA** / POR (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / SAC (TEAM_FADE)
+- **NBA** / PHI (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / WAS (TEAM_FADE)
-  - Fade angle: team total UNDER
-- **NBA** / CLE (TEAM_FADE)
-  - Fade angle: team total UNDER
+- **NHL** / jeremy swayman (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
+- **NHL** / charlie lindgren (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
