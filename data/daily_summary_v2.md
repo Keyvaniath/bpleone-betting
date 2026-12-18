@@ -1,18 +1,18 @@
-# EdgeStat Daily Summary — 2026-12-17
+# EdgeStat Daily Summary — 2026-12-18
 
-## 🏥 Model Health: 67.1/100 [OK]
+## 🏥 Model Health: 67.0/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 100.0/100
-  - 🟡 Hit Rate Trend: 60.9/100
-  - 🔴 Brier Trend: 24.7/100
+  - 🟢 Calibration Freshness: 99.9/100
+  - 🟡 Hit Rate Trend: 60.7/100
+  - 🔴 Brier Trend: 24.6/100
   - 🟢 Pipeline Audit: 100.0/100
   - 🟢 Data Health: 100.0/100
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.577)
+- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.572)
 - **Total games on board:** 124
-- **Strong home favorites:** 39 | **Strong road dogs:** 9
+- **Strong home favorites:** 40 | **Strong road dogs:** 13
 
 ## 🎯 Best Bets (sportsbook-priced only)
 - No best bet today: a best bet needs a real sportsbook price — 18 model-only projections excluded (LOL 6, NHL 6, EPL 3, NBA 2, NFL 1).
@@ -29,15 +29,15 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 3 desk verdict UNPROVEN; NHL: 8 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 no validated model probability (not from the game-lines desk); EPL: 5 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 16 desk verdict UNPROVEN; NCAAF: 46 no validated model probability (not from the game-lines desk); NCAAB: 3 no validated model probability (not from the game-lines desk); CWS: 39 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 2 not pre-game; NHL: 7 not pre-game; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 no validated model probability (not from the game-lines desk); EPL: 5 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 15 desk verdict UNPROVEN; NCAAF: 46 no validated model probability (not from the game-lines desk); NCAAB: 2 not pre-game; CWS: 39 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
-- Hot teams: **9** | Cold teams: **12** | Over-heavy: 0 | Under-heavy: 31
+- Hot teams: **9** | Cold teams: **12** | Over-heavy: 0 | Under-heavy: 21
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (63)
+## ⚠️ Anomaly Detector (66)
 - RESIDUAL_DIVERGENCE: **14**
-- STEAM_MOVE: **49**
+- STEAM_MOVE: **52**
   - Indiana Pacers (NBA): Indiana Pacers OUTPERFORMING expected margin by 16.7pts in recent games -- model bias may persist
   - Portland Trail Blazers (NBA): Portland Trail Blazers UNDERPERFORMING expected margin by 11.6pts in recent games -- model bias may persist
   - Philadelphia 76ers (NBA): Philadelphia 76ers UNDERPERFORMING expected margin by 12.8pts in recent games -- model bias may persist
@@ -47,12 +47,12 @@
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (19 games with 2+ signals) — research, not picks
+## 🎯 Signal stacking (13 games with 2+ signals) — research, not picks
   - Dallas Mavericks @ Philadelphia 76ers : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
   - Detroit Red Wings @ Washington Capitals : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Washington Wizards @ Boston Celtics : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
-  - Dallas Mavericks @ Brooklyn Nets : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
   - Portland Trail Blazers @ Indiana Pacers : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
+  - Calgary Flames @ Tampa Bay Lightning : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Toronto Maple Leafs @ New Jersey Devils : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
 
 ## 🏀 NBA Player Heat (4 HOT / 6 COLD)
   - 🔥 **Cooper Flagg** (DAL): L5 32.2/7.4/10.4 vs season 25.1/6.6/7.0 [PTS +7.1, AST +3.4]
@@ -99,7 +99,7 @@
   - ⚠️ batter_rbis (Brier Δ -0.0052)
 
 ## 🤖 Self-Training Status
-- **NBA**: n=74 games · hit rate 51.3% · bias +4.2pp
-- **NHL**: n=103 games · hit rate 51.5% · bias -2.8pp
+- **NBA**: n=71 games · hit rate 53.5% · bias +5.8pp
+- **NHL**: n=91 games · hit rate 60.4% · bias -5.6pp
 - **MLS**: n=17 games · hit rate 52.9% · bias -36.3pp
 - **EPL**: n=40 games · hit rate 32.5% · bias +3.6pp
