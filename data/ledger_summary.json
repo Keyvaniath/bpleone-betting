@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-18T15:38:33",
+  "generated_at": "2026-12-18T16:07:30",
   "stake_assumption": "1u flat per pick",
   "total_picks": 20000,
   "n_settled": 31003,
-  "n_pending": 962,
+  "n_pending": 963,
   "n_void": 0,
   "wins": 16512,
   "losses": 14480,
@@ -13,9 +13,9 @@
   "roi_pct": -11.52,
   "n_calibrated_picks": 19973,
   "calibrated_reliability": {
-    "n": 19007,
+    "n": 19006,
     "ece_raw": 0.0372,
-    "ece_calibrated": 0.0079,
+    "ece_calibrated": 0.0078,
     "brier_raw": 0.21019,
     "brier_calibrated": 0.20219,
     "note": "In-sample over the settled ledger (the isotonic transform is fit on these same outcomes); held-out 70/30 validation is in recalibration_map.json. p_predicted = raw model prob (kept untouched for the learning loop); p_calibrated = honest prob stamped per pick. Lower ECE/Brier on the calibrated column = the displayed % is truer."
@@ -2418,10 +2418,10 @@
   "headline_basis": "all-time: working ledger + data/ledger_archive.json",
   "working_ledger_only": {
     "all": {
-      "n_settled": 19038,
-      "wins": 11402,
+      "n_settled": 19037,
+      "wins": 11401,
       "losses": 7632,
-      "net_units": -1168.0,
+      "net_units": -1169.46,
       "roi_pct": -6.14
     },
     "curated": {
@@ -2516,16 +2516,16 @@
   "restatement": {
     "date": "2026-10-23",
     "note": "The headline became ALL-TIME on 2026-10-23. 5,946 settled picks that the old tail-cut eviction had destroyed (May-June 2026, the 07-06 erosion and the run-up to 09-03) were rebuilt from git history at each pick's final state, with today's duplicate-wager rule re-applied, and folded back in. They are mostly the raw May-June MLB prop firehose (2,961-2,983, -1,256.9u), so the firehose ROI fell; the curated record changed by the curated picks among them. Before this date the published numbers covered the working window only -- working_ledger_only keeps that basis.",
-    "n_archived_in_headline": 11965
+    "n_archived_in_headline": 11966
   },
-  "n_added_this_run": 185,
+  "n_added_this_run": 1,
   "n_newly_settled_this_run": 0,
   "n_resettled_this_run": 0,
   "n_voided_this_run": 0,
-  "n_duplicates_collapsed_this_run": 0,
-  "n_duplicate_adds_blocked_this_run": 27,
+  "n_duplicates_collapsed_this_run": 1,
+  "n_duplicate_adds_blocked_this_run": 28,
   "n_reconciled_settled_voids": 0,
-  "n_bootstrapped_from_locks_history": 0,
+  "n_bootstrapped_from_locks_history": 1,
   "by_source": {
     "mlb_xbh_1_plus_xbh": {
       "n": 3762,
@@ -14486,12 +14486,12 @@
   },
   "by_market_family": {
     "1_plus_xbh": {
-      "n": 1276,
-      "wins": 350,
+      "n": 1275,
+      "wins": 349,
       "losses": 926,
       "pushes": 0,
-      "net_units": -335.05,
-      "hit_rate": 0.2743
+      "net_units": -336.51,
+      "hit_rate": 0.2737
     },
     "3_plus_hrr": {
       "n": 311,
@@ -15344,12 +15344,12 @@
   },
   "by_canonical": {
     "mlb_xbh_0.5_over": {
-      "n": 1276,
-      "wins": 350,
+      "n": 1275,
+      "wins": 349,
       "losses": 926,
       "pushes": 0,
-      "net_units": -335.05,
-      "hit_rate": 0.2743
+      "net_units": -336.51,
+      "hit_rate": 0.2737
     },
     "mlb_hrr_2.5_over": {
       "n": 311,
@@ -16241,7 +16241,7 @@
       "pushes": 11,
       "pending": 0,
       "void": 0,
-      "net_units": -3620.587,
+      "net_units": -3620.582,
       "hit_rate": 0.3641,
       "roi_pct": -26.28,
       "markets": 30
@@ -16377,12 +16377,12 @@
       "markets": 1
     },
     "NFL": {
-      "n": 7649,
+      "n": 7650,
       "settled": 6924,
       "wins": 5006,
       "losses": 1918,
       "pushes": 0,
-      "pending": 725,
+      "pending": 726,
       "void": 0,
       "net_units": -97.532,
       "hit_rate": 0.723,
@@ -16464,12 +16464,12 @@
         "label": "10/23-11/2 -- season-to-date form (judged)"
       },
       "form_v3": {
-        "n": 5155,
+        "n": 5156,
         "settled": 4430,
         "wins": 3246,
         "losses": 1184,
         "pushes": 0,
-        "pending": 725,
+        "pending": 726,
         "void": 0,
         "net_units": -2.532,
         "hit_rate": 0.7327,
@@ -16489,10 +16489,10 @@
   },
   "note": "Unified pick ledger -- records every pick the model surfaces (top_25 board, whales, consensus, unders, sharp action, locks, POD) and settles each against actual outcomes. Per-source W-L feeds back into calibration so the model learns which modules are reliable. THIS is the training signal.",
   "archived_history": {
-    "n_settled": 12511,
-    "wins": 5430,
+    "n_settled": 12512,
+    "wins": 5431,
     "losses": 7072,
-    "net_units": -2372.95,
+    "net_units": -2371.49,
     "oldest": "2026-05-19",
     "newest": "2026-08-21",
     "note": "Settled picks no longer in the working ledger (recovered tail-cut history + lossless evictions). INCLUDED in the all-time headline since 2026-10-23 (see restatement); kept in full at data/ledger_archive.json."
