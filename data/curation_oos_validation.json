@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T15:36:30",
-  "n_settled": 18776,
+  "generated_at": "2026-12-18T18:55:40",
+  "n_settled": 18668,
   "span": [
     "2026-08-01",
     "2026-12-17"
@@ -8,15 +8,15 @@
   "n_days": 137,
   "in_sample": {
     "raw_roi": -7.2,
-    "raw_n": 18772,
+    "raw_n": 18664,
     "curated_roi": 3.3,
-    "curated_n": 9320,
+    "curated_n": 9315,
     "curated_hit": 71.3,
     "families_cut": 42,
     "curated_roi_ci": {
-      "roi_lo": 1.9,
-      "roi_hi": 4.7,
-      "n": 9320,
+      "roi_lo": 1.8,
+      "roi_hi": 4.8,
+      "n": 9315,
       "positive": true
     }
   },
@@ -26,7 +26,7 @@
       "train_start": "2026-08-01",
       "train_end": "2026-10-24",
       "test_end": "2026-12-17",
-      "train_n": 6085,
+      "train_n": 5977,
       "families_cut": 23,
       "test_raw_roi": -1.7,
       "test_oos_roi": -1.5,
@@ -39,12 +39,12 @@
       "train_start": "2026-08-01",
       "train_end": "2026-11-06",
       "test_end": "2026-12-17",
-      "train_n": 9444,
-      "families_cut": 39,
+      "train_n": 9336,
+      "families_cut": 38,
       "test_raw_roi": -1.0,
-      "test_oos_roi": -1.5,
-      "test_oos_hit": 69.4,
-      "test_oos_n": 5617,
+      "test_oos_roi": -1.7,
+      "test_oos_hit": 69.2,
+      "test_oos_n": 5821,
       "test_leak_roi": 2.8
     },
     {
@@ -52,7 +52,7 @@
       "train_start": "2026-08-01",
       "train_end": "2026-11-20",
       "test_end": "2026-12-17",
-      "train_n": 13200,
+      "train_n": 13092,
       "families_cut": 41,
       "test_raw_roi": -1.6,
       "test_oos_roi": -1.5,
@@ -62,22 +62,22 @@
     }
   ],
   "holdout_70_ci": {
-    "roi_lo": -3.3,
-    "roi_hi": 0.3,
-    "n": 5617,
+    "roi_lo": -3.4,
+    "roi_hi": 0.1,
+    "n": 5821,
     "positive": false
   },
   "holdout_robust_ci": {
-    "roi_lo": -3.3,
-    "roi_hi": 0.3,
-    "n": 5617,
+    "roi_lo": -3.4,
+    "roi_hi": 0.1,
+    "n": 5821,
     "positive": false
   },
   "persistence": {
-    "n_cut": 39,
-    "kept_losing": 13,
+    "n_cut": 38,
+    "kept_losing": 12,
     "flipped": 11,
-    "test_net_of_cuts": 68.0,
+    "test_net_of_cuts": 82.0,
     "worst": [
       {
         "family": "top",
@@ -88,11 +88,6 @@
         "family": "cards_under",
         "n": 79,
         "net": -18.3
-      },
-      {
-        "family": "3pm_under",
-        "n": 204,
-        "net": -14.1
       },
       {
         "family": "pra_under",
@@ -108,13 +103,18 @@
         "family": "btts_yes",
         "n": 74,
         "net": -4.9
+      },
+      {
+        "family": "pr_under",
+        "n": 49,
+        "net": -4.4
       }
     ]
   },
   "concentration": {
-    "n_surviving_families": 35,
-    "curated_net": -82.3,
-    "curated_n": 5617,
+    "n_surviving_families": 36,
+    "curated_net": -96.5,
+    "curated_n": 5821,
     "top2": [
       {
         "family": "longest_rec_under",
@@ -130,9 +130,9 @@
       }
     ],
     "net_top2": 46.0,
-    "net_ex_top2": -128.3,
-    "roi_ex_flagged": -1.5,
-    "n_ex_flagged": 5617,
+    "net_ex_top2": -142.5,
+    "roi_ex_flagged": -1.7,
+    "n_ex_flagged": 5821,
     "top_contributors": [
       {
         "family": "longest_rec_under",
@@ -184,13 +184,13 @@
       }
     ],
     "flagged_families": [],
-    "note": "Concentrated: the top 2 of 35 surviving families produced +46u; the other 33 combined LOST 128u. No surviving family trips the small-sample flag at current thresholds."
+    "note": "Concentrated: the top 2 of 36 surviving families produced +46u; the other 34 combined LOST 142u. No surviving family trips the small-sample flag at current thresholds."
   },
   "caveats": [
     "Sample: 137 settled days (2026-08-01 to 2026-12-17), one season. The held-out tail is unseen but adjacent in time -- not a cross-season test.",
-    "Held-out 95% CI [-3.3%, +0.3%] spans zero: no edge is proven.",
+    "Held-out 95% CI [-3.4%, +0.1%] spans zero: no edge is proven.",
     "Units are mixed price classes: most rows are graded at the model's own fair odds (calibration, not a betting ROI); only sportsbook-priced rows are a betting ROI. PrizePicks rows are excluded.",
     "The CI treats picks as independent; same-slate correlation makes the true interval wider than shown."
   ],
-  "headline": "The curated set returns -1.5% on the unseen later window; the 95% CI spans zero, so no edge is proven (the families it cut made +68u there)."
+  "headline": "The curated set returns -1.7% on the unseen later window; the 95% CI spans zero, so no edge is proven (the families it cut made +82u there)."
 }

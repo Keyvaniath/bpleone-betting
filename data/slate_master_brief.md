@@ -1,13 +1,13 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-18T15:36:44 UTC_
+_Generated 2026-12-18T18:55:55 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -90
+- **Score:** -82
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
 - **Total STRONG:** 7
-- **Total FADES:** 118
+- **Total FADES:** 110
 
 ## Top 5 Curated Picks
 1. **GOLF / Greyson Sigg** (GOLF_PLAYER, score=219.29)
@@ -27,7 +27,7 @@ _Generated 2026-12-18T15:36:44 UTC_
 - **GOLF** / ? (TOURNAMENT_STRONG)
   - Greyson Sigg top 10 finish
   - Rico Hoey top 10 finish
-  - Thomas Ponder top 10 finish
+  - Matthew Watkins top 10 finish
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -42,7 +42,7 @@ _Generated 2026-12-18T15:36:44 UTC_
   - Fade angle: team total UNDER
 - **NBA** / BKN (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / DET (TEAM_FADE)
+- **NBA** / LAC (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / WAS (TEAM_FADE)
+- **NBA** / ORL (TEAM_FADE)
   - Fade angle: team total UNDER

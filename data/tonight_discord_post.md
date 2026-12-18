@@ -1,5 +1,5 @@
 **EdgeStat -- Tonight's Slate**
-_NO_ACTION_NIGHT_ | L:0 S:7 F:118
+_NO_ACTION_NIGHT_ | L:0 S:7 F:110
 
 :dart: **Top Picks:**
 1. [GOLF] Greyson Sigg -- Greyson Sigg (PLAYER_STRONG)

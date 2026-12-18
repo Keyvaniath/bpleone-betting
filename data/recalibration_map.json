@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T15:37:04",
-  "n_settled": 17078,
+  "generated_at": "2026-12-18T18:56:16",
+  "n_settled": 16970,
   "n_families_transformed": 64,
   "n_families_bucketed": 41,
-  "ece_before": 0.0381,
-  "ece_after": 0.0083,
-  "ece_improvement": 0.0298,
-  "brier_before": 0.21027,
-  "brier_after": 0.2016,
+  "ece_before": 0.0382,
+  "ece_after": 0.0077,
+  "ece_improvement": 0.0305,
+  "brier_before": 0.21031,
+  "brier_after": 0.20166,
   "method_note": "Per market family, a monotonic (isotonic) curve maps the model's predicted probability to the realized hit rate, learned from settled outcomes. Bucketed for well-sampled families (preserves ranking), a family-average Bayesian blend for mid-sample, identity below that. ECE = expected calibration error (lower = the displayed % is truer). This makes the model honest at the source; it does not create edge (that needs a market price).",
   "families": [
     {
@@ -24,52 +24,6 @@
       }
     },
     {
-      "family": "mlb_hrr_2.5_over",
-      "n": 315,
-      "method": "bucketed",
-      "avg_pred_raw": 0.544,
-      "avg_pred_calibrated": 0.2684,
-      "realized": 0.1841,
-      "ece_raw": 0.3598,
-      "ece_calibrated": 0.0843,
-      "transform": {
-        "anchors": [
-          [
-            0.5052,
-            0.2255
-          ],
-          [
-            0.5136,
-            0.2255
-          ],
-          [
-            0.5243,
-            0.241
-          ],
-          [
-            0.5356,
-            0.2846
-          ],
-          [
-            0.5477,
-            0.2846
-          ],
-          [
-            0.5593,
-            0.2846
-          ],
-          [
-            0.5745,
-            0.2846
-          ],
-          [
-            0.5917,
-            0.3157
-          ]
-        ]
-      }
-    },
-    {
       "family": "pass_cmp_over",
       "n": 23,
       "method": "parent_ratio",
@@ -83,6 +37,52 @@
         "parent": "parent:NFL:over",
         "parent_n": 67,
         "ratio": 0.6734
+      }
+    },
+    {
+      "family": "mlb_hrr_2.5_over",
+      "n": 311,
+      "method": "bucketed",
+      "avg_pred_raw": 0.5439,
+      "avg_pred_calibrated": 0.271,
+      "realized": 0.1865,
+      "ece_raw": 0.3574,
+      "ece_calibrated": 0.0845,
+      "transform": {
+        "anchors": [
+          [
+            0.5053,
+            0.2277
+          ],
+          [
+            0.5137,
+            0.2277
+          ],
+          [
+            0.5243,
+            0.241
+          ],
+          [
+            0.5355,
+            0.2886
+          ],
+          [
+            0.5475,
+            0.2886
+          ],
+          [
+            0.559,
+            0.2886
+          ],
+          [
+            0.5744,
+            0.2886
+          ],
+          [
+            0.5917,
+            0.3157
+          ]
+        ]
       }
     },
     {
@@ -209,52 +209,6 @@
       }
     },
     {
-      "family": "mlb_hit_0.5_under",
-      "n": 245,
-      "method": "bucketed",
-      "avg_pred_raw": 0.5479,
-      "avg_pred_calibrated": 0.4415,
-      "realized": 0.4,
-      "ece_raw": 0.1479,
-      "ece_calibrated": 0.0415,
-      "transform": {
-        "anchors": [
-          [
-            0.5047,
-            0.3967
-          ],
-          [
-            0.5161,
-            0.4094
-          ],
-          [
-            0.5306,
-            0.4108
-          ],
-          [
-            0.5436,
-            0.4108
-          ],
-          [
-            0.5545,
-            0.4717
-          ],
-          [
-            0.5648,
-            0.4717
-          ],
-          [
-            0.5771,
-            0.4717
-          ],
-          [
-            0.5912,
-            0.4906
-          ]
-        ]
-      }
-    },
-    {
       "family": "total_games_over",
       "n": 34,
       "method": "family_avg",
@@ -268,60 +222,119 @@
       }
     },
     {
-      "family": "mlb_xbh_0.5_over",
-      "n": 1289,
+      "family": "mlb_hit_0.5_under",
+      "n": 238,
       "method": "bucketed",
-      "avg_pred_raw": 0.3751,
-      "avg_pred_calibrated": 0.2821,
-      "realized": 0.2754,
-      "ece_raw": 0.0997,
-      "ece_calibrated": 0.0067,
+      "avg_pred_raw": 0.5477,
+      "avg_pred_calibrated": 0.4446,
+      "realized": 0.4034,
+      "ece_raw": 0.1443,
+      "ece_calibrated": 0.0412,
       "transform": {
         "anchors": [
           [
-            0.3259,
-            0.2571
+            0.5046,
+            0.4061
           ],
           [
-            0.3379,
-            0.2571
+            0.516,
+            0.4085
           ],
           [
-            0.3501,
-            0.285
+            0.5311,
+            0.4085
           ],
           [
-            0.3638,
-            0.285
+            0.5436,
+            0.4085
           ],
           [
-            0.3779,
-            0.285
+            0.5543,
+            0.4748
           ],
           [
-            0.3939,
-            0.285
+            0.5642,
+            0.4748
           ],
           [
-            0.4134,
-            0.285
+            0.5766,
+            0.4748
           ],
           [
-            0.4377,
-            0.3194
+            0.5912,
+            0.5022
           ]
         ]
       }
     },
     {
-      "family": "mlb_tb_2.5_over",
-      "n": 707,
+      "family": "mlb_xbh_0.5_over",
+      "n": 1272,
       "method": "bucketed",
-      "avg_pred_raw": 0.3237,
-      "avg_pred_calibrated": 0.2357,
-      "realized": 0.2235,
-      "ece_raw": 0.1008,
-      "ece_calibrated": 0.0137,
+      "avg_pred_raw": 0.375,
+      "avg_pred_calibrated": 0.2797,
+      "realized": 0.2728,
+      "ece_raw": 0.1022,
+      "ece_calibrated": 0.0073,
+      "transform": {
+        "anchors": [
+          [
+            0.3259,
+            0.2572
+          ],
+          [
+            0.3378,
+            0.2572
+          ],
+          [
+            0.35,
+            0.2816
+          ],
+          [
+            0.3638,
+            0.2816
+          ],
+          [
+            0.378,
+            0.2816
+          ],
+          [
+            0.3938,
+            0.2816
+          ],
+          [
+            0.4133,
+            0.2816
+          ],
+          [
+            0.4377,
+            0.3173
+          ]
+        ]
+      }
+    },
+    {
+      "family": "ast_over",
+      "n": 57,
+      "method": "family_avg",
+      "avg_pred_raw": 0.6386,
+      "avg_pred_calibrated": 0.5458,
+      "realized": 0.5263,
+      "ece_raw": 0.1123,
+      "ece_calibrated": 0.0195,
+      "transform": {
+        "realized": 0.5263
+      }
+    },
+    {
+      "family": "mlb_tb_2.5_over",
+      "n": 702,
+      "method": "bucketed",
+      "avg_pred_raw": 0.3235,
+      "avg_pred_calibrated": 0.2358,
+      "realized": 0.2236,
+      "ece_raw": 0.1004,
+      "ece_calibrated": 0.0122,
       "transform": {
         "anchors": [
           [
@@ -329,91 +342,78 @@
             0.1883
           ],
           [
-            0.269,
-            0.2029
+            0.2688,
+            0.2049
           ],
           [
-            0.2963,
-            0.2029
+            0.296,
+            0.2049
           ],
           [
-            0.32,
-            0.2261
+            0.3194,
+            0.2283
           ],
           [
-            0.3421,
-            0.2659
+            0.3419,
+            0.2647
           ],
           [
-            0.359,
-            0.2659
+            0.3589,
+            0.2647
           ],
           [
-            0.3757,
-            0.2659
+            0.3756,
+            0.2647
           ],
           [
             0.3917,
-            0.2659
+            0.2647
           ]
         ]
       }
     },
     {
-      "family": "ast_over",
-      "n": 58,
-      "method": "family_avg",
-      "avg_pred_raw": 0.6389,
-      "avg_pred_calibrated": 0.5524,
-      "realized": 0.5345,
-      "ece_raw": 0.1044,
-      "ece_calibrated": 0.0179,
-      "transform": {
-        "realized": 0.5345
-      }
-    },
-    {
       "family": "top",
-      "n": 697,
+      "n": 687,
       "method": "bucketed",
-      "avg_pred_raw": 0.4909,
-      "avg_pred_calibrated": 0.4137,
-      "realized": 0.4032,
-      "ece_raw": 0.0941,
-      "ece_calibrated": 0.0105,
+      "avg_pred_raw": 0.4913,
+      "avg_pred_calibrated": 0.4123,
+      "realized": 0.4017,
+      "ece_raw": 0.096,
+      "ece_calibrated": 0.0164,
       "transform": {
         "anchors": [
           [
-            0.2939,
-            0.2376
+            0.2936,
+            0.24
           ],
           [
-            0.3775,
-            0.3185
+            0.3786,
+            0.3219
           ],
           [
-            0.4413,
-            0.3464
+            0.4418,
+            0.35
           ],
           [
-            0.4796,
-            0.3915
+            0.4802,
+            0.3853
           ],
           [
-            0.5063,
-            0.4408
+            0.5064,
+            0.4235
           ],
           [
-            0.5453,
-            0.514
+            0.5456,
+            0.5192
           ],
           [
-            0.602,
-            0.514
+            0.6021,
+            0.5192
           ],
           [
-            0.6811,
-            0.5472
+            0.6817,
+            0.5427
           ]
         ]
       }
@@ -491,6 +491,52 @@
       }
     },
     {
+      "family": "mlb_hr_0.5_over",
+      "n": 577,
+      "method": "bucketed",
+      "avg_pred_raw": 0.2305,
+      "avg_pred_calibrated": 0.1572,
+      "realized": 0.1456,
+      "ece_raw": 0.0849,
+      "ece_calibrated": 0.0116,
+      "transform": {
+        "anchors": [
+          [
+            0.1453,
+            0.117
+          ],
+          [
+            0.16,
+            0.117
+          ],
+          [
+            0.1772,
+            0.1444
+          ],
+          [
+            0.1984,
+            0.1598
+          ],
+          [
+            0.219,
+            0.1598
+          ],
+          [
+            0.2561,
+            0.1825
+          ],
+          [
+            0.2991,
+            0.1825
+          ],
+          [
+            0.3889,
+            0.1984
+          ]
+        ]
+      }
+    },
+    {
       "family": "fight_r1_finish_yes",
       "n": 151,
       "method": "bucketed",
@@ -524,52 +570,6 @@
           [
             0.2884,
             0.4179
-          ]
-        ]
-      }
-    },
-    {
-      "family": "mlb_hr_0.5_over",
-      "n": 608,
-      "method": "bucketed",
-      "avg_pred_raw": 0.2314,
-      "avg_pred_calibrated": 0.1561,
-      "realized": 0.1447,
-      "ece_raw": 0.0867,
-      "ece_calibrated": 0.0185,
-      "transform": {
-        "anchors": [
-          [
-            0.1452,
-            0.1174
-          ],
-          [
-            0.1599,
-            0.1174
-          ],
-          [
-            0.1771,
-            0.1378
-          ],
-          [
-            0.1991,
-            0.1635
-          ],
-          [
-            0.2201,
-            0.1664
-          ],
-          [
-            0.2584,
-            0.1746
-          ],
-          [
-            0.302,
-            0.1746
-          ],
-          [
-            0.3898,
-            0.2009
           ]
         ]
       }
@@ -779,42 +779,42 @@
     },
     {
       "family": "mlb_hit_1.5_over",
-      "n": 801,
+      "n": 800,
       "method": "bucketed",
-      "avg_pred_raw": 0.6495,
-      "avg_pred_calibrated": 0.6639,
-      "realized": 0.6642,
-      "ece_raw": 0.0702,
-      "ece_calibrated": 0.0165,
+      "avg_pred_raw": 0.6498,
+      "avg_pred_calibrated": 0.664,
+      "realized": 0.6637,
+      "ece_raw": 0.071,
+      "ece_calibrated": 0.0194,
       "transform": {
         "anchors": [
           [
-            0.4607,
-            0.2815
+            0.4614,
+            0.2727
           ],
           [
-            0.6211,
-            0.6837
+            0.6223,
+            0.6882
           ],
           [
-            0.6411,
-            0.6837
+            0.6413,
+            0.6882
           ],
           [
-            0.6583,
-            0.7235
+            0.6585,
+            0.7229
           ],
           [
-            0.6749,
-            0.7235
+            0.675,
+            0.7229
           ],
           [
             0.6922,
-            0.7235
+            0.7229
           ],
           [
             0.7115,
-            0.7235
+            0.7229
           ],
           [
             0.7362,
@@ -918,6 +918,32 @@
       }
     },
     {
+      "family": "mlb_walk_0.5_over",
+      "n": 93,
+      "method": "bucketed",
+      "avg_pred_raw": 0.4667,
+      "avg_pred_calibrated": 0.4248,
+      "realized": 0.4086,
+      "ece_raw": 0.0581,
+      "ece_calibrated": 0.0162,
+      "transform": {
+        "anchors": [
+          [
+            0.4328,
+            0.3534
+          ],
+          [
+            0.4621,
+            0.4606
+          ],
+          [
+            0.5052,
+            0.4606
+          ]
+        ]
+      }
+    },
+    {
       "family": "home_plus",
       "n": 159,
       "method": "bucketed",
@@ -957,46 +983,46 @@
     },
     {
       "family": "home_total_over",
-      "n": 391,
+      "n": 390,
       "method": "bucketed",
       "avg_pred_raw": 0.6849,
-      "avg_pred_calibrated": 0.6463,
-      "realized": 0.6368,
-      "ece_raw": 0.048,
-      "ece_calibrated": 0.0095,
+      "avg_pred_calibrated": 0.6456,
+      "realized": 0.6359,
+      "ece_raw": 0.0491,
+      "ece_calibrated": 0.0097,
       "transform": {
         "anchors": [
           [
             0.651,
-            0.6463
+            0.6456
           ],
           [
-            0.682,
-            0.6463
-          ],
-          [
-            0.691,
-            0.6463
+            0.6828,
+            0.6456
           ],
           [
             0.691,
-            0.6463
+            0.6456
           ],
           [
             0.691,
-            0.6463
+            0.6456
           ],
           [
             0.691,
-            0.6463
+            0.6456
           ],
           [
             0.691,
-            0.6463
+            0.6456
           ],
           [
             0.691,
-            0.6463
+            0.6456
+          ],
+          [
+            0.691,
+            0.6456
           ]
         ]
       }
@@ -1220,52 +1246,6 @@
       }
     },
     {
-      "family": "3pm_under",
-      "n": 308,
-      "method": "bucketed",
-      "avg_pred_raw": 0.6788,
-      "avg_pred_calibrated": 0.6469,
-      "realized": 0.6364,
-      "ece_raw": 0.0425,
-      "ece_calibrated": 0.0116,
-      "transform": {
-        "anchors": [
-          [
-            0.631,
-            0.5114
-          ],
-          [
-            0.6496,
-            0.6038
-          ],
-          [
-            0.6639,
-            0.6464
-          ],
-          [
-            0.6774,
-            0.6793
-          ],
-          [
-            0.6886,
-            0.6793
-          ],
-          [
-            0.6985,
-            0.6793
-          ],
-          [
-            0.7067,
-            0.6793
-          ],
-          [
-            0.7151,
-            0.6916
-          ]
-        ]
-      }
-    },
-    {
       "family": "rec_over",
       "n": 248,
       "method": "bucketed",
@@ -1325,31 +1305,47 @@
       }
     },
     {
-      "family": "mlb_walk_0.5_over",
-      "n": 103,
+      "family": "3pm_under",
+      "n": 307,
       "method": "bucketed",
-      "avg_pred_raw": 0.4683,
-      "avg_pred_calibrated": 0.4398,
-      "realized": 0.4272,
-      "ece_raw": 0.0411,
-      "ece_calibrated": 0.0126,
+      "avg_pred_raw": 0.6788,
+      "avg_pred_calibrated": 0.6485,
+      "realized": 0.6384,
+      "ece_raw": 0.0403,
+      "ece_calibrated": 0.0122,
       "transform": {
         "anchors": [
           [
-            0.4295,
-            0.3725
+            0.631,
+            0.5114
           ],
           [
-            0.4542,
-            0.4329
+            0.6496,
+            0.6038
           ],
           [
-            0.4774,
-            0.478
+            0.6637,
+            0.6393
           ],
           [
-            0.5123,
-            0.478
+            0.6772,
+            0.6844
+          ],
+          [
+            0.6886,
+            0.6844
+          ],
+          [
+            0.6985,
+            0.6844
+          ],
+          [
+            0.7067,
+            0.6844
+          ],
+          [
+            0.7151,
+            0.6916
           ]
         ]
       }
@@ -1758,16 +1754,49 @@
       }
     },
     {
-      "family": "blk_stl_under",
-      "n": 31,
-      "method": "family_avg",
-      "avg_pred_raw": 0.6636,
-      "avg_pred_calibrated": 0.6735,
-      "realized": 0.6774,
-      "ece_raw": 0.0138,
-      "ece_calibrated": 0.0039,
+      "family": "home_clean_sheet_no",
+      "n": 351,
+      "method": "bucketed",
+      "avg_pred_raw": 0.7485,
+      "avg_pred_calibrated": 0.7365,
+      "realized": 0.7322,
+      "ece_raw": 0.0163,
+      "ece_calibrated": 0.0048,
       "transform": {
-        "realized": 0.6774
+        "anchors": [
+          [
+            0.7272,
+            0.6915
+          ],
+          [
+            0.7361,
+            0.7113
+          ],
+          [
+            0.7405,
+            0.7471
+          ],
+          [
+            0.7429,
+            0.7471
+          ],
+          [
+            0.7476,
+            0.7471
+          ],
+          [
+            0.7549,
+            0.7471
+          ],
+          [
+            0.764,
+            0.7471
+          ],
+          [
+            0.7744,
+            0.7471
+          ]
+        ]
       }
     },
     {
@@ -1868,61 +1897,17 @@
       }
     },
     {
-      "family": "home_clean_sheet_no",
-      "n": 365,
-      "method": "bucketed",
-      "avg_pred_raw": 0.7483,
-      "avg_pred_calibrated": 0.7406,
-      "realized": 0.737,
-      "ece_raw": 0.0113,
-      "ece_calibrated": 0.0063,
+      "family": "blk_stl_under",
+      "n": 30,
+      "method": "family_avg",
+      "avg_pred_raw": 0.6649,
+      "avg_pred_calibrated": 0.6662,
+      "realized": 0.6667,
+      "ece_raw": 0.0018,
+      "ece_calibrated": 0.0005,
       "transform": {
-        "anchors": [
-          [
-            0.7272,
-            0.6849
-          ],
-          [
-            0.736,
-            0.7454
-          ],
-          [
-            0.7404,
-            0.7454
-          ],
-          [
-            0.7429,
-            0.7478
-          ],
-          [
-            0.7474,
-            0.7478
-          ],
-          [
-            0.7545,
-            0.7478
-          ],
-          [
-            0.7636,
-            0.7478
-          ],
-          [
-            0.7741,
-            0.7478
-          ]
-        ]
+        "realized": 0.6667
       }
-    },
-    {
-      "family": "under",
-      "n": 27,
-      "method": "identity",
-      "avg_pred_raw": 0.5871,
-      "avg_pred_calibrated": 0.5871,
-      "realized": 0.4074,
-      "ece_raw": 0.1797,
-      "ece_calibrated": 0.1797,
-      "transform": null
     },
     {
       "family": "blk_stl_over",
@@ -1999,6 +1984,17 @@
       "realized": 0.1667,
       "ece_raw": 0.4318,
       "ece_calibrated": 0.4318,
+      "transform": null
+    },
+    {
+      "family": "under",
+      "n": 26,
+      "method": "identity",
+      "avg_pred_raw": 0.5869,
+      "avg_pred_calibrated": 0.5869,
+      "realized": 0.4231,
+      "ece_raw": 0.1638,
+      "ece_calibrated": 0.1638,
       "transform": null
     },
     {
@@ -2423,38 +2419,38 @@
     },
     {
       "family": "total_under",
-      "n": 173,
+      "n": 169,
       "method": "bucketed",
-      "avg_pred_raw": 0.6285,
-      "avg_pred_calibrated": 0.6352,
-      "realized": 0.659,
-      "ece_raw": 0.0325,
-      "ece_calibrated": 0.0339,
+      "avg_pred_raw": 0.6281,
+      "avg_pred_calibrated": 0.6313,
+      "realized": 0.6627,
+      "ece_raw": 0.0347,
+      "ece_calibrated": 0.0385,
       "transform": {
         "anchors": [
           [
             0.614,
-            0.6187
+            0.6092
           ],
           [
             0.614,
-            0.6563
+            0.661
           ],
           [
             0.614,
-            0.6563
+            0.661
           ],
           [
-            0.6345,
-            0.6563
-          ],
-          [
-            0.647,
-            0.6563
+            0.6322,
+            0.661
           ],
           [
             0.647,
-            0.6563
+            0.661
+          ],
+          [
+            0.647,
+            0.661
           ]
         ]
       }
