@@ -1,30 +1,33 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-18T01:22:40 UTC_
+_Generated 2026-12-18T15:36:44 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -15
+- **Score:** -90
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
-- **Total STRONG:** 6
-- **Total FADES:** 39
+- **Total STRONG:** 7
+- **Total FADES:** 118
 
 ## Top 5 Curated Picks
 1. **GOLF / Greyson Sigg** (GOLF_PLAYER, score=219.29)
    - Play: Greyson Sigg (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / Thomas Ponder** (GOLF_PLAYER, score=219.29)
-   - Play: Thomas Ponder (PLAYER_STRONG)
+2. **GOLF / Rico Hoey** (GOLF_PLAYER, score=219.29)
+   - Play: Rico Hoey (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-3. **NBA / DEN** (NBA_TEAM, score=60.0)
-   - Play: DEN (TEAM_STRONG)
+3. **NBA / BOS** (NBA_TEAM, score=70.0)
+   - Play: BOS (TEAM_STRONG)
+   - Rationale: Cross-sport top pick (NBA_TEAM)
+4. **NBA / NOP** (NBA_TEAM, score=60.0)
+   - Play: NOP (TEAM_STRONG)
    - Rationale: Cross-sport top pick (NBA_TEAM)
 
 ## Top Events Board
 - **GOLF** / ? (TOURNAMENT_STRONG)
   - Greyson Sigg top 10 finish
-  - Thomas Ponder top 10 finish
   - Rico Hoey top 10 finish
+  - Thomas Ponder top 10 finish
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -33,13 +36,13 @@ _Generated 2026-12-18T01:22:40 UTC_
 - **Expected P&L on $100:** $0.0
 
 ## Top Fades
-- **NBA** / POR (TEAM_FADE)
+- **NBA** / CHA (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / DAL (TEAM_FADE)
+- **NBA** / MIA (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / PHI (TEAM_FADE)
+- **NBA** / BKN (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NHL** / jake oettinger (GOALIE_FADE)
-  - Fade angle: saves UNDER + win NO
-- **NHL** / logan thompson_2 (GOALIE_FADE)
-  - Fade angle: saves UNDER + win NO
+- **NBA** / DET (TEAM_FADE)
+  - Fade angle: team total UNDER
+- **NBA** / WAS (TEAM_FADE)
+  - Fade angle: team total UNDER
