@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-19T18:07:06",
+  "generated_at": "2026-12-19T18:34:46",
   "stake_assumption": "1u flat per pick",
   "total_picks": 20000,
   "n_settled": 31180,
-  "n_pending": 878,
+  "n_pending": 883,
   "n_void": 0,
   "wins": 16632,
   "losses": 14537,
@@ -13,11 +13,11 @@
   "roi_pct": -11.44,
   "n_calibrated_picks": 19973,
   "calibrated_reliability": {
-    "n": 19092,
-    "ece_raw": 0.0367,
+    "n": 19087,
+    "ece_raw": 0.0366,
     "ece_calibrated": 0.0088,
-    "brier_raw": 0.21005,
-    "brier_calibrated": 0.20233,
+    "brier_raw": 0.21006,
+    "brier_calibrated": 0.20236,
     "note": "In-sample over the settled ledger (the isotonic transform is fit on these same outcomes); held-out 70/30 validation is in recalibration_map.json. p_predicted = raw model prob (kept untouched for the learning loop); p_calibrated = honest prob stamped per pick. Lower ECE/Brier on the calibrated column = the displayed % is truer."
   },
   "curated": {
@@ -2469,11 +2469,11 @@
   "headline_basis": "all-time: working ledger + data/ledger_archive.json",
   "working_ledger_only": {
     "all": {
-      "n_settled": 19122,
+      "n_settled": 19117,
       "wins": 11481,
-      "losses": 7638,
-      "net_units": -1182.791,
-      "roi_pct": -6.19
+      "losses": 7633,
+      "net_units": -1177.791,
+      "roi_pct": -6.16
     },
     "curated": {
       "n_settled": 306,
@@ -2561,15 +2561,15 @@
   ],
   "stale_sources_skipped": [],
   "inactive_player_props_blocked": 11,
-  "started_game_picks_blocked": 10,
+  "started_game_picks_blocked": 2,
   "past_dated_picks_blocked": 23,
   "unpriced_picks_blocked": 0,
   "restatement": {
     "date": "2026-10-23",
     "note": "The headline became ALL-TIME on 2026-10-23. 5,946 settled picks that the old tail-cut eviction had destroyed (May-June 2026, the 07-06 erosion and the run-up to 09-03) were rebuilt from git history at each pick's final state, with today's duplicate-wager rule re-applied, and folded back in. They are mostly the raw May-June MLB prop firehose (2,961-2,983, -1,256.9u), so the firehose ROI fell; the curated record changed by the curated picks among them. Before this date the published numbers covered the working window only -- working_ledger_only keeps that basis.",
-    "n_archived_in_headline": 12058
+    "n_archived_in_headline": 12063
   },
-  "n_added_this_run": 0,
+  "n_added_this_run": 5,
   "n_newly_settled_this_run": 0,
   "n_resettled_this_run": 0,
   "n_voided_this_run": 0,
@@ -2578,30 +2578,6 @@
   "n_reconciled_settled_voids": 0,
   "n_bootstrapped_from_locks_history": 1,
   "by_source": {
-    "mlb_2plus_hits_hits_2plus_yes": {
-      "n": 232,
-      "wins": 63,
-      "losses": 169,
-      "pushes": 0,
-      "net_units": -95.061,
-      "hit_rate": 0.2716,
-      "roi_pct": -40.97,
-      "by_price_class": {
-        "C": {
-          "n": 232,
-          "wins": 63,
-          "losses": 169,
-          "net_units": -95.059,
-          "roi_pct": -40.97
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
     "mlb_3plus_tb_tb_3plus_yes": {
       "n": 1571,
       "wins": 351,
@@ -2768,6 +2744,30 @@
           "losses": 1,
           "net_units": 1.288,
           "roi_pct": 21.47
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "mlb_2plus_hits_hits_2plus_yes": {
+      "n": 232,
+      "wins": 63,
+      "losses": 169,
+      "pushes": 0,
+      "net_units": -95.061,
+      "hit_rate": 0.2716,
+      "roi_pct": -40.97,
+      "by_price_class": {
+        "C": {
+          "n": 232,
+          "wins": 63,
+          "losses": 169,
+          "net_units": -95.059,
+          "roi_pct": -40.97
         }
       },
       "sportsbook": {
@@ -14536,21 +14536,13 @@
     }
   },
   "by_market_family": {
-    "hits_2plus_yes": {
-      "n": 103,
-      "wins": 26,
-      "losses": 77,
-      "pushes": 0,
-      "net_units": -46.508,
-      "hit_rate": 0.2524
-    },
     "tb_3plus_yes": {
-      "n": 687,
+      "n": 684,
       "wins": 153,
-      "losses": 534,
+      "losses": 531,
       "pushes": 0,
-      "net_units": -209.52,
-      "hit_rate": 0.2227
+      "net_units": -206.52,
+      "hit_rate": 0.2237
     },
     "1_plus_xbh": {
       "n": 1260,
@@ -14623,6 +14615,14 @@
       "pushes": 0,
       "net_units": -1.297,
       "hit_rate": 0.4
+    },
+    "hits_2plus_yes": {
+      "n": 101,
+      "wins": 26,
+      "losses": 75,
+      "pushes": 0,
+      "net_units": -44.508,
+      "hit_rate": 0.2574
     },
     "mia_ml": {
       "n": 6,
@@ -15394,21 +15394,13 @@
     }
   },
   "by_canonical": {
-    "mlb_hit_1.5_over": {
-      "n": 812,
-      "wins": 543,
-      "losses": 269,
-      "pushes": 0,
-      "net_units": 9.085,
-      "hit_rate": 0.6687
-    },
     "mlb_tb_2.5_over": {
-      "n": 687,
+      "n": 684,
       "wins": 153,
-      "losses": 534,
+      "losses": 531,
       "pushes": 0,
-      "net_units": -209.52,
-      "hit_rate": 0.2227
+      "net_units": -206.52,
+      "hit_rate": 0.2237
     },
     "mlb_xbh_0.5_over": {
       "n": 1260,
@@ -15481,6 +15473,14 @@
       "pushes": 0,
       "net_units": -1.297,
       "hit_rate": 0.4
+    },
+    "mlb_hit_1.5_over": {
+      "n": 810,
+      "wins": 543,
+      "losses": 267,
+      "pushes": 0,
+      "net_units": 11.088,
+      "hit_rate": 0.6704
     },
     "mia_ml": {
       "n": 6,
@@ -16363,12 +16363,12 @@
       "markets": 1
     },
     "EPL": {
-      "n": 424,
+      "n": 425,
       "settled": 421,
       "wins": 258,
       "losses": 163,
       "pushes": 0,
-      "pending": 3,
+      "pending": 4,
       "void": 0,
       "net_units": -36.009,
       "hit_rate": 0.6128,
@@ -16454,12 +16454,12 @@
       "markets": 12
     },
     "NBA": {
-      "n": 4226,
+      "n": 4230,
       "settled": 4146,
       "wins": 2724,
       "losses": 1422,
       "pushes": 0,
-      "pending": 80,
+      "pending": 84,
       "void": 0,
       "net_units": -57.227,
       "hit_rate": 0.657,
@@ -16539,166 +16539,6 @@
     "hit_rate": 0.6785
   },
   "picks": [
-    {
-      "source": "mlb_2plus_hits_hits_2plus_yes",
-      "sport": "MLB",
-      "player_or_matchup": "Ty France",
-      "market": "HITS_2PLUS_YES",
-      "prob": 0.466,
-      "fair_american": 115,
-      "p_predicted": 0.466,
-      "matchup": "SDP @ ARI",
-      "date": "2026-08-03",
-      "pick_id": "mlb_2plus_hits_hits_2plus_yes|MLB|Ty_France|HITS_2PLUS_YES|2026-08-03",
-      "settled": true,
-      "result": "lost",
-      "payout_units": -1.0,
-      "recorded_at": "2026-08-03T23:30:21",
-      "p_calibrated": 0.2841,
-      "voided": false,
-      "outcome": {
-        "stat": "hits",
-        "actual": 0,
-        "line": 1.5,
-        "side": "OVER/YES",
-        "verify": "Ty France \u2014 hits = 0 (line 1.5, bet OVER/YES) on 2026-08-03",
-        "check": "verified"
-      },
-      "settled_at": "2026-08-12T14:16:13",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
-    {
-      "source": "mlb_2plus_hits_hits_2plus_yes",
-      "sport": "MLB",
-      "player_or_matchup": "Jackson Merrill",
-      "market": "HITS_2PLUS_YES",
-      "prob": 0.442,
-      "fair_american": 126,
-      "p_predicted": 0.442,
-      "matchup": "SDP @ ARI",
-      "date": "2026-08-03",
-      "pick_id": "mlb_2plus_hits_hits_2plus_yes|MLB|Jackson_Merrill|HITS_2PLUS_YES|2026-08-03",
-      "settled": true,
-      "result": "lost",
-      "payout_units": -1.0,
-      "recorded_at": "2026-08-03T23:30:21",
-      "p_calibrated": 0.2768,
-      "voided": false,
-      "outcome": {
-        "stat": "hits",
-        "actual": 1,
-        "line": 1.5,
-        "side": "OVER/YES",
-        "verify": "Jackson Merrill \u2014 hits = 1 (line 1.5, bet OVER/YES) on 2026-08-03",
-        "check": "verified"
-      },
-      "settled_at": "2026-08-10T14:38:59",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
-    {
-      "source": "mlb_3plus_tb_tb_3plus_yes",
-      "sport": "MLB",
-      "player_or_matchup": "Wyatt Langford",
-      "market": "TB_3PLUS_YES",
-      "prob": 0.39,
-      "fair_american": 156,
-      "p_predicted": 0.39,
-      "matchup": "SFG @ TEX",
-      "date": "2026-08-03",
-      "pick_id": "mlb_3plus_tb_tb_3plus_yes|MLB|Wyatt_Langford|TB_3PLUS_YES|2026-08-03",
-      "settled": true,
-      "result": "lost",
-      "payout_units": -1.0,
-      "recorded_at": "2026-08-03T23:30:21",
-      "p_calibrated": 0.2625,
-      "voided": false,
-      "outcome": {
-        "stat": "tb",
-        "actual": 0,
-        "line": 2.5,
-        "side": "OVER/YES",
-        "verify": "Wyatt Langford \u2014 tb = 0 (line 2.5, bet OVER/YES) on 2026-08-03",
-        "check": "verified"
-      },
-      "settled_at": "2026-08-10T14:38:59",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
-    {
-      "source": "mlb_3plus_tb_tb_3plus_yes",
-      "sport": "MLB",
-      "player_or_matchup": "Daniel Susac",
-      "market": "TB_3PLUS_YES",
-      "prob": 0.35,
-      "fair_american": 186,
-      "p_predicted": 0.35,
-      "matchup": "SFG @ TEX",
-      "date": "2026-08-03",
-      "pick_id": "mlb_3plus_tb_tb_3plus_yes|MLB|Daniel_Susac|TB_3PLUS_YES|2026-08-03",
-      "settled": true,
-      "result": "lost",
-      "payout_units": -1.0,
-      "recorded_at": "2026-08-03T23:30:21",
-      "p_calibrated": 0.2625,
-      "voided": false,
-      "outcome": {
-        "stat": "tb",
-        "actual": 0,
-        "line": 2.5,
-        "side": "OVER/YES",
-        "verify": "Daniel Susac \u2014 tb = 0 (line 2.5, bet OVER/YES) on 2026-08-03",
-        "check": "verified"
-      },
-      "settled_at": "2026-08-10T14:38:59",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
-    {
-      "source": "mlb_3plus_tb_tb_3plus_yes",
-      "sport": "MLB",
-      "player_or_matchup": "Luis Rengifo",
-      "market": "TB_3PLUS_YES",
-      "prob": 0.343,
-      "fair_american": 192,
-      "p_predicted": 0.343,
-      "matchup": "SDP @ ARI",
-      "date": "2026-08-03",
-      "pick_id": "mlb_3plus_tb_tb_3plus_yes|MLB|Luis_Rengifo|TB_3PLUS_YES|2026-08-03",
-      "settled": true,
-      "result": "lost",
-      "payout_units": -1.0,
-      "recorded_at": "2026-08-03T23:30:21",
-      "p_calibrated": 0.2625,
-      "voided": false,
-      "outcome": {
-        "stat": "tb",
-        "actual": 1,
-        "line": 2.5,
-        "side": "OVER/YES",
-        "verify": "Luis Rengifo \u2014 tb = 1 (line 2.5, bet OVER/YES) on 2026-08-03",
-        "check": "verified"
-      },
-      "settled_at": "2026-08-19T05:54:12",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
     {
       "source": "mlb_3plus_tb_tb_3plus_yes",
       "sport": "MLB",
@@ -632035,6 +631875,116 @@
       "result": "pending",
       "payout_units": null,
       "recorded_at": "2026-12-19T16:07:00",
+      "p_calibrated": 0.6983
+    },
+    {
+      "source": "soccer_total_total_under_3.5",
+      "sport": "EPL",
+      "player_or_matchup": "Newcastle United @ Brentford",
+      "market": "TOTAL_UNDER_3.5",
+      "prob": 0.614,
+      "fair_american": -159,
+      "p_predicted": 0.614,
+      "matchup": "Newcastle United @ Brentford",
+      "price_provenance": {
+        "inferred": false,
+        "class": "C",
+        "kind": "model_fair"
+      },
+      "date": "2026-12-19",
+      "pick_id": "soccer_total_total_under_3_5|EPL|Newcastle_United___Brentford|TOTAL_UNDER_3_5|2026-12-19",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-19T18:34:46",
+      "p_calibrated": 0.6092
+    },
+    {
+      "source": "nba_alts_home_total_over_109.7",
+      "sport": "NBA",
+      "player_or_matchup": "PORTLAND TRAIL BLAZERS @ CHARLOTTE HORNETS",
+      "market": "HOME_TOTAL_OVER_109.7",
+      "prob": 0.691,
+      "fair_american": -224,
+      "p_predicted": 0.691,
+      "matchup": "PORTLAND TRAIL BLAZERS @ CHARLOTTE HORNETS",
+      "price_provenance": {
+        "inferred": false,
+        "class": "C",
+        "kind": "model_fair"
+      },
+      "date": "2026-12-19",
+      "pick_id": "nba_alts_home_total_over_109_7|NBA|PORTLAND_TRAIL_BLAZERS___CHARLOTTE_HORNE|HOME_TOTAL_OVER_109_7|2026-12-19",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-19T18:34:46",
+      "p_calibrated": 0.6983
+    },
+    {
+      "source": "nba_alts_home_total_over_109.7",
+      "sport": "NBA",
+      "player_or_matchup": "ORLANDO MAGIC @ ATLANTA HAWKS",
+      "market": "HOME_TOTAL_OVER_109.7",
+      "prob": 0.691,
+      "fair_american": -224,
+      "p_predicted": 0.691,
+      "matchup": "ORLANDO MAGIC @ ATLANTA HAWKS",
+      "price_provenance": {
+        "inferred": false,
+        "class": "C",
+        "kind": "model_fair"
+      },
+      "date": "2026-12-19",
+      "pick_id": "nba_alts_home_total_over_109_7|NBA|ORLANDO_MAGIC___ATLANTA_HAWKS|HOME_TOTAL_OVER_109_7|2026-12-19",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-19T18:34:46",
+      "p_calibrated": 0.6983
+    },
+    {
+      "source": "nba_alts_home_total_over_109.7",
+      "sport": "NBA",
+      "player_or_matchup": "CHICAGO BULLS @ DALLAS MAVERICKS",
+      "market": "HOME_TOTAL_OVER_109.7",
+      "prob": 0.691,
+      "fair_american": -224,
+      "p_predicted": 0.691,
+      "matchup": "CHICAGO BULLS @ DALLAS MAVERICKS",
+      "price_provenance": {
+        "inferred": false,
+        "class": "C",
+        "kind": "model_fair"
+      },
+      "date": "2026-12-19",
+      "pick_id": "nba_alts_home_total_over_109_7|NBA|CHICAGO_BULLS___DALLAS_MAVERICKS|HOME_TOTAL_OVER_109_7|2026-12-19",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-19T18:34:46",
+      "p_calibrated": 0.6983
+    },
+    {
+      "source": "nba_alts_home_total_over_109.7",
+      "sport": "NBA",
+      "player_or_matchup": "LOS ANGELES LAKERS @ DENVER NUGGETS",
+      "market": "HOME_TOTAL_OVER_109.7",
+      "prob": 0.691,
+      "fair_american": -224,
+      "p_predicted": 0.691,
+      "matchup": "LOS ANGELES LAKERS @ DENVER NUGGETS",
+      "price_provenance": {
+        "inferred": false,
+        "class": "C",
+        "kind": "model_fair"
+      },
+      "date": "2026-12-19",
+      "pick_id": "nba_alts_home_total_over_109_7|NBA|LOS_ANGELES_LAKERS___DENVER_NUGGETS|HOME_TOTAL_OVER_109_7|2026-12-19",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-19T18:34:46",
       "p_calibrated": 0.6983
     }
   ],
