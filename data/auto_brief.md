@@ -2,21 +2,20 @@
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 12 model-only projections excluded (LOL 6, NCAAF 3, EPL 2, NFL 1)
+- **No best bet today:** a best bet needs a real sportsbook price — 22 model-only projections excluded (LOL 6, NHL 6, NBA 4, NCAAF 3, EPL 1, NFL 1, NCAAB 1)
 
 ## NBA -- REGULAR
-- 12/18 07:00 PM ET: Oklahoma City Thunder @ Charlotte Hornets (14-13 vs 9-17) 109-121 | no DK price | no validated model probability | Final
-- 12/18 07:00 PM ET: New York Knicks @ Washington Wizards (15-13 vs 10-18) 105-108 | no DK price | no validated model probability | Final
-- 12/18 07:00 PM ET: Golden State Warriors @ Toronto Raptors (14-13 vs 11-16) 112-115 | no DK price | no validated model probability | Final
-- 12/18 07:30 PM ET: Utah Jazz @ Boston Celtics (7-22 vs 20-8) 129-144 | no DK price | no validated model probability | Final
-- 12/18 07:30 PM ET: Orlando Magic @ Brooklyn Nets (14-12 vs 9-18) 101-97 | no DK price | no validated model probability | Final
+- 12/19 06:00 PM ET: Portland Trail Blazers @ Charlotte Hornets (16-11 vs 9-17)  | DK -185/+155 | desk P(home) 37.7% (NO EDGE) | Scheduled
+- 12/19 07:00 PM ET: Orlando Magic @ Atlanta Hawks (14-12 vs 16-10)  | DK +154/-184 | desk P(home) 62.2% (NO EDGE) | Scheduled
+- 12/19 08:00 PM ET: Chicago Bulls @ Dallas Mavericks (12-15 vs 15-11)  | DK +190/-229 | desk P(home) 66.9% (NO EDGE) | Scheduled
+- 12/19 09:00 PM ET: Los Angeles Lakers @ Denver Nuggets (21-6 vs 14-11)  | DK +169/-203 | desk P(home) 64.3% (NO EDGE) | Scheduled
 
 ## NHL -- REGULAR
-- 12/18 01:00 PM ET: Chicago Blackhawks @ Ottawa Senators (0-0-0 vs 0-0-0) 5-1 | no DK price | no validated model probability | Final
-- 12/18 07:00 PM ET: Nashville Predators @ New York Rangers (0-0-0 vs 0-0-0) 5-1 | no DK price | no validated model probability | Final
-- 12/18 07:00 PM ET: Detroit Red Wings @ Philadelphia Flyers (0-0-0 vs 0-0-0) 2-5 | no DK price | no validated model probability | Final
-- 12/18 07:00 PM ET: Seattle Kraken @ Pittsburgh Penguins (0-0-0 vs 0-0-0) 4-5 | no DK price | no validated model probability | Final
-- 12/18 07:30 PM ET: Montreal Canadiens @ Buffalo Sabres (0-0-0 vs 0-0-0) 3-4 | no DK price | no validated model probability | Final
+- 12/19 12:00 PM ET: Boston Bruins @ New Jersey Devils (19-14-1 vs 26-9-0) 1-2 | no DK price | no validated model probability | In Progress
+- 12/19 01:00 PM ET: Calgary Flames @ Florida Panthers (14-18-4 vs 20-10-5) 0-0 | no DK price | no validated model probability | In Progress
+- 12/19 03:30 PM ET: Utah Mammoth @ Edmonton Oilers (20-13-4 vs 25-8-4)  | DK +100/-120 | desk P(home) 50.7% (UNPROVEN) | Scheduled
+- 12/19 07:00 PM ET: Tampa Bay Lightning @ Toronto Maple Leafs (19-11-4 vs 12-18-6)  | DK -135/+114 | desk P(home) 42.2% (UNPROVEN) | Scheduled
+- 12/19 07:00 PM ET: St. Louis Blues @ Washington Capitals (18-14-4 vs 18-14-0)  | DK +145/-175 | desk P(home) 61.6% (UNPROVEN) | Scheduled
 
 ## LoL Esports -- 0 live, 30 upcoming — model projection — unvalidated, no sportsbook price, not a recommendation
 - [LEC] 01/15 11:00 AM ET: Team Vitality vs GIANTX BO3 | model P(A) 58.5%
