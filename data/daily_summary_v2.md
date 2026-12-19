@@ -1,4 +1,4 @@
-# EdgeStat Daily Summary — 2026-12-18
+# EdgeStat Daily Summary — 2026-12-19
 
 ## 🏥 Model Health: 66.8/100 [OK]
 - Operational but room to improve - check yellow components
@@ -10,9 +10,9 @@
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.577)
-- **Total games on board:** 133
-- **Strong home favorites:** 43 | **Strong road dogs:** 13
+- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.578)
+- **Total games on board:** 129
+- **Strong home favorites:** 38 | **Strong road dogs:** 10
 
 ## 🎯 Best Bets (sportsbook-priced only)
 - No best bet today: a best bet needs a real sportsbook price — 21 model-only projections excluded (LOL 6, NHL 6, NBA 5, EPL 3, NFL 1).
@@ -29,15 +29,15 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 12 desk verdict UNPROVEN; NHL: 7 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 no validated model probability (not from the game-lines desk); EPL: 5 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 15 desk verdict UNPROVEN; NCAAF: 45 no validated model probability (not from the game-lines desk); NCAAB: 4 no validated model probability (not from the game-lines desk); CWS: 39 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 6 not pre-game; NHL: 5 not pre-game; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 no validated model probability (not from the game-lines desk); EPL: 5 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 15 desk verdict UNPROVEN; NCAAF: 43 no validated model probability (not from the game-lines desk); NCAAB: 3 not pre-game; CWS: 39 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
-- Hot teams: **6** | Cold teams: **11** | Over-heavy: 0 | Under-heavy: 25
+- Hot teams: **5** | Cold teams: **10** | Over-heavy: 0 | Under-heavy: 24
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (95)
+## ⚠️ Anomaly Detector (80)
 - RESIDUAL_DIVERGENCE: **22**
-- STEAM_MOVE: **73**
+- STEAM_MOVE: **58**
   - Charlotte Hornets (NBA): Charlotte Hornets OUTPERFORMING expected margin by 8.5pts in recent games -- model bias may persist
   - Oklahoma City Thunder (NBA): Oklahoma City Thunder OUTPERFORMING expected margin by 8.1pts in recent games -- model bias may persist
   - Washington Wizards (NBA): Washington Wizards UNDERPERFORMING expected margin by 8.6pts in recent games -- model bias may persist
@@ -47,12 +47,12 @@
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (21 games with 2+ signals) — research, not picks
+## 🎯 Signal stacking (16 games with 2+ signals) — research, not picks
   - Utah Jazz @ Boston Celtics : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
-  - Detroit Red Wings @ Washington Capitals : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
   - Oklahoma City Thunder @ Charlotte Hornets : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
   - Chicago Bulls @ San Antonio Spurs : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Seattle Kraken @ Columbus Blue Jackets : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Detroit Red Wings @ Philadelphia Flyers : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
+  - Montreal Canadiens @ Buffalo Sabres : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
 
 ## 🏀 NBA Player Heat (14 HOT / 12 COLD)
   - 🔥 **Dillon Brooks** (PHX): L5 27.4/2.8/1.6 vs season 18.2/3.5/2.2 [PTS +9.2]
@@ -100,7 +100,7 @@
   - ⚠️ batter_rbis (Brier Δ -0.0052)
 
 ## 🤖 Self-Training Status
-- **NBA**: n=74 games · hit rate 51.3% · bias +6.7pp
-- **NHL**: n=99 games · hit rate 58.6% · bias -5.0pp
-- **MLS**: n=17 games · hit rate 52.9% · bias -36.3pp
-- **EPL**: n=40 games · hit rate 32.5% · bias +3.6pp
+- **NBA**: n=72 games · hit rate 52.8% · bias +8.1pp
+- **NHL**: n=96 games · hit rate 56.2% · bias -3.6pp
+- **MLS**: n=15 games · hit rate 60.0% · bias -41.8pp
+- **EPL**: n=39 games · hit rate 33.3% · bias +6.6pp
