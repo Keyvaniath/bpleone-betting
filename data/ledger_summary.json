@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-19T14:19:48",
+  "generated_at": "2026-12-19T14:59:15",
   "stake_assumption": "1u flat per pick",
   "total_picks": 20000,
-  "n_settled": 31167,
-  "n_pending": 793,
-  "n_void": 25,
-  "wins": 16622,
-  "losses": 14534,
+  "n_settled": 31170,
+  "n_pending": 876,
+  "n_void": 0,
+  "wins": 16624,
+  "losses": 14535,
   "pushes": 11,
   "hit_rate": 0.5335,
-  "net_units": -3568.314,
+  "net_units": -3568.404,
   "roi_pct": -11.45,
   "n_calibrated_picks": 19973,
   "calibrated_reliability": {
-    "n": 19151,
-    "ece_raw": 0.0369,
-    "ece_calibrated": 0.0088,
-    "brier_raw": 0.21026,
-    "brier_calibrated": 0.20245,
+    "n": 19094,
+    "ece_raw": 0.0368,
+    "ece_calibrated": 0.0092,
+    "brier_raw": 0.21008,
+    "brier_calibrated": 0.20233,
     "note": "In-sample over the settled ledger (the isotonic transform is fit on these same outcomes); held-out 70/30 validation is in recalibration_map.json. p_predicted = raw model prob (kept untouched for the learning loop); p_calibrated = honest prob stamped per pick. Lower ECE/Brier on the calibrated column = the displayed % is truer."
   },
   "curated": {
@@ -2416,10 +2416,10 @@
   "by_price_class": {
     "all": {
       "C": {
-        "n": 30411,
-        "wins": 16215,
-        "losses": 14196,
-        "net_units": -3548.544,
+        "n": 30414,
+        "wins": 16217,
+        "losses": 14197,
+        "net_units": -3548.634,
         "roi_pct": -11.67
       },
       "B": {
@@ -2469,18 +2469,18 @@
   "headline_basis": "all-time: working ledger + data/ledger_archive.json",
   "working_ledger_only": {
     "all": {
-      "n_settled": 19182,
-      "wins": 11503,
-      "losses": 7675,
-      "net_units": -1167.803,
-      "roi_pct": -6.09
+      "n_settled": 19124,
+      "wins": 11479,
+      "losses": 7642,
+      "net_units": -1187.896,
+      "roi_pct": -6.21
     },
     "curated": {
-      "n_settled": 310,
+      "n_settled": 307,
       "wins": 156,
-      "losses": 150,
-      "net_units": -27.722,
-      "roi_pct": -9.06
+      "losses": 148,
+      "net_units": -25.722,
+      "roi_pct": -8.46
     }
   },
   "price_corrections": [
@@ -2561,414 +2561,23 @@
   ],
   "stale_sources_skipped": [],
   "inactive_player_props_blocked": 11,
-  "started_game_picks_blocked": 72,
+  "started_game_picks_blocked": 12,
   "past_dated_picks_blocked": 23,
   "unpriced_picks_blocked": 0,
   "restatement": {
     "date": "2026-10-23",
     "note": "The headline became ALL-TIME on 2026-10-23. 5,946 settled picks that the old tail-cut eviction had destroyed (May-June 2026, the 07-06 erosion and the run-up to 09-03) were rebuilt from git history at each pick's final state, with today's duplicate-wager rule re-applied, and folded back in. They are mostly the raw May-June MLB prop firehose (2,961-2,983, -1,256.9u), so the firehose ROI fell; the curated record changed by the curated picks among them. Before this date the published numbers covered the working window only -- working_ledger_only keeps that basis.",
-    "n_archived_in_headline": 11985
+    "n_archived_in_headline": 12046
   },
-  "n_added_this_run": 0,
+  "n_added_this_run": 86,
   "n_newly_settled_this_run": 0,
   "n_resettled_this_run": 0,
   "n_voided_this_run": 0,
   "n_duplicates_collapsed_this_run": 0,
-  "n_duplicate_adds_blocked_this_run": 20,
+  "n_duplicate_adds_blocked_this_run": 24,
   "n_reconciled_settled_voids": 0,
   "n_bootstrapped_from_locks_history": 0,
   "by_source": {
-    "mlb_xbh_1_plus_xbh": {
-      "n": 3762,
-      "wins": 1074,
-      "losses": 2688,
-      "pushes": 0,
-      "net_units": -879.31,
-      "hit_rate": 0.2855,
-      "roi_pct": -23.37,
-      "by_price_class": {
-        "C": {
-          "n": 3762,
-          "wins": 1074,
-          "losses": 2688,
-          "net_units": -879.31,
-          "roi_pct": -23.37
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
-    "mlb_hrr_3_plus_hrr": {
-      "n": 969,
-      "wins": 198,
-      "losses": 771,
-      "pushes": 0,
-      "net_units": -608.633,
-      "hit_rate": 0.2043,
-      "roi_pct": -62.81,
-      "by_price_class": {
-        "C": {
-          "n": 969,
-          "wins": 198,
-          "losses": 771,
-          "net_units": -608.619,
-          "roi_pct": -62.81
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
-    "mlb_hit_to_record_hit_no": {
-      "n": 645,
-      "wins": 285,
-      "losses": 360,
-      "pushes": 0,
-      "net_units": -139.19,
-      "hit_rate": 0.4419,
-      "roi_pct": -21.58,
-      "by_price_class": {
-        "C": {
-          "n": 645,
-          "wins": 285,
-          "losses": 360,
-          "net_units": -139.168,
-          "roi_pct": -21.58
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
-    "mlb_bw_walk_1plus_yes": {
-      "n": 227,
-      "wins": 95,
-      "losses": 132,
-      "pushes": 0,
-      "net_units": -24.88,
-      "hit_rate": 0.4185,
-      "roi_pct": -10.96,
-      "by_price_class": {
-        "C": {
-          "n": 227,
-          "wins": 95,
-          "losses": 132,
-          "net_units": -24.879,
-          "roi_pct": -10.96
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
-    "mlb_hr_yn_to_hit_hr_yes": {
-      "n": 1780,
-      "wins": 249,
-      "losses": 1531,
-      "pushes": 0,
-      "net_units": -667.386,
-      "hit_rate": 0.1399,
-      "roi_pct": -37.49,
-      "by_price_class": {
-        "C": {
-          "n": 1780,
-          "wins": 249,
-          "losses": 1531,
-          "net_units": -667.386,
-          "roi_pct": -37.49
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
-    "mlb_3plus_tb_tb_3plus_yes": {
-      "n": 1571,
-      "wins": 351,
-      "losses": 1220,
-      "pushes": 0,
-      "net_units": -485.53,
-      "hit_rate": 0.2234,
-      "roi_pct": -30.91,
-      "by_price_class": {
-        "C": {
-          "n": 1571,
-          "wins": 351,
-          "losses": 1220,
-          "net_units": -485.53,
-          "roi_pct": -30.91
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
-    "golf_top_20": {
-      "n": 584,
-      "wins": 282,
-      "losses": 302,
-      "pushes": 0,
-      "net_units": -70.125,
-      "hit_rate": 0.4829,
-      "roi_pct": -12.01,
-      "by_price_class": {
-        "C": {
-          "n": 584,
-          "wins": 282,
-          "losses": 302,
-          "net_units": -70.12,
-          "roi_pct": -12.01
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
-    "wnba_alts_home_total_over_76.9": {
-      "n": 3,
-      "wins": 3,
-      "losses": 0,
-      "pushes": 0,
-      "net_units": 1.605,
-      "hit_rate": 1.0,
-      "roi_pct": 53.5,
-      "by_price_class": {
-        "C": {
-          "n": 3,
-          "wins": 3,
-          "losses": 0,
-          "net_units": 1.604,
-          "roi_pct": 53.47
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
-    "wnba_alts_home_total_over_71.6": {
-      "n": 2,
-      "wins": 2,
-      "losses": 0,
-      "pushes": 0,
-      "net_units": 1.07,
-      "hit_rate": 1.0,
-      "roi_pct": 53.5,
-      "by_price_class": {
-        "C": {
-          "n": 2,
-          "wins": 2,
-          "losses": 0,
-          "net_units": 1.07,
-          "roi_pct": 53.5
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
-    "wnba_alts_home_total_over_73.9": {
-      "n": 5,
-      "wins": 5,
-      "losses": 0,
-      "pushes": 0,
-      "net_units": 2.675,
-      "hit_rate": 1.0,
-      "roi_pct": 53.5,
-      "by_price_class": {
-        "C": {
-          "n": 5,
-          "wins": 5,
-          "losses": 0,
-          "net_units": 2.674,
-          "roi_pct": 53.48
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
-    "wnba_blkstl_blk_stl_over_0.5": {
-      "n": 26,
-      "wins": 21,
-      "losses": 5,
-      "pushes": 0,
-      "net_units": 5.273,
-      "hit_rate": 0.8077,
-      "roi_pct": 20.28,
-      "by_price_class": {
-        "C": {
-          "n": 26,
-          "wins": 21,
-          "losses": 5,
-          "net_units": 5.273,
-          "roi_pct": 20.28
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
-    "golf_top_5": {
-      "n": 100,
-      "wins": 32,
-      "losses": 68,
-      "pushes": 0,
-      "net_units": 23.27,
-      "hit_rate": 0.32,
-      "roi_pct": 23.27,
-      "by_price_class": {
-        "C": {
-          "n": 100,
-          "wins": 32,
-          "losses": 68,
-          "net_units": 23.27,
-          "roi_pct": 23.27
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
-    "golf_top_10": {
-      "n": 578,
-      "wins": 202,
-      "losses": 376,
-      "pushes": 0,
-      "net_units": -113.504,
-      "hit_rate": 0.3495,
-      "roi_pct": -19.64,
-      "by_price_class": {
-        "C": {
-          "n": 578,
-          "wins": 202,
-          "losses": 376,
-          "net_units": -113.501,
-          "roi_pct": -19.64
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
-    "top_25_board": {
-      "n": 635,
-      "wins": 395,
-      "losses": 234,
-      "pushes": 6,
-      "net_units": 77.388,
-      "hit_rate": 0.628,
-      "roi_pct": 12.3,
-      "by_price_class": {
-        "B": {
-          "n": 444,
-          "wins": 236,
-          "losses": 202,
-          "net_units": -7.465,
-          "roi_pct": -1.7
-        },
-        "C": {
-          "n": 191,
-          "wins": 159,
-          "losses": 32,
-          "net_units": 84.913,
-          "roi_pct": 44.46
-        }
-      },
-      "sportsbook": {
-        "wins": 236,
-        "losses": 202,
-        "net_units": -7.465,
-        "roi_pct": -1.7
-      }
-    },
-    "ufc_r1_fight_r1_finish_yes": {
-      "n": 217,
-      "wins": 82,
-      "losses": 135,
-      "pushes": 0,
-      "net_units": 155.26,
-      "hit_rate": 0.3779,
-      "roi_pct": 71.55,
-      "by_price_class": {
-        "C": {
-          "n": 217,
-          "wins": 82,
-          "losses": 135,
-          "net_units": 155.26,
-          "roi_pct": 71.55
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
-    "wnba_alts_home_total_over_76.8": {
-      "n": 2,
-      "wins": 2,
-      "losses": 0,
-      "pushes": 0,
-      "net_units": 1.07,
-      "hit_rate": 1.0,
-      "roi_pct": 53.5,
-      "by_price_class": {
-        "C": {
-          "n": 2,
-          "wins": 2,
-          "losses": 0,
-          "net_units": 1.07,
-          "roi_pct": 53.5
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
     "wnba_alts_home_total_over_76.4": {
       "n": 3,
       "wins": 3,
@@ -3161,6 +2770,37 @@
         "roi_pct": null
       }
     },
+    "top_25_board": {
+      "n": 635,
+      "wins": 395,
+      "losses": 234,
+      "pushes": 6,
+      "net_units": 77.392,
+      "hit_rate": 0.628,
+      "roi_pct": 12.3,
+      "by_price_class": {
+        "B": {
+          "n": 444,
+          "wins": 236,
+          "losses": 202,
+          "net_units": -7.465,
+          "roi_pct": -1.7
+        },
+        "C": {
+          "n": 191,
+          "wins": 159,
+          "losses": 32,
+          "net_units": 84.913,
+          "roi_pct": 44.46
+        }
+      },
+      "sportsbook": {
+        "wins": 236,
+        "losses": 202,
+        "net_units": -7.465,
+        "roi_pct": -1.7
+      }
+    },
     "mlb_2plus_hits_hits_2plus_yes": {
       "n": 232,
       "wins": 63,
@@ -3176,6 +2816,78 @@
           "losses": 169,
           "net_units": -95.059,
           "roi_pct": -40.97
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "mlb_3plus_tb_tb_3plus_yes": {
+      "n": 1571,
+      "wins": 351,
+      "losses": 1220,
+      "pushes": 0,
+      "net_units": -485.53,
+      "hit_rate": 0.2234,
+      "roi_pct": -30.91,
+      "by_price_class": {
+        "C": {
+          "n": 1571,
+          "wins": 351,
+          "losses": 1220,
+          "net_units": -485.53,
+          "roi_pct": -30.91
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "mlb_xbh_1_plus_xbh": {
+      "n": 3762,
+      "wins": 1074,
+      "losses": 2688,
+      "pushes": 0,
+      "net_units": -879.31,
+      "hit_rate": 0.2855,
+      "roi_pct": -23.37,
+      "by_price_class": {
+        "C": {
+          "n": 3762,
+          "wins": 1074,
+          "losses": 2688,
+          "net_units": -879.31,
+          "roi_pct": -23.37
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "mlb_hrr_3_plus_hrr": {
+      "n": 969,
+      "wins": 198,
+      "losses": 771,
+      "pushes": 0,
+      "net_units": -608.633,
+      "hit_rate": 0.2043,
+      "roi_pct": -62.81,
+      "by_price_class": {
+        "C": {
+          "n": 969,
+          "wins": 198,
+          "losses": 771,
+          "net_units": -608.619,
+          "roi_pct": -62.81
         }
       },
       "sportsbook": {
@@ -3257,21 +2969,69 @@
         "roi_pct": null
       }
     },
-    "soccer_cards_cards_under_5.0": {
-      "n": 273,
-      "wins": 160,
-      "losses": 113,
+    "golf_top_10": {
+      "n": 578,
+      "wins": 202,
+      "losses": 376,
       "pushes": 0,
-      "net_units": -36.159,
-      "hit_rate": 0.5861,
-      "roi_pct": -13.25,
+      "net_units": -113.504,
+      "hit_rate": 0.3495,
+      "roi_pct": -19.64,
       "by_price_class": {
         "C": {
-          "n": 273,
+          "n": 578,
+          "wins": 202,
+          "losses": 376,
+          "net_units": -113.501,
+          "roi_pct": -19.64
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "golf_top_20": {
+      "n": 584,
+      "wins": 282,
+      "losses": 302,
+      "pushes": 0,
+      "net_units": -70.121,
+      "hit_rate": 0.4829,
+      "roi_pct": -12.01,
+      "by_price_class": {
+        "C": {
+          "n": 584,
+          "wins": 282,
+          "losses": 302,
+          "net_units": -70.12,
+          "roi_pct": -12.01
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "soccer_cards_cards_under_5.0": {
+      "n": 274,
+      "wins": 160,
+      "losses": 114,
+      "pushes": 0,
+      "net_units": -37.159,
+      "hit_rate": 0.5839,
+      "roi_pct": -13.56,
+      "by_price_class": {
+        "C": {
+          "n": 274,
           "wins": 160,
-          "losses": 113,
-          "net_units": -36.166,
-          "roi_pct": -13.25
+          "losses": 114,
+          "net_units": -37.166,
+          "roi_pct": -13.56
         }
       },
       "sportsbook": {
@@ -3282,20 +3042,20 @@
       }
     },
     "soccer_clean_sheet_home_clean_sheet_no": {
-      "n": 512,
-      "wins": 369,
+      "n": 513,
+      "wins": 370,
       "losses": 143,
       "pushes": 0,
-      "net_units": -18.882,
-      "hit_rate": 0.7207,
-      "roi_pct": -3.69,
+      "net_units": -18.574,
+      "hit_rate": 0.7212,
+      "roi_pct": -3.62,
       "by_price_class": {
         "C": {
-          "n": 512,
-          "wins": 369,
+          "n": 513,
+          "wins": 370,
           "losses": 143,
-          "net_units": -18.914,
-          "roi_pct": -3.69
+          "net_units": -18.607,
+          "roi_pct": -3.63
         }
       },
       "sportsbook": {
@@ -3593,6 +3353,126 @@
         "roi_pct": null
       }
     },
+    "wnba_blkstl_blk_stl_over_0.5": {
+      "n": 26,
+      "wins": 21,
+      "losses": 5,
+      "pushes": 0,
+      "net_units": 5.271,
+      "hit_rate": 0.8077,
+      "roi_pct": 20.27,
+      "by_price_class": {
+        "C": {
+          "n": 26,
+          "wins": 21,
+          "losses": 5,
+          "net_units": 5.273,
+          "roi_pct": 20.28
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "mlb_hit_to_record_hit_no": {
+      "n": 645,
+      "wins": 285,
+      "losses": 360,
+      "pushes": 0,
+      "net_units": -139.185,
+      "hit_rate": 0.4419,
+      "roi_pct": -21.58,
+      "by_price_class": {
+        "C": {
+          "n": 645,
+          "wins": 285,
+          "losses": 360,
+          "net_units": -139.168,
+          "roi_pct": -21.58
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "golf_top_5": {
+      "n": 100,
+      "wins": 32,
+      "losses": 68,
+      "pushes": 0,
+      "net_units": 23.27,
+      "hit_rate": 0.32,
+      "roi_pct": 23.27,
+      "by_price_class": {
+        "C": {
+          "n": 100,
+          "wins": 32,
+          "losses": 68,
+          "net_units": 23.27,
+          "roi_pct": 23.27
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "mlb_bw_walk_1plus_yes": {
+      "n": 227,
+      "wins": 95,
+      "losses": 132,
+      "pushes": 0,
+      "net_units": -24.88,
+      "hit_rate": 0.4185,
+      "roi_pct": -10.96,
+      "by_price_class": {
+        "C": {
+          "n": 227,
+          "wins": 95,
+          "losses": 132,
+          "net_units": -24.879,
+          "roi_pct": -10.96
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "mlb_hr_yn_to_hit_hr_yes": {
+      "n": 1780,
+      "wins": 249,
+      "losses": 1531,
+      "pushes": 0,
+      "net_units": -667.386,
+      "hit_rate": 0.1399,
+      "roi_pct": -37.49,
+      "by_price_class": {
+        "C": {
+          "n": 1780,
+          "wins": 249,
+          "losses": 1531,
+          "net_units": -667.386,
+          "roi_pct": -37.49
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
     "mlb_game_total_game_total_under_9.5": {
       "n": 34,
       "wins": 21,
@@ -3680,6 +3560,30 @@
           "losses": 0,
           "net_units": 1.451,
           "roi_pct": 48.37
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "ufc_r1_fight_r1_finish_yes": {
+      "n": 217,
+      "wins": 82,
+      "losses": 135,
+      "pushes": 0,
+      "net_units": 155.26,
+      "hit_rate": 0.3779,
+      "roi_pct": 71.55,
+      "by_price_class": {
+        "C": {
+          "n": 217,
+          "wins": 82,
+          "losses": 135,
+          "net_units": 155.26,
+          "roi_pct": 71.55
         }
       },
       "sportsbook": {
@@ -4529,6 +4433,30 @@
         "roi_pct": null
       }
     },
+    "wnba_alts_home_total_over_73.9": {
+      "n": 5,
+      "wins": 5,
+      "losses": 0,
+      "pushes": 0,
+      "net_units": 2.675,
+      "hit_rate": 1.0,
+      "roi_pct": 53.5,
+      "by_price_class": {
+        "C": {
+          "n": 5,
+          "wins": 5,
+          "losses": 0,
+          "net_units": 2.674,
+          "roi_pct": 53.48
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
     "wnba_alts_home_total_over_72.5": {
       "n": 4,
       "wins": 3,
@@ -4615,6 +4543,30 @@
           "wins": 1,
           "losses": 0,
           "net_units": 0.535,
+          "roi_pct": 53.5
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "wnba_alts_home_total_over_76.8": {
+      "n": 2,
+      "wins": 2,
+      "losses": 0,
+      "pushes": 0,
+      "net_units": 1.07,
+      "hit_rate": 1.0,
+      "roi_pct": 53.5,
+      "by_price_class": {
+        "C": {
+          "n": 2,
+          "wins": 2,
+          "losses": 0,
+          "net_units": 1.07,
           "roi_pct": 53.5
         }
       },
@@ -4722,20 +4674,20 @@
       }
     },
     "soccer_btts_btts_yes": {
-      "n": 183,
-      "wins": 103,
+      "n": 184,
+      "wins": 104,
       "losses": 80,
       "pushes": 0,
-      "net_units": -22.244,
-      "hit_rate": 0.5628,
-      "roi_pct": -12.16,
+      "net_units": -21.642,
+      "hit_rate": 0.5652,
+      "roi_pct": -11.76,
       "by_price_class": {
         "C": {
-          "n": 183,
-          "wins": 103,
+          "n": 184,
+          "wins": 104,
           "losses": 80,
-          "net_units": -22.24,
-          "roi_pct": -12.15
+          "net_units": -21.637,
+          "roi_pct": -11.76
         }
       },
       "sportsbook": {
@@ -13214,6 +13166,30 @@
         "roi_pct": null
       }
     },
+    "wnba_alts_home_total_over_76.9": {
+      "n": 3,
+      "wins": 3,
+      "losses": 0,
+      "pushes": 0,
+      "net_units": 1.605,
+      "hit_rate": 1.0,
+      "roi_pct": 53.5,
+      "by_price_class": {
+        "C": {
+          "n": 3,
+          "wins": 3,
+          "losses": 0,
+          "net_units": 1.604,
+          "roi_pct": 53.47
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
     "wnba_3pm_3pm_over_1.5": {
       "n": 4,
       "wins": 1,
@@ -13839,6 +13815,30 @@
       }
     },
     "wnba_alts_home_total_over_78.7": {
+      "n": 2,
+      "wins": 2,
+      "losses": 0,
+      "pushes": 0,
+      "net_units": 1.07,
+      "hit_rate": 1.0,
+      "roi_pct": 53.5,
+      "by_price_class": {
+        "C": {
+          "n": 2,
+          "wins": 2,
+          "losses": 0,
+          "net_units": 1.07,
+          "roi_pct": 53.5
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "wnba_alts_home_total_over_71.6": {
       "n": 2,
       "wins": 2,
       "losses": 0,
@@ -14536,101 +14536,13 @@
     }
   },
   "by_market_family": {
-    "1_plus_xbh": {
-      "n": 1266,
-      "wins": 345,
-      "losses": 921,
-      "pushes": 0,
-      "net_units": -338.9,
-      "hit_rate": 0.2725
-    },
-    "3_plus_hrr": {
-      "n": 310,
-      "wins": 57,
-      "losses": 253,
-      "pushes": 0,
-      "net_units": -205.045,
-      "hit_rate": 0.1839
-    },
-    "to_record_hit_no": {
-      "n": 238,
-      "wins": 96,
-      "losses": 142,
-      "pushes": 0,
-      "net_units": -62.844,
-      "hit_rate": 0.4034
-    },
-    "walk_1plus_yes": {
-      "n": 93,
-      "wins": 38,
-      "losses": 55,
-      "pushes": 0,
-      "net_units": -11.513,
-      "hit_rate": 0.4086
-    },
-    "to_hit_hr_yes": {
-      "n": 577,
-      "wins": 84,
-      "losses": 493,
-      "pushes": 0,
-      "net_units": -190.409,
-      "hit_rate": 0.1456
-    },
-    "tb_3plus_yes": {
-      "n": 699,
-      "wins": 157,
-      "losses": 542,
-      "pushes": 0,
-      "net_units": -209.23,
-      "hit_rate": 0.2246
-    },
-    "top": {
-      "n": 687,
-      "wins": 276,
-      "losses": 411,
-      "pushes": 0,
-      "net_units": -121.263,
-      "hit_rate": 0.4017
-    },
     "home_total_over": {
-      "n": 402,
-      "wins": 256,
+      "n": 398,
+      "wins": 252,
       "losses": 146,
       "pushes": 0,
-      "net_units": -27.285,
-      "hit_rate": 0.6368
-    },
-    "blk_stl_over": {
-      "n": 19,
-      "wins": 13,
-      "losses": 6,
-      "pushes": 0,
-      "net_units": 0.506,
-      "hit_rate": 0.6842
-    },
-    "wsn_ml": {
-      "n": 10,
-      "wins": 7,
-      "losses": 3,
-      "pushes": 0,
-      "net_units": 2.806,
-      "hit_rate": 0.7
-    },
-    "over": {
-      "n": 62,
-      "wins": 21,
-      "losses": 37,
-      "pushes": 4,
-      "net_units": -18.879,
-      "hit_rate": 0.3621
-    },
-    "fight_r1_finish_yes": {
-      "n": 151,
-      "wins": 50,
-      "losses": 101,
-      "pushes": 0,
-      "net_units": 75.15,
-      "hit_rate": 0.3311
+      "net_units": -29.425,
+      "hit_rate": 0.6332
     },
     "ast_under": {
       "n": 87,
@@ -14648,6 +14560,14 @@
       "net_units": -17.806,
       "hit_rate": 0.6415
     },
+    "blk_stl_over": {
+      "n": 18,
+      "wins": 12,
+      "losses": 6,
+      "pushes": 0,
+      "net_units": -0.038,
+      "hit_rate": 0.6667
+    },
     "blk_stl_under": {
       "n": 30,
       "wins": 20,
@@ -14656,6 +14576,14 @@
       "net_units": 0.223,
       "hit_rate": 0.6667
     },
+    "over": {
+      "n": 60,
+      "wins": 21,
+      "losses": 36,
+      "pushes": 3,
+      "net_units": -17.879,
+      "hit_rate": 0.3684
+    },
     "hits_2plus_yes": {
       "n": 104,
       "wins": 26,
@@ -14663,6 +14591,30 @@
       "pushes": 0,
       "net_units": -47.508,
       "hit_rate": 0.25
+    },
+    "tb_3plus_yes": {
+      "n": 687,
+      "wins": 153,
+      "losses": 534,
+      "pushes": 0,
+      "net_units": -209.52,
+      "hit_rate": 0.2227
+    },
+    "1_plus_xbh": {
+      "n": 1260,
+      "wins": 342,
+      "losses": 918,
+      "pushes": 0,
+      "net_units": -341.69,
+      "hit_rate": 0.2714
+    },
+    "3_plus_hrr": {
+      "n": 304,
+      "wins": 57,
+      "losses": 247,
+      "pushes": 0,
+      "net_units": -199.046,
+      "hit_rate": 0.1875
     },
     "chw_ml": {
       "n": 18,
@@ -14736,6 +14688,14 @@
       "net_units": -7.345,
       "hit_rate": 0.44
     },
+    "wsn_ml": {
+      "n": 9,
+      "wins": 7,
+      "losses": 2,
+      "pushes": 0,
+      "net_units": 3.806,
+      "hit_rate": 0.7778
+    },
     "mil_ml": {
       "n": 16,
       "wins": 11,
@@ -14760,21 +14720,29 @@
       "net_units": -1.072,
       "hit_rate": 0.5
     },
-    "cards_under": {
-      "n": 261,
-      "wins": 153,
-      "losses": 108,
+    "top": {
+      "n": 682,
+      "wins": 272,
+      "losses": 410,
       "pushes": 0,
-      "net_units": -34.708,
-      "hit_rate": 0.5862
+      "net_units": -126.24,
+      "hit_rate": 0.3988
+    },
+    "cards_under": {
+      "n": 262,
+      "wins": 153,
+      "losses": 109,
+      "pushes": 0,
+      "net_units": -35.708,
+      "hit_rate": 0.584
     },
     "home_clean_sheet_no": {
-      "n": 352,
-      "wins": 257,
+      "n": 353,
+      "wins": 258,
       "losses": 95,
       "pushes": 0,
-      "net_units": -8.313,
-      "hit_rate": 0.7301
+      "net_units": -8.005,
+      "hit_rate": 0.7309
     },
     "ast_over": {
       "n": 59,
@@ -14808,6 +14776,30 @@
       "net_units": 1.239,
       "hit_rate": 0.8
     },
+    "to_record_hit_no": {
+      "n": 234,
+      "wins": 95,
+      "losses": 139,
+      "pushes": 0,
+      "net_units": -60.618,
+      "hit_rate": 0.406
+    },
+    "walk_1plus_yes": {
+      "n": 88,
+      "wins": 36,
+      "losses": 52,
+      "pushes": 0,
+      "net_units": -10.763,
+      "hit_rate": 0.4091
+    },
+    "to_hit_hr_yes": {
+      "n": 569,
+      "wins": 81,
+      "losses": 488,
+      "pushes": 0,
+      "net_units": -198.279,
+      "hit_rate": 0.1424
+    },
     "nyy_ml": {
       "n": 15,
       "wins": 8,
@@ -14815,6 +14807,14 @@
       "pushes": 0,
       "net_units": -1.348,
       "hit_rate": 0.5333
+    },
+    "fight_r1_finish_yes": {
+      "n": 144,
+      "wins": 46,
+      "losses": 98,
+      "pushes": 0,
+      "net_units": 62.78,
+      "hit_rate": 0.3194
     },
     "tex_ml": {
       "n": 6,
@@ -14905,12 +14905,12 @@
       "hit_rate": 0.0
     },
     "btts_yes": {
-      "n": 166,
-      "wins": 94,
+      "n": 167,
+      "wins": 95,
       "losses": 72,
       "pushes": 0,
-      "net_units": -19.613,
-      "hit_rate": 0.5663
+      "net_units": -19.011,
+      "hit_rate": 0.5689
     },
     "oak_ml": {
       "n": 3,
@@ -15394,101 +15394,13 @@
     }
   },
   "by_canonical": {
-    "mlb_xbh_0.5_over": {
-      "n": 1266,
-      "wins": 345,
-      "losses": 921,
-      "pushes": 0,
-      "net_units": -338.9,
-      "hit_rate": 0.2725
-    },
-    "mlb_hrr_2.5_over": {
-      "n": 310,
-      "wins": 57,
-      "losses": 253,
-      "pushes": 0,
-      "net_units": -205.045,
-      "hit_rate": 0.1839
-    },
-    "mlb_hit_0.5_under": {
-      "n": 238,
-      "wins": 96,
-      "losses": 142,
-      "pushes": 0,
-      "net_units": -62.844,
-      "hit_rate": 0.4034
-    },
-    "mlb_walk_0.5_over": {
-      "n": 93,
-      "wins": 38,
-      "losses": 55,
-      "pushes": 0,
-      "net_units": -11.513,
-      "hit_rate": 0.4086
-    },
-    "mlb_hr_0.5_over": {
-      "n": 577,
-      "wins": 84,
-      "losses": 493,
-      "pushes": 0,
-      "net_units": -190.409,
-      "hit_rate": 0.1456
-    },
-    "mlb_tb_2.5_over": {
-      "n": 699,
-      "wins": 157,
-      "losses": 542,
-      "pushes": 0,
-      "net_units": -209.23,
-      "hit_rate": 0.2246
-    },
-    "top": {
-      "n": 687,
-      "wins": 276,
-      "losses": 411,
-      "pushes": 0,
-      "net_units": -121.263,
-      "hit_rate": 0.4017
-    },
     "home_total_over": {
-      "n": 402,
-      "wins": 256,
+      "n": 398,
+      "wins": 252,
       "losses": 146,
       "pushes": 0,
-      "net_units": -27.285,
-      "hit_rate": 0.6368
-    },
-    "blk_stl_over": {
-      "n": 19,
-      "wins": 13,
-      "losses": 6,
-      "pushes": 0,
-      "net_units": 0.506,
-      "hit_rate": 0.6842
-    },
-    "wsn_ml": {
-      "n": 10,
-      "wins": 7,
-      "losses": 3,
-      "pushes": 0,
-      "net_units": 2.806,
-      "hit_rate": 0.7
-    },
-    "over": {
-      "n": 62,
-      "wins": 21,
-      "losses": 37,
-      "pushes": 4,
-      "net_units": -18.879,
-      "hit_rate": 0.3621
-    },
-    "fight_r1_finish_yes": {
-      "n": 151,
-      "wins": 50,
-      "losses": 101,
-      "pushes": 0,
-      "net_units": 75.15,
-      "hit_rate": 0.3311
+      "net_units": -29.425,
+      "hit_rate": 0.6332
     },
     "ast_under": {
       "n": 87,
@@ -15506,6 +15418,14 @@
       "net_units": -17.806,
       "hit_rate": 0.6415
     },
+    "blk_stl_over": {
+      "n": 18,
+      "wins": 12,
+      "losses": 6,
+      "pushes": 0,
+      "net_units": -0.038,
+      "hit_rate": 0.6667
+    },
     "blk_stl_under": {
       "n": 30,
       "wins": 20,
@@ -15514,6 +15434,14 @@
       "net_units": 0.223,
       "hit_rate": 0.6667
     },
+    "over": {
+      "n": 60,
+      "wins": 21,
+      "losses": 36,
+      "pushes": 3,
+      "net_units": -17.879,
+      "hit_rate": 0.3684
+    },
     "mlb_hit_1.5_over": {
       "n": 813,
       "wins": 543,
@@ -15521,6 +15449,30 @@
       "pushes": 0,
       "net_units": 8.085,
       "hit_rate": 0.6679
+    },
+    "mlb_tb_2.5_over": {
+      "n": 687,
+      "wins": 153,
+      "losses": 534,
+      "pushes": 0,
+      "net_units": -209.52,
+      "hit_rate": 0.2227
+    },
+    "mlb_xbh_0.5_over": {
+      "n": 1260,
+      "wins": 342,
+      "losses": 918,
+      "pushes": 0,
+      "net_units": -341.69,
+      "hit_rate": 0.2714
+    },
+    "mlb_hrr_2.5_over": {
+      "n": 304,
+      "wins": 57,
+      "losses": 247,
+      "pushes": 0,
+      "net_units": -199.046,
+      "hit_rate": 0.1875
     },
     "chw_ml": {
       "n": 18,
@@ -15594,6 +15546,14 @@
       "net_units": -7.345,
       "hit_rate": 0.44
     },
+    "wsn_ml": {
+      "n": 9,
+      "wins": 7,
+      "losses": 2,
+      "pushes": 0,
+      "net_units": 3.806,
+      "hit_rate": 0.7778
+    },
     "mil_ml": {
       "n": 16,
       "wins": 11,
@@ -15618,21 +15578,29 @@
       "net_units": -1.072,
       "hit_rate": 0.5
     },
-    "cards_under": {
-      "n": 261,
-      "wins": 153,
-      "losses": 108,
+    "top": {
+      "n": 682,
+      "wins": 272,
+      "losses": 410,
       "pushes": 0,
-      "net_units": -34.708,
-      "hit_rate": 0.5862
+      "net_units": -126.24,
+      "hit_rate": 0.3988
+    },
+    "cards_under": {
+      "n": 262,
+      "wins": 153,
+      "losses": 109,
+      "pushes": 0,
+      "net_units": -35.708,
+      "hit_rate": 0.584
     },
     "home_clean_sheet_no": {
-      "n": 352,
-      "wins": 257,
+      "n": 353,
+      "wins": 258,
       "losses": 95,
       "pushes": 0,
-      "net_units": -8.313,
-      "hit_rate": 0.7301
+      "net_units": -8.005,
+      "hit_rate": 0.7309
     },
     "ast_over": {
       "n": 59,
@@ -15666,6 +15634,30 @@
       "net_units": 1.239,
       "hit_rate": 0.8
     },
+    "mlb_hit_0.5_under": {
+      "n": 234,
+      "wins": 95,
+      "losses": 139,
+      "pushes": 0,
+      "net_units": -60.618,
+      "hit_rate": 0.406
+    },
+    "mlb_walk_0.5_over": {
+      "n": 88,
+      "wins": 36,
+      "losses": 52,
+      "pushes": 0,
+      "net_units": -10.763,
+      "hit_rate": 0.4091
+    },
+    "mlb_hr_0.5_over": {
+      "n": 569,
+      "wins": 81,
+      "losses": 488,
+      "pushes": 0,
+      "net_units": -198.279,
+      "hit_rate": 0.1424
+    },
     "nyy_ml": {
       "n": 15,
       "wins": 8,
@@ -15673,6 +15665,14 @@
       "pushes": 0,
       "net_units": -1.348,
       "hit_rate": 0.5333
+    },
+    "fight_r1_finish_yes": {
+      "n": 144,
+      "wins": 46,
+      "losses": 98,
+      "pushes": 0,
+      "net_units": 62.78,
+      "hit_rate": 0.3194
     },
     "tex_ml": {
       "n": 6,
@@ -15763,12 +15763,12 @@
       "hit_rate": 0.0
     },
     "btts_yes": {
-      "n": 166,
-      "wins": 94,
+      "n": 167,
+      "wins": 95,
       "losses": 72,
       "pushes": 0,
-      "net_units": -19.613,
-      "hit_rate": 0.5663
+      "net_units": -19.011,
+      "hit_rate": 0.5689
     },
     "oak_ml": {
       "n": 3,
@@ -16284,32 +16284,6 @@
     }
   },
   "by_sport": {
-    "MLB": {
-      "n": 13788,
-      "settled": 13787,
-      "wins": 5016,
-      "losses": 8760,
-      "pushes": 11,
-      "pending": 0,
-      "void": 1,
-      "net_units": -3620.601,
-      "hit_rate": 0.3641,
-      "roi_pct": -26.28,
-      "markets": 30
-    },
-    "GOLF": {
-      "n": 1262,
-      "settled": 1262,
-      "wins": 516,
-      "losses": 746,
-      "pushes": 0,
-      "pending": 0,
-      "void": 0,
-      "net_units": -160.356,
-      "hit_rate": 0.4089,
-      "roi_pct": -12.71,
-      "markets": 3
-    },
     "WNBA": {
       "n": 471,
       "settled": 468,
@@ -16323,18 +16297,18 @@
       "roi_pct": 10.88,
       "markets": 4
     },
-    "UFC": {
-      "n": 223,
-      "settled": 217,
-      "wins": 82,
-      "losses": 135,
-      "pushes": 0,
-      "pending": 6,
+    "MLB": {
+      "n": 13787,
+      "settled": 13787,
+      "wins": 5016,
+      "losses": 8760,
+      "pushes": 11,
+      "pending": 0,
       "void": 0,
-      "net_units": 155.26,
-      "hit_rate": 0.3779,
-      "roi_pct": 71.55,
-      "markets": 1
+      "net_units": -3620.587,
+      "hit_rate": 0.3641,
+      "roi_pct": -26.28,
+      "markets": 30
     },
     "TENNIS": {
       "n": 149,
@@ -16347,6 +16321,19 @@
       "net_units": -37.827,
       "hit_rate": 0.5101,
       "roi_pct": -25.39,
+      "markets": 3
+    },
+    "GOLF": {
+      "n": 1262,
+      "settled": 1262,
+      "wins": 516,
+      "losses": 746,
+      "pushes": 0,
+      "pending": 0,
+      "void": 0,
+      "net_units": -160.359,
+      "hit_rate": 0.4089,
+      "roi_pct": -12.71,
       "markets": 3
     },
     "MLS": {
@@ -16362,17 +16349,30 @@
       "roi_pct": -3.12,
       "markets": 4
     },
+    "UFC": {
+      "n": 223,
+      "settled": 217,
+      "wins": 82,
+      "losses": 135,
+      "pushes": 0,
+      "pending": 6,
+      "void": 0,
+      "net_units": 155.26,
+      "hit_rate": 0.3779,
+      "roi_pct": 71.55,
+      "markets": 1
+    },
     "EPL": {
       "n": 424,
-      "settled": 408,
-      "wins": 248,
-      "losses": 160,
+      "settled": 411,
+      "wins": 250,
+      "losses": 161,
       "pushes": 0,
-      "pending": 16,
+      "pending": 13,
       "void": 0,
-      "net_units": -38.03,
-      "hit_rate": 0.6078,
-      "roi_pct": -9.32,
+      "net_units": -38.121,
+      "hit_rate": 0.6083,
+      "roi_pct": -9.28,
       "markets": 5
     },
     "MLB-PP": {
@@ -16441,26 +16441,26 @@
       "markets": 12
     },
     "NHL": {
-      "n": 2003,
+      "n": 2050,
       "settled": 1993,
       "wins": 1343,
       "losses": 650,
       "pushes": 0,
-      "pending": 3,
-      "void": 7,
+      "pending": 57,
+      "void": 0,
       "net_units": 28.992,
       "hit_rate": 0.6739,
       "roi_pct": 1.45,
       "markets": 12
     },
     "NBA": {
-      "n": 4199,
+      "n": 4214,
       "settled": 4146,
       "wins": 2724,
       "losses": 1422,
       "pushes": 0,
-      "pending": 36,
-      "void": 17,
+      "pending": 68,
+      "void": 0,
       "net_units": -57.227,
       "hit_rate": 0.657,
       "roi_pct": -1.38,
@@ -16533,17 +16533,17 @@
     "note": "NFL props are judged from 10/23 forward: the simulator's form rule changed, so earlier picks are a different model. They stay on the record as their own line and never feed a family verdict."
   },
   "last_7_days": {
-    "wins": 999,
-    "losses": 475,
-    "net_units": -13.407,
+    "wins": 1001,
+    "losses": 476,
+    "net_units": -13.496,
     "hit_rate": 0.6777
   },
   "note": "Unified pick ledger -- records every pick the model surfaces (top_25 board, whales, consensus, unders, sharp action, locks, POD) and settles each against actual outcomes. Per-source W-L feeds back into calibration so the model learns which modules are reliable. THIS is the training signal.",
   "archived_history": {
-    "n_settled": 12531,
-    "wins": 5439,
-    "losses": 7083,
-    "net_units": -2371.81,
+    "n_settled": 12592,
+    "wins": 5465,
+    "losses": 7117,
+    "net_units": -2351.81,
     "oldest": "2026-05-19",
     "newest": "2026-08-21",
     "note": "Settled picks no longer in the working ledger (recovered tail-cut history + lossless evictions). INCLUDED in the all-time headline since 2026-10-23 (see restatement); kept in full at data/ledger_archive.json."

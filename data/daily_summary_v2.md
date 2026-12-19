@@ -10,12 +10,12 @@
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.578)
-- **Total games on board:** 129
-- **Strong home favorites:** 38 | **Strong road dogs:** 10
+- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.564)
+- **Total games on board:** 125
+- **Strong home favorites:** 36 | **Strong road dogs:** 10
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 21 model-only projections excluded (LOL 6, NHL 6, NBA 5, EPL 3, NFL 1).
+- No best bet today: a best bet needs a real sportsbook price — 12 model-only projections excluded (LOL 6, NCAAF 3, EPL 2, NFL 1).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -29,40 +29,40 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 6 not pre-game; NHL: 5 not pre-game; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 no validated model probability (not from the game-lines desk); EPL: 5 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 15 desk verdict UNPROVEN; NCAAF: 43 no validated model probability (not from the game-lines desk); NCAAB: 3 not pre-game; CWS: 39 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 12 not pre-game; NHL: 9 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 4 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 15 desk verdict UNPROVEN; NCAAF: 43 no validated model probability (not from the game-lines desk); NCAAB: 4 not pre-game; CWS: 46 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
-- Hot teams: **5** | Cold teams: **10** | Over-heavy: 0 | Under-heavy: 24
+- Hot teams: **3** | Cold teams: **10** | Over-heavy: 0 | Under-heavy: 43
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (80)
-- RESIDUAL_DIVERGENCE: **22**
-- STEAM_MOVE: **58**
+## ⚠️ Anomaly Detector (94)
+- RESIDUAL_DIVERGENCE: **14**
+- STEAM_MOVE: **80**
   - Charlotte Hornets (NBA): Charlotte Hornets OUTPERFORMING expected margin by 8.5pts in recent games -- model bias may persist
-  - Oklahoma City Thunder (NBA): Oklahoma City Thunder OUTPERFORMING expected margin by 8.1pts in recent games -- model bias may persist
-  - Washington Wizards (NBA): Washington Wizards UNDERPERFORMING expected margin by 8.6pts in recent games -- model bias may persist
-  - Toronto Raptors (NBA): Toronto Raptors UNDERPERFORMING expected margin by 8.6pts in recent games -- model bias may persist
-  - Boston Celtics (NBA): Boston Celtics OUTPERFORMING expected margin by 11.5pts in recent games -- model bias may persist
+  - Chicago Bulls (NBA): Chicago Bulls OUTPERFORMING expected margin by 9.2pts in recent games -- model bias may persist
+  - New Jersey Devils (NHL): New Jersey Devils UNDERPERFORMING expected margin by 9.9pts in recent games -- model bias may persist
+  - Calgary Flames (NHL): Calgary Flames UNDERPERFORMING expected margin by 7.4pts in recent games -- model bias may persist
+  - Toronto Maple Leafs (NHL): Toronto Maple Leafs OUTPERFORMING expected margin by 10.1pts in recent games -- model bias may persist
 
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (16 games with 2+ signals) — research, not picks
+## 🎯 Signal stacking (13 games with 2+ signals) — research, not picks
   - Utah Jazz @ Boston Celtics : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
+  - Montreal Canadiens @ Buffalo Sabres : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
   - Oklahoma City Thunder @ Charlotte Hornets : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
-  - Chicago Bulls @ San Antonio Spurs : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
   - Detroit Red Wings @ Philadelphia Flyers : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
-  - Montreal Canadiens @ Buffalo Sabres : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Carolina Hurricanes @ Colorado Avalanche : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
 
-## 🏀 NBA Player Heat (14 HOT / 12 COLD)
-  - 🔥 **Dillon Brooks** (PHX): L5 27.4/2.8/1.6 vs season 18.2/3.5/2.2 [PTS +9.2]
-  - 🔥 **Cedric Coward** (MEM): L5 24.4/8.6/4.6 vs season 16.8/7.8/3.4 [PTS +7.6]
-  - 🔥 **Cam Spencer** (MEM): L5 19.2/3.8/7.6 vs season 13.1/3.1/5.9 [PTS +6.1]
-  - 🔥 **Daniss Jenkins** (DET): L5 20.0/2.4/4.2 vs season 14.1/3.2/4.3 [PTS +5.9]
-  - 🔥 **Mikel Brown Jr.** (BKN): L5 20.4/2.2/4.2 vs season 14.5/2.1/3.8 [PTS +5.9]
-  - ❄️ **Ty Jerome** (MEM): L5 14.6 vs season 21.4 [PTS -6.8]
-  - ❄️ **Saddiq Bey** (NO): L5 9.0 vs season 14.8 [PTS -5.8]
-  - ❄️ **Aaron Gordon** (LAC): L5 5.4 vs season 11.1 [PTS -5.7]
+## 🏀 NBA Player Heat (8 HOT / 8 COLD)
+  - 🔥 **Daniel Gafford** (DAL): L5 19.4/9.2/2.0 vs season 10.3/6.3/1.9 [PTS +9.1, REB +2.9]
+  - 🔥 **Jalen Suggs** (ORL): L5 21.4/6.2/5.6 vs season 12.7/5.2/5.0 [PTS +8.7]
+  - 🔥 **Austin Reaves** (LAL): L5 32.2/5.6/7.0 vs season 25.3/4.2/5.1 [PTS +6.9]
+  - 🔥 **Cooper Flagg** (DAL): L5 30.4/8.4/11.0 vs season 25.0/6.8/7.2 [PTS +5.4, AST +3.8]
+  - 🔥 **Isaac Okoro** (CHI): L5 13.6/3.4/2.4 vs season 8.5/2.8/1.9 [PTS +5.1]
+  - ❄️ **Shaedon Sharpe** (POR): L5 7.2 vs season 20.8 [PTS -13.6, REB -2.7, AST -2.0]
+  - ❄️ **Kyrie Irving** (DAL): L5 13.8 vs season 19.4 [PTS -5.6]
+  - ❄️ **Naz Reid** (CHA): L5 11.0 vs season 16.1 [PTS -5.1]
 
 ## 🥊 UFC Fight Matchups (UFC Fight Night: Rodriguez vs. Garcia) — model projection — unvalidated, no sportsbook price, not a recommendation
   - model favourite **Chris Curtis** (32-13-0) vs Geoff Neal
@@ -85,7 +85,7 @@
 - [NHL] Detroit Red Wings @ Philadelphia Flyers (2026-12-18): home team on a back-to-back
 - [NHL] Carolina Hurricanes @ Colorado Avalanche (2026-12-18): home team on a back-to-back
 
-## 📈 Streaks (20) — record facts, not picks
+## 📈 Streaks (18) — record facts, not picks
 - [NBA] Charlotte Hornets on W3 L10 3-2
 - [NBA] Oklahoma City Thunder on W3 L10 3-1
 - [NBA] Washington Wizards on L3 L10 2-3
@@ -100,7 +100,7 @@
   - ⚠️ batter_rbis (Brier Δ -0.0052)
 
 ## 🤖 Self-Training Status
-- **NBA**: n=72 games · hit rate 52.8% · bias +8.1pp
-- **NHL**: n=96 games · hit rate 56.2% · bias -3.6pp
-- **MLS**: n=15 games · hit rate 60.0% · bias -41.8pp
+- **NBA**: n=84 games · hit rate 52.4% · bias +7.7pp
+- **NHL**: n=103 games · hit rate 56.3% · bias -3.2pp
+- **MLS**: n=16 games · hit rate 62.5% · bias -41.3pp
 - **EPL**: n=39 games · hit rate 33.3% · bias +6.6pp
