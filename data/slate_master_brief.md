@@ -1,13 +1,13 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-21T18:25:39 UTC_
+_Generated 2026-12-21T22:16:47 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -66
+- **Score:** -53
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
 - **Total STRONG:** 5
-- **Total FADES:** 86
+- **Total FADES:** 73
 
 ## Top 5 Curated Picks
 1. **GOLF / Matthew Watkins** (GOLF_PLAYER, score=219.29)
@@ -21,7 +21,7 @@ _Generated 2026-12-21T18:25:39 UTC_
 - **GOLF** / ? (TOURNAMENT_STRONG)
   - Matthew Watkins top 10 finish
   - Rico Hoey top 10 finish
-  - Thomas Ponder top 10 finish
+  - Adrien Dumont de Chassart top 10 finish
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -30,13 +30,13 @@ _Generated 2026-12-21T18:25:39 UTC_
 - **Expected P&L on $100:** $0.0
 
 ## Top Fades
-- **NBA** / SAS (TEAM_FADE)
-  - Fade angle: team total UNDER
 - **NBA** / CHA (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / DEN (TEAM_FADE)
+- **NBA** / CHI (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / POR (TEAM_FADE)
+- **NBA** / SAS (TEAM_FADE)
   - Fade angle: team total UNDER
 - **NBA** / PHX (TEAM_FADE)
+  - Fade angle: team total UNDER
+- **NBA** / POR (TEAM_FADE)
   - Fade angle: team total UNDER

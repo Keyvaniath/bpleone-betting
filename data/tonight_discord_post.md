@@ -1,5 +1,5 @@
 **EdgeStat -- Tonight's Slate**
-_NO_ACTION_NIGHT_ | L:0 S:5 F:86
+_NO_ACTION_NIGHT_ | L:0 S:5 F:73
 
 :dart: **Top Picks:**
 1. [GOLF] Matthew Watkins -- Matthew Watkins (PLAYER_STRONG)
