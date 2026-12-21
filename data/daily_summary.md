@@ -1,17 +1,17 @@
-# EdgeStat Daily Brief - 2026-12-20
+# EdgeStat Daily Brief - 2026-12-21
 
 **Model Confidence: 7.5/100 [RED]** -- Calibration warming up. Research signal only; no real-money sizing yet.
 
 _Pipeline health: **WARNING** (7/15 artifacts ok; 8 empty, 0 stale)._ 
 
-_Generated at 2026-12-20T18:21:25 UTC. Game lines source: **DraftKings via ESPN (76 pre-game priced games, observed 2026-12-20T18:21:18 UTC)**._
+_Generated at 2026-12-21T01:08:08 UTC. Game lines source: **DraftKings via ESPN (60 pre-game priced games, observed 2026-12-21T01:07:59 UTC)**._
 
 ## Self-Learning Loop
 
 | Market | n settled | Hit rate | Model implied | Bias | Correction |
 |---|---|---|---|---|---|
 
-Cumulative graded plays: 31348. Wins: 16743. Hit rate: 53.4%.
+Cumulative graded plays: 31816. Wins: 17060. Hit rate: 53.6%.
 
 ## Loop Activity (since last refresh)
 
@@ -27,4 +27,4 @@ _The model is suggesting 1 parameter tweak based on its own performance. Apply v
 ---
 
 _EdgeStat is a research desk. Bet responsibly. 21+. 1-800-GAMBLER._
-_Source: github.com/Keyvaniath/bpleone-betting - last settled 2026-12-19._
+_Source: github.com/Keyvaniath/bpleone-betting - last settled 2026-12-20._

@@ -1,13 +1,13 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-20T18:21:17 UTC_
+_Generated 2026-12-21T01:07:59 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -71
+- **Score:** -18
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
-- **Total STRONG:** 7
-- **Total FADES:** 99
+- **Total STRONG:** 6
+- **Total FADES:** 42
 
 ## Top 5 Curated Picks
 1. **GOLF / Adrien Dumont de Chassart** (GOLF_PLAYER, score=219.29)
@@ -18,9 +18,6 @@ _Generated 2026-12-20T18:21:17 UTC_
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
 3. **NBA / CLE** (NBA_TEAM, score=70.0)
    - Play: CLE (TEAM_STRONG)
-   - Rationale: Cross-sport top pick (NBA_TEAM)
-4. **NBA / BKN** (NBA_TEAM, score=60.0)
-   - Play: BKN (TEAM_STRONG)
    - Rationale: Cross-sport top pick (NBA_TEAM)
 
 ## Top Events Board
@@ -38,11 +35,11 @@ _Generated 2026-12-20T18:21:17 UTC_
 ## Top Fades
 - **NBA** / DET (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / TOR (TEAM_FADE)
-  - Fade angle: team total UNDER
-- **NBA** / WAS (TEAM_FADE)
-  - Fade angle: team total UNDER
 - **NBA** / SAS (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / HOU (TEAM_FADE)
+- **NBA** / ATL (TEAM_FADE)
+  - Fade angle: team total UNDER
+- **NBA** / MIA (TEAM_FADE)
+  - Fade angle: team total UNDER
+- **NBA** / IND (TEAM_FADE)
   - Fade angle: team total UNDER

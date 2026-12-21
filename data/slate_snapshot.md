@@ -1,7 +1,7 @@
-# EdgeStat Slate — 2026-12-20
+# EdgeStat Slate — 2026-12-21
 
 _0 picks consolidated from POD + Alpha + Book Edges + Parlay-of-Day._
 
 ---
-_Generated 2026-12-20T18:21:23 UTC by EdgeStat._
+_Generated 2026-12-21T01:08:06 UTC by EdgeStat._
 _Stakes assume ¼-Kelly fractional sizing on a flat bankroll._
