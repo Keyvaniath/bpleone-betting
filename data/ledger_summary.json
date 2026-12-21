@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-21T22:07:01",
+  "generated_at": "2026-12-21T22:31:52",
   "stake_assumption": "1u flat per pick",
   "total_picks": 20000,
   "n_settled": 32049,
-  "n_pending": 341,
+  "n_pending": 351,
   "n_void": 0,
   "wins": 17206,
   "losses": 14831,
@@ -13,11 +13,11 @@
   "roi_pct": -11.29,
   "n_calibrated_picks": 19973,
   "calibrated_reliability": {
-    "n": 19629,
-    "ece_raw": 0.0354,
-    "ece_calibrated": 0.0092,
-    "brier_raw": 0.21069,
-    "brier_calibrated": 0.20316,
+    "n": 19619,
+    "ece_raw": 0.0353,
+    "ece_calibrated": 0.0091,
+    "brier_raw": 0.21073,
+    "brier_calibrated": 0.2032,
     "note": "In-sample over the settled ledger (the isotonic transform is fit on these same outcomes); held-out 70/30 validation is in recalibration_map.json. p_predicted = raw model prob (kept untouched for the learning loop); p_calibrated = honest prob stamped per pick. Lower ECE/Brier on the calibrated column = the displayed % is truer."
   },
   "curated": {
@@ -2503,11 +2503,11 @@
   "headline_basis": "all-time: working ledger + data/ledger_archive.json",
   "working_ledger_only": {
     "all": {
-      "n_settled": 19659,
-      "wins": 11961,
-      "losses": 7695,
-      "net_units": -1125.299,
-      "roi_pct": -5.72
+      "n_settled": 19649,
+      "wins": 11960,
+      "losses": 7686,
+      "net_units": -1119.479,
+      "roi_pct": -5.7
     },
     "curated": {
       "n_settled": 281,
@@ -2595,15 +2595,15 @@
   ],
   "stale_sources_skipped": [],
   "inactive_player_props_blocked": 0,
-  "started_game_picks_blocked": 5,
+  "started_game_picks_blocked": 0,
   "past_dated_picks_blocked": 25,
   "unpriced_picks_blocked": 0,
   "restatement": {
     "date": "2026-10-23",
     "note": "The headline became ALL-TIME on 2026-10-23. 5,946 settled picks that the old tail-cut eviction had destroyed (May-June 2026, the 07-06 erosion and the run-up to 09-03) were rebuilt from git history at each pick's final state, with today's duplicate-wager rule re-applied, and folded back in. They are mostly the raw May-June MLB prop firehose (2,961-2,983, -1,256.9u), so the firehose ROI fell; the curated record changed by the curated picks among them. Before this date the published numbers covered the working window only -- working_ledger_only keeps that basis.",
-    "n_archived_in_headline": 12390
+    "n_archived_in_headline": 12400
   },
-  "n_added_this_run": 0,
+  "n_added_this_run": 10,
   "n_newly_settled_this_run": 0,
   "n_resettled_this_run": 0,
   "n_voided_this_run": 0,
@@ -14571,12 +14571,12 @@
   },
   "by_market_family": {
     "tb_3plus_yes": {
-      "n": 649,
-      "wins": 144,
-      "losses": 505,
+      "n": 639,
+      "wins": 143,
+      "losses": 496,
       "pushes": 0,
-      "net_units": -197.72,
-      "hit_rate": 0.2219
+      "net_units": -191.9,
+      "hit_rate": 0.2238
     },
     "1_plus_xbh": {
       "n": 1173,
@@ -15429,12 +15429,12 @@
   },
   "by_canonical": {
     "mlb_tb_2.5_over": {
-      "n": 649,
-      "wins": 144,
-      "losses": 505,
+      "n": 639,
+      "wins": 143,
+      "losses": 496,
       "pushes": 0,
-      "net_units": -197.72,
-      "hit_rate": 0.2219
+      "net_units": -191.9,
+      "hit_rate": 0.2238
     },
     "mlb_xbh_0.5_over": {
       "n": 1173,
@@ -16326,7 +16326,7 @@
       "pushes": 11,
       "pending": 0,
       "void": 0,
-      "net_units": -3620.585,
+      "net_units": -3620.579,
       "hit_rate": 0.3641,
       "roi_pct": -26.28,
       "markets": 30
@@ -16488,12 +16488,12 @@
       "markets": 12
     },
     "NBA": {
-      "n": 4423,
+      "n": 4433,
       "settled": 4282,
       "wins": 2809,
       "losses": 1473,
       "pushes": 0,
-      "pending": 141,
+      "pending": 151,
       "void": 0,
       "net_units": -64.431,
       "hit_rate": 0.656,
@@ -16574,10 +16574,10 @@
   },
   "note": "Unified pick ledger -- records every pick the model surfaces (top_25 board, whales, consensus, unders, sharp action, locks, POD) and settles each against actual outcomes. Per-source W-L feeds back into calibration so the model learns which modules are reliable. THIS is the training signal.",
   "archived_history": {
-    "n_settled": 12936,
-    "wins": 5565,
-    "losses": 7360,
-    "net_units": -2461.41,
+    "n_settled": 12946,
+    "wins": 5566,
+    "losses": 7369,
+    "net_units": -2467.23,
     "oldest": "2026-05-19",
     "newest": "2026-08-21",
     "note": "Settled picks no longer in the working ledger (recovered tail-cut history + lossless evictions). INCLUDED in the all-time headline since 2026-10-23 (see restatement); kept in full at data/ledger_archive.json."
