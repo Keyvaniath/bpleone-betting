@@ -1,21 +1,21 @@
 # EdgeStat Daily Summary — 2026-12-22
 
-## 🏥 Model Health: 67.3/100 [OK]
+## 🏥 Model Health: 68.3/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 100.0/100
-  - 🟡 Hit Rate Trend: 64.7/100
-  - 🔴 Brier Trend: 21.9/100
+  - 🟢 Calibration Freshness: 99.9/100
+  - 🟡 Hit Rate Trend: 67.6/100
+  - 🔴 Brier Trend: 23.9/100
   - 🟢 Pipeline Audit: 100.0/100
   - 🟢 Data Health: 100.0/100
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** BALANCED (avg P(home)=0.549)
-- **Total games on board:** 133
-- **Strong home favorites:** 17 | **Strong road dogs:** 5
+- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.567)
+- **Total games on board:** 143
+- **Strong home favorites:** 26 | **Strong road dogs:** 6
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 9 model-only projections excluded (LOL 6, NHL 2, NCAAF 1).
+- No best bet today: a best bet needs a real sportsbook price — 12 model-only projections excluded (LOL 6, NHL 4, NBA 1, NCAAB 1).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -29,31 +29,31 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 10 not pre-game; NHL: 11 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 1 not pre-game; UCL: 9 not pre-game; NFL: 16 not pre-game; NCAAF: 37 no validated model probability (not from the game-lines desk); NCAAB: 9 not pre-game; CWS: 79 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 3 desk verdict UNPROVEN; NHL: 11 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 1 not pre-game; UCL: 9 not pre-game; NFL: 16 not pre-game; NCAAF: 36 no validated model probability (not from the game-lines desk); NCAAB: 7 no validated model probability (not from the game-lines desk); CWS: 81 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
 - Hot teams: **7** | Cold teams: **13** | Over-heavy: 0 | Under-heavy: 38
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (63)
+## ⚠️ Anomaly Detector (86)
 - RESIDUAL_DIVERGENCE: **9**
 - STREAK_MISMATCH: **1**
-- STEAM_MOVE: **53**
+- STEAM_MOVE: **76**
   - New York Islanders (NHL): New York Islanders OUTPERFORMING expected margin by 7.8pts in recent games -- model bias may persist
   - Boston Bruins (NHL): Boston Bruins OUTPERFORMING expected margin by 7.5pts in recent games -- model bias may persist
   - New Jersey Devils (NHL): New Jersey Devils UNDERPERFORMING expected margin by 6.2pts in recent games -- model bias may persist
-  - Buffalo Sabres (NHL): Buffalo Sabres on W5 streak but model rates as 53% -- may be undervalued
+  - Buffalo Sabres (NHL): Buffalo Sabres on W5 streak but model rates as 54% -- may be undervalued
   - Pittsburgh Penguins (NHL): Pittsburgh Penguins UNDERPERFORMING expected margin by 7.1pts in recent games -- model bias may persist
 
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (7 games with 2+ signals) — research, not picks
-  - Indiana Pacers @ Los Angeles Lakers : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
-  - Utah Mammoth @ Vancouver Canucks : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Carolina Hurricanes @ Vegas Golden Knights : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Chicago Bulls @ Miami Heat : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Memphis Grizzlies @ New Orleans Pelicans : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
+## 🎯 Signal stacking (15 games with 2+ signals) — research, not picks
+  - Buffalo Sabres @ Pittsburgh Penguins : 5 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+  - San Jose Sharks @ Seattle Kraken : 5 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, HEAT_COLD)
+  - Boston Bruins @ New York Islanders : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
+  - Indiana Pacers @ Los Angeles Lakers : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
+  - Denver Nuggets @ LA Clippers : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
 
 ## 🏀 NBA Player Heat (5 HOT / 2 COLD)
   - 🔥 **Cooper Flagg** (DAL): L5 32.4/8.4/11.0 vs season 25.7/6.8/7.2 [PTS +6.7, AST +3.8]
@@ -81,17 +81,17 @@
   - ❄️ **Corey Pereira** (USA): Sunday +4.5 vs tourney avg
   - ❄️ **Patrick Sheehan** (USA): Sunday +4.2 vs tourney avg
 
-## 😴 Back-to-back flags (5) — schedule fact, not a pick
-- [NBA] Portland Trail Blazers @ Brooklyn Nets (2026-12-21): away team on a back-to-back
-- [NBA] Chicago Bulls @ Miami Heat (2026-12-21): away team on a back-to-back
-- [NBA] Phoenix Suns @ Minnesota Timberwolves (2026-12-21): home team on a back-to-back
+## 😴 Back-to-back flags (4) — schedule fact, not a pick
+- [NHL] St. Louis Blues @ Tampa Bay Lightning (2026-12-22): home team on a back-to-back
+- [NHL] Montreal Canadiens @ Columbus Blue Jackets (2026-12-22): away team on a back-to-back
+- [NHL] Toronto Maple Leafs @ Detroit Red Wings (2026-12-22): home team on a back-to-back
 
-## 📈 Streaks (7) — record facts, not picks
-- [NBA] Phoenix Suns on W4 L10 4-1
-- [NBA] New Orleans Pelicans on L4 L10 1-4
-- [NBA] Milwaukee Bucks on L6 L10 0-5
-- [NBA] Los Angeles Lakers on W4 L10 4-1
-- [NBA] LA Clippers on L5 L10 0-5
+## 📈 Streaks (9) — record facts, not picks
+- [NHL] St. Louis Blues on W3 L10 3-2
+- [NHL] Boston Bruins on L3 L10 1-4
+- [NHL] New York Rangers on L3 L10 2-3
+- [NHL] Buffalo Sabres on W5 L10 5-0
+- [NHL] Columbus Blue Jackets on W3 L10 3-2
 
 ## 📉 Walk-Forward Trajectory (n_windows=3d × 8 markets)
 - 📈 Improving: **1** · ➖ Flat: 4 · 📉 Degrading: **3**

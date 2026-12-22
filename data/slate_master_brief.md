@@ -1,20 +1,20 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-22T12:17:30 UTC_
+_Generated 2026-12-22T19:54:28 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -109
+- **Score:** -107
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
 - **Total STRONG:** 6
-- **Total FADES:** 133
+- **Total FADES:** 131
 
 ## Top 5 Curated Picks
-1. **GOLF / Rico Hoey** (GOLF_PLAYER, score=219.29)
-   - Play: Rico Hoey (PLAYER_STRONG)
+1. **GOLF / Adrien Dumont de Chassart** (GOLF_PLAYER, score=219.29)
+   - Play: Adrien Dumont de Chassart (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / Greyson Sigg** (GOLF_PLAYER, score=219.29)
-   - Play: Greyson Sigg (PLAYER_STRONG)
+2. **GOLF / Thomas Ponder** (GOLF_PLAYER, score=219.29)
+   - Play: Thomas Ponder (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
 3. **NBA / shai gilgeous-alexander** (NBA_PLAYER, score=65.0)
    - Play: shai gilgeous-alexander (PLAYER_STRONG)
@@ -22,9 +22,9 @@ _Generated 2026-12-22T12:17:30 UTC_
 
 ## Top Events Board
 - **GOLF** / ? (TOURNAMENT_STRONG)
-  - Rico Hoey top 10 finish
-  - Greyson Sigg top 10 finish
+  - Adrien Dumont de Chassart top 10 finish
   - Thomas Ponder top 10 finish
+  - Rico Hoey top 10 finish
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -41,5 +41,5 @@ _Generated 2026-12-22T12:17:30 UTC_
   - Fade angle: team total UNDER
 - **NBA** / GSW (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NHL** / sergei bobrovsky (GOALIE_FADE)
+- **NHL** / juuse saros (GOALIE_FADE)
   - Fade angle: saves UNDER + win NO
