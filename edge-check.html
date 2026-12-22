@@ -71,6 +71,9 @@
   <h2>Near misses (paper only, not bets)</h2>
   <div class="sub">The NBA and NHL game each day that came closest to the desk's bar, logged after the 5 PM ET news. If these beat the close, a lower bar may be worth testing.</div>
   <div class="cards" id="nm"></div>
+  <h2>Lower-bar test (paper only, not bets)</h2>
+  <div class="sub">Every NBA and NHL game worth 2% or more at the DraftKings price after the 5 PM ET news, but short of the desk's 4% bar. If these beat the close over 30 to 50 closes, a lower bar is worth proposing; if not, the 4% bar is doing its job.</div>
+  <div class="cards" id="lb"></div>
   <div class="meta" id="meta"></div>
 </main>
 
@@ -101,6 +104,8 @@
     var dk = d.desks||{}, nm = d.near_miss||{};
     document.getElementById('desks').innerHTML = Object.keys(dk).map(function(k){ return card(k+' desk', dk[k], m); }).join('');
     document.getElementById('nm').innerHTML = Object.keys(nm).map(function(k){ return card(k+' near misses', nm[k], m); }).join('');
+    var lb = d.lower_bar||{};
+    document.getElementById('lb').innerHTML = Object.keys(lb).length ? Object.keys(lb).map(function(k){ return card(k+' at a 2% bar', lb[k], m); }).join('') : 'Starts logging after today\'s 5 PM ET news.';
     document.getElementById('meta').innerHTML = 'Value at the close is the logged price\'s expected value at the close\'s no-vig odds; the 90% range is a resampled range for that average. Expected at close is what the same settled picks should have made at those odds. The NFL desk is a paper test until the regular season ends Jan 3, 2027. Updated '+E((d.generated_at||'').replace('T',' ').slice(0,16))+' UTC. Informational only, 21+.';
   }).catch(function(){ document.getElementById('desks').textContent = 'Edge check data unavailable.'; });
 })();

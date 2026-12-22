@@ -163,9 +163,11 @@ def run(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
     now = now or dt.datetime.now(dt.timezone.utc)
     ledger = list(_load("all_picks_ledger.json").get("picks") or [])
     near = list(_load("near_miss_record.json").get("picks") or [])
+    lower = list(_load("lower_bar_record.json").get("picks") or [])
     lines = {s: _lines(s) for s in set(DESKS) | set(NEAR_MISS_SPORTS)}
     desks = {s.upper(): summarize(desk_rows(s, ledger, lines[s], now)) for s in DESKS}
     nm = {s.upper(): summarize(near_miss_rows(s, near, lines[s], now)) for s in NEAR_MISS_SPORTS}
+    lb = {s.upper(): summarize(near_miss_rows(s, lower, lines[s], now)) for s in NEAR_MISS_SPORTS}
     out = {
         "generated_at": now.astimezone(dt.timezone.utc).isoformat(timespec="seconds"),
         "definition": ("Does each desk's logged DraftKings price beat DraftKings' last price before the game? Only "
@@ -174,6 +176,7 @@ def run(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
         "min_closes": MIN_CLOSES,
         "desks": desks,
         "near_miss": nm,
+        "lower_bar": lb,
         "paper_only": True,
     }
     tmp = OUT + ".tmp"
@@ -185,7 +188,7 @@ def run(now: Optional[dt.datetime] = None) -> Dict[str, Any]:
 
 if __name__ == "__main__":
     o = run()
-    for group in ("desks", "near_miss"):
+    for group in ("desks", "near_miss", "lower_bar"):
         for s, v in o[group].items():
             print(f"[edge_check] {group} {s}: {v['n_real_close']} real closes, value {v['avg_value_pct']}% "
                   f"range {v['value_range90_pct']} -> {v['verdict']}")
