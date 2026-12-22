@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EdgeStat">
+<meta name="description" content="Edge check · EdgeStat — does each desk's DraftKings price beat the closing price? An honest, read-only test of every desk. Informational only, 21+.">
+<link rel="canonical" href="https://betting.bpleone.com/edge-check.html">
+<meta name="theme-color" content="#0d1017">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EdgeStat">
+<meta property="og:title" content="Edge Check | EdgeStat">
+<meta property="og:description" content="Edge check · EdgeStat — does each desk's DraftKings price beat the closing price? An honest, read-only test of every desk. Informational only, 21+.">
+<meta property="og:url" content="https://betting.bpleone.com/edge-check.html">
+<meta property="og:image" content="https://betting.bpleone.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://betting.bpleone.com/assets/og-card.png">
+<meta name="twitter:title" content="Edge Check | EdgeStat">
+<meta name="twitter:description" content="Edge check · EdgeStat — does each desk's DraftKings price beat the closing price? An honest, read-only test of every desk. Informational only, 21+.">
+<title>Edge Check | EdgeStat</title>
+<link rel="stylesheet" href="css/style.css?v=20261129">
+<style>
+  .wrap { max-width: 880px; margin: 0 auto; padding: 26px 22px 10px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 26px 0 8px; }
+  .sub { color: var(--muted,#8a93a6); font-size: 13px; margin-bottom: 18px; line-height:1.5; }
+  .tot { display:flex; gap:22px; flex-wrap:wrap; border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:16px 20px; }
+  .tot .k { color:var(--muted,#8a93a6); font-size:11px; text-transform:uppercase; letter-spacing:.4px; }
+  .tot .v { font-size:22px; font-weight:700; font-family:'JetBrains Mono',monospace; }
+  table { width:100%; border-collapse:collapse; font-family:'JetBrains Mono',monospace; font-size:12.5px; }
+  th, td { text-align:right; padding:7px 8px; border-bottom:1px solid rgba(255,255,255,.07); }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--muted,#8a93a6); font-weight:600; font-size:11px; text-transform:uppercase; }
+  .pos { color:#58c878; } .neg { color:#e35a5a; }
+  .meta { color:var(--muted,#8a93a6); font-size:11px; margin-top:16px; font-family:'JetBrains Mono',monospace; line-height:1.6; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .card { border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:14px 16px; }
+  .card h3 { margin:0 0 6px; font-size:15px; }
+  .card .vd { font-size:13px; line-height:1.45; margin:0 0 10px; }
+  .card dl { display:grid; grid-template-columns:1fr auto; gap:4px 10px; margin:0; font-family:'JetBrains Mono',monospace; font-size:12.5px; }
+  .card dt { color:var(--muted,#8a93a6); } .card dd { margin:0; text-align:right; }
+  .bar { height:6px; border-radius:3px; background:rgba(255,255,255,.08); margin:4px 0 10px; overflow:hidden; }
+  .bar > i { display:block; height:100%; background:#5b8cff; }
+  .tag { display:inline-block; font-size:11px; padding:2px 7px; border-radius:9px; margin-left:6px; vertical-align:2px; background:rgba(255,255,255,.08); }
+  .tag.beats { background:rgba(88,200,120,.18); color:#58c878; } .tag.behind { background:rgba(227,90,90,.18); color:#e35a5a; }
+</style>
+<script src="js/nav.js?v=20261129"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="logo"><span class="logo-mark">⟁</span><span class="logo-text">Edge<span class="accent">Stat</span></span></a>
+    <span class="tagline">by bpleone</span>
+  </div>
+  <nav class="mainnav"><!-- nav.js injects here --></nav>
+  <div class="topbar-actions"><div class="ticker">EDGE CHECK</div></div>
+</header>
+
+<main class="wrap">
+  <h1>Edge check</h1>
+  <div class="sub">Does each desk's DraftKings price beat DraftKings' last price before the game? That closing-price test settles far faster than wins and losses. Only closes taken within an hour of the start count, and a desk needs <span id="minc">50</span> of them before it is judged. Analysis only: no bets are placed.</div>
+  <h2>Desks</h2>
+  <div class="cards" id="desks">Loading…</div>
+  <h2>Near misses (paper only, not bets)</h2>
+  <div class="sub">The NBA and NHL game each day that came closest to the desk's bar, logged after the 5 PM ET news. If these beat the close, a lower bar may be worth testing.</div>
+  <div class="cards" id="nm"></div>
+  <div class="meta" id="meta"></div>
+</main>
+
+<script>
+(function(){
+  var E = function(s){ return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); };
+  var S = function(v,suf){ if(v==null) return '–'; var c=v>0?'pos':(v<0?'neg':''); return '<span class="'+c+'">'+(v>0?'+':'')+v+(suf||'')+'</span>'; };
+  var TAG = {beats:['beats','Beats the close'], beats_early:['beats','Beats the close, early'], behind:['behind','Behind the close'], behind_early:['behind','Behind the close, early'], unproven:['','Unproven'], unproven_early:['','Unproven, early'], too_few:['','Too few closes']};
+  function card(name, d, minc){
+    d = d||{};
+    var t = TAG[d.verdict]||['',''], pct = Math.min(100, Math.round(100*(d.n_real_close||0)/(minc||50)));
+    var rg = d.value_range90_pct ? S(d.value_range90_pct[0],'%')+' to '+S(d.value_range90_pct[1],'%') : '–';
+    var wl = (d.n_settled ? d.wins+'-'+d.losses+', '+S(d.units,'u') : 'none settled');
+    return '<div class="card"><h3>'+E(name)+'<span class="tag '+t[0]+'">'+E(t[1])+'</span></h3>'+
+      '<p class="vd">'+E(d.verdict_text)+'</p>'+
+      '<div class="bar" title="Real closes toward the test"><i style="width:'+pct+'%"></i></div>'+
+      '<dl><dt>Real closes</dt><dd>'+(d.n_real_close||0)+' of '+(minc||50)+'</dd>'+
+      '<dt>Value at the close</dt><dd>'+S(d.avg_value_pct,'%')+'</dd>'+
+      '<dt>90% range</dt><dd>'+rg+'</dd>'+
+      '<dt>Points vs close (median)</dt><dd>'+S(d.median_clv_pts)+'</dd>'+
+      '<dt>Beat the close</dt><dd>'+(d.beat_close_pct==null?'–':d.beat_close_pct+'%')+'</dd>'+
+      '<dt>Record</dt><dd>'+wl+'</dd>'+
+      '<dt>Expected at close / actual</dt><dd>'+(d.expected_units_at_close==null?'–':S(d.expected_units_at_close,'u')+' / '+S(d.actual_units_same_bets,'u'))+'</dd>'+
+      '<dt>Picks logged</dt><dd>'+(d.n_logged||0)+(d.n_early_close?' ('+d.n_early_close+' early closes left out)':'')+'</dd></dl></div>';
+  }
+  fetch('data/edge_check.json?t='+Date.now(),{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+    var m = d.min_closes||50; document.getElementById('minc').textContent = m;
+    var dk = d.desks||{}, nm = d.near_miss||{};
+    document.getElementById('desks').innerHTML = Object.keys(dk).map(function(k){ return card(k+' desk', dk[k], m); }).join('');
+    document.getElementById('nm').innerHTML = Object.keys(nm).map(function(k){ return card(k+' near misses', nm[k], m); }).join('');
+    document.getElementById('meta').innerHTML = 'Value at the close is the logged price\'s expected value at the close\'s no-vig odds; the 90% range is a resampled range for that average. Expected at close is what the same settled picks should have made at those odds. The NFL desk is a paper test until the regular season ends Jan 3, 2027. Updated '+E((d.generated_at||'').replace('T',' ').slice(0,16))+' UTC. Informational only, 21+.';
+  }).catch(function(){ document.getElementById('desks').textContent = 'Edge check data unavailable.'; });
+})();
+</script>
+</body>
+</html>
