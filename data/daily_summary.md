@@ -4,14 +4,14 @@
 
 _Pipeline health: **WARNING** (7/15 artifacts ok; 8 empty, 0 stale)._ 
 
-_Generated at 2026-12-22T03:17:39 UTC. Game lines source: **DraftKings via ESPN (48 pre-game priced games, observed 2026-12-22T03:17:29 UTC)**._
+_Generated at 2026-12-22T12:17:38 UTC. Game lines source: **DraftKings via ESPN (109 pre-game priced games, observed 2026-12-22T12:17:30 UTC)**._
 
 ## Self-Learning Loop
 
 | Market | n settled | Hit rate | Model implied | Bias | Correction |
 |---|---|---|---|---|---|
 
-Cumulative graded plays: 32049. Wins: 17214. Hit rate: 53.7%.
+Cumulative graded plays: 32237. Wins: 17350. Hit rate: 53.8%.
 
 ## Loop Activity (since last refresh)
 
@@ -27,4 +27,4 @@ _The model is suggesting 1 parameter tweak based on its own performance. Apply v
 ---
 
 _EdgeStat is a research desk. Bet responsibly. 21+. 1-800-GAMBLER._
-_Source: github.com/Keyvaniath/bpleone-betting - last settled 2026-12-20._
+_Source: github.com/Keyvaniath/bpleone-betting - last settled 2026-12-21._
