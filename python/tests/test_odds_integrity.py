@@ -2169,7 +2169,7 @@ def test_leans_info_only_weekly_scorecard_leaves_leans_out():
             "book_american": -200, "player_or_matchup": "A @ B", "market": "ML_HOME", "event_id": "1"}
     bet = dict(lean, board_grade="B", result="won", book_american=110, event_id="2")
     c = ws.build([lean, bet], dt.date(2026, 12, 15))
-    assert c["n_week_settled"] == 1 and "Week total: All: 1-0, +1.10u" in c["text"]
+    assert c["n_week_settled"] == 1 and "Week total: 1-0, +1.10u" in c["text"]
 
 
 # ---------------------------------------------------------------- NBA / NHL picks wait for the day's news (2026-12-15)

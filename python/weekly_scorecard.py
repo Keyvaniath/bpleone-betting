@@ -25,10 +25,12 @@ import os
 from typing import Any, Dict, List, Optional, Tuple
 
 import all_picks_tracker as apt
+import near_miss as nm
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 LEDGER = os.path.join(DATA_DIR, "all_picks_ledger.json")
 OUT = os.path.join(DATA_DIR, "weekly_scorecard.json")
+NEAR_MISS = os.path.join(DATA_DIR, "near_miss_record.json")
 SITE = "https://betting.bpleone.com/scorecard.html"
 
 
@@ -62,15 +64,48 @@ def _fmt_clv(line: Dict[str, Any]) -> str:
     else:
         out = (f"CLV {'+' if (pts or 0) >= 0 else ''}{pts} pts, beat the close "
                f"{line.get('beat_close_pct')}% of {line.get('n_clv')}")
-    return out + (f" ({early} early closes left out)" if early else "")
+    return out + (f" ({early} early close{'' if early == 1 else 's'} left out)" if early else "")
+
+
+def _wl(line: Dict[str, Any]) -> str:
+    """W-L, with pushes as a third number when there are any (Dec 22: a 6-5 week had 12 settled)."""
+    w, l_ = line.get("wins", 0) or 0, line.get("losses", 0) or 0
+    pushes = max(0, (line.get("n_settled") or 0) - w - l_)
+    return f"{w}-{l_}-{pushes}" if pushes else f"{w}-{l_}"
+
+
+def _body(line: Dict[str, Any]) -> str:
+    return f"{_wl(line)}, {_fmt_units(line.get('net_units'))}, {_fmt_clv(line)}"
 
 
 def _row(sport: str, line: Dict[str, Any]) -> str:
-    wl = f"{line.get('wins', 0)}-{line.get('losses', 0)}"
-    return f"{sport}: {wl}, {_fmt_units(line.get('net_units'))}, {_fmt_clv(line)}"
+    return f"{sport}: {_body(line)}"
 
 
-def build(history: List[Dict[str, Any]], today_et: dt.date) -> Dict[str, Any]:
+def _near_miss_lines(picks: List[Dict[str, Any]], start: dt.date, end: dt.date) -> Tuple[Dict[str, Any], List[str]]:
+    """The NBA/NHL near-miss paper record (python/near_miss.py) for the week and all time. Paper only:
+    these games fell short of the desk's bar, so they are not bets and never enter the totals above."""
+    week = [p for p in picks if start.isoformat() <= str(p.get("game_date") or "")[:10] <= end.isoformat()]
+    wk, at = nm.summarize(week), nm.summarize(picks)
+    block = {"week": wk, "all_time": at}
+    if not picks:
+        return block, []
+
+    def fmt(x: Dict[str, Any]) -> str:
+        done = (x.get("wins") or 0) + (x.get("losses") or 0)
+        if not done:
+            return "none settled"
+        return f"{x['wins']}-{x['losses']}, {_fmt_units(x.get('units'))}"
+
+    out = ["", "Near misses (paper only, not bets): the NBA and NHL game each day that came closest to the desk's bar."]
+    for s in ("NBA", "NHL"):
+        if (at.get(s) or {}).get("n"):
+            out.append(f"- {s}: this week {fmt(wk.get(s) or {})}; all time {fmt(at[s])}")
+    return block, out
+
+
+def build(history: List[Dict[str, Any]], today_et: dt.date,
+          near_miss_picks: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     start, end = last_full_week(today_et)
     week_rows = [p for p in history if _in_week(p, start, end)]
     wk = apt._board_block(week_rows)
@@ -83,18 +118,19 @@ def build(history: List[Dict[str, Any]], today_et: dt.date) -> Dict[str, Any]:
     week_id = f"{iso[0]}-W{iso[1]:02d}"
 
     label = f"{start.strftime('%b %-d')} to {end.strftime('%b %-d, %Y')}"
-    subject = (f"EdgeStat week of {label}: {tot.get('wins', 0)}-{tot.get('losses', 0)}, "
-               f"{_fmt_units(tot.get('net_units'))}")
+    subject = f"EdgeStat week of {label}: {_wl(tot)}, {_fmt_units(tot.get('net_units'))}"
     lines = [f"Week of {label}, board bets at DraftKings prices, 1 unit each."]
     settled_week = [s for s in sports if (week_by.get(s) or {}).get("n_settled")]
     if settled_week:
         lines.append("")
         lines += [f"- {_row(s, week_by[s])}" for s in settled_week]
-        lines += ["", f"Week total: {_row('All', tot)}."]
+        lines += ["", f"Week total: {_body(tot)}."]
     else:
         lines += ["", "No board bets settled this week."]
     lines += ["", "All time by sport:"]
     lines += [f"- {_row(s, all_by[s])}" for s in sports if (all_by.get(s) or {}).get("n_settled")]
+    nm_block, nm_lines = _near_miss_lines(list(near_miss_picks or []), start, end)
+    lines += nm_lines
     lines += ["", f"Full card: {SITE}",
               "CLV counts only closes taken within an hour of the start. Informational only, 21+."]
 
@@ -109,8 +145,9 @@ def build(history: List[Dict[str, Any]], today_et: dt.date) -> Dict[str, Any]:
         "n_week_settled": tot.get("n_settled", 0),
         "subject": subject,
         "text": "\n".join(lines),
-        "note": "Board bets only (graded A/B/C on The Board, at the DraftKings price shown). "
-                "Leans are grade C; desk picks are A/B.",
+        "near_miss": nm_block,
+        "note": "Board bets only: grades A and B on The Board, at the DraftKings price shown. Grade C leans are "
+                "shown for information since Dec 15, 2026 and are not in these totals.",
     }
 
 
@@ -118,7 +155,12 @@ def main() -> None:
     led = apt._load(LEDGER) if hasattr(apt, "_load") else json.load(open(LEDGER, encoding="utf-8"))
     history = list(led.get("picks") or [])
     today_et = dt.date.fromisoformat(apt._et_today_str())
-    card = build(history, today_et)
+    try:
+        with open(NEAR_MISS, encoding="utf-8") as f:
+            near = list(json.load(f).get("picks") or [])
+    except (OSError, ValueError):
+        near = []
+    card = build(history, today_et, near)
     os.makedirs(DATA_DIR, exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(card, f, indent=2)
