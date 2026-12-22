@@ -61,6 +61,8 @@
   <table id="week"></table>
   <h2>All time by sport</h2>
   <table id="all"></table>
+  <h2>Near misses (paper only, not bets)</h2>
+  <table id="nm"></table>
   <div class="meta" id="meta"></div>
 </main>
 
@@ -70,23 +72,31 @@
   var U = function(u){ if(u==null) return '–'; var c = u>0?'pos':(u<0?'neg':''); return '<span class="'+c+'">'+(u>=0?'+':'')+Number(u).toFixed(2)+'u</span>'; };
   var C = function(l){ if(!l.n_clv) return '–'; var p=l.avg_clv_pts; var c=p>0?'pos':(p<0?'neg':''); return '<span class="'+c+'">'+(p>=0?'+':'')+p+'</span>'; };
   var P = function(v){ return v==null?'–':v+'%'; };
+  var WL = function(l){ var w=l.wins||0, x=l.losses||0, p=Math.max(0,(l.n_settled||0)-w-x); return w+'-'+x+(p?'-'+p:''); };
   function table(id, rows){
     var h = '<tr><th>Sport</th><th>W-L</th><th>Units</th><th>ROI</th><th>CLV pts</th><th>Better / same / worse than close</th><th>Closes counted</th></tr>';
     var keys = Object.keys(rows||{}).filter(function(k){ return (rows[k]||{}).n_settled; });
     if(!keys.length){ document.getElementById(id).innerHTML = h + '<tr><td colspan="7">No settled board bets.</td></tr>'; return; }
     document.getElementById(id).innerHTML = h + keys.map(function(k){ var l=rows[k];
-      return '<tr><td>'+E(k)+'</td><td>'+l.wins+'-'+l.losses+'</td><td>'+U(l.net_units)+'</td><td>'+P(l.roi_pct)+'</td><td>'+C(l)+'</td><td>'+(l.n_clv_better!=null ? l.n_clv_better+' / '+l.n_clv_same+' / '+l.n_clv_worse : P(l.beat_close_pct))+'</td><td>'+(l.n_clv||0)+' of '+((l.n_clv||0)+(l.n_clv_early_close||0))+'</td></tr>';
+      return '<tr><td>'+E(k)+'</td><td>'+WL(l)+'</td><td>'+U(l.net_units)+'</td><td>'+P(l.roi_pct)+'</td><td>'+C(l)+'</td><td>'+(l.n_clv_better!=null ? l.n_clv_better+' / '+l.n_clv_same+' / '+l.n_clv_worse : P(l.beat_close_pct))+'</td><td>'+(l.n_clv||0)+' of '+((l.n_clv||0)+(l.n_clv_early_close||0))+'</td></tr>';
     }).join('');
   }
   fetch('data/weekly_scorecard.json?t='+Date.now(),{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
     var w = d.week||{}, t = d.week_total||{}, a = d.all_time_total||{};
     document.getElementById('sub').insertAdjacentHTML('afterbegin','<b>Week of '+E(w.label)+'.</b> ');
     document.getElementById('tot').innerHTML =
-      '<div><div class="k">Week record</div><div class="v">'+(t.wins||0)+'-'+(t.losses||0)+'</div></div>'+
+      '<div><div class="k">Week record</div><div class="v">'+WL(t)+'</div></div>'+
       '<div><div class="k">Week units</div><div class="v">'+U(t.net_units)+'</div></div>'+
       '<div><div class="k">Week CLV</div><div class="v">'+C(t)+'</div></div>'+
       '<div><div class="k">All-time units</div><div class="v">'+U(a.net_units)+'</div></div>';
     table('week', d.week_by_sport); table('all', d.all_time_by_sport);
+    var nm = d.near_miss||{}, nw = nm.week||{}, na = nm.all_time||{};
+    var nmRow = function(x){ x=x||{}; var done=(x.wins||0)+(x.losses||0); return done ? x.wins+'-'+x.losses+', '+U(x.units) : (x.n ? 'none settled' : '–'); };
+    var nmKeys = ['NBA','NHL'].filter(function(k){ return (na[k]||{}).n; });
+    document.getElementById('nm').innerHTML = nmKeys.length
+      ? '<tr><th>Sport</th><th>This week</th><th>All time</th></tr>' + nmKeys.map(function(k){ return '<tr><td>'+k+'</td><td>'+nmRow(nw[k])+'</td><td>'+nmRow(na[k])+'</td></tr>'; }).join('')
+        + '<tr><td colspan="3">The NBA and NHL game each day that came closest to the desk\'s bar, logged at the DraftKings price after the 5 PM ET news. Not bets and not in the totals above.</td></tr>'
+      : '<tr><td>No near misses logged yet.</td></tr>';
     document.getElementById('meta').innerHTML = E(d.note||'')+'<br>CLV counts only closing snapshots taken within an hour of the start; the rest are listed as not counted. Updated '+E((d.generated_at||'').replace('T',' ').slice(0,16))+' UTC. Informational only, 21+.';
   }).catch(function(){ document.getElementById('tot').textContent = 'Scorecard data unavailable.'; });
 })();
