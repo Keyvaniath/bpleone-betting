@@ -2,10 +2,10 @@
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 12 model-only projections excluded (LOL 6, NHL 4, NBA 1, NCAAB 1)
+- **No best bet today:** a best bet needs a real sportsbook price — 11 model-only projections excluded (LOL 6, NHL 4, NBA 1)
 
 ## NBA -- REGULAR
-- 12/22 07:00 PM ET: Toronto Raptors @ Washington Wizards (12-16 vs 10-19)  | DK -101/-117 | desk P(home) 51.7% (UNPROVEN) | Scheduled
+- 12/22 07:00 PM ET: Toronto Raptors @ Washington Wizards (12-16 vs 10-19)  | DK -101/-117 | desk P(home) 51.6% (UNPROVEN) | Scheduled
 - 12/22 08:00 PM ET: Detroit Pistons @ Oklahoma City Thunder (16-12 vs 15-13)  | DK +100/-118 | desk P(home) 52.8% (UNPROVEN) | Scheduled
 - 12/22 10:30 PM ET: Dallas Mavericks @ Golden State Warriors (16-11 vs 15-13)  | DK +124/-148 | desk P(home) 56.2% (UNPROVEN) | Scheduled
 

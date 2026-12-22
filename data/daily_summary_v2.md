@@ -10,12 +10,12 @@
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.567)
-- **Total games on board:** 143
-- **Strong home favorites:** 26 | **Strong road dogs:** 6
+- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.569)
+- **Total games on board:** 142
+- **Strong home favorites:** 26 | **Strong road dogs:** 5
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 12 model-only projections excluded (LOL 6, NHL 4, NBA 1, NCAAB 1).
+- No best bet today: a best bet needs a real sportsbook price — 11 model-only projections excluded (LOL 6, NHL 4, NBA 1).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -35,10 +35,10 @@
 - Hot teams: **7** | Cold teams: **13** | Over-heavy: 0 | Under-heavy: 38
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (86)
+## ⚠️ Anomaly Detector (87)
 - RESIDUAL_DIVERGENCE: **9**
 - STREAK_MISMATCH: **1**
-- STEAM_MOVE: **76**
+- STEAM_MOVE: **77**
   - New York Islanders (NHL): New York Islanders OUTPERFORMING expected margin by 7.8pts in recent games -- model bias may persist
   - Boston Bruins (NHL): Boston Bruins OUTPERFORMING expected margin by 7.5pts in recent games -- model bias may persist
   - New Jersey Devils (NHL): New Jersey Devils UNDERPERFORMING expected margin by 6.2pts in recent games -- model bias may persist
@@ -48,12 +48,12 @@
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (15 games with 2+ signals) — research, not picks
+## 🎯 Signal stacking (10 games with 2+ signals) — research, not picks
   - Buffalo Sabres @ Pittsburgh Penguins : 5 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
   - San Jose Sharks @ Seattle Kraken : 5 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, HEAT_COLD)
   - Boston Bruins @ New York Islanders : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
-  - Indiana Pacers @ Los Angeles Lakers : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
-  - Denver Nuggets @ LA Clippers : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
+  - New Jersey Devils @ New York Rangers : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Winnipeg Jets @ Nashville Predators : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
 
 ## 🏀 NBA Player Heat (5 HOT / 2 COLD)
   - 🔥 **Cooper Flagg** (DAL): L5 32.4/8.4/11.0 vs season 25.7/6.8/7.2 [PTS +6.7, AST +3.8]
