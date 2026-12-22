@@ -221,6 +221,10 @@ jobs:
         working-directory: python
         run: python line_move_news.py || echo "line_move_news.py" >> "$RUNNER_TEMP/failed_steps.txt"
 
+      - name: NBA injury news pricing study
+        working-directory: python
+        run: python injury_pricing.py || echo "injury_pricing.py" >> "$RUNNER_TEMP/failed_steps.txt"
+
       # Book-calibrated game win probs track the moving line all day (game.html
       # sub-line). Local-only join of today.json + the espn_odds refresh above.
       - name: Book-calibrated game win probs (intraday refresh)

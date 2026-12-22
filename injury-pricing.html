@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EdgeStat">
+<meta name="description" content="How fast DraftKings' NBA moneyline prices injury news · EdgeStat study, updated as games finish. Informational only, 21+.">
+<link rel="canonical" href="https://betting.bpleone.com/injury-pricing.html">
+<meta name="theme-color" content="#0d1017">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EdgeStat">
+<meta property="og:title" content="Injury News Pricing Study | EdgeStat">
+<meta property="og:description" content="How fast DraftKings' NBA moneyline prices injury news · EdgeStat study, updated as games finish. Informational only, 21+.">
+<meta property="og:url" content="https://betting.bpleone.com/injury-pricing.html">
+<meta property="og:image" content="https://betting.bpleone.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://betting.bpleone.com/assets/og-card.png">
+<meta name="twitter:title" content="Injury News Pricing Study | EdgeStat">
+<meta name="twitter:description" content="How fast DraftKings' NBA moneyline prices injury news · EdgeStat study, updated as games finish. Informational only, 21+.">
+<title>Injury News Pricing Study | EdgeStat</title>
+<link rel="stylesheet" href="css/style.css?v=20261129">
+<style>
+  .wrap { max-width: 880px; margin: 0 auto; padding: 26px 22px 10px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 26px 0 8px; }
+  .sample { font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted,#8a93a6); margin:0 0 10px; }
+  .sub { color: var(--muted,#8a93a6); font-size: 13px; margin-bottom: 18px; line-height:1.5; }
+  .head { border:1px solid rgba(255,255,255,.12); border-left:4px solid #5b8def; border-radius:10px; padding:12px 16px; font-size:15px; line-height:1.5; margin-bottom:16px; }
+  .tot { display:flex; gap:22px; flex-wrap:wrap; border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:16px 20px; }
+  .tot .k { color:var(--muted,#8a93a6); font-size:11px; text-transform:uppercase; letter-spacing:.4px; }
+  .tot .v { font-size:22px; font-weight:700; font-family:'JetBrains Mono',monospace; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:8px 6px; border-bottom:1px solid rgba(255,255,255,.08); text-align:right; }
+  th:first-child, td:first-child { text-align:left; } th { color:var(--muted,#8a93a6); font-weight:600; }
+  td.m { font-family:'JetBrains Mono',monospace; }
+  ul.lim { font-size:13px; line-height:1.6; color:var(--muted,#8a93a6); padding-left:18px; }
+  .meta { color:var(--muted,#8a93a6); font-size:11px; margin-top:16px; font-family:'JetBrains Mono',monospace; line-height:1.6; }
+</style>
+<script src="js/nav.js?v=20261129"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="logo"><span class="logo-mark">⟁</span><span class="logo-text">Edge<span class="accent">Stat</span></span></a>
+    <span class="tagline">by bpleone</span>
+  </div>
+  <nav class="mainnav"><!-- nav.js injects here --></nav>
+  <div class="topbar-actions"><div class="ticker">STUDY</div></div>
+</header>
+
+<main class="wrap">
+  <h1>How fast does the NBA line price injury news?</h1>
+  <div class="sample" id="sample">Loading…</div>
+  <div class="head" id="head"></div>
+  <div class="sub">When ESPN's injury list newly shows a player as out or doubtful, does DraftKings' moneyline move against that team in the same hourly look, before it, or after? Each game counts once, at its first such news, and is compared with that team's quiet hours in the same game. Information only: no bets are placed, and no picks or desks change.</div>
+  <div class="tot" id="tot"></div>
+  <h2>Where the move happens</h2>
+  <table id="win"></table>
+  <h2>Latest games scored</h2>
+  <table id="recent"></table>
+  <h2>Limits</h2>
+  <ul class="lim">
+    <li>Odds and injury lists are saved about once an hour, so this can't tell whether the line or the list moved first inside that hour.</li>
+    <li>A bench player and a star count the same.</li>
+    <li>One bookmaker (DraftKings, via ESPN's free feed) and one sport. NHL is left out because its injury lists change constantly and skip goalie starts.</li>
+  </ul>
+  <div class="meta" id="meta"></div>
+</main>
+
+<script>
+(function(){
+  var E = function(s){ return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); };
+  var F = function(x){ return x==null ? '–' : (x>0?'+':'')+x.toFixed(2); };
+  var pts = function(x){ return x==null ? '–' : F(100*x); };
+  fetch('data/injury_pricing.json?t='+Date.now(),{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+    document.getElementById('sample').textContent = (d.n_games||0)+' games scored · '+(d.first_date||'–')+' to '+(d.last_date||'–')+' · '+(d.book||'');
+    document.getElementById('head').textContent = d.headline||'';
+    var s = d.same_look;
+    if (!s) { document.getElementById('tot').textContent = 'Not enough games scored yet.'; }
+    else {
+      document.getElementById('tot').innerHTML =
+        '<div><div class="k">Look where it\'s listed</div><div class="v">'+F(s.event_avg_pts)+' pts</div></div>'+
+        '<div><div class="k">Same game, quiet hours</div><div class="v">'+F(s.control_avg_pts)+' pts</div></div>'+
+        '<div><div class="k">Gap, 95% range</div><div class="v">'+F(s.diff_avg_pts)+' ('+F(s.diff_range_95[0])+' to '+F(s.diff_range_95[1])+')</div></div>'+
+        '<div><div class="k">Games bigger / smaller</div><div class="v">'+s.games_bigger+' / '+s.games_smaller+'</div></div>';
+      var w = d.windows||{}, L = [['before','2 to 3 hours before'],['same','The look where it\'s listed'],['next','The hour after'],['after','From then to tip-off']];
+      document.getElementById('win').innerHTML = '<tr><th>Window</th><th>Avg change (pts)</th><th>Toward / against / flat</th></tr>'+
+        L.map(function(x){ var r=w[x[0]]||{}; return '<tr><td>'+x[1]+'</td><td class="m">'+F(r.avg_pts)+'</td><td class="m">'+(r.toward||0)+' / '+(r.against||0)+' / '+(r.flat||0)+'</td></tr>'; }).join('');
+    }
+    var rc = d.recent||[];
+    document.getElementById('recent').innerHTML = rc.length ? '<tr><th>Game</th><th>News</th><th>Listing look</th><th>Quiet hours</th></tr>'+
+      rc.map(function(r){ return '<tr><td>'+E(r.matchup)+'<br><span class="sample">'+E(r.date)+'</span></td><td style="text-align:left">'+E(r.team)+': '+E((r.players||[]).join(', '))+'</td><td class="m">'+pts(r.same)+'</td><td class="m">'+pts(r.control)+'</td></tr>'; }).join('') : '';
+    document.getElementById('meta').innerHTML = '"Toward" means the team\'s win chance fell, the way the news points. Win chance is DraftKings\' moneyline with the margin taken out; moves under 0.05 points count as flat. The range is a bootstrap over games, and the bigger/smaller count is a sign test. Updated '+E((d.generated_at||'').replace('T',' ').slice(0,16))+' UTC as games finish. Informational only, 21+.';
+  }).catch(function(){ document.getElementById('sample').textContent = 'Study data unavailable.'; });
+})();
+</script>
+</body>
+</html>
