@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EdgeStat">
+<meta name="description" content="NBA line moves · EdgeStat — when DraftKings' NBA moneyline moves, see the injury news that came out just before. Informational only, 21+.">
+<link rel="canonical" href="https://betting.bpleone.com/line-moves.html">
+<meta name="theme-color" content="#0d1017">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EdgeStat">
+<meta property="og:title" content="NBA Line Moves | EdgeStat">
+<meta property="og:description" content="NBA line moves · EdgeStat — when DraftKings' NBA moneyline moves, see the injury news that came out just before. Informational only, 21+.">
+<meta property="og:url" content="https://betting.bpleone.com/line-moves.html">
+<meta property="og:image" content="https://betting.bpleone.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://betting.bpleone.com/assets/og-card.png">
+<meta name="twitter:title" content="NBA Line Moves | EdgeStat">
+<meta name="twitter:description" content="NBA line moves · EdgeStat — when DraftKings' NBA moneyline moves, see the injury news that came out just before. Informational only, 21+.">
+<title>NBA Line Moves | EdgeStat</title>
+<link rel="stylesheet" href="css/style.css?v=20261129">
+<style>
+  .wrap { max-width: 880px; margin: 0 auto; padding: 26px 22px 10px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 26px 0 8px; }
+  .sub { color: var(--muted,#8a93a6); font-size: 13px; margin-bottom: 18px; line-height:1.5; }
+  .tot { display:flex; gap:22px; flex-wrap:wrap; border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:16px 20px; }
+  .tot .k { color:var(--muted,#8a93a6); font-size:11px; text-transform:uppercase; letter-spacing:.4px; }
+  .tot .v { font-size:22px; font-weight:700; font-family:'JetBrains Mono',monospace; }
+  .moves { display:grid; gap:12px; }
+  .mv { border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:13px 16px; }
+  .mv h3 { margin:0 0 4px; font-size:15px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .mv .when { color:var(--muted,#8a93a6); font-size:12px; font-weight:400; font-family:'JetBrains Mono',monospace; }
+  .mv .chg { font-family:'JetBrains Mono',monospace; font-size:13px; margin:2px 0 8px; }
+  .up { color:#58c878; } .down { color:#e35a5a; }
+  .mv .nl { font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted,#8a93a6); margin-bottom:3px; }
+  .mv ul { margin:0; padding-left:18px; font-size:13px; line-height:1.5; }
+  .mv .none { font-size:13px; color:var(--muted,#8a93a6); }
+  .meta { color:var(--muted,#8a93a6); font-size:11px; margin-top:16px; font-family:'JetBrains Mono',monospace; line-height:1.6; }
+</style>
+<script src="js/nav.js?v=20261129"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="logo"><span class="logo-mark">⟁</span><span class="logo-text">Edge<span class="accent">Stat</span></span></a>
+    <span class="tagline">by bpleone</span>
+  </div>
+  <nav class="mainnav"><!-- nav.js injects here --></nav>
+  <div class="topbar-actions"><div class="ticker">LINE MOVES</div></div>
+</header>
+
+<main class="wrap">
+  <h1>NBA line moves</h1>
+  <div class="sub">When DraftKings' NBA moneyline moves <span id="pts">2.5</span> points of win chance or more between two looks, this page lists the injury news (players ruled out, listed doubtful, or back) that came out just before. News just before a move is not proof it caused the move: odds are checked about once an hour, and betting volume isn't public. Information only; no picks change and no bets are placed.</div>
+  <div class="tot" id="tot">Loading…</div>
+  <h2>Latest moves</h2>
+  <div class="moves" id="moves"></div>
+  <div class="meta" id="meta"></div>
+</main>
+
+<script>
+(function(){
+  var E = function(s){ return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); };
+  var P = function(x){ return Math.round(x*100)+'%'; };
+  function when(iso){ var d = new Date(iso.replace(' ','T')+'Z'); return d.toLocaleString([], {weekday:'short', hour:'numeric', minute:'2-digit'}); }
+  function mv(m){
+    var homeUp = m.home_to > m.home_from, team = homeUp ? m.home : m.away;
+    var from = homeUp ? m.home_from : 1-m.home_from, to = homeUp ? m.home_to : 1-m.home_to;
+    var news = (m.news||[]).map(function(x){ return '<li>'+E(x.team)+': '+E(x.text)+'</li>'; }).join('');
+    return '<div class="mv"><h3><span>'+E(m.matchup)+'</span><span class="when">'+E(when(m.at))+'</span></h3>'+
+      '<div class="chg">'+E(team)+' win chance <span class="up">'+P(from)+' → '+P(to)+'</span></div>'+
+      (news ? '<div class="nl">News just before the move</div><ul>'+news+'</ul>' : '<div class="none">No injury news found just before this move.</div>')+'</div>';
+  }
+  fetch('data/line_move_news.json?t='+Date.now(),{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+    document.getElementById('pts').textContent = d.move_pts||2.5;
+    var c = d.check||{};
+    var share = function(a,b){ return b ? Math.round(100*a/b)+'%' : '–'; };
+    document.getElementById('tot').innerHTML =
+      '<div><div class="k">Moves with news just before ('+E(c.period||'')+')</div><div class="v">'+(c.n_moves_key_news||0)+' of '+(c.n_moves||0)+'</div></div>'+
+      '<div><div class="k">Quiet hours with the same kind of news</div><div class="v">'+share(c.n_quiet_key_news,c.n_quiet_windows)+'</div></div>'+
+      '<div><div class="k">Moves that went the way the news pointed</div><div class="v">'+(c.n_direction_agrees||0)+' of '+(c.n_moves_key_news||0)+'</div></div>';
+    var ms = d.moves||[];
+    document.getElementById('moves').innerHTML = ms.length ? ms.map(mv).join('') : '<div class="none">No NBA moves of that size in the last 3 days.</div>';
+    document.getElementById('meta').innerHTML = 'Win chance is DraftKings\' moneyline with the margin taken out. News counts from 2 hours before the earlier look up to the move. NBA only: NHL injury lists change too often and leave out goalie starts. Odds from ESPN\'s free DraftKings feed; injury lists from ESPN. Updated '+E((d.generated_at||'').replace('T',' ').slice(0,16))+' UTC. Informational only, 21+.';
+  }).catch(function(){ document.getElementById('tot').textContent = 'Line move data unavailable.'; });
+})();
+</script>
+</body>
+</html>
