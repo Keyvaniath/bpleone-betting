@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-22T15:59:10",
+  "generated_at": "2026-12-22T16:07:56",
   "stake_assumption": "1u flat per pick",
   "total_picks": 20000,
   "n_settled": 32237,
-  "n_pending": 222,
+  "n_pending": 229,
   "n_void": 0,
   "wins": 17342,
   "losses": 14883,
@@ -13,11 +13,11 @@
   "roi_pct": -11.18,
   "n_calibrated_picks": 19973,
   "calibrated_reliability": {
-    "n": 19748,
+    "n": 19741,
     "ece_raw": 0.0344,
     "ece_calibrated": 0.0084,
-    "brier_raw": 0.21063,
-    "brier_calibrated": 0.20292,
+    "brier_raw": 0.21064,
+    "brier_calibrated": 0.20295,
     "note": "In-sample over the settled ledger (the isotonic transform is fit on these same outcomes); held-out 70/30 validation is in recalibration_map.json. p_predicted = raw model prob (kept untouched for the learning loop); p_calibrated = honest prob stamped per pick. Lower ECE/Brier on the calibrated column = the displayed % is truer."
   },
   "curated": {
@@ -2503,11 +2503,11 @@
   "headline_basis": "all-time: working ledger + data/ledger_archive.json",
   "working_ledger_only": {
     "all": {
-      "n_settled": 19778,
-      "wins": 12074,
-      "losses": 7701,
-      "net_units": -1097.086,
-      "roi_pct": -5.55
+      "n_settled": 19771,
+      "wins": 12073,
+      "losses": 7695,
+      "net_units": -1094.026,
+      "roi_pct": -5.53
     },
     "curated": {
       "n_settled": 280,
@@ -2595,15 +2595,15 @@
   ],
   "stale_sources_skipped": [],
   "inactive_player_props_blocked": 0,
-  "started_game_picks_blocked": 7,
+  "started_game_picks_blocked": 0,
   "past_dated_picks_blocked": 27,
   "unpriced_picks_blocked": 0,
   "restatement": {
     "date": "2026-10-23",
     "note": "The headline became ALL-TIME on 2026-10-23. 5,946 settled picks that the old tail-cut eviction had destroyed (May-June 2026, the 07-06 erosion and the run-up to 09-03) were rebuilt from git history at each pick's final state, with today's duplicate-wager rule re-applied, and folded back in. They are mostly the raw May-June MLB prop firehose (2,961-2,983, -1,256.9u), so the firehose ROI fell; the curated record changed by the curated picks among them. Before this date the published numbers covered the working window only -- working_ledger_only keeps that basis.",
-    "n_archived_in_headline": 12459
+    "n_archived_in_headline": 12466
   },
-  "n_added_this_run": 0,
+  "n_added_this_run": 7,
   "n_newly_settled_this_run": 0,
   "n_resettled_this_run": 0,
   "n_voided_this_run": 0,
@@ -2612,30 +2612,6 @@
   "n_reconciled_settled_voids": 0,
   "n_bootstrapped_from_locks_history": 1,
   "by_source": {
-    "mlb_3plus_tb_tb_3plus_yes": {
-      "n": 1571,
-      "wins": 351,
-      "losses": 1220,
-      "pushes": 0,
-      "net_units": -485.53,
-      "hit_rate": 0.2234,
-      "roi_pct": -30.91,
-      "by_price_class": {
-        "C": {
-          "n": 1571,
-          "wins": 351,
-          "losses": 1220,
-          "net_units": -485.53,
-          "roi_pct": -30.91
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
     "mlb_xbh_1_plus_xbh": {
       "n": 3762,
       "wins": 1074,
@@ -2747,6 +2723,30 @@
           "losses": 1531,
           "net_units": -667.386,
           "roi_pct": -37.49
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "mlb_3plus_tb_tb_3plus_yes": {
+      "n": 1571,
+      "wins": 351,
+      "losses": 1220,
+      "pushes": 0,
+      "net_units": -485.53,
+      "hit_rate": 0.2234,
+      "roi_pct": -30.91,
+      "by_price_class": {
+        "C": {
+          "n": 1571,
+          "wins": 351,
+          "losses": 1220,
+          "net_units": -485.53,
+          "roi_pct": -30.91
         }
       },
       "sportsbook": {
@@ -14594,21 +14594,13 @@
     }
   },
   "by_market_family": {
-    "tb_3plus_yes": {
-      "n": 621,
-      "wins": 137,
-      "losses": 484,
-      "pushes": 0,
-      "net_units": -191.71,
-      "hit_rate": 0.2206
-    },
     "1_plus_xbh": {
-      "n": 1164,
+      "n": 1162,
       "wins": 318,
-      "losses": 846,
+      "losses": 844,
       "pushes": 0,
-      "net_units": -310.29,
-      "hit_rate": 0.2732
+      "net_units": -308.29,
+      "hit_rate": 0.2737
     },
     "3_plus_hrr": {
       "n": 279,
@@ -14641,6 +14633,14 @@
       "pushes": 0,
       "net_units": -172.519,
       "hit_rate": 0.1446
+    },
+    "tb_3plus_yes": {
+      "n": 616,
+      "wins": 136,
+      "losses": 480,
+      "pushes": 0,
+      "net_units": -190.65,
+      "hit_rate": 0.2208
     },
     "tex_ml": {
       "n": 6,
@@ -15452,21 +15452,13 @@
     }
   },
   "by_canonical": {
-    "mlb_tb_2.5_over": {
-      "n": 621,
-      "wins": 137,
-      "losses": 484,
-      "pushes": 0,
-      "net_units": -191.71,
-      "hit_rate": 0.2206
-    },
     "mlb_xbh_0.5_over": {
-      "n": 1164,
+      "n": 1162,
       "wins": 318,
-      "losses": 846,
+      "losses": 844,
       "pushes": 0,
-      "net_units": -310.29,
-      "hit_rate": 0.2732
+      "net_units": -308.29,
+      "hit_rate": 0.2737
     },
     "mlb_hrr_2.5_over": {
       "n": 279,
@@ -15499,6 +15491,14 @@
       "pushes": 0,
       "net_units": -172.519,
       "hit_rate": 0.1446
+    },
+    "mlb_tb_2.5_over": {
+      "n": 616,
+      "wins": 136,
+      "losses": 480,
+      "pushes": 0,
+      "net_units": -190.65,
+      "hit_rate": 0.2208
     },
     "tex_ml": {
       "n": 6,
@@ -16350,7 +16350,7 @@
       "pushes": 11,
       "pending": 0,
       "void": 0,
-      "net_units": -3620.574,
+      "net_units": -3620.585,
       "hit_rate": 0.3641,
       "roi_pct": -26.28,
       "markets": 30
@@ -16512,12 +16512,12 @@
       "markets": 12
     },
     "NBA": {
-      "n": 4439,
+      "n": 4446,
       "settled": 4382,
       "wins": 2875,
       "losses": 1507,
       "pushes": 0,
-      "pending": 57,
+      "pending": 64,
       "void": 0,
       "net_units": -65.183,
       "hit_rate": 0.6561,
@@ -16597,225 +16597,6 @@
     "hit_rate": 0.6789
   },
   "picks": [
-    {
-      "source": "mlb_3plus_tb_tb_3plus_yes",
-      "sport": "MLB",
-      "player_or_matchup": "Ronald Acu\u00f1a Jr.",
-      "market": "TB_3PLUS_YES",
-      "prob": 0.304,
-      "fair_american": 229,
-      "p_predicted": 0.304,
-      "matchup": "NYM @ ATL",
-      "date": "2026-08-10",
-      "pick_id": "mlb_3plus_tb_tb_3plus_yes|MLB|Ronald_Acu_a_Jr_|TB_3PLUS_YES|2026-08-10",
-      "settled": true,
-      "result": "lost",
-      "payout_units": -1.0,
-      "recorded_at": "2026-08-10T22:05:31",
-      "p_calibrated": 0.2158,
-      "outcome": {
-        "stat": "tb",
-        "actual": 1,
-        "line": 2.5,
-        "side": "OVER/YES",
-        "verify": "Ronald Acu\u00f1a Jr. \u2014 tb = 1 (line 2.5, bet OVER/YES) on 2026-08-10",
-        "check": "verified"
-      },
-      "settled_at": "2026-08-11T11:08:28",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
-    {
-      "source": "mlb_3plus_tb_tb_3plus_yes",
-      "sport": "MLB",
-      "player_or_matchup": "Jackson Holliday",
-      "market": "TB_3PLUS_YES",
-      "prob": 0.3,
-      "fair_american": 233,
-      "p_predicted": 0.3,
-      "matchup": "BAL @ MIN",
-      "date": "2026-08-10",
-      "pick_id": "mlb_3plus_tb_tb_3plus_yes|MLB|Jackson_Holliday|TB_3PLUS_YES|2026-08-10",
-      "settled": true,
-      "result": "lost",
-      "payout_units": -1.0,
-      "recorded_at": "2026-08-10T22:05:31",
-      "p_calibrated": 0.2138,
-      "outcome": {
-        "stat": "tb",
-        "actual": 2,
-        "line": 2.5,
-        "side": "OVER/YES",
-        "verify": "Jackson Holliday \u2014 tb = 2 (line 2.5, bet OVER/YES) on 2026-08-10",
-        "check": "verified"
-      },
-      "settled_at": "2026-08-11T11:08:28",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
-    {
-      "source": "mlb_3plus_tb_tb_3plus_yes",
-      "sport": "MLB",
-      "player_or_matchup": "Caleb Durbin",
-      "market": "TB_3PLUS_YES",
-      "prob": 0.297,
-      "fair_american": 237,
-      "p_predicted": 0.297,
-      "matchup": "BOS @ TOR",
-      "date": "2026-08-10",
-      "pick_id": "mlb_3plus_tb_tb_3plus_yes|MLB|Caleb_Durbin|TB_3PLUS_YES|2026-08-10",
-      "settled": true,
-      "result": "lost",
-      "payout_units": -1.0,
-      "recorded_at": "2026-08-10T22:05:31",
-      "p_calibrated": 0.2123,
-      "outcome": {
-        "stat": "tb",
-        "actual": 0,
-        "line": 2.5,
-        "side": "OVER/YES",
-        "verify": "Caleb Durbin \u2014 tb = 0 (line 2.5, bet OVER/YES) on 2026-08-10",
-        "check": "verified"
-      },
-      "settled_at": "2026-08-11T11:08:28",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
-    {
-      "source": "mlb_3plus_tb_tb_3plus_yes",
-      "sport": "MLB",
-      "player_or_matchup": "Bo Bichette",
-      "market": "TB_3PLUS_YES",
-      "prob": 0.26,
-      "fair_american": 285,
-      "p_predicted": 0.26,
-      "matchup": "NYM @ ATL",
-      "date": "2026-08-10",
-      "pick_id": "mlb_3plus_tb_tb_3plus_yes|MLB|Bo_Bichette|TB_3PLUS_YES|2026-08-10",
-      "settled": true,
-      "result": "lost",
-      "payout_units": -1.0,
-      "recorded_at": "2026-08-10T22:05:31",
-      "p_calibrated": 0.2054,
-      "outcome": {
-        "stat": "tb",
-        "actual": 1,
-        "line": 2.5,
-        "side": "OVER/YES",
-        "verify": "Bo Bichette \u2014 tb = 1 (line 2.5, bet OVER/YES) on 2026-08-10",
-        "check": "verified"
-      },
-      "settled_at": "2026-08-11T11:08:28",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
-    {
-      "source": "mlb_3plus_tb_tb_3plus_yes",
-      "sport": "MLB",
-      "player_or_matchup": "Kyle Schwarber",
-      "market": "TB_3PLUS_YES",
-      "prob": 0.254,
-      "fair_american": 294,
-      "p_predicted": 0.254,
-      "matchup": "PHI @ STL",
-      "date": "2026-08-10",
-      "pick_id": "mlb_3plus_tb_tb_3plus_yes|MLB|Kyle_Schwarber|TB_3PLUS_YES|2026-08-10",
-      "settled": true,
-      "result": "won",
-      "payout_units": 2.94,
-      "recorded_at": "2026-08-10T22:05:31",
-      "p_calibrated": 0.201,
-      "outcome": {
-        "stat": "tb",
-        "actual": 3,
-        "line": 2.5,
-        "side": "OVER/YES",
-        "verify": "Kyle Schwarber \u2014 tb = 3 (line 2.5, bet OVER/YES) on 2026-08-10",
-        "check": "verified"
-      },
-      "settled_at": "2026-08-11T11:08:28",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
-    {
-      "source": "mlb_xbh_1_plus_xbh",
-      "projection": 0.589,
-      "sport": "MLB",
-      "player_or_matchup": "Mickey Moniak",
-      "market": "1_PLUS_XBH",
-      "prob": 0.445,
-      "fair_american": 125,
-      "p_predicted": 0.445,
-      "matchup": "COL @ ARI",
-      "date": "2026-08-10",
-      "pick_id": "mlb_xbh_1_plus_xbh|MLB|Mickey_Moniak|1_PLUS_XBH|2026-08-10",
-      "settled": true,
-      "result": "lost",
-      "payout_units": -1.0,
-      "recorded_at": "2026-08-10T22:05:31",
-      "p_calibrated": 0.3181,
-      "outcome": {
-        "stat": "xbh",
-        "actual": 0,
-        "line": 0.5,
-        "side": "OVER/YES",
-        "verify": "Mickey Moniak \u2014 xbh = 0 (line 0.5, bet OVER/YES) on 2026-08-10",
-        "check": "verified"
-      },
-      "settled_at": "2026-08-11T11:08:28",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
-    {
-      "source": "mlb_xbh_1_plus_xbh",
-      "projection": 0.58,
-      "sport": "MLB",
-      "player_or_matchup": "Cole Carrigg",
-      "market": "1_PLUS_XBH",
-      "prob": 0.44,
-      "fair_american": 127,
-      "p_predicted": 0.44,
-      "matchup": "COL @ ARI",
-      "date": "2026-08-10",
-      "pick_id": "mlb_xbh_1_plus_xbh|MLB|Cole_Carrigg|1_PLUS_XBH|2026-08-10",
-      "settled": true,
-      "result": "lost",
-      "payout_units": -1.0,
-      "recorded_at": "2026-08-10T22:05:31",
-      "p_calibrated": 0.3181,
-      "outcome": {
-        "stat": "xbh",
-        "actual": 0,
-        "line": 0.5,
-        "side": "OVER/YES",
-        "verify": "Cole Carrigg \u2014 xbh = 0 (line 0.5, bet OVER/YES) on 2026-08-10",
-        "check": "verified"
-      },
-      "settled_at": "2026-08-11T11:08:28",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
     {
       "source": "mlb_xbh_1_plus_xbh",
       "projection": 0.564,
@@ -636780,6 +636561,160 @@
       "payout_units": null,
       "recorded_at": "2026-12-22T13:06:42",
       "p_calibrated": 0.7496
+    },
+    {
+      "source": "nba_alts_home_total_over_109.7",
+      "sport": "NBA",
+      "player_or_matchup": "PORTLAND TRAIL BLAZERS @ BROOKLYN NETS",
+      "market": "HOME_TOTAL_OVER_109.7",
+      "prob": 0.691,
+      "fair_american": -224,
+      "p_predicted": 0.691,
+      "matchup": "PORTLAND TRAIL BLAZERS @ BROOKLYN NETS",
+      "price_provenance": {
+        "inferred": false,
+        "class": "C",
+        "kind": "model_fair"
+      },
+      "date": "2026-12-22",
+      "pick_id": "nba_alts_home_total_over_109_7|NBA|PORTLAND_TRAIL_BLAZERS___BROOKLYN_NETS|HOME_TOTAL_OVER_109_7|2026-12-22",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-22T16:07:56",
+      "p_calibrated": 0.629
+    },
+    {
+      "source": "nba_alts_home_total_over_109.7",
+      "sport": "NBA",
+      "player_or_matchup": "CHICAGO BULLS @ MIAMI HEAT",
+      "market": "HOME_TOTAL_OVER_109.7",
+      "prob": 0.691,
+      "fair_american": -224,
+      "p_predicted": 0.691,
+      "matchup": "CHICAGO BULLS @ MIAMI HEAT",
+      "price_provenance": {
+        "inferred": false,
+        "class": "C",
+        "kind": "model_fair"
+      },
+      "date": "2026-12-22",
+      "pick_id": "nba_alts_home_total_over_109_7|NBA|CHICAGO_BULLS___MIAMI_HEAT|HOME_TOTAL_OVER_109_7|2026-12-22",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-22T16:07:56",
+      "p_calibrated": 0.629
+    },
+    {
+      "source": "nba_alts_home_total_over_109.7",
+      "sport": "NBA",
+      "player_or_matchup": "PHOENIX SUNS @ MINNESOTA TIMBERWOLVES",
+      "market": "HOME_TOTAL_OVER_109.7",
+      "prob": 0.691,
+      "fair_american": -224,
+      "p_predicted": 0.691,
+      "matchup": "PHOENIX SUNS @ MINNESOTA TIMBERWOLVES",
+      "price_provenance": {
+        "inferred": false,
+        "class": "C",
+        "kind": "model_fair"
+      },
+      "date": "2026-12-22",
+      "pick_id": "nba_alts_home_total_over_109_7|NBA|PHOENIX_SUNS___MINNESOTA_TIMBERWOLVES|HOME_TOTAL_OVER_109_7|2026-12-22",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-22T16:07:56",
+      "p_calibrated": 0.629
+    },
+    {
+      "source": "nba_alts_home_total_over_109.7",
+      "sport": "NBA",
+      "player_or_matchup": "MEMPHIS GRIZZLIES @ NEW ORLEANS PELICANS",
+      "market": "HOME_TOTAL_OVER_109.7",
+      "prob": 0.691,
+      "fair_american": -224,
+      "p_predicted": 0.691,
+      "matchup": "MEMPHIS GRIZZLIES @ NEW ORLEANS PELICANS",
+      "price_provenance": {
+        "inferred": false,
+        "class": "C",
+        "kind": "model_fair"
+      },
+      "date": "2026-12-22",
+      "pick_id": "nba_alts_home_total_over_109_7|NBA|MEMPHIS_GRIZZLIES___NEW_ORLEANS_PELICANS|HOME_TOTAL_OVER_109_7|2026-12-22",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-22T16:07:56",
+      "p_calibrated": 0.629
+    },
+    {
+      "source": "nba_alts_home_total_over_109.7",
+      "sport": "NBA",
+      "player_or_matchup": "MILWAUKEE BUCKS @ SAN ANTONIO SPURS",
+      "market": "HOME_TOTAL_OVER_109.7",
+      "prob": 0.691,
+      "fair_american": -224,
+      "p_predicted": 0.691,
+      "matchup": "MILWAUKEE BUCKS @ SAN ANTONIO SPURS",
+      "price_provenance": {
+        "inferred": false,
+        "class": "C",
+        "kind": "model_fair"
+      },
+      "date": "2026-12-22",
+      "pick_id": "nba_alts_home_total_over_109_7|NBA|MILWAUKEE_BUCKS___SAN_ANTONIO_SPURS|HOME_TOTAL_OVER_109_7|2026-12-22",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-22T16:07:56",
+      "p_calibrated": 0.629
+    },
+    {
+      "source": "nba_alts_home_total_over_109.7",
+      "sport": "NBA",
+      "player_or_matchup": "INDIANA PACERS @ LOS ANGELES LAKERS",
+      "market": "HOME_TOTAL_OVER_109.7",
+      "prob": 0.691,
+      "fair_american": -224,
+      "p_predicted": 0.691,
+      "matchup": "INDIANA PACERS @ LOS ANGELES LAKERS",
+      "price_provenance": {
+        "inferred": false,
+        "class": "C",
+        "kind": "model_fair"
+      },
+      "date": "2026-12-22",
+      "pick_id": "nba_alts_home_total_over_109_7|NBA|INDIANA_PACERS___LOS_ANGELES_LAKERS|HOME_TOTAL_OVER_109_7|2026-12-22",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-22T16:07:56",
+      "p_calibrated": 0.629
+    },
+    {
+      "source": "nba_alts_home_total_over_109.7",
+      "sport": "NBA",
+      "player_or_matchup": "DENVER NUGGETS @ LA CLIPPERS",
+      "market": "HOME_TOTAL_OVER_109.7",
+      "prob": 0.691,
+      "fair_american": -224,
+      "p_predicted": 0.691,
+      "matchup": "DENVER NUGGETS @ LA CLIPPERS",
+      "price_provenance": {
+        "inferred": false,
+        "class": "C",
+        "kind": "model_fair"
+      },
+      "date": "2026-12-22",
+      "pick_id": "nba_alts_home_total_over_109_7|NBA|DENVER_NUGGETS___LA_CLIPPERS|HOME_TOTAL_OVER_109_7|2026-12-22",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-22T16:07:56",
+      "p_calibrated": 0.629
     }
   ],
   "note": "Unified pick ledger -- records every pick the model surfaces (top_25 board, whales, consensus, unders, sharp action, locks, POD) and settles each against actual outcomes. Per-source W-L feeds back into calibration so the model learns which modules are reliable. THIS is the training signal."
