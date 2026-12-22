@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T22:17:06",
-  "n_settled": 17596,
+  "generated_at": "2026-12-22T03:17:47",
+  "n_settled": 17586,
   "n_families_transformed": 63,
   "n_families_bucketed": 41,
-  "ece_before": 0.0361,
+  "ece_before": 0.036,
   "ece_after": 0.0097,
-  "ece_improvement": 0.0264,
-  "brier_before": 0.21089,
-  "brier_after": 0.20295,
+  "ece_improvement": 0.0263,
+  "brier_before": 0.21093,
+  "brier_after": 0.20301,
   "method_note": "Per market family, a monotonic (isotonic) curve maps the model's predicted probability to the realized hit rate, learned from settled outcomes. Bucketed for well-sampled families (preserves ranking), a family-average Bayesian blend for mid-sample, identity below that. ECE = expected calibration error (lower = the displayed % is truer). This makes the model honest at the source; it does not create edge (that needs a market price).",
   "families": [
     {
@@ -311,52 +311,6 @@
       }
     },
     {
-      "family": "mlb_tb_2.5_over",
-      "n": 649,
-      "method": "bucketed",
-      "avg_pred_raw": 0.3224,
-      "avg_pred_calibrated": 0.2351,
-      "realized": 0.2219,
-      "ece_raw": 0.1011,
-      "ece_calibrated": 0.0137,
-      "transform": {
-        "anchors": [
-          [
-            0.2348,
-            0.1916
-          ],
-          [
-            0.266,
-            0.2081
-          ],
-          [
-            0.2936,
-            0.2081
-          ],
-          [
-            0.317,
-            0.213
-          ],
-          [
-            0.3411,
-            0.2644
-          ],
-          [
-            0.3585,
-            0.2644
-          ],
-          [
-            0.3759,
-            0.2644
-          ],
-          [
-            0.3919,
-            0.2644
-          ]
-        ]
-      }
-    },
-    {
       "family": "ast_under",
       "n": 88,
       "method": "bucketed",
@@ -378,6 +332,52 @@
           [
             0.6648,
             0.7799
+          ]
+        ]
+      }
+    },
+    {
+      "family": "mlb_tb_2.5_over",
+      "n": 639,
+      "method": "bucketed",
+      "avg_pred_raw": 0.3229,
+      "avg_pred_calibrated": 0.237,
+      "realized": 0.2238,
+      "ece_raw": 0.0998,
+      "ece_calibrated": 0.0132,
+      "transform": {
+        "anchors": [
+          [
+            0.2349,
+            0.1937
+          ],
+          [
+            0.2675,
+            0.2051
+          ],
+          [
+            0.2946,
+            0.2051
+          ],
+          [
+            0.3183,
+            0.2263
+          ],
+          [
+            0.3416,
+            0.266
+          ],
+          [
+            0.3587,
+            0.266
+          ],
+          [
+            0.376,
+            0.266
+          ],
+          [
+            0.392,
+            0.266
           ]
         ]
       }
