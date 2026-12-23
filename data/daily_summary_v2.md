@@ -1,10 +1,10 @@
 # EdgeStat Daily Summary — 2026-12-23
 
-## 🏥 Model Health: 66.4/100 [OK]
+## 🏥 Model Health: 66.3/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 99.9/100
-  - 🟡 Hit Rate Trend: 62.6/100
-  - 🔴 Brier Trend: 19.7/100
+  - 🟢 Calibration Freshness: 99.5/100
+  - 🟡 Hit Rate Trend: 62.5/100
+  - 🔴 Brier Trend: 19.5/100
   - 🟢 Pipeline Audit: 100.0/100
   - 🟢 Data Health: 100.0/100
   - 🔴 Edge Count: 0/100
@@ -12,10 +12,10 @@
 ## 🌐 Slate Overview
 - **Regime today:** BALANCED (avg P(home)=0.535)
 - **Total games on board:** 178
-- **Strong home favorites:** 27 | **Strong road dogs:** 18
+- **Strong home favorites:** 26 | **Strong road dogs:** 18
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 23 model-only projections excluded (LOL 6, NBA 4, EPL 4, NFL 4, NHL 3, NCAAF 2).
+- No best bet today: a best bet needs a real sportsbook price — 22 model-only projections excluded (LOL 6, NBA 4, EPL 4, NFL 4, NHL 3, NCAAF 1).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -48,10 +48,10 @@
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (19 games with 2+ signals) — research, not picks
+## 🎯 Signal stacking (23 games with 2+ signals) — research, not picks
+  - Vancouver Canucks @ Calgary Flames : 5 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
   - Utah Jazz @ New York Knicks : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
-  - San Jose Sharks @ Seattle Kraken : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, HEAT_COLD)
-  - Dallas Mavericks @ Golden State Warriors : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
+  - Vegas Golden Knights @ San Jose Sharks : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
   - Portland Trail Blazers @ Boston Celtics : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
   - Denver Nuggets @ Los Angeles Lakers : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
 
@@ -87,7 +87,7 @@
 - [NBA] Cleveland Cavaliers @ Washington Wizards (2026-12-23): away team on a back-to-back
 - [NBA] Toronto Raptors @ Memphis Grizzlies (2026-12-23): home team on a back-to-back
 
-## 📈 Streaks (14) — record facts, not picks
+## 📈 Streaks (21) — record facts, not picks
 - [NBA] Boston Celtics on W6 L10 5-0
 - [NBA] Miami Heat on W3 L10 4-1
 - [NBA] Utah Jazz on L5 L10 0-5

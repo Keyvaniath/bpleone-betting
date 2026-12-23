@@ -1,5 +1,5 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-23T19:36:09 UTC_
+_Generated 2026-12-23T20:04:55 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
@@ -13,8 +13,8 @@ _Generated 2026-12-23T19:36:09 UTC_
 1. **GOLF / Adrien Dumont de Chassart** (GOLF_PLAYER, score=219.29)
    - Play: Adrien Dumont de Chassart (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / Thomas Ponder** (GOLF_PLAYER, score=219.29)
-   - Play: Thomas Ponder (PLAYER_STRONG)
+2. **GOLF / Greyson Sigg** (GOLF_PLAYER, score=219.29)
+   - Play: Greyson Sigg (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
 3. **NBA / NYK** (NBA_TEAM, score=60.0)
    - Play: NYK (TEAM_STRONG)
@@ -23,8 +23,8 @@ _Generated 2026-12-23T19:36:09 UTC_
 ## Top Events Board
 - **GOLF** / ? (TOURNAMENT_STRONG)
   - Adrien Dumont de Chassart top 10 finish
-  - Thomas Ponder top 10 finish
   - Greyson Sigg top 10 finish
+  - Matthew Watkins top 10 finish
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -35,11 +35,11 @@ _Generated 2026-12-23T19:36:09 UTC_
 ## Top Fades
 - **NBA** / stephen curry (PLAYER_FADE)
   - Fade angle: PTS UNDER + PRA UNDER (multi-prop)
-- **NBA** / CHA (TEAM_FADE)
-  - Fade angle: team total UNDER
 - **NBA** / NOP (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / BKN (TEAM_FADE)
+- **NBA** / CHA (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / POR (TEAM_FADE)
+- **NBA** / WAS (TEAM_FADE)
+  - Fade angle: team total UNDER
+- **NBA** / HOU (TEAM_FADE)
   - Fade angle: team total UNDER
