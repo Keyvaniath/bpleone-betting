@@ -1,35 +1,49 @@
 {
  "durable_book": null,
- "generated_at": "2026-12-23T12:07:43",
- "n_settled_total": 475,
+ "generated_at": "2026-12-23T19:36:03",
+ "n_settled_total": 447,
  "price_classes": [
   "A",
   "B"
  ],
- "n_settled_all_classes": 19822,
+ "n_settled_all_classes": 18976,
  "n_excluded_prizepicks": 366,
- "n_excluded_class_c": 18981,
+ "n_excluded_class_c": 18163,
  "no_durable_note": "no durable family at sportsbook prices",
- "n_families_cut": 38,
- "n_families_evaluated": 1,
+ "n_families_cut": 34,
+ "n_families_evaluated": 2,
  "min_n": 40,
  "durable_n": 100,
  "tiers": {
-  "FRAGILE": 1
+  "FRAGILE": 1,
+  "NEGATIVE": 1
  },
  "families": [
   {
    "family": "ml_away",
-   "n": 108,
-   "hit": 0.556,
-   "net_units": 0.7,
-   "roi": 0.7,
-   "ci_lo": -17.3,
-   "ci_hi": 19.8,
-   "h1_roi": -13.7,
-   "h2_roi": 15.1,
+   "n": 102,
+   "hit": 0.578,
+   "net_units": 4.7,
+   "roi": 4.6,
+   "ci_lo": -14.2,
+   "ci_hi": 24.0,
+   "h1_roi": -4.4,
+   "h2_roi": 13.7,
    "both_halves_positive": false,
    "tier": "FRAGILE"
+  },
+  {
+   "family": "ml_home",
+   "n": 123,
+   "hit": 0.545,
+   "net_units": -14.5,
+   "roi": -11.8,
+   "ci_lo": -27.6,
+   "ci_hi": 3.8,
+   "h1_roi": -16.0,
+   "h2_roi": -7.7,
+   "both_halves_positive": false,
+   "tier": "NEGATIVE"
   }
  ],
  "method_note": "Sportsbook-priced picks only (price class A/B); PrizePicks (MLB-PP, unverified) and class-C rows graded at the model's own odds are excluded. Every surviving (non-cut) family with n >= 40 graded picks, ranked by the LOWER bound of a 1000-resample bootstrap 95% CI on ROI. DURABLE = CI floor above zero AND positive in both chronological halves AND n >= 100. A big headline ROI with a CI spanning zero or a losing second half is FRAGILE, not edge.",
