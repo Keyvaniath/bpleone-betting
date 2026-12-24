@@ -1,30 +1,27 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-24T02:25:50 UTC_
+_Generated 2026-12-24T12:11:33 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -128
+- **Score:** -108
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
-- **Total STRONG:** 6
-- **Total FADES:** 152
+- **Total STRONG:** 5
+- **Total FADES:** 128
 
 ## Top 5 Curated Picks
-1. **GOLF / Adrien Dumont de Chassart** (GOLF_PLAYER, score=219.29)
-   - Play: Adrien Dumont de Chassart (PLAYER_STRONG)
-   - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / Greyson Sigg** (GOLF_PLAYER, score=219.29)
+1. **GOLF / Greyson Sigg** (GOLF_PLAYER, score=219.29)
    - Play: Greyson Sigg (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-3. **NBA / NYK** (NBA_TEAM, score=60.0)
-   - Play: NYK (TEAM_STRONG)
-   - Rationale: Cross-sport top pick (NBA_TEAM)
+2. **GOLF / Rico Hoey** (GOLF_PLAYER, score=219.29)
+   - Play: Rico Hoey (PLAYER_STRONG)
+   - Rationale: Cross-sport top pick (GOLF_PLAYER)
 
 ## Top Events Board
 - **GOLF** / ? (TOURNAMENT_STRONG)
-  - Adrien Dumont de Chassart top 10 finish
   - Greyson Sigg top 10 finish
-  - Matthew Watkins top 10 finish
+  - Rico Hoey top 10 finish
+  - Adrien Dumont de Chassart top 10 finish
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -33,13 +30,13 @@ _Generated 2026-12-24T02:25:50 UTC_
 - **Expected P&L on $100:** $0.0
 
 ## Top Fades
-- **NBA** / CHA (TEAM_FADE)
-  - Fade angle: team total UNDER
-- **NBA** / NOP (TEAM_FADE)
-  - Fade angle: team total UNDER
-- **NBA** / UTA (TEAM_FADE)
-  - Fade angle: team total UNDER
-- **NBA** / HOU (TEAM_FADE)
-  - Fade angle: team total UNDER
-- **NBA** / BKN (TEAM_FADE)
-  - Fade angle: team total UNDER
+- **NHL** / jeremy swayman (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
+- **NHL** / pyotr kochetkov (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
+- **NHL** / logan thompson_2 (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
+- **NHL** / ukko-pekka luukkonen (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO
+- **NHL** / alex nedeljkovic (GOALIE_FADE)
+  - Fade angle: saves UNDER + win NO

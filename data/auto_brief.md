@@ -1,15 +1,15 @@
-# Tonight's Slate Brief — 2026-12-23
+# Tonight's Slate Brief — 2026-12-24
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 22 model-only projections excluded (LOL 6, NBA 4, EPL 4, NFL 4, NHL 3, NCAAF 1)
+- **No best bet today:** a best bet needs a real sportsbook price — 18 model-only projections excluded (LOL 6, EPL 4, NFL 4, NHL 3, NCAAF 1)
 
 ## NBA -- REGULAR
-- 12/23 07:00 PM ET: Detroit Pistons @ Atlanta Hawks (17-12 vs 17-11)  | DK +119/-142 | desk P(home) 56.1% (UNPROVEN) | Scheduled
-- 12/23 07:00 PM ET: Charlotte Hornets @ Orlando Magic (10-18 vs 15-13)  | DK +140/-166 | desk P(home) 60.1% (UNPROVEN) | Scheduled
-- 12/23 07:00 PM ET: Cleveland Cavaliers @ Washington Wizards (13-17 vs 11-19)  | DK -336/+270 | desk P(home) 26.2% (UNPROVEN) | Scheduled
-- 12/23 07:30 PM ET: Portland Trail Blazers @ Boston Celtics (17-12 vs 21-8)  | DK +358/-463 | desk P(home) 79.0% (UNPROVEN) | Scheduled
-- 12/23 07:30 PM ET: San Antonio Spurs @ Brooklyn Nets (25-6 vs 11-18)  | DK -534/+404 | desk P(home) 18.9% (UNPROVEN) | Scheduled
+- 12/23 07:00 PM ET: Detroit Pistons @ Atlanta Hawks (17-13 vs 18-11) 102-129 | no DK price | no validated model probability | Final
+- 12/23 07:00 PM ET: Charlotte Hornets @ Orlando Magic (11-18 vs 15-14) 129-114 | no DK price | no validated model probability | Final
+- 12/23 07:00 PM ET: Cleveland Cavaliers @ Washington Wizards (14-17 vs 11-20) 125-112 | no DK price | no validated model probability | Final
+- 12/23 07:30 PM ET: Portland Trail Blazers @ Boston Celtics (17-13 vs 22-8) 104-107 | no DK price | no validated model probability | Final
+- 12/23 07:30 PM ET: San Antonio Spurs @ Brooklyn Nets (26-6 vs 11-19) 94-90 | no DK price | no validated model probability | Final
 
 ## NHL -- REGULAR
 - 12/26 06:00 PM ET: Tampa Bay Lightning @ Florida Panthers (20-12-5 vs 21-11-5)  | DK +105/-125 | desk P(home) 49.3% (UNPROVEN) | Scheduled
