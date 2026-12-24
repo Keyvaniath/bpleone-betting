@@ -1,5 +1,5 @@
 **EdgeStat -- Tonight's Slate**
-_NO_ACTION_NIGHT_ | L:0 S:6 F:154
+_NO_ACTION_NIGHT_ | L:0 S:6 F:152
 
 :dart: **Top Picks:**
 1. [GOLF] Adrien Dumont de Chassart -- Adrien Dumont de Chassart (PLAYER_STRONG)
