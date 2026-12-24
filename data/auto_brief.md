@@ -2,14 +2,14 @@
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 18 model-only projections excluded (LOL 6, EPL 4, NFL 4, NHL 3, NCAAF 1)
+- **No best bet today:** a best bet needs a real sportsbook price — 25 model-only projections excluded (LOL 6, NBA 5, EPL 4, NFL 4, NHL 3, NCAAB 2, NCAAF 1)
 
 ## NBA -- REGULAR
-- 12/23 07:00 PM ET: Detroit Pistons @ Atlanta Hawks (17-13 vs 18-11) 102-129 | no DK price | no validated model probability | Final
-- 12/23 07:00 PM ET: Charlotte Hornets @ Orlando Magic (11-18 vs 15-14) 129-114 | no DK price | no validated model probability | Final
-- 12/23 07:00 PM ET: Cleveland Cavaliers @ Washington Wizards (14-17 vs 11-20) 125-112 | no DK price | no validated model probability | Final
-- 12/23 07:30 PM ET: Portland Trail Blazers @ Boston Celtics (17-13 vs 22-8) 104-107 | no DK price | no validated model probability | Final
-- 12/23 07:30 PM ET: San Antonio Spurs @ Brooklyn Nets (26-6 vs 11-19) 94-90 | no DK price | no validated model probability | Final
+- 12/25 12:00 PM ET: San Antonio Spurs @ New York Knicks (26-6 vs 15-15)  | DK -196/+164 | desk P(home) 36.4% (NO EDGE) | Scheduled
+- 12/25 02:30 PM ET: Miami Heat @ Boston Celtics (20-10 vs 22-8)  | DK +196/-237 | desk P(home) 67.5% (NO EDGE) | Scheduled
+- 12/25 05:00 PM ET: Philadelphia 76ers @ Los Angeles Lakers (19-11 vs 23-7)  | DK +125/-149 | desk P(home) 57.4% (NO EDGE) | Scheduled
+- 12/25 08:00 PM ET: Oklahoma City Thunder @ Minnesota Timberwolves (16-14 vs 21-10)  | DK +176/-212 | desk P(home) 65.2% (NO EDGE) | Scheduled
+- 12/25 10:30 PM ET: Denver Nuggets @ Golden State Warriors (16-12 vs 15-15)  | DK -146/+123 | desk P(home) 43.0% (NO EDGE) | Scheduled
 
 ## NHL -- REGULAR
 - 12/26 06:00 PM ET: Tampa Bay Lightning @ Florida Panthers (20-12-5 vs 21-11-5)  | DK +105/-125 | desk P(home) 49.3% (UNPROVEN) | Scheduled
