@@ -6,9 +6,9 @@
 
 ## NBA -- REGULAR
 - 12/25 12:00 PM ET: San Antonio Spurs @ New York Knicks (26-6 vs 15-15)  | DK -196/+164 | desk P(home) 36.4% (NO EDGE) | Scheduled
-- 12/25 02:30 PM ET: Miami Heat @ Boston Celtics (20-10 vs 22-8)  | DK +196/-237 | desk P(home) 67.5% (NO EDGE) | Scheduled
+- 12/25 02:30 PM ET: Miami Heat @ Boston Celtics (20-10 vs 22-8)  | DK +190/-229 | desk P(home) 66.9% (NO EDGE) | Scheduled
 - 12/25 05:00 PM ET: Philadelphia 76ers @ Los Angeles Lakers (19-11 vs 23-7)  | DK +125/-149 | desk P(home) 57.4% (NO EDGE) | Scheduled
-- 12/25 08:00 PM ET: Oklahoma City Thunder @ Minnesota Timberwolves (16-14 vs 21-10)  | DK +176/-212 | desk P(home) 65.2% (NO EDGE) | Scheduled
+- 12/25 08:00 PM ET: Oklahoma City Thunder @ Minnesota Timberwolves (16-14 vs 21-10)  | DK +179/-215 | desk P(home) 65.6% (NO EDGE) | Scheduled
 - 12/25 10:30 PM ET: Denver Nuggets @ Golden State Warriors (16-12 vs 15-15)  | DK -146/+123 | desk P(home) 43.0% (NO EDGE) | Scheduled
 
 ## NHL -- REGULAR

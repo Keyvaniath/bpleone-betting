@@ -2,7 +2,7 @@
 
 ## 🏥 Model Health: 65.4/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 100.0/100
+  - 🟢 Calibration Freshness: 99.6/100
   - 🔴 Hit Rate Trend: 59.7/100
   - 🔴 Brier Trend: 17.5/100
   - 🟢 Pipeline Audit: 100.0/100
@@ -29,16 +29,16 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 5 desk verdict NO EDGE; NHL: 11 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 7 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 16 desk verdict UNPROVEN; NCAAF: 30 no validated model probability (not from the game-lines desk); NCAAB: 4 no validated model probability (not from the game-lines desk); CWS: 90 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 5 desk verdict NO EDGE; NHL: 11 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 7 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 16 desk verdict UNPROVEN; NCAAF: 29 no validated model probability (not from the game-lines desk); NCAAB: 4 no validated model probability (not from the game-lines desk); CWS: 90 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
 - Hot teams: **7** | Cold teams: **13** | Over-heavy: 0 | Under-heavy: 28
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (61)
+## ⚠️ Anomaly Detector (60)
 - RESIDUAL_DIVERGENCE: **18**
 - STREAK_MISMATCH: **2**
-- STEAM_MOVE: **41**
+- STEAM_MOVE: **40**
   - New York Knicks (NBA): New York Knicks UNDERPERFORMING expected margin by 7.8pts in recent games -- model bias may persist
   - Philadelphia 76ers (NBA): Philadelphia 76ers UNDERPERFORMING expected margin by 8.3pts in recent games -- model bias may persist
   - Denver Nuggets (NBA): Denver Nuggets OUTPERFORMING expected margin by 8.6pts in recent games -- model bias may persist
@@ -48,12 +48,12 @@
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (14 games with 2+ signals) — research, not picks
+## 🎯 Signal stacking (15 games with 2+ signals) — research, not picks
   - Vancouver Canucks @ Calgary Flames : 5 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
   - Vegas Golden Knights @ San Jose Sharks : 5 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
   - New Jersey Devils @ Buffalo Sabres : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
   - Utah Mammoth @ Los Angeles Kings : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
-  - Toronto Maple Leafs @ Montreal Canadiens : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Philadelphia 76ers @ Los Angeles Lakers : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
 
 ## 🏀 NBA Player Heat (5 HOT / 5 COLD)
   - 🔥 **Jayson Tatum** (BOS): L5 33.6/6.8/7.2 vs season 26.8/7.6/6.6 [PTS +6.8]
@@ -82,12 +82,12 @@
   - ❄️ **Corey Pereira** (USA): Sunday +4.5 vs tourney avg
   - ❄️ **Patrick Sheehan** (USA): Sunday +4.2 vs tourney avg
 
-## 📈 Streaks (12) — record facts, not picks
+## 📈 Streaks (15) — record facts, not picks
+- [NBA] New York Knicks on L3 L10 2-3
+- [NBA] San Antonio Spurs on W3 L10 4-1
+- [NBA] Boston Celtics on W7 L10 5-0
 - [NHL] Boston Bruins on L4 L10 1-4
 - [NHL] New York Islanders on W3 L10 4-1
-- [NHL] Buffalo Sabres on W6 L10 5-0
-- [NHL] Toronto Maple Leafs on L6 L10 0-5
-- [NHL] Columbus Blue Jackets on W4 L10 4-1
 
 ## 📉 Walk-Forward Trajectory (n_windows=3d × 8 markets)
 - 📈 Improving: **1** · ➖ Flat: 4 · 📉 Degrading: **3**
