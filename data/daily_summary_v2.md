@@ -10,12 +10,12 @@
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** BALANCED (avg P(home)=0.542)
-- **Total games on board:** 165
-- **Strong home favorites:** 23 | **Strong road dogs:** 13
+- **Regime today:** BALANCED (avg P(home)=0.544)
+- **Total games on board:** 163
+- **Strong home favorites:** 24 | **Strong road dogs:** 12
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 25 model-only projections excluded (LOL 6, NBA 5, EPL 4, NFL 4, NHL 3, NCAAB 2, NCAAF 1).
+- No best bet today: a best bet needs a real sportsbook price — 22 model-only projections excluded (LOL 6, NBA 4, EPL 4, NFL 3, NHL 3, NCAAB 2).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -35,25 +35,25 @@
 - Hot teams: **7** | Cold teams: **13** | Over-heavy: 0 | Under-heavy: 32
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (60)
-- RESIDUAL_DIVERGENCE: **18**
+## ⚠️ Anomaly Detector (57)
+- RESIDUAL_DIVERGENCE: **17**
 - STREAK_MISMATCH: **2**
-- STEAM_MOVE: **40**
+- STEAM_MOVE: **38**
   - New York Knicks (NBA): New York Knicks UNDERPERFORMING expected margin by 7.8pts in recent games -- model bias may persist
-  - Philadelphia 76ers (NBA): Philadelphia 76ers UNDERPERFORMING expected margin by 8.3pts in recent games -- model bias may persist
-  - Denver Nuggets (NBA): Denver Nuggets OUTPERFORMING expected margin by 8.6pts in recent games -- model bias may persist
-  - Florida Panthers (NHL): Florida Panthers UNDERPERFORMING expected margin by 7.2pts in recent games -- model bias may persist
+  - Miami Heat (NBA): Miami Heat UNDERPERFORMING expected margin by 6.5pts in recent games -- model bias may persist
+  - Denver Nuggets (NBA): Denver Nuggets OUTPERFORMING expected margin by 6.7pts in recent games -- model bias may persist
+  - Boston Bruins (NHL): Boston Bruins OUTPERFORMING expected margin by 8.0pts in recent games -- model bias may persist
   - Buffalo Sabres (NHL): Buffalo Sabres on W6 streak but model rates as 46% -- may be undervalued
 
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (15 games with 2+ signals) — research, not picks
-  - Vancouver Canucks @ Calgary Flames : 5 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Vegas Golden Knights @ San Jose Sharks : 5 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
-  - New Jersey Devils @ Buffalo Sabres : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+## 🎯 Signal stacking (13 games with 2+ signals) — research, not picks
+  - New Jersey Devils @ Buffalo Sabres : 5 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+  - New York Islanders @ Boston Bruins : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Vancouver Canucks @ Calgary Flames : 4 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD, ANOMALY)
   - Utah Mammoth @ Los Angeles Kings : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
-  - Philadelphia 76ers @ Los Angeles Lakers : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Vegas Golden Knights @ San Jose Sharks : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
 
 ## 🏀 NBA Player Heat (5 HOT / 5 COLD)
   - 🔥 **Jayson Tatum** (BOS): L5 33.6/6.8/7.2 vs season 26.8/7.6/6.6 [PTS +6.8]

@@ -1,15 +1,15 @@
-# Tonight's Slate Brief — 2026-12-24
+# Tonight's Slate Brief — 2026-12-25
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 25 model-only projections excluded (LOL 6, NBA 5, EPL 4, NFL 4, NHL 3, NCAAB 2, NCAAF 1)
+- **No best bet today:** a best bet needs a real sportsbook price — 22 model-only projections excluded (LOL 6, NBA 4, EPL 4, NFL 3, NHL 3, NCAAB 2)
 
 ## NBA -- REGULAR
-- 12/25 12:00 PM ET: San Antonio Spurs @ New York Knicks (26-6 vs 15-15)  | DK -196/+164 | desk P(home) 36.4% (NO EDGE) | Scheduled
+- 12/25 12:00 PM ET: San Antonio Spurs @ New York Knicks (26-6 vs 15-15)  | DK -205/+171 | desk P(home) 35.4% (NO EDGE) | Scheduled
 - 12/25 02:30 PM ET: Miami Heat @ Boston Celtics (20-10 vs 22-8)  | DK +190/-229 | desk P(home) 66.9% (NO EDGE) | Scheduled
-- 12/25 05:00 PM ET: Philadelphia 76ers @ Los Angeles Lakers (19-11 vs 23-7)  | DK +125/-149 | desk P(home) 57.4% (NO EDGE) | Scheduled
-- 12/25 08:00 PM ET: Oklahoma City Thunder @ Minnesota Timberwolves (16-14 vs 21-10)  | DK +179/-215 | desk P(home) 65.6% (NO EDGE) | Scheduled
-- 12/25 10:30 PM ET: Denver Nuggets @ Golden State Warriors (16-12 vs 15-15)  | DK -146/+123 | desk P(home) 43.0% (NO EDGE) | Scheduled
+- 12/25 05:00 PM ET: Philadelphia 76ers @ Los Angeles Lakers (19-11 vs 23-7)  | DK -114/-104 | desk P(home) 48.9% (NO EDGE) | Scheduled
+- 12/25 08:00 PM ET: Oklahoma City Thunder @ Minnesota Timberwolves (16-14 vs 21-10)  | DK +177/-213 | desk P(home) 65.3% (NO EDGE) | Scheduled
+- 12/25 10:30 PM ET: Denver Nuggets @ Golden State Warriors (16-12 vs 15-15)  | DK -191/+160 | desk P(home) 37.0% (NO EDGE) | Scheduled
 
 ## NHL -- REGULAR
 - 12/26 06:00 PM ET: Tampa Bay Lightning @ Florida Panthers (20-12-5 vs 21-11-5)  | DK +105/-125 | desk P(home) 49.3% (UNPROVEN) | Scheduled
