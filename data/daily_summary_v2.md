@@ -1,8 +1,8 @@
-# EdgeStat Daily Summary — 2026-12-24
+# EdgeStat Daily Summary — 2026-12-25
 
 ## 🏥 Model Health: 65.4/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 99.6/100
+  - 🟢 Calibration Freshness: 100.0/100
   - 🔴 Hit Rate Trend: 59.7/100
   - 🔴 Brier Trend: 17.5/100
   - 🟢 Pipeline Audit: 100.0/100
@@ -10,9 +10,9 @@
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** BALANCED (avg P(home)=0.544)
-- **Total games on board:** 166
-- **Strong home favorites:** 24 | **Strong road dogs:** 12
+- **Regime today:** BALANCED (avg P(home)=0.542)
+- **Total games on board:** 165
+- **Strong home favorites:** 23 | **Strong road dogs:** 13
 
 ## 🎯 Best Bets (sportsbook-priced only)
 - No best bet today: a best bet needs a real sportsbook price — 25 model-only projections excluded (LOL 6, NBA 5, EPL 4, NFL 4, NHL 3, NCAAB 2, NCAAF 1).
@@ -29,10 +29,10 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 5 desk verdict NO EDGE; NHL: 11 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 7 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 16 desk verdict UNPROVEN; NCAAF: 29 no validated model probability (not from the game-lines desk); NCAAB: 4 no validated model probability (not from the game-lines desk); CWS: 90 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 5 desk verdict NO EDGE; NHL: 11 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 7 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 15 desk verdict UNPROVEN; NCAAF: 28 no validated model probability (not from the game-lines desk); NCAAB: 4 no validated model probability (not from the game-lines desk); CWS: 90 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
-- Hot teams: **7** | Cold teams: **13** | Over-heavy: 0 | Under-heavy: 28
+- Hot teams: **7** | Cold teams: **13** | Over-heavy: 0 | Under-heavy: 32
 - Heating-up players: **20** | Cooling-down: 20
 
 ## ⚠️ Anomaly Detector (60)
@@ -97,7 +97,7 @@
   - ⚠️ batter_rbis (Brier Δ -0.0052)
 
 ## 🤖 Self-Training Status
-- **NBA**: n=111 games · hit rate 57.7% · bias +7.3pp
-- **NHL**: n=102 games · hit rate 50.0% · bias +3.5pp
+- **NBA**: n=98 games · hit rate 59.2% · bias +6.2pp
+- **NHL**: n=91 games · hit rate 54.9% · bias +4.0pp
 - **MLS**: n=7 games · hit rate 85.7% · bias -27.2pp
-- **EPL**: n=31 games · hit rate 35.5% · bias +0.1pp
+- **EPL**: n=30 games · hit rate 40.0% · bias +0.2pp

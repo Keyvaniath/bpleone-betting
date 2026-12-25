@@ -1,10 +1,10 @@
-# EdgeStat Daily Brief - 2026-12-24
+# EdgeStat Daily Brief - 2026-12-25
 
 **Model Confidence: 7.5/100 [RED]** -- Calibration warming up. Research signal only; no real-money sizing yet.
 
 _Pipeline health: **WARNING** (7/15 artifacts ok; 8 empty, 0 stale)._ 
 
-_Generated at 2026-12-24T20:01:30 UTC. Game lines source: **DraftKings via ESPN (73 pre-game priced games, observed 2026-12-24T20:01:22 UTC)**._
+_Generated at 2026-12-25T02:21:51 UTC. Game lines source: **DraftKings via ESPN (69 pre-game priced games, observed 2026-12-25T02:21:41 UTC)**._
 
 ## Self-Learning Loop
 
