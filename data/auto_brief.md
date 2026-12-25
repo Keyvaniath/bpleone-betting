@@ -5,7 +5,7 @@
 - **No best bet today:** a best bet needs a real sportsbook price — 20 model-only projections excluded (LOL 6, EPL 4, NBA 3, NHL 3, NFL 2, NCAAB 2)
 
 ## NBA -- REGULAR
-- 12/25 12:00 PM ET: San Antonio Spurs @ New York Knicks (26-6 vs 15-15) 68-61 | no DK price | no validated model probability | End of Period
+- 12/25 12:00 PM ET: San Antonio Spurs @ New York Knicks (26-6 vs 15-15) 85-80 | no DK price | no validated model probability | In Progress
 - 12/25 02:30 PM ET: Miami Heat @ Boston Celtics (20-10 vs 22-8)  | DK +191/-230 | desk P(home) 67.0% (NO EDGE) | Scheduled
 - 12/25 05:00 PM ET: Philadelphia 76ers @ Los Angeles Lakers (19-11 vs 23-7)  | DK -105/-112 | desk P(home) 50.8% (NO EDGE) | Scheduled
 - 12/25 08:00 PM ET: Oklahoma City Thunder @ Minnesota Timberwolves (16-14 vs 21-10)  | DK +155/-185 | desk P(home) 62.3% (NO EDGE) | Scheduled
