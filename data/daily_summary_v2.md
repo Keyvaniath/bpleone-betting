@@ -1,21 +1,21 @@
 # EdgeStat Daily Summary — 2026-12-25
 
-## 🏥 Model Health: 65.4/100 [OK]
+## 🏥 Model Health: 66.5/100 [OK]
 - Operational but room to improve - check yellow components
   - 🟢 Calibration Freshness: 100.0/100
-  - 🔴 Hit Rate Trend: 59.7/100
-  - 🔴 Brier Trend: 17.5/100
+  - 🟡 Hit Rate Trend: 61.0/100
+  - 🔴 Brier Trend: 21.4/100
   - 🟢 Pipeline Audit: 100.0/100
   - 🟢 Data Health: 100.0/100
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** BALANCED (avg P(home)=0.544)
+- **Regime today:** BALANCED (avg P(home)=0.542)
 - **Total games on board:** 163
 - **Strong home favorites:** 24 | **Strong road dogs:** 12
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 22 model-only projections excluded (LOL 6, NBA 4, EPL 4, NFL 3, NHL 3, NCAAB 2).
+- No best bet today: a best bet needs a real sportsbook price — 20 model-only projections excluded (LOL 6, EPL 4, NBA 3, NHL 3, NFL 2, NCAAB 2).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -29,16 +29,16 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 5 desk verdict NO EDGE; NHL: 11 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 7 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 15 desk verdict UNPROVEN; NCAAF: 28 no validated model probability (not from the game-lines desk); NCAAB: 4 no validated model probability (not from the game-lines desk); CWS: 90 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 4 desk verdict NO EDGE; NHL: 11 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 7 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 14 desk verdict UNPROVEN; NCAAF: 28 no validated model probability (not from the game-lines desk); NCAAB: 4 no validated model probability (not from the game-lines desk); CWS: 90 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
 - Hot teams: **7** | Cold teams: **13** | Over-heavy: 0 | Under-heavy: 32
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (57)
+## ⚠️ Anomaly Detector (56)
 - RESIDUAL_DIVERGENCE: **17**
 - STREAK_MISMATCH: **2**
-- STEAM_MOVE: **38**
+- STEAM_MOVE: **37**
   - New York Knicks (NBA): New York Knicks UNDERPERFORMING expected margin by 7.8pts in recent games -- model bias may persist
   - Miami Heat (NBA): Miami Heat UNDERPERFORMING expected margin by 6.5pts in recent games -- model bias may persist
   - Denver Nuggets (NBA): Denver Nuggets OUTPERFORMING expected margin by 6.7pts in recent games -- model bias may persist

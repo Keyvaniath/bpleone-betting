@@ -1,7 +1,7 @@
 {
   "phases": {
     "imports": {
-      "duration_s": 1.9,
+      "duration_s": 2.4,
       "exit_code": 0,
       "summary": "SUMMARY: 645 import-ok / 0 import-fail",
       "stderr_truncated": ""
@@ -13,30 +13,30 @@
       "stderr_truncated": ""
     },
     "data": {
-      "duration_s": 1.8,
+      "duration_s": 2.4,
       "exit_code": 0,
-      "summary": "SUMMARY: 405 ok / 3 empty / 318 flagged / 0 stale24h / 0 stale72h",
+      "summary": "SUMMARY: 403 ok / 3 empty / 320 flagged / 0 stale24h / 0 stale72h",
       "stderr_truncated": ""
     },
     "data_health": {
-      "duration_s": 0.6,
+      "duration_s": 0.5,
       "exit_code": 0,
-      "summary": "[WARN] desk_prices        | nfl.html Green Bay Packers @ Chicago Bears: DraftKings price 4.9h old | nfl.html Buffalo Bills @ Denver Broncos: DraftKings price 4.9h old | nba.html San Antonio Spurs @ New York Knicks: DraftKings price 4.3h old | nba.html Miami Heat @ Boston Celtics: DraftKings price 4.3h old | nba.html Philadelphia 76ers @ Los Angeles Lakers: DraftKings price 4.3h old | Desk pages show old prices: the heartbeat's nfl/nba/nhl_pipeline step may be failing.",
+      "summary": "[OK] desk_prices        | desk-page prices fresh (oldest, hours: {'nfl': 1.2, 'nba': 1.1})",
       "stderr_truncated": ""
     }
   },
-  "generated_at": "2026-12-25T11:58:47",
-  "total_duration_s": 4.3,
+  "generated_at": "2026-12-25T19:16:12",
+  "total_duration_s": 5.4,
   "artifacts": {
     "module_import_audit.json": {
-      "generated_at": "2026-12-25T11:58:45",
+      "generated_at": "2026-12-25T19:16:09",
       "n_total": 645,
       "n_ok": 645,
       "n_fail": 0,
       "failures": []
     },
     "html_audit.json": {
-      "generated_at": "2026-12-25T11:58:45",
+      "generated_at": "2026-12-25T19:16:09",
       "summary": {
         "ok": 0,
         "no_nav_js": 141,
@@ -360,14 +360,14 @@
       }
     },
     "data_stub_audit.json": {
-      "generated_at": "2026-12-25T11:58:47",
+      "generated_at": "2026-12-25T19:16:11",
       "summary": {
         "empty": 3,
         "stub_flagged": 0,
-        "zero_count": 318,
+        "zero_count": 320,
         "stale_24h": 0,
         "stale_72h": 0,
-        "ok": 405
+        "ok": 403
       },
       "empty": [
         [
@@ -482,7 +482,7 @@
         ],
         [
           "data_health.json",
-          "n_red=0"
+          "n_yellow=0; n_red=0"
         ],
         [
           "data_source_health.json",
@@ -1225,6 +1225,10 @@
           "n_alignments=0"
         ],
         [
+          "nfl_dfs_receipts.json",
+          "n_pools_scored_this_run=0"
+        ],
+        [
           "nhl_first_goalscorer_alerts.json",
           "n_alerts=0"
         ],
@@ -1374,7 +1378,7 @@
         ],
         [
           "prediction_log.json",
-          "n_new_this_run=0"
+          "n_new_this_run=0; n_settled_this_run=0"
         ],
         [
           "prizepicks_lines.json",
@@ -1475,6 +1479,10 @@
         [
           "steam_alerts.json",
           "n_props_tracked=0; n_alerts=0"
+        ],
+        [
+          "survivor_pool.json",
+          "n_good=0"
         ],
         [
           "tennis_1st_set_winner.json",
@@ -1661,10 +1669,10 @@
       "stale_72h": []
     },
     "data_health.json": {
-      "generated_at": "2026-12-25T11:58:47",
-      "overall": "yellow",
-      "n_green": 11,
-      "n_yellow": 1,
+      "generated_at": "2026-12-25T19:16:12",
+      "overall": "green",
+      "n_green": 12,
+      "n_yellow": 0,
       "n_red": 0,
       "checks": [
         {
@@ -1680,8 +1688,8 @@
             "sport_coverage.json": 0.0,
             "todays_top_plays.json": 0.0,
             "alpha_pick_of_day.json": 0.0,
-            "alerts_feed.json": 4.9,
-            "calibration_map.json": 0.1,
+            "alerts_feed.json": 1.1,
+            "calibration_map.json": 0.2,
             "espn_odds.json": 0.0
           }
         },
@@ -1697,18 +1705,18 @@
           "upstream_final": 0,
           "local_count": 0,
           "local_live": 0,
-          "live_state_age_min": 9
+          "live_state_age_min": 13
         },
         {
           "feed": "nba",
           "status": "green",
           "findings": [
-            "5 events matched (0 live)"
+            "5 events matched (1 live)"
           ],
           "upstream_count": 5,
           "local_count": 5,
-          "upstream_live": 0,
-          "local_age_min": 8
+          "upstream_live": 1,
+          "local_age_min": 12
         },
         {
           "feed": "wnba",
@@ -1719,7 +1727,7 @@
           "upstream_count": 3,
           "local_count": 3,
           "upstream_live": 0,
-          "local_age_min": 260
+          "local_age_min": 437
         },
         {
           "feed": "nhl",
@@ -1730,7 +1738,7 @@
           "upstream_count": 11,
           "local_count": 11,
           "upstream_live": 0,
-          "local_age_min": 8
+          "local_age_min": 11
         },
         {
           "feed": "mls",
@@ -1741,7 +1749,7 @@
           "upstream_count": 1,
           "local_count": 1,
           "upstream_live": 0,
-          "local_age_min": 260
+          "local_age_min": 68
         },
         {
           "feed": "epl",
@@ -1752,7 +1760,7 @@
           "upstream_count": 7,
           "local_count": 7,
           "upstream_live": 0,
-          "local_age_min": 260
+          "local_age_min": 68
         },
         {
           "feed": "pitcher_matchup",
@@ -1781,7 +1789,7 @@
           ],
           "upstream_players": 161,
           "local_players": 161,
-          "local_age_min": 292
+          "local_age_min": 68
         },
         {
           "feed": "desks",
@@ -1792,23 +1800,23 @@
           "n_stale": 0,
           "ages_h": {
             "tennis_state.json": 0.0,
-            "ufc_state.json": 9.6,
-            "f1_state.json": 9.6,
-            "kbo_state.json": 4.3,
-            "cs_state.json": 4.3,
-            "cws_state.json": 9.6,
+            "ufc_state.json": 7.3,
+            "f1_state.json": 7.3,
+            "kbo_state.json": 7.3,
+            "cs_state.json": 7.3,
+            "cws_state.json": 7.3,
             "worldcup_cards.json": 0.0,
             "cfb_model.json": 0.0,
             "cfb_ratings.json": 0.0,
-            "nfl_dfs.json": 9.6,
-            "nfl_dfs_receipts.json": 9.6,
-            "nfl_dfs_calibration.json": 9.6,
-            "player_stats_nba.json": 0.1,
-            "player_stats_nhl.json": 0.1,
-            "player_stats_wnba.json": 0.1,
+            "nfl_dfs.json": 7.3,
+            "nfl_dfs_receipts.json": 7.3,
+            "nfl_dfs_calibration.json": 7.3,
+            "player_stats_nba.json": 0.2,
+            "player_stats_nhl.json": 0.2,
+            "player_stats_wnba.json": 0.2,
             "alpha_email.json": 0.0,
             "recent_picks.json": 0.0,
-            "fix_scorecard.json": 9.6,
+            "fix_scorecard.json": 7.3,
             "board.json": 0.0,
             "game_lines_desk.json": 0.0,
             "play_of_day.json": 0.0
@@ -1816,19 +1824,14 @@
         },
         {
           "feed": "desk_prices",
-          "status": "yellow",
+          "status": "green",
           "findings": [
-            "nfl.html Green Bay Packers @ Chicago Bears: DraftKings price 4.9h old",
-            "nfl.html Buffalo Bills @ Denver Broncos: DraftKings price 4.9h old",
-            "nba.html San Antonio Spurs @ New York Knicks: DraftKings price 4.3h old",
-            "nba.html Miami Heat @ Boston Celtics: DraftKings price 4.3h old",
-            "nba.html Philadelphia 76ers @ Los Angeles Lakers: DraftKings price 4.3h old",
-            "Desk pages show old prices: the heartbeat's nfl/nba/nhl_pipeline step may be failing."
+            "desk-page prices fresh (oldest, hours: {'nfl': 1.2, 'nba': 1.1})"
           ],
-          "n_stale": 5,
+          "n_stale": 0,
           "worst_age_h": {
-            "nfl": 4.9,
-            "nba": 4.3
+            "nfl": 1.2,
+            "nba": 1.1
           }
         }
       ]
