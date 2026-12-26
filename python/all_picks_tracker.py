@@ -2352,6 +2352,12 @@ def _bball_stat(market: str):
     (pts/reb/ast/fg3m/stl/blk/to), a combo sentinel (_blk_stl/_pra/_reb_ast/_dd),
     or a team-total sentinel (_home_total/_away_total)."""
     m = (market or "").lower()
+    # DOUBLE_DOUBLE_YES / _NO and TRIPLE_DOUBLE_YES / _NO (2026-12-26 audit): no over/under and no number in
+    # the market, so every one of these (new 12/21) parsed with no side and sat pending until it voided as
+    # "unsettleable". YES = the count of 10+ categories reaches 2 (3), i.e. over 0.5 on a yes/no reading.
+    yn = re.search(r"(double|triple)_double_(yes|no)", m)
+    if yn:
+        return ("_dd" if yn.group(1) == "double" else "_td"), 0.5, ("over" if yn.group(2) == "yes" else "under")
     side = "under" if "under" in m else ("over" if "over" in m else None)
     # The LINE is the number after over/under (e.g. 3pm_under_3.5 -> 3.5). Never
     # the first digit, or "3PM"/"blk_stl" would be mis-read as the line.
@@ -2399,10 +2405,16 @@ def _bball_value(stat: str, game: Dict[str, Any]):
     if stat == "_pts_reb":
         if all(game.get(k) is None for k in ("pts", "reb")): return None
         return (game.get("pts") or 0) + (game.get("reb") or 0)
-    if stat == "_dd":
+    if stat in ("_dd", "_td"):
+        if all(game.get(k) is None for k in ("pts", "reb", "ast")): return None
         cats = [game.get(k) or 0 for k in ("pts", "reb", "ast", "stl", "blk")]
-        return 1.0 if sum(1 for c in cats if c >= 10) >= 2 else 0.0
+        return 1.0 if sum(1 for c in cats if c >= 10) >= (2 if stat == "_dd" else 3) else 0.0
     return game.get(stat)
+
+
+# First NBA pick date written with the game's US/Eastern date (nba_slate, 2026-11-03 fix): no NBA games fall on
+# 11/03 ET, and every pick dated 11/04 is for an 11/04 game. Before it, a late game carried the next UTC day.
+_NBA_ET_DATED_FROM = "2026-11-04"
 
 
 def _bball_game_day(pick: Dict[str, Any], dates: set, games: List[Dict[str, Any]]) -> Optional[str]:
@@ -2412,6 +2424,15 @@ def _bball_game_day(pick: Dict[str, Any], dates: set, games: List[Dict[str, Any]
     day before when only it has a game and the pick was recorded by then; when
     both have games, the pick's matchup decides against the finals; else refuse."""
     pd = str(pick.get("date") or "")[:10]
+    # (2026-12-26 audit) NBA picks dated from 2026-11-04 carry the game's US/Eastern date (nba_slate._et_day), the
+    # same date the box rows use, so the day-before fallback below never applies to them: only the pick date's own
+    # row grades. The pick is first tried 12 hours after it was written -- the evening of its game, before that
+    # game's box row exists -- and the fallback then read the player's previous-night line whenever the player had
+    # played the night before. 80 NBA props from 11/9 to 12/23 were graded that way (54 of those players then sat
+    # their own game: no action; tools/restate_nba_prev_day_props.py corrects them). No row on the pick date ->
+    # None: the pick waits, and a player who sat never grades (it voids at the 4-day mark).
+    if str(pick.get("sport") or "").upper() == "NBA" and pd >= _NBA_ET_DATED_FROM:
+        return pd if pd in dates else None
     try:
         prev = (dt.date.fromisoformat(pd) - dt.timedelta(days=1)).isoformat()
     except Exception:
@@ -2420,6 +2441,14 @@ def _bball_game_day(pick: Dict[str, Any], dates: set, games: List[Dict[str, Any]
     if pd in dates and prev not in dates:
         return pd
     if prev in dates and pd not in dates:
+        # (2026-12-26 audit) Not when the pick's own game is a final ON the pick date: the player simply has no
+        # row for it (sat out), and the day-before row is another game. (Only reached by WNBA and NBA picks
+        # dated before _NBA_ET_DATED_FROM now; later NBA picks never fall back, see above.)
+        mu = _norm_bball_matchup(pick.get("matchup") or "")
+        if mu and any(str(g.get("date"))[:10] == pd
+                      and _norm_bball_matchup(f"{g.get('away_abbrev','')} @ {g.get('home_abbrev','')}") == mu
+                      for g in games):
+            return None
         return prev if (not rec or rec <= pd) else None
     if pd in dates and prev in dates:
         mu = _norm_bball_matchup(pick.get("matchup") or "")
@@ -2467,7 +2496,12 @@ def _grade_wnba_prop(pick: Dict[str, Any], by_name: Dict[str, Any],
 # every team-total pick for those teams silently failed to match its final and
 # voided -- 14 of the 45 pending WNBA picks on 2026-06-10. Both vocabularies
 # normalize onto ESPN's form before comparison.
-_BBALL_AB_NORM = {"CONN": "CON", "GOL": "GS", "GSV": "GS", "WAS": "WSH", "LAS": "LA"}
+_BBALL_AB_NORM = {"CONN": "CON", "GOL": "GS", "GSV": "GS", "WAS": "WSH", "LAS": "LA",
+                  # NBA (2026-12-26 audit): the team-total props write NYK / GSW / SAS / NOP / UTA, ESPN's
+                  # finals say NY / GS / SA / NO / UTAH. Without these a pick with the team at home matched
+                  # the game by substring and was graded on the AWAY team's score (23 wrong grades since
+                  # 10/27), and a pick with the team away never matched and stayed pending.
+                  "NYK": "NY", "GSW": "GS", "SAS": "SA", "NOP": "NO", "UTA": "UTAH"}
 
 
 def _norm_bball_matchup(s: str) -> str:
@@ -2507,6 +2541,8 @@ def _grade_wnba_team_total(pick: Dict[str, Any], games: List[Dict[str, Any]]) ->
     # UTC-shear dating (see _bball_game_day): the exact day first, the day
     # before only when it is the one candidate
     exact = [g for g in cands if (g.get("date") or "")[:10] == pd]
+    if str(pick.get("sport") or "").upper() == "NBA" and pd >= _NBA_ET_DATED_FROM:
+        cands = exact                   # (2026-12-26 audit) ET-dated NBA pick: its own date only, as for props
     pick_g = exact[:1] or (cands if len(cands) == 1 else [])
     for g in pick_g:
         if stat == "_team_pts":
@@ -2566,7 +2602,9 @@ def _grade_wnba_pick(pick: Dict[str, Any], by_name: Dict[str, Any],
         if eid:
             g = next((x for x in games if str(x.get("id") or "") == eid), None)
         if g is None:
-            g = _find_nhl_game((pick.get("player_or_matchup") or "").strip(), pick.get("date") or "", games)
+            g = _find_nhl_game((pick.get("player_or_matchup") or "").strip(), pick.get("date") or "", games,
+                               et_dated_from=_NBA_ET_DATED_FROM if str(pick.get("sport") or "").upper() == "NBA"
+                               else "9999-12-31")     # WNBA: always UTC-dated (season ended before ET dating)
         if not g or g.get("home_score") is None or g.get("away_score") is None:
             return None
         hs, as_ = g["home_score"], g["away_score"]
@@ -3154,21 +3192,27 @@ def _nhl_stat(source: str, market: str) -> Optional[str]:
     return None
 
 
-def _find_nhl_game(matchup: str, pdate: str, games: List[Dict[str, Any]]):
+def _find_nhl_game(matchup: str, pdate: str, games: List[Dict[str, Any]],
+                   et_dated_from: Optional[str] = None):
+    """The final for this matchup that settles a pick dated `pdate`. (2026-12-26 audit) Only the game ON the
+    pick date, or -- for a pick dated before `et_dated_from` (default _NHL_ET_DATED_FROM), when picks still
+    carried the runner's UTC date -- the day before; never a later game, never a guess between two."""
     parts = re.split(r"\s+@\s+|\s+vs\.?\s+", matchup or "", maxsplit=1, flags=re.IGNORECASE)
     if len(parts) != 2:
         return None
     away, home = parts[0].strip(), parts[1].strip()
+    pdate = str(pdate or "")[:10]
+    allowed = (0,) if pdate >= (et_dated_from or _NHL_ET_DATED_FROM) else (0, 1)
     # Nearest date wins (2026-10-22): the old loop returned the FIRST game
     # within +/-2 days in list order, so a home-and-home pair could grade a
     # pick on the other night. Equal-distance candidates -> None (never guess).
     best, best_d, tie = None, 99, False
     for g in games:
         try:
-            gap = abs((dt.date.fromisoformat((g.get("date") or "")[:10]) - dt.date.fromisoformat(pdate)).days)
+            gap = (dt.date.fromisoformat(pdate) - dt.date.fromisoformat((g.get("date") or "")[:10])).days
         except Exception:
             continue
-        if gap > 2:
+        if gap not in allowed:          # gap = days the game is BEFORE the pick date; a later game never counts
             continue
         ga, gh = g.get("away_abbrev", ""), g.get("home_abbrev", "")
         ga_nm, gh_nm = g.get("away_name", ""), g.get("home_name", "")
@@ -3189,30 +3233,65 @@ def _find_nhl_game(matchup: str, pdate: str, games: List[Dict[str, Any]]):
 
 
 
-def _nearest_row(prec: Optional[Dict[str, Any]], pdate: str, max_days: int = 1) -> Optional[Dict[str, Any]]:
-    """The player's box row closest to the pick date (exact date preferred),
-    within max_days; None when absent or when two rows tie for nearest
-    (ambiguous back-to-back -- never guess)."""
+# First NHL pick date stamped with its game's US/Eastern date (_nhl_intake, 2026-10-22 evening). Before it, picks
+# carried the runner's UTC date, so a late game could sit a day before the pick's date.
+_NHL_ET_DATED_FROM = "2026-10-23"
+
+
+def _pick_day_row(prec: Optional[Dict[str, Any]], pick: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """(2026-12-26 audit) The player's box row that settles this NHL pick: the row ON the pick date; for a
+    legacy pick (dated before _NHL_ET_DATED_FROM, UTC-dated) the day before when the pick date has none. Never
+    a later game: replaces _nearest_row, which (with the rows before the pick dropped) graded a player who sat
+    on 12/22 off his 12/24 game. Pass rows already filtered by _rows_not_before_pick."""
     if not prec:
         return None
+    pdate = str(pick.get("date") or "")[:10]
     try:
-        d0 = dt.date.fromisoformat(str(pdate)[:10])
+        prev = (dt.date.fromisoformat(pdate) - dt.timedelta(days=1)).isoformat()
     except Exception:
         return None
-    scored = []
-    for g in (prec.get("games") or []):
-        try:
-            off = abs((dt.date.fromisoformat(str(g.get("date"))[:10]) - d0).days)
-        except Exception:
-            continue
-        if off <= max_days:
-            scored.append((off, g))
-    if not scored:
-        return None
-    scored.sort(key=lambda x: x[0])
-    if len(scored) > 1 and scored[0][0] == scored[1][0] and scored[0][0] > 0:
-        return None
-    return scored[0][1]
+    days = (pdate,) if pdate >= _NHL_ET_DATED_FROM else (pdate, prev)
+    for day in days:
+        rows = [g for g in (prec.get("games") or []) if str(g.get("date") or "")[:10] == day]
+        if len(rows) == 1:
+            return rows[0]
+        if rows:
+            return None                 # two rows on one date: never guess
+    return None
+
+
+def _utc_stamp_et_day(stamp: Any) -> str:
+    """A recorded_at stamp (naive = the runner's UTC clock) -> its US/Eastern date, EDT/EST-aware ('' when
+    unparseable). (2026-12-26 audit: was a fixed 5-hour offset, an hour off all summer.)"""
+    try:
+        t = dt.datetime.fromisoformat(str(stamp or "")[:19])
+    except Exception:
+        return ""
+    t = t.replace(tzinfo=dt.timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        return t.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+    except Exception:
+        return (t - dt.timedelta(hours=5)).date().isoformat()
+
+
+def _rows_not_before_pick(prec: Optional[Dict[str, Any]], pick: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """(2026-12-26 audit) The player's box rows minus any game that was already over before the pick was
+    written. An NHL prop dated 12/22 (recorded 12/22 8 AM ET) was settled at 8 PM ET that night, before its
+    game had a box row, off the nearest row inside +/-2 days: the 12/20 game (Jeannot hits, Clarke blocks,
+    both graded the wrong way; 273 NHL props since 11/1 were graded off a row two days before their date).
+    A row dated before the pick's date AND before the (ET) day it was recorded is dropped, so the prop waits
+    for its own game. Rows on or after the pick date, and UTC-shear rows a day early for a pick recorded
+    before that game, are kept. No recorded_at -> rows unchanged."""
+    if not prec:
+        return prec
+    rec_et = _utc_stamp_et_day(pick.get("recorded_at"))
+    if not rec_et:
+        return prec
+    pdate = str(pick.get("date") or "")[:10]
+    keep = [g for g in (prec.get("games") or [])
+            if not (str(g.get("date") or "")[:10] < pdate and str(g.get("date") or "")[:10] < rec_et)]
+    return dict(prec, games=keep)
 
 
 def _grade_nhl_pick(pick: Dict[str, Any], by_name: Dict[str, Any],
@@ -3284,8 +3363,8 @@ def _grade_nhl_pick(pick: Dict[str, Any], by_name: Dict[str, Any],
     # market (so the over/under parser below skipped it and it always voided).
     ag = re.search(r"ANYTIME_GOAL_(YES|NO)", market) or re.search(r"anytime_goal_(yes|no)", source)
     if ag:
-        prec = by_name.get(_norm_name(subj))
-        row = _nearest_row(prec, pdate, max_days=1)
+        prec = _rows_not_before_pick(by_name.get(_norm_name(subj)), pick)
+        row = _pick_day_row(prec, pick)
         if row is None or row.get("goals") is None:
             return None
         scored = row["goals"] >= 1
@@ -3301,12 +3380,12 @@ def _grade_nhl_pick(pick: Dict[str, Any], by_name: Dict[str, Any],
         return None
     line = float(mnum.group(1))
     side = "under" if "under" in (source + market).lower() else "over"
-    prec = by_name.get(_norm_name(subj))
+    prec = _rows_not_before_pick(by_name.get(_norm_name(subj)), pick)
     if not prec:
         return None
-    # NEAREST game, not the first within +/-2 days: NHL teams play back-to-backs,
-    # and list order could grade a prop against the adjacent night's game.
-    game = _nearest_row(prec, pdate, max_days=2)
+    # The pick date's own game only (2026-12-26 audit; was the nearest row within +/-2 days, which could
+    # read a back-to-back's other night or, for a player who sat, a LATER game).
+    game = _pick_day_row(prec, pick)
     for game in ([game] if game else []):
         val = game.get(stat)
         if val is None:
@@ -4254,6 +4333,87 @@ def _regrade_bball_wrong_game(history: List[Dict[str, Any]]) -> int:
     return n
 
 
+def _regrade_nba_team_totals(history: List[Dict[str, Any]]) -> int:
+    """(2026-12-26 audit) Re-grade every settled NBA team-total pick against the season's ESPN finals
+    (game_finals_nba.json), so the grades made before the NYK/GSW/SAS/NOP/UTA aliases were added are
+    corrected too: a home-team pick on those teams was graded on the away team's score (e.g. GSW (DAL @
+    GSW) under 118.5 on 12/22: GS scored 118, graded off DAL's 128 as a loss). nba_historical.json keeps
+    only about a week, so the wrong-game pass below cannot reach the older ones. Flips only on a definite
+    disagreement, re-pays at the graded price, and logs each flip."""
+    finals = _load(os.path.join(DATA_DIR, "game_finals_nba.json")).get("games") or []
+    games = [{"date": g.get("date"), "home_abbrev": g.get("home"), "away_abbrev": g.get("away"),
+              "home_score": g.get("home_score"), "away_score": g.get("away_score")}
+             for g in finals if g.get("home") and g.get("away")]
+    if len(games) < 100:
+        return 0
+    n = 0
+    for p in history:
+        if str(p.get("sport") or "").upper() != "NBA" or not p.get("settled") or p.get("voided"):
+            continue
+        if p.get("result") not in ("won", "lost"):
+            continue
+        stat, _line, _side = _bball_stat(p.get("market"))
+        if stat not in ("_team_pts", "_home_total", "_away_total"):
+            continue
+        q = {k: v for k, v in p.items() if k != "outcome"}
+        r = _grade_wnba_team_total(q, games)
+        if r not in ("won", "lost") or r == p["result"]:
+            continue
+        dec = _american_to_decimal(_price_american(p))
+        if dec is None:
+            continue
+        prev = p["result"]
+        p["result"] = r
+        p["payout_units"] = round(dec - 1, 4) if r == "won" else -1.0
+        p["outcome"] = dict(q.get("outcome") or {}, check=f"re-graded from {prev}: team total read off the wrong team")
+        p.setdefault("resettle_log", []).append({
+            "at": dt.datetime.now().isoformat(timespec="seconds"), "from": prev, "to": r,
+            "reason": "team total graded on the other team's score (NYK/GSW/SAS/NOP/UTA abbreviation); re-graded vs ESPN final"})
+        n += 1
+    return n
+
+
+def _regrade_nhl_wrong_game(history: List[Dict[str, Any]]) -> int:
+    """(2026-12-26 audit) Re-grade settled NHL skater props whose recorded box row is dated before the
+    pick, now that their own game's row is in the box log (about five days kept): Nic Dowd hits 12/18,
+    Tanner Jeannot hits and Brandt Clarke blocks 12/22 were graded off a game two days earlier. Flips only
+    when the new grade reads the row dated on the pick's own day; logs each flip."""
+    by = {_norm_name(k): v for k, v in (_load(os.path.join(DATA_DIR, "nhl_player_gamelogs.json")).get("by_name") or {}).items()}
+    games = _load(os.path.join(DATA_DIR, "nhl_historical.json")).get("games") or []
+    if len(by) < 150:
+        return 0
+    n = 0
+    for p in history:
+        if str(p.get("sport") or "").upper() != "NHL" or not p.get("settled") or p.get("voided"):
+            continue
+        if p.get("result") not in ("won", "lost") or not isinstance(p.get("outcome"), dict):
+            continue
+        pdate = str(p.get("date") or "")[:10]
+        old_v = str(p["outcome"].get("verify") or "")
+        if "stat" not in p["outcome"] or not old_v or old_v.endswith(" on " + pdate):
+            continue
+        q = {k: v for k, v in p.items() if k != "outcome"}
+        r = _grade_nhl_pick(q, by, games)
+        new_v = str((q.get("outcome") or {}).get("verify") or "")
+        if r not in ("won", "lost") or not new_v.endswith(" on " + pdate):
+            continue
+        if r == p["result"]:
+            p["outcome"] = q["outcome"]          # same result: keep the right game's numbers on the record
+            continue
+        dec = _american_to_decimal(_price_american(p))
+        if dec is None:
+            continue
+        prev = p["result"]
+        p["result"] = r
+        p["payout_units"] = round(dec - 1, 4) if r == "won" else -1.0
+        p["outcome"] = dict(q["outcome"], check=f"re-graded from {prev}: graded off an earlier game")
+        p.setdefault("resettle_log", []).append({
+            "at": dt.datetime.now().isoformat(timespec="seconds"), "from": prev, "to": r,
+            "reason": "graded off a box row from before the pick's game; re-graded vs the game on the pick date"})
+        n += 1
+    return n
+
+
 def _resettle_on_revision(history: List[Dict[str, Any]]) -> int:
     """Re-grade every settled pick for a DEFINITIVELY-FINAL game against the
     current box score and correct any whose recorded result no longer matches.
@@ -4639,7 +4799,9 @@ def run() -> Dict[str, Any]:
     # recorded result (MLB stat revisions) so net_units / hit_rate / ROI reflect
     # the truth -- we never carry an outcome the box score contradicts.
     n_resettled = _resettle_on_revision(history)
+    n_resettled += _regrade_nba_team_totals(history)   # before the wrong-game pass, so its audit reason is the right one
     n_resettled += _regrade_bball_wrong_game(history)
+    n_resettled += _regrade_nhl_wrong_game(history)
     n_stake_norm = _normalize_stakes(history)
     n_prov = _backfill_provenance(history)
     try:   # the archive is not rebuilt by the ledger: stamp it in place
