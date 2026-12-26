@@ -64,6 +64,9 @@
 
   <!-- (2026-11-29) this sport's odds board (js/book.js): DraftKings spread / moneyline / total, our side and grade, live rows -->
   <section style="margin-bottom:18px;"><div id="book"></div></section>
+  <!-- (2026-12-26) REAL PRICES (js/real-prices.js <- data/real_prices.json): each NHL pick card shows the DraftKings price it was
+       written and graded at, or "Model price only" when no free feed prices that market -->
+  <section data-real-prices="NHL" data-limit="8" style="margin-bottom:18px;" hidden></section>
   <!-- (2026-11-29) news: breaking, record chases, injuries, moves (headlines link to ESPN; context only, never a model input) -->
   <section class="bk" style="margin-bottom:18px;">
     <div class="bk-bar"><b style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);">NHL news</b><a class="bk-meta" href="news.html?sport=NHL">All NHL news →</a></div>
@@ -111,6 +114,7 @@
 <script src="js/nav_badge.js"></script>
 <script src="js/bet_tracker.js"></script>
 <script src="js/game_lines_card.js?v=20261113b"></script>
+<script src="js/real-prices.js?v=20261226"></script>
 <script>
 fetch("data/nhl_state.json?t=" + Date.now(), { cache: "no-cache" })
   .then(r => r.json())

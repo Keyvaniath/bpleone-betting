@@ -1999,6 +1999,18 @@ def _collect_picks_from_sources() -> List[Dict[str, Any]]:
         if len(out) < _n:
             print(f"[all-picks] dropped {_n - len(out)} MLB pick(s) on the DEMO slate")
 
+    # REAL PRICES (2026-12-26): NHL/NBA picks on a market DraftKings posts in the free ESPN
+    # feed (moneyline, main puck line / spread, main game total) carry that price from the
+    # moment they are written, on an exact game/side/line match only, and are graded at it.
+    # Every other NHL/NBA pick is stamped book_status (why it has no price). NHL/NBA only.
+    try:
+        import real_prices as _rpx
+        _rc = _rpx.attach_intake_prices(out)
+        if _rc:
+            print(f"  real prices (NHL/NBA): {_rc}")
+    except Exception as _e:
+        print(f"  [warn] real-price intake skipped: {_e!r}")
+
     # Stamp all picks with date + ID. A pick may carry its own game_date (e.g. NFL
     # props for a game a few days out) -- settle against THAT date's box score, not
     # the record date. Same prop + same game -> stable pick_id -> deduped, not
@@ -4819,6 +4831,13 @@ def run() -> Dict[str, Any]:
     n_resettled += _regrade_nba_team_totals(history)   # before the wrong-game pass, so its audit reason is the right one
     n_resettled += _regrade_bball_wrong_game(history)
     n_resettled += _regrade_nhl_wrong_game(history)
+    try:   # (2026-12-26) closing DraftKings price on priced NHL/NBA picks whose game started
+        import real_prices as _rpx
+        _nc = _rpx.attach_close_prices(history)
+        if _nc:
+            print(f"  real prices: {_nc} closing price(s) stamped")
+    except Exception as _e:
+        print(f"  [warn] closing-price stamp skipped: {_e!r}")
     n_stake_norm = _normalize_stakes(history)
     n_prov = _backfill_provenance(history)
     try:   # the archive is not rebuilt by the ledger: stamp it in place
