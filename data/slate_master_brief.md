@@ -1,26 +1,26 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-26T15:35:39 UTC_
+_Generated 2026-12-26T18:53:08 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -121
+- **Score:** -118
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
 - **Total STRONG:** 5
-- **Total FADES:** 141
+- **Total FADES:** 138
 
 ## Top 5 Curated Picks
-1. **GOLF / Rico Hoey** (GOLF_PLAYER, score=219.29)
-   - Play: Rico Hoey (PLAYER_STRONG)
-   - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / Thomas Ponder** (GOLF_PLAYER, score=219.29)
+1. **GOLF / Thomas Ponder** (GOLF_PLAYER, score=219.29)
    - Play: Thomas Ponder (PLAYER_STRONG)
+   - Rationale: Cross-sport top pick (GOLF_PLAYER)
+2. **GOLF / Rico Hoey** (GOLF_PLAYER, score=219.29)
+   - Play: Rico Hoey (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
 
 ## Top Events Board
 - **GOLF** / ? (TOURNAMENT_STRONG)
-  - Rico Hoey top 10 finish
   - Thomas Ponder top 10 finish
+  - Rico Hoey top 10 finish
   - Matthew Watkins top 10 finish
 
 ## Slate ROI Projection
@@ -34,9 +34,9 @@ _Generated 2026-12-26T15:35:39 UTC_
   - Fade angle: team total UNDER
 - **NBA** / DET (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / ORL (TEAM_FADE)
-  - Fade angle: team total UNDER
 - **NBA** / BKN (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / CHA (TEAM_FADE)
+- **NBA** / ORL (TEAM_FADE)
+  - Fade angle: team total UNDER
+- **NBA** / CHI (TEAM_FADE)
   - Fade angle: team total UNDER
