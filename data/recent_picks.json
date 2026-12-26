@@ -1,33 +1,33 @@
 {
- "generated_at": "2026-12-26T04:07:53",
+ "generated_at": "2026-12-26T05:06:59",
  "stake_assumption": "1u flat per pick",
  "total_picks": 20000,
- "n_settled": 32625,
- "n_pending": 815,
+ "n_settled": 32662,
+ "n_pending": 778,
  "n_void": 25,
- "wins": 17593,
- "losses": 15020,
+ "wins": 17621,
+ "losses": 15029,
  "pushes": 12,
- "hit_rate": 0.5394,
- "net_units": -3623.368,
- "roi_pct": -11.11,
+ "hit_rate": 0.5397,
+ "net_units": -3621.252,
+ "roi_pct": -11.09,
  "n_calibrated_picks": 19974,
  "calibrated_reliability": {
-  "n": 19131,
-  "ece_raw": 0.0305,
-  "ece_calibrated": 0.0082,
-  "brier_raw": 0.21115,
-  "brier_calibrated": 0.20421,
+  "n": 19168,
+  "ece_raw": 0.0303,
+  "ece_calibrated": 0.0081,
+  "brier_raw": 0.21108,
+  "brier_calibrated": 0.20413,
   "note": "In-sample over the settled ledger (the isotonic transform is fit on these same outcomes); held-out 70/30 validation is in recalibration_map.json. p_predicted = raw model prob (kept untouched for the learning loop); p_calibrated = honest prob stamped per pick. Lower ECE/Brier on the calibrated column = the displayed % is truer."
  },
  "curated": {
-  "n_settled": 571,
+  "n_settled": 572,
   "wins": 306,
-  "losses": 254,
+  "losses": 255,
   "pushes": 11,
-  "hit_rate": 0.5464,
-  "net_units": 0.693,
-  "roi_pct": 0.12,
+  "hit_rate": 0.5455,
+  "net_units": -0.307,
+  "roi_pct": -0.05,
   "sources": [
    "cfb_model",
    "lock_of_day",
@@ -42,10 +42,10 @@
   "definition": "Featured/recommended plays only -- Lock of the Day, Top 25, Whale, Sharp, Consensus (hit), Under Alerts, POD. Excludes the experimental prop feeds, which are tracked to train the model, not bet.",
   "last_30": {
    "wins": 12,
-   "losses": 7,
-   "net_units": 5.236,
-   "roi_pct": 27.56,
-   "hit_rate": 0.6316
+   "losses": 8,
+   "net_units": 4.236,
+   "roi_pct": 21.18,
+   "hit_rate": 0.6
   }
  },
  "prizepicks": {
@@ -232,15 +232,27 @@
    "n_pending": 0
   },
   "desk_picks": {
-   "n_settled": 24,
+   "n_settled": 25,
    "wins": 14,
-   "losses": 10,
-   "net_units": 2.238,
-   "roi_pct": 9.32,
+   "losses": 11,
+   "net_units": 1.238,
+   "roi_pct": 4.95,
    "n_pending": 1
   },
   "first_date": "2026-11-11",
   "recent": [
+   {
+    "date": "2026-12-26",
+    "sport": "NFL",
+    "kind": "desk pick",
+    "matchup": "CIN @ IND",
+    "team": "IND",
+    "market": "ML_HOME",
+    "book_american": 368,
+    "result": "pending",
+    "payout_units": null,
+    "final": null
+   },
    {
     "date": "2026-12-25",
     "sport": "NFL",
@@ -261,9 +273,9 @@
     "team": "LAR",
     "market": "ML_AWAY",
     "book_american": 192,
-    "result": "pending",
-    "payout_units": null,
-    "final": null
+    "result": "lost",
+    "payout_units": -1.0,
+    "final": "LAR 13 @ SEA 20"
    },
    {
     "date": "2026-12-25",
@@ -420,29 +432,17 @@
     "result": "won",
     "payout_units": 0.5405,
     "final": "NO 122 @ SAC 110"
-   },
-   {
-    "date": "2026-12-12",
-    "sport": "NHL",
-    "kind": "lean",
-    "matchup": "WPG @ MIN",
-    "team": "MIN",
-    "market": "ML_HOME",
-    "book_american": -198,
-    "result": "won",
-    "payout_units": 0.5051,
-    "final": "WPG 1 @ MIN 3"
    }
   ],
   "definition": "The play shown for each major sport on each day, graded at the DraftKings price it was logged at. 'desk pick' = a pick with an edge under the desk's rule; 'lean' = the favourite the model and DraftKings both favour on a day the desk has no pick (not an edge). The two are counted separately and are never summed."
  },
  "board": {
   "all_bets": {
-   "n_settled": 62,
+   "n_settled": 63,
    "wins": 31,
-   "losses": 30,
-   "net_units": -3.923,
-   "roi_pct": -6.43,
+   "losses": 31,
+   "net_units": -4.923,
+   "roi_pct": -7.94,
    "n_pending": 15,
    "n_clv": 42,
    "n_clv_early_close": 21,
@@ -456,12 +456,12 @@
    "median_close_min_before": 3
   },
   "alpha": {
-   "n_settled": 30,
+   "n_settled": 31,
    "wins": 14,
-   "losses": 15,
-   "net_units": -2.619,
-   "roi_pct": -9.03,
-   "n_pending": 1,
+   "losses": 16,
+   "net_units": -3.619,
+   "roi_pct": -12.06,
+   "n_pending": 0,
    "n_clv": 26,
    "n_clv_early_close": 5,
    "avg_clv_pts": 0.34,
@@ -493,11 +493,11 @@
     "median_close_min_before": null
    },
    "B": {
-    "n_settled": 62,
+    "n_settled": 63,
     "wins": 31,
-    "losses": 30,
-    "net_units": -3.923,
-    "roi_pct": -6.43,
+    "losses": 31,
+    "net_units": -4.923,
+    "roi_pct": -7.94,
     "n_pending": 15,
     "n_clv": 42,
     "n_clv_early_close": 21,
@@ -569,12 +569,12 @@
     "median_close_min_before": 3
    },
    "dog": {
-    "n_settled": 17,
+    "n_settled": 18,
     "wins": 7,
-    "losses": 10,
-    "net_units": 0.56,
-    "roi_pct": 3.29,
-    "n_pending": 9,
+    "losses": 11,
+    "net_units": -0.44,
+    "roi_pct": -2.44,
+    "n_pending": 8,
     "n_clv": 12,
     "n_clv_early_close": 6,
     "avg_clv_pts": -0.11,
@@ -592,7 +592,7 @@
     "losses": 11,
     "net_units": -6.54,
     "roi_pct": -54.5,
-    "n_pending": 2,
+    "n_pending": 3,
     "n_clv": 8,
     "n_clv_early_close": 4,
     "avg_clv_pts": 1.1,
@@ -607,11 +607,11 @@
   },
   "by_sport": {
    "NFL": {
-    "n_settled": 62,
+    "n_settled": 63,
     "wins": 31,
-    "losses": 30,
-    "net_units": -3.923,
-    "roi_pct": -6.43,
+    "losses": 31,
+    "net_units": -4.923,
+    "roi_pct": -7.94,
     "n_pending": 15,
     "n_clv": 42,
     "n_clv_early_close": 21,
@@ -626,13 +626,49 @@
    }
   },
   "by_day": {
-   "2026-12-25": {
-    "n_settled": 2,
-    "wins": 2,
+   "2026-12-26": {
+    "n_settled": 0,
+    "wins": 0,
     "losses": 0,
-    "net_units": 1.064,
-    "roi_pct": 53.2,
-    "n_pending": 1,
+    "net_units": 0,
+    "roi_pct": null,
+    "n_pending": 2,
+    "n_clv": 0,
+    "n_clv_early_close": 0,
+    "avg_clv_pts": null,
+    "beat_close_pct": null,
+    "n_clv_better": 0,
+    "n_clv_same": 0,
+    "n_clv_worse": 0,
+    "beat_when_moved_pct": null,
+    "avg_clv_ev_pct": null,
+    "median_close_min_before": null,
+    "alpha": {
+     "n_settled": 0,
+     "wins": 0,
+     "losses": 0,
+     "net_units": 0,
+     "roi_pct": null,
+     "n_pending": 0,
+     "n_clv": 0,
+     "n_clv_early_close": 0,
+     "avg_clv_pts": null,
+     "beat_close_pct": null,
+     "n_clv_better": 0,
+     "n_clv_same": 0,
+     "n_clv_worse": 0,
+     "beat_when_moved_pct": null,
+     "avg_clv_ev_pct": null,
+     "median_close_min_before": null
+    }
+   },
+   "2026-12-25": {
+    "n_settled": 3,
+    "wins": 2,
+    "losses": 1,
+    "net_units": 0.064,
+    "roi_pct": 2.13,
+    "n_pending": 0,
     "n_clv": 3,
     "n_clv_early_close": 0,
     "avg_clv_pts": -0.43,
@@ -644,12 +680,12 @@
     "avg_clv_ev_pct": -3.17,
     "median_close_min_before": -1,
     "alpha": {
-     "n_settled": 2,
+     "n_settled": 3,
      "wins": 2,
-     "losses": 0,
-     "net_units": 1.154,
-     "roi_pct": 57.7,
-     "n_pending": 1,
+     "losses": 1,
+     "net_units": 0.154,
+     "roi_pct": 5.13,
+     "n_pending": 0,
      "n_clv": 3,
      "n_clv_early_close": 0,
      "avg_clv_pts": 0.35,
@@ -1093,46 +1129,27 @@
      "avg_clv_ev_pct": null,
      "median_close_min_before": null
     }
-   },
-   "2026-11-29": {
-    "n_settled": 8,
-    "wins": 2,
-    "losses": 6,
-    "net_units": -4.971,
-    "roi_pct": -62.14,
-    "n_pending": 0,
-    "n_clv": 8,
-    "n_clv_early_close": 0,
-    "avg_clv_pts": -0.79,
-    "beat_close_pct": 37.5,
-    "n_clv_better": 3,
-    "n_clv_same": 0,
-    "n_clv_worse": 5,
-    "beat_when_moved_pct": 37.5,
-    "avg_clv_ev_pct": -3.92,
-    "median_close_min_before": -1,
-    "alpha": {
-     "n_settled": 5,
-     "wins": 1,
-     "losses": 4,
-     "net_units": -3.669,
-     "roi_pct": -73.38,
-     "n_pending": 0,
-     "n_clv": 5,
-     "n_clv_early_close": 0,
-     "avg_clv_pts": 0.44,
-     "beat_close_pct": 60.0,
-     "n_clv_better": 3,
-     "n_clv_same": 1,
-     "n_clv_worse": 1,
-     "beat_when_moved_pct": 75.0,
-     "avg_clv_ev_pct": -3.32,
-     "median_close_min_before": -1
-    }
    }
   },
   "first_date": "2026-11-15",
   "recent": [
+   {
+    "date": "2027-01-02",
+    "sport": "NFL",
+    "grade": "B",
+    "is_alpha": false,
+    "matchup": "KC @ LAC",
+    "team": "LAC",
+    "market": "ML_HOME",
+    "book_american": 344,
+    "result": "pending",
+    "payout_units": null,
+    "close_price": null,
+    "clv_pts": null,
+    "close_early": false,
+    "close_min_before": null,
+    "final": null
+   },
    {
     "date": "2026-12-31",
     "sport": "NFL",
@@ -1397,13 +1414,13 @@
     "team": "LAR",
     "market": "ML_AWAY",
     "book_american": 176,
-    "result": "pending",
-    "payout_units": null,
+    "result": "lost",
+    "payout_units": -1.0,
     "close_price": 171,
     "clv_pts": 0.67,
     "close_early": false,
     "close_min_before": 7,
-    "final": null
+    "final": "LAR 13 @ SEA 20"
    },
    {
     "date": "2026-12-25",
@@ -2135,43 +2152,9 @@
     "close_early": false,
     "close_min_before": 21,
     "final": "KC 10 @ BUF 13"
-   },
-   {
-    "date": "2026-11-25",
-    "sport": "NFL",
-    "grade": "B",
-    "is_alpha": true,
-    "matchup": "GB @ LAR",
-    "team": "LAR",
-    "market": "ML_HOME",
-    "book_american": -138,
-    "result": "won",
-    "payout_units": 0.7246,
-    "close_price": -137,
-    "clv_pts": -0.18,
-    "close_early": false,
-    "close_min_before": 5,
-    "final": "GB 13 @ LAR 26"
    }
   ],
   "open": [
-   {
-    "date": "2026-12-25",
-    "sport": "NFL",
-    "grade": "B",
-    "is_alpha": true,
-    "matchup": "LAR @ SEA",
-    "team": "LAR",
-    "market": "ML_AWAY",
-    "book_american": 176,
-    "result": "pending",
-    "payout_units": null,
-    "close_price": 171,
-    "clv_pts": 0.67,
-    "close_early": false,
-    "close_min_before": 7,
-    "final": null
-   },
    {
     "date": "2026-12-26",
     "sport": "NFL",
@@ -2409,6 +2392,23 @@
     "close_early": false,
     "close_min_before": null,
     "final": null
+   },
+   {
+    "date": "2027-01-02",
+    "sport": "NFL",
+    "grade": "B",
+    "is_alpha": false,
+    "matchup": "KC @ LAC",
+    "team": "LAC",
+    "market": "ML_HOME",
+    "book_american": 344,
+    "result": "pending",
+    "payout_units": null,
+    "close_price": null,
+    "clv_pts": null,
+    "close_early": false,
+    "close_min_before": null,
+    "final": null
    }
   ],
   "definition": "Every bet on The Board (grades A and B, the desk picks), graded on the final score at the DraftKings price the board showed when its edge first appeared; an Alpha pick at its locked price. Alpha = the day's locked top-scored bets. Grade C model leans are shown for information only since Dec 15, 2026: not an edge, not a bet, and not in any total here. Leans logged before then are listed on their own line. None of this is part of the curated record."
@@ -2416,11 +2416,11 @@
  "by_price_class": {
   "all": {
    "C": {
-    "n": 31855,
-    "wins": 17178,
-    "losses": 14677,
-    "net_units": -3608.895,
-    "roi_pct": -11.33
+    "n": 31891,
+    "wins": 17206,
+    "losses": 14685,
+    "net_units": -3605.779,
+    "roi_pct": -11.31
    },
    "B": {
     "n": 562,
@@ -2430,11 +2430,11 @@
     "roi_pct": -0.74
    },
    "A": {
-    "n": 208,
+    "n": 209,
     "wins": 116,
-    "losses": 91,
-    "net_units": -10.381,
-    "roi_pct": -5.01
+    "losses": 92,
+    "net_units": -11.381,
+    "roi_pct": -5.47
    }
   },
   "curated": {
@@ -2446,11 +2446,11 @@
     "roi_pct": -0.86
    },
    "A": {
-    "n": 24,
+    "n": 25,
     "wins": 14,
-    "losses": 10,
-    "net_units": 2.238,
-    "roi_pct": 9.32
+    "losses": 11,
+    "net_units": 1.238,
+    "roi_pct": 4.95
    },
    "C": {
     "n": 4,
@@ -2469,18 +2469,18 @@
  "headline_basis": "all-time: working ledger + data/ledger_archive.json",
  "working_ledger_only": {
   "all": {
-   "n_settled": 19160,
-   "wins": 12019,
-   "losses": 7138,
-   "net_units": -845.317,
-   "roi_pct": -4.41
+   "n_settled": 19197,
+   "wins": 12047,
+   "losses": 7147,
+   "net_units": -843.201,
+   "roi_pct": -4.39
   },
   "curated": {
-   "n_settled": 247,
+   "n_settled": 248,
    "wins": 143,
-   "losses": 102,
-   "net_units": 11.23,
-   "roi_pct": 4.58
+   "losses": 103,
+   "net_units": 10.23,
+   "roi_pct": 4.16
   }
  },
  "price_corrections": [
@@ -2570,11 +2570,11 @@
   "n_archived_in_headline": 13465
  },
  "n_added_this_run": 0,
- "n_newly_settled_this_run": 17,
+ "n_newly_settled_this_run": 37,
  "n_resettled_this_run": 0,
  "n_voided_this_run": 0,
  "n_duplicates_collapsed_this_run": 0,
- "n_duplicate_adds_blocked_this_run": 15,
+ "n_duplicate_adds_blocked_this_run": 17,
  "n_reconciled_settled_voids": 0,
  "n_bootstrapped_from_locks_history": 0,
  "by_source": {
@@ -4376,20 +4376,20 @@
    }
   },
   "nfl_rush_yds": {
-   "n": 708,
-   "wins": 523,
-   "losses": 185,
+   "n": 711,
+   "wins": 525,
+   "losses": 186,
    "pushes": 0,
-   "net_units": -19.485,
-   "hit_rate": 0.7387,
-   "roi_pct": -2.75,
+   "net_units": -19.744,
+   "hit_rate": 0.7384,
+   "roi_pct": -2.78,
    "by_price_class": {
     "C": {
-     "n": 708,
-     "wins": 523,
-     "losses": 185,
-     "net_units": -19.507,
-     "roi_pct": -2.76
+     "n": 711,
+     "wins": 525,
+     "losses": 186,
+     "net_units": -19.766,
+     "roi_pct": -2.78
     }
    },
    "sportsbook": {
@@ -4400,20 +4400,20 @@
    }
   },
   "nfl_pass_yds": {
-   "n": 306,
-   "wins": 202,
+   "n": 308,
+   "wins": 204,
    "losses": 104,
    "pushes": 0,
-   "net_units": -24.506,
-   "hit_rate": 0.6601,
-   "roi_pct": -8.01,
+   "net_units": -23.916,
+   "hit_rate": 0.6623,
+   "roi_pct": -7.76,
    "by_price_class": {
     "C": {
-     "n": 306,
-     "wins": 202,
+     "n": 308,
+     "wins": 204,
      "losses": 104,
-     "net_units": -24.521,
-     "roi_pct": -8.01
+     "net_units": -23.931,
+     "roi_pct": -7.77
     }
    },
    "sportsbook": {
@@ -4424,20 +4424,20 @@
    }
   },
   "nfl_pass_cmp": {
-   "n": 329,
-   "wins": 226,
+   "n": 332,
+   "wins": 229,
    "losses": 103,
    "pushes": 0,
-   "net_units": -23.865,
-   "hit_rate": 0.6869,
-   "roi_pct": -7.25,
+   "net_units": -22.423,
+   "hit_rate": 0.6898,
+   "roi_pct": -6.75,
    "by_price_class": {
     "C": {
-     "n": 329,
-     "wins": 226,
+     "n": 332,
+     "wins": 229,
      "losses": 103,
-     "net_units": -23.867,
-     "roi_pct": -7.25
+     "net_units": -22.426,
+     "roi_pct": -6.75
     }
    },
    "sportsbook": {
@@ -4448,20 +4448,20 @@
    }
   },
   "nfl_rec": {
-   "n": 1881,
-   "wins": 1329,
-   "losses": 552,
+   "n": 1889,
+   "wins": 1334,
+   "losses": 555,
    "pushes": 0,
-   "net_units": -27.387,
-   "hit_rate": 0.7065,
-   "roi_pct": -1.46,
+   "net_units": -27.946,
+   "hit_rate": 0.7062,
+   "roi_pct": -1.48,
    "by_price_class": {
     "C": {
-     "n": 1881,
-     "wins": 1329,
-     "losses": 552,
-     "net_units": -27.354,
-     "roi_pct": -1.45
+     "n": 1889,
+     "wins": 1334,
+     "losses": 555,
+     "net_units": -27.913,
+     "roi_pct": -1.48
     }
    },
    "sportsbook": {
@@ -4472,20 +4472,20 @@
    }
   },
   "nfl_rec_yds": {
-   "n": 1406,
-   "wins": 1044,
-   "losses": 362,
+   "n": 1412,
+   "wins": 1049,
+   "losses": 363,
    "pushes": 0,
-   "net_units": -16.718,
-   "hit_rate": 0.7425,
-   "roi_pct": -1.19,
+   "net_units": -16.036,
+   "hit_rate": 0.7429,
+   "roi_pct": -1.14,
    "by_price_class": {
     "C": {
-     "n": 1406,
-     "wins": 1044,
-     "losses": 362,
-     "net_units": -16.745,
-     "roi_pct": -1.19
+     "n": 1412,
+     "wins": 1049,
+     "losses": 363,
+     "net_units": -16.064,
+     "roi_pct": -1.14
     }
    },
    "sportsbook": {
@@ -4496,20 +4496,20 @@
    }
   },
   "nfl_longest_reception": {
-   "n": 1606,
-   "wins": 1206,
+   "n": 1613,
+   "wins": 1213,
    "losses": 400,
    "pushes": 0,
-   "net_units": 7.322,
-   "hit_rate": 0.7509,
-   "roi_pct": 0.46,
+   "net_units": 9.728,
+   "hit_rate": 0.752,
+   "roi_pct": 0.6,
    "by_price_class": {
     "C": {
-     "n": 1606,
-     "wins": 1206,
+     "n": 1613,
+     "wins": 1213,
      "losses": 400,
-     "net_units": 7.22,
-     "roi_pct": 0.45
+     "net_units": 9.626,
+     "roi_pct": 0.6
     }
    },
    "sportsbook": {
@@ -4520,20 +4520,20 @@
    }
   },
   "nfl_pass_td": {
-   "n": 247,
+   "n": 248,
    "wins": 164,
-   "losses": 83,
+   "losses": 84,
    "pushes": 0,
-   "net_units": -16.846,
-   "hit_rate": 0.664,
-   "roi_pct": -6.82,
+   "net_units": -17.846,
+   "hit_rate": 0.6613,
+   "roi_pct": -7.2,
    "by_price_class": {
     "C": {
-     "n": 247,
+     "n": 248,
      "wins": 164,
-     "losses": 83,
-     "net_units": -16.846,
-     "roi_pct": -6.82
+     "losses": 84,
+     "net_units": -17.846,
+     "roi_pct": -7.2
     }
    },
    "sportsbook": {
@@ -4544,20 +4544,20 @@
    }
   },
   "nfl_longest_rush": {
-   "n": 846,
-   "wins": 649,
+   "n": 849,
+   "wins": 652,
    "losses": 197,
    "pushes": 0,
-   "net_units": 24.911,
-   "hit_rate": 0.7671,
-   "roi_pct": 2.94,
+   "net_units": 26.102,
+   "hit_rate": 0.768,
+   "roi_pct": 3.07,
    "by_price_class": {
     "C": {
-     "n": 846,
-     "wins": 649,
+     "n": 849,
+     "wins": 652,
      "losses": 197,
-     "net_units": 24.874,
-     "roi_pct": 2.94
+     "net_units": 26.065,
+     "roi_pct": 3.07
     }
    },
    "sportsbook": {
@@ -4568,20 +4568,20 @@
    }
   },
   "nfl_anytime_td": {
-   "n": 149,
+   "n": 150,
    "wins": 75,
-   "losses": 74,
+   "losses": 75,
    "pushes": 0,
-   "net_units": -12.617,
-   "hit_rate": 0.5034,
-   "roi_pct": -8.47,
+   "net_units": -13.617,
+   "hit_rate": 0.5,
+   "roi_pct": -9.08,
    "by_price_class": {
     "C": {
-     "n": 149,
+     "n": 150,
      "wins": 75,
-     "losses": 74,
-     "net_units": -12.606,
-     "roi_pct": -8.46
+     "losses": 75,
+     "net_units": -13.606,
+     "roi_pct": -9.07
     }
    },
    "sportsbook": {
@@ -4736,20 +4736,20 @@
    }
   },
   "nfl_pass_int": {
-   "n": 148,
-   "wins": 81,
-   "losses": 67,
+   "n": 150,
+   "wins": 82,
+   "losses": 68,
    "pushes": 0,
-   "net_units": -24.19,
-   "hit_rate": 0.5473,
-   "roi_pct": -16.34,
+   "net_units": -24.565,
+   "hit_rate": 0.5467,
+   "roi_pct": -16.38,
    "by_price_class": {
     "C": {
-     "n": 148,
-     "wins": 81,
-     "losses": 67,
-     "net_units": -24.191,
-     "roi_pct": -16.35
+     "n": 150,
+     "wins": 82,
+     "losses": 68,
+     "net_units": -24.566,
+     "roi_pct": -16.38
     }
    },
    "sportsbook": {
@@ -9392,13 +9392,13 @@
    }
   },
   "nfl_game_ml": {
-   "n": 88,
+   "n": 89,
    "wins": 45,
-   "losses": 42,
+   "losses": 43,
    "pushes": 1,
-   "net_units": -1.007,
-   "hit_rate": 0.5172,
-   "roi_pct": -1.16,
+   "net_units": -2.007,
+   "hit_rate": 0.5114,
+   "roi_pct": -2.28,
    "by_price_class": {
     "B": {
      "n": 10,
@@ -9408,18 +9408,18 @@
      "roi_pct": 24.1
     },
     "A": {
-     "n": 78,
+     "n": 79,
      "wins": 39,
-     "losses": 38,
-     "net_units": -3.417,
-     "roi_pct": -4.44
+     "losses": 39,
+     "net_units": -4.417,
+     "roi_pct": -5.66
     }
    },
    "sportsbook": {
     "wins": 45,
-    "losses": 42,
-    "net_units": -1.007,
-    "roi_pct": -1.16
+    "losses": 43,
+    "net_units": -2.007,
+    "roi_pct": -2.28
    }
   },
   "nba_fta_fta_under_5.5": {
@@ -15257,11 +15257,11 @@
    "hit_rate": 0.586
   },
   "rec_yds_under": {
-   "n": 879,
-   "wins": 662,
-   "losses": 217,
+   "n": 883,
+   "wins": 665,
+   "losses": 218,
    "pushes": 0,
-   "net_units": -1.511,
+   "net_units": -1.492,
    "hit_rate": 0.7531
   },
   "pass_yds_over": {
@@ -15329,28 +15329,28 @@
    "hit_rate": 0.5072
   },
   "rec_under": {
-   "n": 1160,
-   "wins": 819,
-   "losses": 341,
+   "n": 1167,
+   "wins": 823,
+   "losses": 344,
    "pushes": 0,
-   "net_units": -4.381,
-   "hit_rate": 0.706
+   "net_units": -5.591,
+   "hit_rate": 0.7052
   },
   "longest_rec_under": {
-   "n": 1206,
-   "wins": 928,
+   "n": 1213,
+   "wins": 935,
    "losses": 278,
    "pushes": 0,
-   "net_units": 26.569,
-   "hit_rate": 0.7695
+   "net_units": 28.976,
+   "hit_rate": 0.7708
   },
   "rec_over": {
-   "n": 272,
-   "wins": 177,
+   "n": 273,
+   "wins": 178,
    "losses": 95,
    "pushes": 0,
-   "net_units": -28.934,
-   "hit_rate": 0.6507
+   "net_units": -28.28,
+   "hit_rate": 0.652
   },
   "pass_td_under": {
    "n": 158,
@@ -15361,20 +15361,20 @@
    "hit_rate": 0.6456
   },
   "rush_yds_over": {
-   "n": 81,
-   "wins": 57,
+   "n": 82,
+   "wins": 58,
    "losses": 24,
    "pushes": 0,
-   "net_units": -3.331,
-   "hit_rate": 0.7037
+   "net_units": -2.89,
+   "hit_rate": 0.7073
   },
   "rec_yds_over": {
-   "n": 169,
-   "wins": 117,
+   "n": 171,
+   "wins": 119,
    "losses": 52,
    "pushes": 0,
-   "net_units": -8.87,
-   "hit_rate": 0.6923
+   "net_units": -8.207,
+   "hit_rate": 0.6959
   },
   "longest_rush_over": {
    "n": 24,
@@ -15393,28 +15393,28 @@
    "hit_rate": 0.5833
   },
   "pass_cmp_under": {
-   "n": 199,
-   "wins": 146,
+   "n": 202,
+   "wins": 149,
    "losses": 53,
    "pushes": 0,
-   "net_units": -1.997,
-   "hit_rate": 0.7337
+   "net_units": -0.555,
+   "hit_rate": 0.7376
   },
   "pass_yds_under": {
-   "n": 159,
-   "wins": 108,
+   "n": 161,
+   "wins": 110,
    "losses": 51,
    "pushes": 0,
-   "net_units": -8.404,
-   "hit_rate": 0.6792
+   "net_units": -7.814,
+   "hit_rate": 0.6832
   },
   "longest_rush_under": {
-   "n": 596,
-   "wins": 466,
+   "n": 599,
+   "wins": 469,
    "losses": 130,
    "pushes": 0,
-   "net_units": 25.475,
-   "hit_rate": 0.7819
+   "net_units": 26.666,
+   "hit_rate": 0.783
   },
   "longest_rec_over": {
    "n": 40,
@@ -15425,44 +15425,44 @@
    "hit_rate": 0.6
   },
   "rush_yds_under": {
-   "n": 458,
-   "wins": 360,
-   "losses": 98,
+   "n": 460,
+   "wins": 361,
+   "losses": 99,
    "pushes": 0,
-   "net_units": 12.572,
-   "hit_rate": 0.786
+   "net_units": 11.872,
+   "hit_rate": 0.7848
   },
   "pass_td_over": {
-   "n": 23,
+   "n": 24,
    "wins": 11,
-   "losses": 12,
+   "losses": 13,
    "pushes": 0,
-   "net_units": -5.768,
-   "hit_rate": 0.4783
+   "net_units": -6.768,
+   "hit_rate": 0.4583
   },
   "pass_int_over": {
-   "n": 48,
-   "wins": 31,
-   "losses": 17,
+   "n": 50,
+   "wins": 32,
+   "losses": 18,
    "pushes": 0,
-   "net_units": 0.986,
-   "hit_rate": 0.6458
+   "net_units": 0.611,
+   "hit_rate": 0.64
   },
   "anytime_td_yes": {
-   "n": 107,
+   "n": 108,
    "wins": 51,
-   "losses": 56,
+   "losses": 57,
    "pushes": 0,
-   "net_units": -14.211,
-   "hit_rate": 0.4766
+   "net_units": -15.211,
+   "hit_rate": 0.4722
   },
   "ml_away": {
-   "n": 48,
+   "n": 49,
    "wins": 24,
-   "losses": 24,
+   "losses": 25,
    "pushes": 0,
-   "net_units": 1.53,
-   "hit_rate": 0.5
+   "net_units": 0.53,
+   "hit_rate": 0.4898
   },
   "fta_over": {
    "n": 2,
@@ -16139,11 +16139,11 @@
    "hit_rate": 0.586
   },
   "rec_yds_under": {
-   "n": 879,
-   "wins": 662,
-   "losses": 217,
+   "n": 883,
+   "wins": 665,
+   "losses": 218,
    "pushes": 0,
-   "net_units": -1.511,
+   "net_units": -1.492,
    "hit_rate": 0.7531
   },
   "pass_yds_over": {
@@ -16211,28 +16211,28 @@
    "hit_rate": 0.5072
   },
   "rec_under": {
-   "n": 1160,
-   "wins": 819,
-   "losses": 341,
+   "n": 1167,
+   "wins": 823,
+   "losses": 344,
    "pushes": 0,
-   "net_units": -4.381,
-   "hit_rate": 0.706
+   "net_units": -5.591,
+   "hit_rate": 0.7052
   },
   "longest_rec_under": {
-   "n": 1206,
-   "wins": 928,
+   "n": 1213,
+   "wins": 935,
    "losses": 278,
    "pushes": 0,
-   "net_units": 26.569,
-   "hit_rate": 0.7695
+   "net_units": 28.976,
+   "hit_rate": 0.7708
   },
   "rec_over": {
-   "n": 272,
-   "wins": 177,
+   "n": 273,
+   "wins": 178,
    "losses": 95,
    "pushes": 0,
-   "net_units": -28.934,
-   "hit_rate": 0.6507
+   "net_units": -28.28,
+   "hit_rate": 0.652
   },
   "pass_td_under": {
    "n": 158,
@@ -16243,20 +16243,20 @@
    "hit_rate": 0.6456
   },
   "rush_yds_over": {
-   "n": 81,
-   "wins": 57,
+   "n": 82,
+   "wins": 58,
    "losses": 24,
    "pushes": 0,
-   "net_units": -3.331,
-   "hit_rate": 0.7037
+   "net_units": -2.89,
+   "hit_rate": 0.7073
   },
   "rec_yds_over": {
-   "n": 169,
-   "wins": 117,
+   "n": 171,
+   "wins": 119,
    "losses": 52,
    "pushes": 0,
-   "net_units": -8.87,
-   "hit_rate": 0.6923
+   "net_units": -8.207,
+   "hit_rate": 0.6959
   },
   "longest_rush_over": {
    "n": 24,
@@ -16275,28 +16275,28 @@
    "hit_rate": 0.5833
   },
   "pass_cmp_under": {
-   "n": 199,
-   "wins": 146,
+   "n": 202,
+   "wins": 149,
    "losses": 53,
    "pushes": 0,
-   "net_units": -1.997,
-   "hit_rate": 0.7337
+   "net_units": -0.555,
+   "hit_rate": 0.7376
   },
   "pass_yds_under": {
-   "n": 159,
-   "wins": 108,
+   "n": 161,
+   "wins": 110,
    "losses": 51,
    "pushes": 0,
-   "net_units": -8.404,
-   "hit_rate": 0.6792
+   "net_units": -7.814,
+   "hit_rate": 0.6832
   },
   "longest_rush_under": {
-   "n": 596,
-   "wins": 466,
+   "n": 599,
+   "wins": 469,
    "losses": 130,
    "pushes": 0,
-   "net_units": 25.475,
-   "hit_rate": 0.7819
+   "net_units": 26.666,
+   "hit_rate": 0.783
   },
   "longest_rec_over": {
    "n": 40,
@@ -16307,44 +16307,44 @@
    "hit_rate": 0.6
   },
   "rush_yds_under": {
-   "n": 458,
-   "wins": 360,
-   "losses": 98,
+   "n": 460,
+   "wins": 361,
+   "losses": 99,
    "pushes": 0,
-   "net_units": 12.572,
-   "hit_rate": 0.786
+   "net_units": 11.872,
+   "hit_rate": 0.7848
   },
   "pass_td_over": {
-   "n": 23,
+   "n": 24,
    "wins": 11,
-   "losses": 12,
+   "losses": 13,
    "pushes": 0,
-   "net_units": -5.768,
-   "hit_rate": 0.4783
+   "net_units": -6.768,
+   "hit_rate": 0.4583
   },
   "pass_int_over": {
-   "n": 48,
-   "wins": 31,
-   "losses": 17,
+   "n": 50,
+   "wins": 32,
+   "losses": 18,
    "pushes": 0,
-   "net_units": 0.986,
-   "hit_rate": 0.6458
+   "net_units": 0.611,
+   "hit_rate": 0.64
   },
   "anytime_td_yes": {
-   "n": 107,
+   "n": 108,
    "wins": 51,
-   "losses": 56,
+   "losses": 57,
    "pushes": 0,
-   "net_units": -14.211,
-   "hit_rate": 0.4766
+   "net_units": -15.211,
+   "hit_rate": 0.4722
   },
   "ml_away": {
-   "n": 48,
+   "n": 49,
    "wins": 24,
-   "losses": 24,
+   "losses": 25,
    "pushes": 0,
-   "net_units": 1.53,
-   "hit_rate": 0.5
+   "net_units": 0.53,
+   "hit_rate": 0.4898
   },
   "fta_over": {
    "n": 2,
@@ -16525,15 +16525,15 @@
   },
   "NFL": {
    "n": 8404,
-   "settled": 7719,
-   "wins": 5545,
-   "losses": 2173,
+   "settled": 7756,
+   "wins": 5573,
+   "losses": 2182,
    "pushes": 1,
-   "pending": 683,
+   "pending": 646,
    "void": 2,
-   "net_units": -137.874,
-   "hit_rate": 0.7185,
-   "roi_pct": -1.79,
+   "net_units": -135.757,
+   "hit_rate": 0.7186,
+   "roi_pct": -1.75,
    "markets": 13
   },
   "NHL": {
@@ -16612,1164 +16612,30 @@
    },
    "form_v3": {
     "n": 5908,
-    "settled": 5225,
-    "wins": 3785,
-    "losses": 1439,
+    "settled": 5262,
+    "wins": 3813,
+    "losses": 1448,
     "pushes": 1,
-    "pending": 683,
+    "pending": 646,
     "void": 0,
-    "net_units": -42.894,
-    "hit_rate": 0.7245,
-    "roi_pct": -0.82,
-    "n_with_p": 5147,
-    "avg_p_predicted": 0.7423,
+    "net_units": -40.767,
+    "hit_rate": 0.7248,
+    "roi_pct": -0.77,
+    "n_with_p": 5183,
+    "avg_p_predicted": 0.7422,
     "label": "from 11/3 -- calibrated line selection (judged)"
    }
   },
   "note": "NFL props are judged from 10/23 forward: the simulator's form rule changed, so earlier picks are a different model. They stay on the record as their own line and never feed a family verdict."
  },
  "last_7_days": {
-  "wins": 972,
-  "losses": 487,
-  "net_units": -55.519,
-  "hit_rate": 0.6662
+  "wins": 1000,
+  "losses": 496,
+  "net_units": -53.403,
+  "hit_rate": 0.6684
  },
  "note": "Unified pick ledger -- records every pick the model surfaces (top_25 board, whales, consensus, unders, sharp action, locks, POD) and settles each against actual outcomes. Per-source W-L feeds back into calibration so the model learns which modules are reliable. THIS is the training signal.",
  "picks": [
-  {
-   "source": "nba_ra_ra_under_21.5",
-   "sport": "NBA",
-   "player_or_matchup": "nikola jokic",
-   "market": "RA_UNDER_21.5",
-   "prob": 0.685,
-   "fair_american": -218,
-   "p_predicted": 0.685,
-   "matchup": "DEN @ LAL",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_ra_ra_under_21_5|NBA|nikola_jokic|RA_UNDER_21_5|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4587,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.6786,
-   "outcome": {
-    "stat": "reb_ast",
-    "actual": 16,
-    "line": 21.5,
-    "side": "UNDER",
-    "verify": "nikola jokic \u2014 reb_ast = 16 (line 21.5, bet under) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T06:07:11"
-  },
-  {
-   "source": "nba_ra_ra_under_19.5",
-   "sport": "NBA",
-   "player_or_matchup": "domantas sabonis",
-   "market": "RA_UNDER_19.5",
-   "prob": 0.702,
-   "fair_american": -236,
-   "p_predicted": 0.702,
-   "matchup": "DAL @ SAC",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_ra_ra_under_19_5|NBA|domantas_sabonis|RA_UNDER_19_5|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4237,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.7549,
-   "outcome": {
-    "stat": "reb_ast",
-    "actual": 9,
-    "line": 19.5,
-    "side": "UNDER",
-    "verify": "domantas sabonis \u2014 reb_ast = 9 (line 19.5, bet under) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T06:07:11"
-  },
-  {
-   "source": "nba_ra_ra_under_18.0",
-   "sport": "NBA",
-   "player_or_matchup": "alperen sengun",
-   "market": "RA_UNDER_18.0",
-   "prob": 0.711,
-   "fair_american": -246,
-   "p_predicted": 0.711,
-   "matchup": "HOU @ PHI",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_ra_ra_under_18_0|NBA|alperen_sengun|RA_UNDER_18_0|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4065,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.7653,
-   "outcome": {
-    "stat": "reb_ast",
-    "actual": 18,
-    "line": 18.0,
-    "side": "UNDER",
-    "verify": "alperen sengun \u2014 reb_ast = 18 (line 18.0, bet under) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T04:06:56"
-  },
-  {
-   "source": "nba_ra_ra_under_17.5",
-   "sport": "NBA",
-   "player_or_matchup": "victor wembanyama",
-   "market": "RA_UNDER_17.5",
-   "prob": 0.706,
-   "fair_american": -240,
-   "p_predicted": 0.706,
-   "matchup": "SAS @ BKN",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_ra_ra_under_17_5|NBA|victor_wembanyama|RA_UNDER_17_5|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4167,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.7549,
-   "outcome": {
-    "stat": "reb_ast",
-    "actual": 16,
-    "line": 17.5,
-    "side": "UNDER",
-    "verify": "victor wembanyama \u2014 reb_ast = 16 (line 17.5, bet under) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T04:06:56"
-  },
-  {
-   "source": "nba_ra_ra_under_16.5",
-   "sport": "NBA",
-   "player_or_matchup": "luka doncic",
-   "market": "RA_UNDER_16.5",
-   "prob": 0.696,
-   "fair_american": -229,
-   "p_predicted": 0.696,
-   "matchup": "DEN @ LAL",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_ra_ra_under_16_5|NBA|luka_doncic|RA_UNDER_16_5|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4367,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.724,
-   "outcome": {
-    "stat": "reb_ast",
-    "actual": 10,
-    "line": 16.5,
-    "side": "UNDER",
-    "verify": "luka doncic \u2014 reb_ast = 10 (line 16.5, bet under) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T06:07:11"
-  },
-  {
-   "source": "nba_ra_ra_under_16.5",
-   "sport": "NBA",
-   "player_or_matchup": "jayson tatum",
-   "market": "RA_UNDER_16.5",
-   "prob": 0.712,
-   "fair_american": -248,
-   "p_predicted": 0.712,
-   "matchup": "POR @ BOS",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_ra_ra_under_16_5|NBA|jayson_tatum|RA_UNDER_16_5|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4032,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.7674,
-   "outcome": {
-    "stat": "reb_ast",
-    "actual": 10,
-    "line": 16.5,
-    "side": "UNDER",
-    "verify": "jayson tatum \u2014 reb_ast = 10 (line 16.5, bet under) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T04:06:56"
-  },
-  {
-   "source": "nba_ra_ra_under_12.0",
-   "sport": "NBA",
-   "player_or_matchup": "lamelo ball",
-   "market": "RA_UNDER_12.0",
-   "prob": 0.664,
-   "fair_american": -198,
-   "p_predicted": 0.664,
-   "matchup": "MIN @ MIL",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_ra_ra_under_12_0|NBA|lamelo_ball|RA_UNDER_12_0|2026-12-23",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.6786,
-   "outcome": {
-    "stat": "reb_ast",
-    "actual": 13,
-    "line": 12.0,
-    "side": "UNDER",
-    "verify": "lamelo ball \u2014 reb_ast = 13 (line 12.0, bet under) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T04:06:56"
-  },
-  {
-   "source": "nba_ra_ra_under_10.5",
-   "sport": "NBA",
-   "player_or_matchup": "shai gilgeous-alexander",
-   "market": "RA_UNDER_10.5",
-   "prob": 0.666,
-   "fair_american": -199,
-   "p_predicted": 0.666,
-   "matchup": "OKC @ NOP",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_ra_ra_under_10_5|NBA|shai_gilgeous_alexander|RA_UNDER_10_5|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5025,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.6786,
-   "outcome": {
-    "stat": "reb_ast",
-    "actual": 6,
-    "line": 10.5,
-    "side": "UNDER",
-    "verify": "shai gilgeous-alexander \u2014 reb_ast = 6 (line 10.5, bet under) on 2026-12-22"
-   },
-   "settled_at": "2026-12-24T00:30:11"
-  },
-  {
-   "source": "nba_ra_ra_over_7.0",
-   "sport": "NBA",
-   "player_or_matchup": "darius garland",
-   "market": "RA_OVER_7.0",
-   "prob": 0.677,
-   "fair_american": -210,
-   "p_predicted": 0.677,
-   "matchup": "GSW @ LAC",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_ra_ra_over_7_0|NBA|darius_garland|RA_OVER_7_0|2026-12-23",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.7323,
-   "outcome": {
-    "stat": "reb_ast",
-    "actual": 2,
-    "line": 7.0,
-    "side": "OVER",
-    "verify": "darius garland \u2014 reb_ast = 2 (line 7.0, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T07:06:57"
-  },
-  {
-   "source": "nba_alts_home_total_over_109.7",
-   "sport": "NBA",
-   "player_or_matchup": "DETROIT PISTONS @ ATLANTA HAWKS",
-   "market": "HOME_TOTAL_OVER_109.7",
-   "prob": 0.691,
-   "fair_american": -224,
-   "p_predicted": 0.691,
-   "matchup": "DETROIT PISTONS @ ATLANTA HAWKS",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_alts_home_total_over_109_7|NBA|DETROIT_PISTONS___ATLANTA_HAWKS|HOME_TOTAL_OVER_109_7|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4464,
-   "recorded_at": "2026-12-23T19:39:27",
-   "p_calibrated": 0.6173,
-   "outcome": {
-    "final_score": "DET 102 @ ATL 129",
-    "team_total": 129,
-    "line": 109.7,
-    "side": "OVER",
-    "verify": "DET @ ATL: home scored 129 (line 109.7, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T09:00:23"
-  },
-  {
-   "source": "nba_alts_home_total_over_109.7",
-   "sport": "NBA",
-   "player_or_matchup": "CHARLOTTE HORNETS @ ORLANDO MAGIC",
-   "market": "HOME_TOTAL_OVER_109.7",
-   "prob": 0.691,
-   "fair_american": -224,
-   "p_predicted": 0.691,
-   "matchup": "CHARLOTTE HORNETS @ ORLANDO MAGIC",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_alts_home_total_over_109_7|NBA|CHARLOTTE_HORNETS___ORLANDO_MAGIC|HOME_TOTAL_OVER_109_7|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4464,
-   "recorded_at": "2026-12-23T19:39:27",
-   "p_calibrated": 0.6173,
-   "outcome": {
-    "final_score": "CHA 129 @ ORL 114",
-    "team_total": 114,
-    "line": 109.7,
-    "side": "OVER",
-    "verify": "CHA @ ORL: home scored 114 (line 109.7, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T09:00:23"
-  },
-  {
-   "source": "nba_alts_home_total_over_109.7",
-   "sport": "NBA",
-   "player_or_matchup": "CLEVELAND CAVALIERS @ WASHINGTON WIZARDS",
-   "market": "HOME_TOTAL_OVER_109.7",
-   "prob": 0.691,
-   "fair_american": -224,
-   "p_predicted": 0.691,
-   "matchup": "CLEVELAND CAVALIERS @ WASHINGTON WIZARDS",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_alts_home_total_over_109_7|NBA|CLEVELAND_CAVALIERS___WASHINGTON_WIZARDS|HOME_TOTAL_OVER_109_7|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4464,
-   "recorded_at": "2026-12-23T19:39:27",
-   "p_calibrated": 0.6173,
-   "outcome": {
-    "final_score": "CLE 125 @ WSH 112",
-    "team_total": 112,
-    "line": 109.7,
-    "side": "OVER",
-    "verify": "CLE @ WSH: home scored 112 (line 109.7, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T09:00:23"
-  },
-  {
-   "source": "nba_alts_home_total_over_109.7",
-   "sport": "NBA",
-   "player_or_matchup": "PORTLAND TRAIL BLAZERS @ BOSTON CELTICS",
-   "market": "HOME_TOTAL_OVER_109.7",
-   "prob": 0.691,
-   "fair_american": -224,
-   "p_predicted": 0.691,
-   "matchup": "PORTLAND TRAIL BLAZERS @ BOSTON CELTICS",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_alts_home_total_over_109_7|NBA|PORTLAND_TRAIL_BLAZERS___BOSTON_CELTICS|HOME_TOTAL_OVER_109_7|2026-12-23",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-23T19:39:27",
-   "p_calibrated": 0.6173,
-   "outcome": {
-    "final_score": "POR 104 @ BOS 107",
-    "team_total": 107,
-    "line": 109.7,
-    "side": "OVER",
-    "verify": "POR @ BOS: home scored 107 (line 109.7, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T09:00:23"
-  },
-  {
-   "source": "nba_alts_home_total_over_109.7",
-   "sport": "NBA",
-   "player_or_matchup": "SAN ANTONIO SPURS @ BROOKLYN NETS",
-   "market": "HOME_TOTAL_OVER_109.7",
-   "prob": 0.691,
-   "fair_american": -224,
-   "p_predicted": 0.691,
-   "matchup": "SAN ANTONIO SPURS @ BROOKLYN NETS",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_alts_home_total_over_109_7|NBA|SAN_ANTONIO_SPURS___BROOKLYN_NETS|HOME_TOTAL_OVER_109_7|2026-12-23",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-23T19:39:27",
-   "p_calibrated": 0.6173,
-   "outcome": {
-    "final_score": "SA 94 @ BKN 90",
-    "team_total": 90,
-    "line": 109.7,
-    "side": "OVER",
-    "verify": "SA @ BKN: home scored 90 (line 109.7, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T09:00:23"
-  },
-  {
-   "source": "nba_alts_home_total_over_109.7",
-   "sport": "NBA",
-   "player_or_matchup": "CHICAGO BULLS @ MIAMI HEAT",
-   "market": "HOME_TOTAL_OVER_109.7",
-   "prob": 0.691,
-   "fair_american": -224,
-   "p_predicted": 0.691,
-   "matchup": "CHICAGO BULLS @ MIAMI HEAT",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_alts_home_total_over_109_7|NBA|CHICAGO_BULLS___MIAMI_HEAT|HOME_TOTAL_OVER_109_7|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4464,
-   "recorded_at": "2026-12-23T19:39:27",
-   "p_calibrated": 0.6173,
-   "outcome": {
-    "final_score": "CHI 143 @ MIA 110",
-    "team_total": 110,
-    "line": 109.7,
-    "side": "OVER",
-    "verify": "CHI @ MIA: home scored 110 (line 109.7, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T09:00:23"
-  },
-  {
-   "source": "nba_alts_home_total_over_109.7",
-   "sport": "NBA",
-   "player_or_matchup": "UTAH JAZZ @ NEW YORK KNICKS",
-   "market": "HOME_TOTAL_OVER_109.7",
-   "prob": 0.691,
-   "fair_american": -224,
-   "p_predicted": 0.691,
-   "matchup": "UTAH JAZZ @ NEW YORK KNICKS",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_alts_home_total_over_109_7|NBA|UTAH_JAZZ___NEW_YORK_KNICKS|HOME_TOTAL_OVER_109_7|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4464,
-   "recorded_at": "2026-12-23T19:39:27",
-   "p_calibrated": 0.6173,
-   "outcome": {
-    "final_score": "UTAH 127 @ NY 114",
-    "team_total": 114,
-    "line": 109.7,
-    "side": "OVER",
-    "verify": "UTAH @ NY: home scored 114 (line 109.7, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T09:00:23"
-  },
-  {
-   "source": "nba_alts_home_total_over_109.7",
-   "sport": "NBA",
-   "player_or_matchup": "HOUSTON ROCKETS @ PHILADELPHIA 76ERS",
-   "market": "HOME_TOTAL_OVER_109.7",
-   "prob": 0.691,
-   "fair_american": -224,
-   "p_predicted": 0.691,
-   "matchup": "HOUSTON ROCKETS @ PHILADELPHIA 76ERS",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_alts_home_total_over_109_7|NBA|HOUSTON_ROCKETS___PHILADELPHIA_76ERS|HOME_TOTAL_OVER_109_7|2026-12-23",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-23T19:39:27",
-   "p_calibrated": 0.6173,
-   "outcome": {
-    "final_score": "HOU 124 @ PHI 97",
-    "team_total": 97,
-    "line": 109.7,
-    "side": "OVER",
-    "verify": "HOU @ PHI: home scored 97 (line 109.7, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T09:00:23"
-  },
-  {
-   "source": "nba_alts_home_total_over_109.7",
-   "sport": "NBA",
-   "player_or_matchup": "TORONTO RAPTORS @ MEMPHIS GRIZZLIES",
-   "market": "HOME_TOTAL_OVER_109.7",
-   "prob": 0.691,
-   "fair_american": -224,
-   "p_predicted": 0.691,
-   "matchup": "TORONTO RAPTORS @ MEMPHIS GRIZZLIES",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_alts_home_total_over_109_7|NBA|TORONTO_RAPTORS___MEMPHIS_GRIZZLIES|HOME_TOTAL_OVER_109_7|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4464,
-   "recorded_at": "2026-12-23T19:39:27",
-   "p_calibrated": 0.6173,
-   "outcome": {
-    "final_score": "TOR 104 @ MEM 141",
-    "team_total": 141,
-    "line": 109.7,
-    "side": "OVER",
-    "verify": "TOR @ MEM: home scored 141 (line 109.7, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T09:00:23"
-  },
-  {
-   "source": "nba_alts_home_total_over_109.7",
-   "sport": "NBA",
-   "player_or_matchup": "MINNESOTA TIMBERWOLVES @ MILWAUKEE BUCKS",
-   "market": "HOME_TOTAL_OVER_109.7",
-   "prob": 0.691,
-   "fair_american": -224,
-   "p_predicted": 0.691,
-   "matchup": "MINNESOTA TIMBERWOLVES @ MILWAUKEE BUCKS",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_alts_home_total_over_109_7|NBA|MINNESOTA_TIMBERWOLVES___MILWAUKEE_BUCKS|HOME_TOTAL_OVER_109_7|2026-12-23",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-23T19:39:27",
-   "p_calibrated": 0.6173,
-   "outcome": {
-    "final_score": "MIN 104 @ MIL 96",
-    "team_total": 96,
-    "line": 109.7,
-    "side": "OVER",
-    "verify": "MIN @ MIL: home scored 96 (line 109.7, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T09:00:23"
-  },
-  {
-   "source": "nba_alts_home_total_over_109.7",
-   "sport": "NBA",
-   "player_or_matchup": "OKLAHOMA CITY THUNDER @ NEW ORLEANS PELICANS",
-   "market": "HOME_TOTAL_OVER_109.7",
-   "prob": 0.691,
-   "fair_american": -224,
-   "p_predicted": 0.691,
-   "matchup": "OKLAHOMA CITY THUNDER @ NEW ORLEANS PELICANS",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_alts_home_total_over_109_7|NBA|OKLAHOMA_CITY_THUNDER___NEW_ORLEANS_PELI|HOME_TOTAL_OVER_109_7|2026-12-23",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-23T19:39:27",
-   "p_calibrated": 0.6173,
-   "outcome": {
-    "final_score": "OKC 108 @ NO 98",
-    "team_total": 98,
-    "line": 109.7,
-    "side": "OVER",
-    "verify": "OKC @ NO: home scored 98 (line 109.7, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T09:00:23"
-  },
-  {
-   "source": "nba_alts_home_total_over_109.7",
-   "sport": "NBA",
-   "player_or_matchup": "INDIANA PACERS @ PHOENIX SUNS",
-   "market": "HOME_TOTAL_OVER_109.7",
-   "prob": 0.691,
-   "fair_american": -224,
-   "p_predicted": 0.691,
-   "matchup": "INDIANA PACERS @ PHOENIX SUNS",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_alts_home_total_over_109_7|NBA|INDIANA_PACERS___PHOENIX_SUNS|HOME_TOTAL_OVER_109_7|2026-12-23",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-23T19:39:27",
-   "p_calibrated": 0.6173,
-   "outcome": {
-    "final_score": "IND 111 @ PHX 82",
-    "team_total": 82,
-    "line": 109.7,
-    "side": "OVER",
-    "verify": "IND @ PHX: home scored 82 (line 109.7, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T09:00:23"
-  },
-  {
-   "source": "nba_alts_home_total_over_109.7",
-   "sport": "NBA",
-   "player_or_matchup": "DENVER NUGGETS @ LOS ANGELES LAKERS",
-   "market": "HOME_TOTAL_OVER_109.7",
-   "prob": 0.691,
-   "fair_american": -224,
-   "p_predicted": 0.691,
-   "matchup": "DENVER NUGGETS @ LOS ANGELES LAKERS",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_alts_home_total_over_109_7|NBA|DENVER_NUGGETS___LOS_ANGELES_LAKERS|HOME_TOTAL_OVER_109_7|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4464,
-   "recorded_at": "2026-12-23T19:39:27",
-   "p_calibrated": 0.6173,
-   "outcome": {
-    "final_score": "DEN 132 @ LAL 110",
-    "team_total": 110,
-    "line": 109.7,
-    "side": "OVER",
-    "verify": "DEN @ LAL: home scored 110 (line 109.7, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T09:00:23"
-  },
-  {
-   "source": "nba_alts_home_total_over_109.7",
-   "sport": "NBA",
-   "player_or_matchup": "DALLAS MAVERICKS @ SACRAMENTO KINGS",
-   "market": "HOME_TOTAL_OVER_109.7",
-   "prob": 0.691,
-   "fair_american": -224,
-   "p_predicted": 0.691,
-   "matchup": "DALLAS MAVERICKS @ SACRAMENTO KINGS",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_alts_home_total_over_109_7|NBA|DALLAS_MAVERICKS___SACRAMENTO_KINGS|HOME_TOTAL_OVER_109_7|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4464,
-   "recorded_at": "2026-12-23T19:39:27",
-   "p_calibrated": 0.6173,
-   "outcome": {
-    "final_score": "DAL 117 @ SAC 111",
-    "team_total": 111,
-    "line": 109.7,
-    "side": "OVER",
-    "verify": "DAL @ SAC: home scored 111 (line 109.7, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T09:00:23"
-  },
-  {
-   "source": "nba_alts_home_total_over_109.7",
-   "sport": "NBA",
-   "player_or_matchup": "GOLDEN STATE WARRIORS @ LA CLIPPERS",
-   "market": "HOME_TOTAL_OVER_109.7",
-   "prob": 0.691,
-   "fair_american": -224,
-   "p_predicted": 0.691,
-   "matchup": "GOLDEN STATE WARRIORS @ LA CLIPPERS",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-23",
-   "pick_id": "nba_alts_home_total_over_109_7|NBA|GOLDEN_STATE_WARRIORS___LA_CLIPPERS|HOME_TOTAL_OVER_109_7|2026-12-23",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4464,
-   "recorded_at": "2026-12-23T19:39:27",
-   "p_calibrated": 0.6173,
-   "outcome": {
-    "final_score": "GS 109 @ LAC 114",
-    "team_total": 114,
-    "line": 109.7,
-    "side": "OVER",
-    "verify": "GS @ LAC: home scored 114 (line 109.7, bet over) on 2026-12-23"
-   },
-   "settled_at": "2026-12-24T09:00:23"
-  },
-  {
-   "source": "nfl_game_ml",
-   "sport": "NFL",
-   "player_or_matchup": "HOU @ PHI",
-   "market": "ML_HOME",
-   "prob": 0.344,
-   "edge_pct": 43.09,
-   "fair_american": 191,
-   "book_american": 316,
-   "event_id": "401873140",
-   "desk_verdict": "unproven",
-   "desk_model": "v2-qb (2026-10-29)",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "A",
-    "kind": "book_snapshot",
-    "book": "draftkings",
-    "observed_at": "2026-12-20T23:41:28",
-    "snapshot_id": "espn_odds@2026-12-20T23:41:28#401873140",
-    "event_id": "401873140"
-   },
-   "date": "2026-12-24",
-   "pick_id": "nfl_game_ml|NFL|HOU___PHI|ML_HOME|2026-12-24",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-20T23:42:01",
-   "also_sources": [
-    "board_pick"
-   ],
-   "board_price": 316,
-   "board_grade": "B",
-   "board_score": 76,
-   "p_calibrated": 0.4939,
-   "outcome": {
-    "final_score": "HOU 17 @ PHI 13",
-    "total_points": 30,
-    "verify": "HOU @ PHI: final 17-13 (total 30) on 2026-12-24 (ESPN event 401873140)"
-   },
-   "settled_at": "2026-12-25T05:06:42"
-  },
-  {
-   "source": "nfl_rec",
-   "sport": "NFL",
-   "player_or_matchup": "dalton schultz",
-   "market": "REC_UNDER_6.5",
-   "prob": 0.799,
-   "fair_american": -398,
-   "p_predicted": 0.776,
-   "matchup": "HOU @ PHI",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-24",
-   "pick_id": "nfl_rec|NFL|dalton_schultz|REC_UNDER_6_5|2026-12-24",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.2513,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.8116,
-   "outcome": {
-    "stat": "rec",
-    "actual": 0,
-    "line": 6.5,
-    "side": "UNDER",
-    "verify": "dalton schultz \u2014 rec = 0 (line 6.5, bet under) on 2026-12-24"
-   },
-   "settled_at": "2026-12-25T05:06:42"
-  },
-  {
-   "source": "nfl_longest_reception",
-   "sport": "NFL",
-   "player_or_matchup": "eli stowers",
-   "market": "LONGEST_REC_UNDER_19.5",
-   "prob": 0.796,
-   "fair_american": -389,
-   "p_predicted": 0.832,
-   "matchup": "HOU @ PHI",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-24",
-   "pick_id": "nfl_longest_reception|NFL|eli_stowers|LONGEST_REC_UNDER_19_5|2026-12-24",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.2571,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.7996,
-   "outcome": {
-    "stat": "longest_reception",
-    "actual": 0,
-    "line": 19.5,
-    "side": "UNDER",
-    "verify": "eli stowers \u2014 longest_reception = 0 (line 19.5, bet under) on 2026-12-24"
-   },
-   "settled_at": "2026-12-25T05:06:42"
-  },
-  {
-   "source": "nfl_rec_yds",
-   "sport": "NFL",
-   "player_or_matchup": "makai lemon",
-   "market": "REC_YDS_UNDER_49.5",
-   "prob": 0.795,
-   "fair_american": -388,
-   "p_predicted": 0.789,
-   "matchup": "HOU @ PHI",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-24",
-   "pick_id": "nfl_rec_yds|NFL|makai_lemon|REC_YDS_UNDER_49_5|2026-12-24",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.2577,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.7954,
-   "outcome": {
-    "stat": "rec_yds",
-    "actual": 34,
-    "line": 49.5,
-    "side": "UNDER",
-    "verify": "makai lemon \u2014 rec_yds = 34 (line 49.5, bet under) on 2026-12-24"
-   },
-   "settled_at": "2026-12-25T05:06:42"
-  },
-  {
-   "source": "nfl_rec",
-   "sport": "NFL",
-   "player_or_matchup": "eli stowers",
-   "market": "REC_UNDER_2.5",
-   "prob": 0.794,
-   "fair_american": -386,
-   "p_predicted": 0.769,
-   "matchup": "HOU @ PHI",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-24",
-   "pick_id": "nfl_rec|NFL|eli_stowers|REC_UNDER_2_5|2026-12-24",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.2591,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.8024,
-   "outcome": {
-    "stat": "rec",
-    "actual": 0,
-    "line": 2.5,
-    "side": "UNDER",
-    "verify": "eli stowers \u2014 rec = 0 (line 2.5, bet under) on 2026-12-24"
-   },
-   "settled_at": "2026-12-25T05:06:42"
-  },
-  {
-   "source": "nfl_rec_yds",
-   "sport": "NFL",
-   "player_or_matchup": "dalton schultz",
-   "market": "REC_YDS_UNDER_49.5",
-   "prob": 0.789,
-   "fair_american": -374,
-   "p_predicted": 0.783,
-   "matchup": "HOU @ PHI",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-24",
-   "pick_id": "nfl_rec_yds|NFL|dalton_schultz|REC_YDS_UNDER_49_5|2026-12-24",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.2674,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.7896,
-   "outcome": {
-    "stat": "rec_yds",
-    "actual": 0,
-    "line": 49.5,
-    "side": "UNDER",
-    "verify": "dalton schultz \u2014 rec_yds = 0 (line 49.5, bet under) on 2026-12-24"
-   },
-   "settled_at": "2026-12-25T05:06:42"
-  },
-  {
-   "source": "nfl_longest_rush",
-   "sport": "NFL",
-   "player_or_matchup": "cj stroud",
-   "market": "LONGEST_RUSH_UNDER_12.5",
-   "prob": 0.781,
-   "fair_american": -356,
-   "p_predicted": 0.722,
-   "matchup": "HOU @ PHI",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-24",
-   "pick_id": "nfl_longest_rush|NFL|cj_stroud|LONGEST_RUSH_UNDER_12_5|2026-12-24",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.2809,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.7759,
-   "outcome": {
-    "stat": "longest_rush",
-    "actual": 6,
-    "line": 12.5,
-    "side": "UNDER",
-    "verify": "cj stroud \u2014 longest_rush = 6 (line 12.5, bet under) on 2026-12-24"
-   },
-   "settled_at": "2026-12-25T05:06:42"
-  },
-  {
-   "source": "nfl_longest_reception",
-   "sport": "NFL",
-   "player_or_matchup": "xavier hutchinson",
-   "market": "LONGEST_REC_UNDER_34.5",
-   "prob": 0.773,
-   "fair_american": -340,
-   "p_predicted": 0.819,
-   "matchup": "HOU @ PHI",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-24",
-   "pick_id": "nfl_longest_reception|NFL|xavier_hutchinson|LONGEST_REC_UNDER_34_5|2026-12-24",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.2941,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.7758,
-   "outcome": {
-    "stat": "longest_reception",
-    "actual": 4,
-    "line": 34.5,
-    "side": "UNDER",
-    "verify": "xavier hutchinson \u2014 longest_reception = 4 (line 34.5, bet under) on 2026-12-24"
-   },
-   "settled_at": "2026-12-25T05:06:42"
-  },
-  {
-   "source": "nfl_rec",
-   "sport": "NFL",
-   "player_or_matchup": "marvin harrison",
-   "market": "REC_UNDER_4.5",
-   "prob": 0.771,
-   "fair_american": -337,
-   "p_predicted": 0.745,
-   "matchup": "HOU @ PHI",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-24",
-   "pick_id": "nfl_rec|NFL|marvin_harrison|REC_UNDER_4_5|2026-12-24",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.7665,
-   "outcome": {
-    "stat": "rec",
-    "actual": 6,
-    "line": 4.5,
-    "side": "UNDER",
-    "verify": "marvin harrison \u2014 rec = 6 (line 4.5, bet under) on 2026-12-24"
-   },
-   "settled_at": "2026-12-25T05:06:42"
-  },
-  {
-   "source": "nfl_longest_reception",
-   "sport": "NFL",
-   "player_or_matchup": "nico collins",
-   "market": "LONGEST_REC_UNDER_29.5",
-   "prob": 0.77,
-   "fair_american": -336,
-   "p_predicted": 0.817,
-   "matchup": "HOU @ PHI",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-24",
-   "pick_id": "nfl_longest_reception|NFL|nico_collins|LONGEST_REC_UNDER_29_5|2026-12-24",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.2976,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.7722,
-   "outcome": {
-    "stat": "longest_reception",
-    "actual": 3,
-    "line": 29.5,
-    "side": "UNDER",
-    "verify": "nico collins \u2014 longest_reception = 3 (line 29.5, bet under) on 2026-12-24"
-   },
-   "settled_at": "2026-12-25T05:06:42"
-  },
-  {
-   "source": "nfl_longest_reception",
-   "sport": "NFL",
-   "player_or_matchup": "elijah moore",
-   "market": "LONGEST_REC_UNDER_19.5",
-   "prob": 0.762,
-   "fair_american": -319,
-   "p_predicted": 0.783,
-   "matchup": "HOU @ PHI",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-24",
-   "pick_id": "nfl_longest_reception|NFL|elijah_moore|LONGEST_REC_UNDER_19_5|2026-12-24",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.3135,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.7681,
-   "outcome": {
-    "stat": "longest_reception",
-    "actual": 0,
-    "line": 19.5,
-    "side": "UNDER",
-    "verify": "elijah moore \u2014 longest_reception = 0 (line 19.5, bet under) on 2026-12-24"
-   },
-   "settled_at": "2026-12-25T05:06:42"
-  },
-  {
-   "source": "nfl_rec",
-   "sport": "NFL",
-   "player_or_matchup": "nico collins",
-   "market": "REC_UNDER_7.5",
-   "prob": 0.76,
-   "fair_american": -317,
-   "p_predicted": 0.737,
-   "matchup": "HOU @ PHI",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-24",
-   "pick_id": "nfl_rec|NFL|nico_collins|REC_UNDER_7_5|2026-12-24",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.3155,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.7524,
-   "outcome": {
-    "stat": "rec",
-    "actual": 3,
-    "line": 7.5,
-    "side": "UNDER",
-    "verify": "nico collins \u2014 rec = 3 (line 7.5, bet under) on 2026-12-24"
-   },
-   "settled_at": "2026-12-25T05:06:42"
-  },
-  {
-   "source": "nfl_longest_reception",
-   "sport": "NFL",
-   "player_or_matchup": "makai lemon",
-   "market": "LONGEST_REC_UNDER_19.5",
-   "prob": 0.749,
-   "fair_american": -298,
-   "p_predicted": 0.762,
-   "matchup": "HOU @ PHI",
-   "model_rule": "form_v3",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-24",
-   "pick_id": "nfl_longest_reception|NFL|makai_lemon|LONGEST_REC_UNDER_19_5|2026-12-24",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.3356,
-   "recorded_at": "2026-12-23T12:09:47",
-   "p_calibrated": 0.7468,
-   "outcome": {
-    "stat": "longest_reception",
-    "actual": 19,
-    "line": 19.5,
-    "side": "UNDER",
-    "verify": "makai lemon \u2014 longest_reception = 19 (line 19.5, bet under) on 2026-12-24"
-   },
-   "settled_at": "2026-12-25T05:06:42"
-  },
   {
    "source": "nfl_longest_reception",
    "sport": "NFL",
@@ -18286,6 +17152,54 @@
   {
    "source": "nfl_game_ml",
    "sport": "NFL",
+   "player_or_matchup": "LAR @ SEA",
+   "market": "ML_AWAY",
+   "prob": 0.3674,
+   "edge_pct": 7.28,
+   "fair_american": 172,
+   "book_american": 192,
+   "event_id": "401873143",
+   "desk_verdict": "unproven",
+   "desk_model": "v2-qb (2026-10-29)",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "A",
+    "kind": "book_snapshot",
+    "book": "draftkings",
+    "observed_at": "2026-12-16T06:06:18",
+    "snapshot_id": "espn_odds@2026-12-16T06:06:18#401873143",
+    "event_id": "401873143"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_game_ml|NFL|LAR___SEA|ML_AWAY|2026-12-25",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-16T06:07:06",
+   "p_calibrated": 0.4735,
+   "also_sources": [
+    "board_pick",
+    "board_alpha",
+    "pod",
+    "sport_play"
+   ],
+   "board_price": 192,
+   "board_grade": "B",
+   "board_score": 68,
+   "alpha_price": 176,
+   "alpha_grade": "B",
+   "alpha_score": 67,
+   "outcome": {
+    "final_score": "LAR 13 @ SEA 20",
+    "total_points": 33,
+    "verify": "LAR @ SEA: final 13-20 (total 33) on 2026-12-25 (ESPN event 401873143)"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_game_ml",
+   "sport": "NFL",
    "player_or_matchup": "BUF @ DEN",
    "market": "ML_AWAY",
    "prob": 0.6424,
@@ -18485,6 +17399,37 @@
     "verify": "troy franklin \u2014 rec = 2 (line 3.5, bet under) on 2026-12-25"
    },
    "settled_at": "2026-12-26T01:06:36"
+  },
+  {
+   "source": "nfl_rec",
+   "sport": "NFL",
+   "player_or_matchup": "konata mumpfield",
+   "market": "REC_UNDER_3.5",
+   "prob": 0.789,
+   "fair_american": -374,
+   "p_predicted": 0.762,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rec|NFL|konata_mumpfield|REC_UNDER_3_5|2026-12-25",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7932,
+   "outcome": {
+    "stat": "rec",
+    "actual": 6,
+    "line": 3.5,
+    "side": "UNDER",
+    "verify": "konata mumpfield \u2014 rec = 6 (line 3.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
   },
   {
    "source": "nfl_longest_rush",
@@ -18735,6 +17680,130 @@
    "settled_at": "2026-12-26T01:06:36"
   },
   {
+   "source": "nfl_rec_yds",
+   "sport": "NFL",
+   "player_or_matchup": "konata mumpfield",
+   "market": "REC_YDS_UNDER_49.5",
+   "prob": 0.786,
+   "fair_american": -368,
+   "p_predicted": 0.756,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rec_yds|NFL|konata_mumpfield|REC_YDS_UNDER_49_5|2026-12-25",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7877,
+   "outcome": {
+    "stat": "rec_yds",
+    "actual": 73,
+    "line": 49.5,
+    "side": "UNDER",
+    "verify": "konata mumpfield \u2014 rec_yds = 73 (line 49.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_longest_reception",
+   "sport": "NFL",
+   "player_or_matchup": "konata mumpfield",
+   "market": "LONGEST_REC_UNDER_29.5",
+   "prob": 0.786,
+   "fair_american": -367,
+   "p_predicted": 0.826,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_longest_reception|NFL|konata_mumpfield|LONGEST_REC_UNDER_29_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.2725,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7886,
+   "outcome": {
+    "stat": "longest_reception",
+    "actual": 24,
+    "line": 29.5,
+    "side": "UNDER",
+    "verify": "konata mumpfield \u2014 longest_reception = 24 (line 29.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_rec_yds",
+   "sport": "NFL",
+   "player_or_matchup": "kyren williams",
+   "market": "REC_YDS_UNDER_39.5",
+   "prob": 0.786,
+   "fair_american": -368,
+   "p_predicted": 0.752,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rec_yds|NFL|kyren_williams|REC_YDS_UNDER_39_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.2717,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7877,
+   "outcome": {
+    "stat": "rec_yds",
+    "actual": 32,
+    "line": 39.5,
+    "side": "UNDER",
+    "verify": "kyren williams \u2014 rec_yds = 32 (line 39.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_pass_yds",
+   "sport": "NFL",
+   "player_or_matchup": "sam darnold",
+   "market": "PASS_YDS_UNDER_274.5",
+   "prob": 0.785,
+   "fair_american": -365,
+   "p_predicted": 0.8,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_pass_yds|NFL|sam_darnold|PASS_YDS_UNDER_274_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.274,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7656,
+   "outcome": {
+    "stat": "pass_yds",
+    "actual": 173,
+    "line": 274.5,
+    "side": "UNDER",
+    "verify": "sam darnold \u2014 pass_yds = 173 (line 274.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
    "source": "nfl_rec",
    "sport": "NFL",
    "player_or_matchup": "dalton kincaid",
@@ -18764,6 +17833,99 @@
     "verify": "dalton kincaid \u2014 rec = 7 (line 4.5, bet under) on 2026-12-25"
    },
    "settled_at": "2026-12-26T01:06:36"
+  },
+  {
+   "source": "nfl_rec",
+   "sport": "NFL",
+   "player_or_matchup": "tyler higbee",
+   "market": "REC_UNDER_3.5",
+   "prob": 0.782,
+   "fair_american": -359,
+   "p_predicted": 0.753,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rec|NFL|tyler_higbee|REC_UNDER_3_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.2786,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7806,
+   "outcome": {
+    "stat": "rec",
+    "actual": 2,
+    "line": 3.5,
+    "side": "UNDER",
+    "verify": "tyler higbee \u2014 rec = 2 (line 3.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_rec",
+   "sport": "NFL",
+   "player_or_matchup": "rashid shaheed",
+   "market": "REC_UNDER_4.5",
+   "prob": 0.782,
+   "fair_american": -359,
+   "p_predicted": 0.753,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rec|NFL|rashid_shaheed|REC_UNDER_4_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.2786,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7806,
+   "outcome": {
+    "stat": "rec",
+    "actual": 2,
+    "line": 4.5,
+    "side": "UNDER",
+    "verify": "rashid shaheed \u2014 rec = 2 (line 4.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_rush_yds",
+   "sport": "NFL",
+   "player_or_matchup": "emanuel wilson",
+   "market": "RUSH_YDS_UNDER_79.5",
+   "prob": 0.78,
+   "fair_american": -355,
+   "p_predicted": 0.793,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rush_yds|NFL|emanuel_wilson|RUSH_YDS_UNDER_79_5|2026-12-25",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7797,
+   "outcome": {
+    "stat": "rush_yds",
+    "actual": 113,
+    "line": 79.5,
+    "side": "UNDER",
+    "verify": "emanuel wilson \u2014 rush_yds = 113 (line 79.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
   },
   {
    "source": "nfl_pass_cmp",
@@ -18826,6 +17988,37 @@
     "verify": "jordan love \u2014 pass_cmp = 21 (line 25.5, bet under) on 2026-12-25"
    },
    "settled_at": "2026-12-25T21:23:04"
+  },
+  {
+   "source": "nfl_rec_yds",
+   "sport": "NFL",
+   "player_or_matchup": "cooper kupp",
+   "market": "REC_YDS_UNDER_39.5",
+   "prob": 0.779,
+   "fair_american": -352,
+   "p_predicted": 0.744,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rec_yds|NFL|cooper_kupp|REC_YDS_UNDER_39_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.2841,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7773,
+   "outcome": {
+    "stat": "rec_yds",
+    "actual": 12,
+    "line": 39.5,
+    "side": "UNDER",
+    "verify": "cooper kupp \u2014 rec_yds = 12 (line 39.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
   },
   {
    "source": "nfl_rec",
@@ -18981,6 +18174,37 @@
     "verify": "pat bryant \u2014 rec_yds = 131 (line 69.5, bet under) on 2026-12-25"
    },
    "settled_at": "2026-12-26T01:06:36"
+  },
+  {
+   "source": "nfl_rush_yds",
+   "sport": "NFL",
+   "player_or_matchup": "kyren williams",
+   "market": "RUSH_YDS_UNDER_79.5",
+   "prob": 0.769,
+   "fair_american": -333,
+   "p_predicted": 0.789,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rush_yds|NFL|kyren_williams|RUSH_YDS_UNDER_79_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3003,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7758,
+   "outcome": {
+    "stat": "rush_yds",
+    "actual": 14,
+    "line": 79.5,
+    "side": "UNDER",
+    "verify": "kyren williams \u2014 rush_yds = 14 (line 79.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
   },
   {
    "source": "nfl_rec_yds",
@@ -19293,6 +18517,99 @@
    "settled_at": "2026-12-25T21:23:04"
   },
   {
+   "source": "nfl_longest_reception",
+   "sport": "NFL",
+   "player_or_matchup": "tyler higbee",
+   "market": "LONGEST_REC_UNDER_24.5",
+   "prob": 0.76,
+   "fair_american": -317,
+   "p_predicted": 0.78,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_longest_reception|NFL|tyler_higbee|LONGEST_REC_UNDER_24_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3155,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7678,
+   "outcome": {
+    "stat": "longest_reception",
+    "actual": 16,
+    "line": 24.5,
+    "side": "UNDER",
+    "verify": "tyler higbee \u2014 longest_reception = 16 (line 24.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_pass_yds",
+   "sport": "NFL",
+   "player_or_matchup": "matthew stafford",
+   "market": "PASS_YDS_UNDER_299.5",
+   "prob": 0.76,
+   "fair_american": -317,
+   "p_predicted": 0.789,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_pass_yds|NFL|matthew_stafford|PASS_YDS_UNDER_299_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3155,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.739,
+   "outcome": {
+    "stat": "pass_yds",
+    "actual": 191,
+    "line": 299.5,
+    "side": "UNDER",
+    "verify": "matthew stafford \u2014 pass_yds = 191 (line 299.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_longest_reception",
+   "sport": "NFL",
+   "player_or_matchup": "tutu atwell",
+   "market": "LONGEST_REC_UNDER_24.5",
+   "prob": 0.759,
+   "fair_american": -315,
+   "p_predicted": 0.778,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_longest_reception|NFL|tutu_atwell|LONGEST_REC_UNDER_24_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3175,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7676,
+   "outcome": {
+    "stat": "longest_reception",
+    "actual": 15,
+    "line": 24.5,
+    "side": "UNDER",
+    "verify": "tutu atwell \u2014 longest_reception = 15 (line 24.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
    "source": "nfl_rec_yds",
    "sport": "NFL",
    "player_or_matchup": "matthew golden",
@@ -19322,6 +18639,68 @@
     "verify": "matthew golden \u2014 rec_yds = 65 (line 39.5, bet over) on 2026-12-25"
    },
    "settled_at": "2026-12-25T21:23:04"
+  },
+  {
+   "source": "nfl_rec_yds",
+   "sport": "NFL",
+   "player_or_matchup": "jaxon smithnjigba",
+   "market": "REC_YDS_OVER_39.5",
+   "prob": 0.756,
+   "fair_american": -310,
+   "p_predicted": 0.932,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rec_yds|NFL|jaxon_smithnjigba|REC_YDS_OVER_39_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3226,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7591,
+   "outcome": {
+    "stat": "rec_yds",
+    "actual": 121,
+    "line": 39.5,
+    "side": "OVER",
+    "verify": "jaxon smithnjigba \u2014 rec_yds = 121 (line 39.5, bet over) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_pass_td",
+   "sport": "NFL",
+   "player_or_matchup": "matthew stafford",
+   "market": "PASS_TD_OVER_1.5",
+   "prob": 0.754,
+   "fair_american": -307,
+   "p_predicted": 0.754,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_pass_td|NFL|matthew_stafford|PASS_TD_OVER_1_5|2026-12-25",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.5087,
+   "outcome": {
+    "stat": "pass_td",
+    "actual": 0,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "matthew stafford \u2014 pass_td = 0 (line 1.5, bet over) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
   },
   {
    "source": "nfl_longest_reception",
@@ -19481,6 +18860,37 @@
   {
    "source": "nfl_longest_reception",
    "sport": "NFL",
+   "player_or_matchup": "cooper kupp",
+   "market": "LONGEST_REC_UNDER_19.5",
+   "prob": 0.747,
+   "fair_american": -295,
+   "p_predicted": 0.76,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_longest_reception|NFL|cooper_kupp|LONGEST_REC_UNDER_19_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.339,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.744,
+   "outcome": {
+    "stat": "longest_reception",
+    "actual": 12,
+    "line": 19.5,
+    "side": "UNDER",
+    "verify": "cooper kupp \u2014 longest_reception = 12 (line 19.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_longest_reception",
+   "sport": "NFL",
    "player_or_matchup": "ty johnson",
    "market": "LONGEST_REC_UNDER_24.5",
    "prob": 0.746,
@@ -19508,6 +18918,68 @@
     "verify": "ty johnson \u2014 longest_reception = 8 (line 24.5, bet under) on 2026-12-25"
    },
    "settled_at": "2026-12-26T01:06:36"
+  },
+  {
+   "source": "nfl_longest_reception",
+   "sport": "NFL",
+   "player_or_matchup": "max klare",
+   "market": "LONGEST_REC_UNDER_19.5",
+   "prob": 0.746,
+   "fair_american": -293,
+   "p_predicted": 0.743,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_longest_reception|NFL|max_klare|LONGEST_REC_UNDER_19_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3413,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7403,
+   "outcome": {
+    "stat": "longest_reception",
+    "actual": 0,
+    "line": 19.5,
+    "side": "UNDER",
+    "verify": "max klare \u2014 longest_reception = 0 (line 19.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_longest_reception",
+   "sport": "NFL",
+   "player_or_matchup": "kyren williams",
+   "market": "LONGEST_REC_UNDER_24.5",
+   "prob": 0.746,
+   "fair_american": -293,
+   "p_predicted": 0.751,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_longest_reception|NFL|kyren_williams|LONGEST_REC_UNDER_24_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3413,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7403,
+   "outcome": {
+    "stat": "longest_reception",
+    "actual": 11,
+    "line": 24.5,
+    "side": "UNDER",
+    "verify": "kyren williams \u2014 longest_reception = 11 (line 24.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
   },
   {
    "source": "nfl_longest_rush",
@@ -19570,6 +19042,37 @@
     "verify": "christian watson \u2014 rec = 4 (line 4.5, bet under) on 2026-12-25"
    },
    "settled_at": "2026-12-25T21:23:04"
+  },
+  {
+   "source": "nfl_rec",
+   "sport": "NFL",
+   "player_or_matchup": "kyren williams",
+   "market": "REC_UNDER_2.5",
+   "prob": 0.732,
+   "fair_american": -273,
+   "p_predicted": 0.73,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rec|NFL|kyren_williams|REC_UNDER_2_5|2026-12-25",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7233,
+   "outcome": {
+    "stat": "rec",
+    "actual": 6,
+    "line": 2.5,
+    "side": "UNDER",
+    "verify": "kyren williams \u2014 rec = 6 (line 2.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
   },
   {
    "source": "nfl_longest_reception",
@@ -19851,6 +19354,99 @@
    "settled_at": "2026-12-26T01:06:36"
   },
   {
+   "source": "nfl_longest_rush",
+   "sport": "NFL",
+   "player_or_matchup": "blake corum",
+   "market": "LONGEST_RUSH_UNDER_24.5",
+   "prob": 0.716,
+   "fair_american": -252,
+   "p_predicted": 0.661,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_longest_rush|NFL|blake_corum|LONGEST_RUSH_UNDER_24_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3968,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7213,
+   "outcome": {
+    "stat": "longest_rush",
+    "actual": 9,
+    "line": 24.5,
+    "side": "UNDER",
+    "verify": "blake corum \u2014 longest_rush = 9 (line 24.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_longest_rush",
+   "sport": "NFL",
+   "player_or_matchup": "kyren williams",
+   "market": "LONGEST_RUSH_UNDER_19.5",
+   "prob": 0.716,
+   "fair_american": -252,
+   "p_predicted": 0.622,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_longest_rush|NFL|kyren_williams|LONGEST_RUSH_UNDER_19_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3968,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7213,
+   "outcome": {
+    "stat": "longest_rush",
+    "actual": 5,
+    "line": 19.5,
+    "side": "UNDER",
+    "verify": "kyren williams \u2014 longest_rush = 5 (line 19.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_longest_rush",
+   "sport": "NFL",
+   "player_or_matchup": "emanuel wilson",
+   "market": "LONGEST_RUSH_UNDER_19.5",
+   "prob": 0.716,
+   "fair_american": -252,
+   "p_predicted": 0.637,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_longest_rush|NFL|emanuel_wilson|LONGEST_RUSH_UNDER_19_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3968,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.7213,
+   "outcome": {
+    "stat": "longest_rush",
+    "actual": 13,
+    "line": 19.5,
+    "side": "UNDER",
+    "verify": "emanuel wilson \u2014 longest_rush = 13 (line 19.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
    "source": "nfl_pass_td",
    "sport": "NFL",
    "player_or_matchup": "josh allen",
@@ -20006,6 +19602,37 @@
    "settled_at": "2026-12-25T21:23:04"
   },
   {
+   "source": "nfl_rush_yds",
+   "sport": "NFL",
+   "player_or_matchup": "blake corum",
+   "market": "RUSH_YDS_OVER_39.5",
+   "prob": 0.694,
+   "fair_american": -227,
+   "p_predicted": 0.83,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rush_yds|NFL|blake_corum|RUSH_YDS_OVER_39_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.4405,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.6779,
+   "outcome": {
+    "stat": "rush_yds",
+    "actual": 56,
+    "line": 39.5,
+    "side": "OVER",
+    "verify": "blake corum \u2014 rush_yds = 56 (line 39.5, bet over) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
    "source": "nfl_rec_yds",
    "sport": "NFL",
    "player_or_matchup": "rome odunze",
@@ -20130,6 +19757,37 @@
    "settled_at": "2026-12-26T01:06:36"
   },
   {
+   "source": "nfl_rec_yds",
+   "sport": "NFL",
+   "player_or_matchup": "tyler higbee",
+   "market": "REC_YDS_UNDER_39.5",
+   "prob": 0.684,
+   "fair_american": -216,
+   "p_predicted": 0.697,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rec_yds|NFL|tyler_higbee|REC_YDS_UNDER_39_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.463,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.684,
+   "outcome": {
+    "stat": "rec_yds",
+    "actual": 24,
+    "line": 39.5,
+    "side": "UNDER",
+    "verify": "tyler higbee \u2014 rec_yds = 24 (line 39.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
    "source": "nfl_pass_yds",
    "sport": "NFL",
    "player_or_matchup": "caleb williams",
@@ -20159,6 +19817,37 @@
     "verify": "caleb williams \u2014 pass_yds = 120 (line 199.5, bet over) on 2026-12-25"
    },
    "settled_at": "2026-12-25T21:23:04"
+  },
+  {
+   "source": "nfl_longest_reception",
+   "sport": "NFL",
+   "player_or_matchup": "jaxon smithnjigba",
+   "market": "LONGEST_REC_UNDER_34.5",
+   "prob": 0.676,
+   "fair_american": -209,
+   "p_predicted": 0.536,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_longest_reception|NFL|jaxon_smithnjigba|LONGEST_REC_UNDER_34_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.4785,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.6825,
+   "outcome": {
+    "stat": "longest_reception",
+    "actual": 29,
+    "line": 34.5,
+    "side": "UNDER",
+    "verify": "jaxon smithnjigba \u2014 longest_reception = 29 (line 34.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
   },
   {
    "source": "nfl_rush_yds",
@@ -20314,6 +20003,37 @@
     "verify": "matthew golden \u2014 longest_reception = 22 (line 19.5, bet over) on 2026-12-25"
    },
    "settled_at": "2026-12-25T21:23:04"
+  },
+  {
+   "source": "nfl_pass_int",
+   "sport": "NFL",
+   "player_or_matchup": "sam darnold",
+   "market": "PASS_INT_OVER_0.5",
+   "prob": 0.645,
+   "fair_american": -182,
+   "p_predicted": 0.645,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_pass_int|NFL|sam_darnold|PASS_INT_OVER_0_5|2026-12-25",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.6456,
+   "outcome": {
+    "stat": "pass_int",
+    "actual": 0,
+    "line": 0.5,
+    "side": "OVER",
+    "verify": "sam darnold \u2014 pass_int = 0 (line 0.5, bet over) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
   },
   {
    "source": "nfl_rec",
@@ -20502,6 +20222,37 @@
    "settled_at": "2026-12-26T01:06:36"
   },
   {
+   "source": "nfl_rec",
+   "sport": "NFL",
+   "player_or_matchup": "colby parkinson",
+   "market": "REC_UNDER_3.5",
+   "prob": 0.642,
+   "fair_american": -180,
+   "p_predicted": 0.681,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rec|NFL|colby_parkinson|REC_UNDER_3_5|2026-12-25",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.641,
+   "outcome": {
+    "stat": "rec",
+    "actual": 4,
+    "line": 3.5,
+    "side": "UNDER",
+    "verify": "colby parkinson \u2014 rec = 4 (line 3.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
    "source": "nfl_pass_cmp",
    "sport": "NFL",
    "player_or_matchup": "josh allen",
@@ -20595,6 +20346,37 @@
    "settled_at": "2026-12-26T01:06:36"
   },
   {
+   "source": "nfl_pass_cmp",
+   "sport": "NFL",
+   "player_or_matchup": "matthew stafford",
+   "market": "PASS_CMP_UNDER_25.5",
+   "prob": 0.639,
+   "fair_american": -177,
+   "p_predicted": 0.675,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_pass_cmp|NFL|matthew_stafford|PASS_CMP_UNDER_25_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.565,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.6136,
+   "outcome": {
+    "stat": "pass_cmp",
+    "actual": 24,
+    "line": 25.5,
+    "side": "UNDER",
+    "verify": "matthew stafford \u2014 pass_cmp = 24 (line 25.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
    "source": "nfl_rec",
    "sport": "NFL",
    "player_or_matchup": "dandre swift",
@@ -20655,6 +20437,37 @@
     "verify": "dj moore \u2014 rec = 3 (line 3.5, bet under) on 2026-12-25"
    },
    "settled_at": "2026-12-26T01:06:36"
+  },
+  {
+   "source": "nfl_rec",
+   "sport": "NFL",
+   "player_or_matchup": "cooper kupp",
+   "market": "REC_UNDER_3.5",
+   "prob": 0.638,
+   "fair_american": -176,
+   "p_predicted": 0.665,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rec|NFL|cooper_kupp|REC_UNDER_3_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.5682,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.6377,
+   "outcome": {
+    "stat": "rec",
+    "actual": 1,
+    "line": 3.5,
+    "side": "UNDER",
+    "verify": "cooper kupp \u2014 rec = 1 (line 3.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
   },
   {
    "source": "nfl_anytime_td",
@@ -20781,6 +20594,130 @@
    "settled_at": "2026-12-26T01:06:36"
   },
   {
+   "source": "nfl_pass_cmp",
+   "sport": "NFL",
+   "player_or_matchup": "sam darnold",
+   "market": "PASS_CMP_UNDER_19.5",
+   "prob": 0.617,
+   "fair_american": -161,
+   "p_predicted": 0.655,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_pass_cmp|NFL|sam_darnold|PASS_CMP_UNDER_19_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.6211,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.6134,
+   "outcome": {
+    "stat": "pass_cmp",
+    "actual": 19,
+    "line": 19.5,
+    "side": "UNDER",
+    "verify": "sam darnold \u2014 pass_cmp = 19 (line 19.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_pass_int",
+   "sport": "NFL",
+   "player_or_matchup": "matthew stafford",
+   "market": "PASS_INT_OVER_0.5",
+   "prob": 0.616,
+   "fair_american": -160,
+   "p_predicted": 0.616,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_pass_int|NFL|matthew_stafford|PASS_INT_OVER_0_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.625,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.6398,
+   "outcome": {
+    "stat": "pass_int",
+    "actual": 2,
+    "line": 0.5,
+    "side": "OVER",
+    "verify": "matthew stafford \u2014 pass_int = 2 (line 0.5, bet over) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_rec",
+   "sport": "NFL",
+   "player_or_matchup": "jaxon smithnjigba",
+   "market": "REC_OVER_5.5",
+   "prob": 0.604,
+   "fair_american": -153,
+   "p_predicted": 0.667,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rec|NFL|jaxon_smithnjigba|REC_OVER_5_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.6536,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.593,
+   "outcome": {
+    "stat": "rec",
+    "actual": 9,
+    "line": 5.5,
+    "side": "OVER",
+    "verify": "jaxon smithnjigba \u2014 rec = 9 (line 5.5, bet over) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_rec",
+   "sport": "NFL",
+   "player_or_matchup": "aj barner",
+   "market": "REC_UNDER_3.5",
+   "prob": 0.602,
+   "fair_american": -151,
+   "p_predicted": 0.633,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rec|NFL|aj_barner|REC_UNDER_3_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.6623,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.6023,
+   "outcome": {
+    "stat": "rec",
+    "actual": 3,
+    "line": 3.5,
+    "side": "UNDER",
+    "verify": "aj barner \u2014 rec = 3 (line 3.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
    "source": "nfl_anytime_td",
    "sport": "NFL",
    "player_or_matchup": "james cook",
@@ -20810,6 +20747,37 @@
     "verify": "james cook \u2014 anytime_td = 0 (line 0.5, bet over) on 2026-12-25"
    },
    "settled_at": "2026-12-26T01:06:36"
+  },
+  {
+   "source": "nfl_anytime_td",
+   "sport": "NFL",
+   "player_or_matchup": "kyren williams",
+   "market": "ANYTIME_TD_YES",
+   "prob": 0.509,
+   "fair_american": -104,
+   "p_predicted": 0.509,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_anytime_td|NFL|kyren_williams|ANYTIME_TD_YES|2026-12-25",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-23T12:09:47",
+   "p_calibrated": 0.4036,
+   "outcome": {
+    "stat": "anytime_td",
+    "actual": 0,
+    "line": 0.5,
+    "side": "OVER",
+    "verify": "kyren williams \u2014 anytime_td = 0 (line 0.5, bet over) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
   },
   {
    "source": "nfl_anytime_td",
@@ -20893,7 +20861,7 @@
    "result": "won",
    "payout_units": 0.4049,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.7368,
+   "p_calibrated": 0.7382,
    "outcome": {
     "stat": "stl",
     "actual": 2,
@@ -20923,7 +20891,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6761,
+   "p_calibrated": 0.6802,
    "outcome": {
     "stat": "stl",
     "actual": 0,
@@ -20953,7 +20921,7 @@
    "result": "won",
    "payout_units": 0.5682,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6354,
+   "p_calibrated": 0.627,
    "outcome": {
     "stat": "stl",
     "actual": 2,
@@ -20983,7 +20951,7 @@
    "result": "won",
    "payout_units": 0.5348,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.672,
+   "p_calibrated": 0.6745,
    "outcome": {
     "stat": "stl",
     "actual": 3,
@@ -21013,7 +20981,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6495,
+   "p_calibrated": 0.6483,
    "outcome": {
     "stat": "blk",
     "actual": 0,
@@ -21043,7 +21011,7 @@
    "result": "won",
    "payout_units": 0.4587,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6923,
+   "p_calibrated": 0.6966,
    "outcome": {
     "stat": "stl",
     "actual": 1,
@@ -21073,7 +21041,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6864,
+   "p_calibrated": 0.6879,
    "outcome": {
     "stat": "fg3m",
     "actual": 5,
@@ -21163,7 +21131,7 @@
    "result": "won",
    "payout_units": 0.4444,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6864,
+   "p_calibrated": 0.6879,
    "outcome": {
     "stat": "fg3m",
     "actual": 2,
@@ -21193,7 +21161,7 @@
    "result": "won",
    "payout_units": 0.4386,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6864,
+   "p_calibrated": 0.6879,
    "outcome": {
     "stat": "fg3m",
     "actual": 2,
@@ -21223,7 +21191,7 @@
    "result": "won",
    "payout_units": 0.4219,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6864,
+   "p_calibrated": 0.6879,
    "outcome": {
     "stat": "fg3m",
     "actual": 2,
@@ -21253,7 +21221,7 @@
    "result": "won",
    "payout_units": 0.5025,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6367,
+   "p_calibrated": 0.6377,
    "outcome": {
     "stat": "to",
     "actual": 3,
@@ -21283,7 +21251,7 @@
    "result": "won",
    "payout_units": 0.5376,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6367,
+   "p_calibrated": 0.6377,
    "outcome": {
     "stat": "to",
     "actual": 1,
@@ -21343,7 +21311,7 @@
    "result": "won",
    "payout_units": 0.5405,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6495,
+   "p_calibrated": 0.6533,
    "outcome": {
     "stat": "to",
     "actual": 5,
@@ -21373,7 +21341,7 @@
    "result": "won",
    "payout_units": 0.5714,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6476,
+   "p_calibrated": 0.6514,
    "outcome": {
     "stat": "to",
     "actual": 3,
@@ -21403,7 +21371,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6367,
+   "p_calibrated": 0.6377,
    "outcome": {
     "stat": "to",
     "actual": 4,
@@ -21463,7 +21431,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6538,
+   "p_calibrated": 0.6517,
    "outcome": {
     "stat": "pra",
     "actual": 54,
@@ -21493,7 +21461,7 @@
    "result": "won",
    "payout_units": 0.5128,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6619,
+   "p_calibrated": 0.6601,
    "outcome": {
     "stat": "pra",
     "actual": 29,
@@ -21523,7 +21491,7 @@
    "result": "won",
    "payout_units": 0.5076,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6619,
+   "p_calibrated": 0.6601,
    "outcome": {
     "stat": "pra",
     "actual": 43,
@@ -21553,7 +21521,7 @@
    "result": "won",
    "payout_units": 0.5102,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6619,
+   "p_calibrated": 0.6601,
    "outcome": {
     "stat": "pra",
     "actual": 28,
@@ -21583,7 +21551,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6619,
+   "p_calibrated": 0.6601,
    "outcome": {
     "stat": "pra",
     "actual": 49,
@@ -21613,7 +21581,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6619,
+   "p_calibrated": 0.6601,
    "outcome": {
     "stat": "pra",
     "actual": 44,
@@ -21643,7 +21611,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6619,
+   "p_calibrated": 0.6601,
    "outcome": {
     "stat": "pra",
     "actual": 37,
@@ -21673,7 +21641,7 @@
    "result": "won",
    "payout_units": 0.463,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6732,
+   "p_calibrated": 0.6741,
    "outcome": {
     "stat": "pra",
     "actual": 18,
@@ -21703,7 +21671,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6619,
+   "p_calibrated": 0.6601,
    "outcome": {
     "stat": "pra",
     "actual": 42,
@@ -21733,7 +21701,7 @@
    "result": "won",
    "payout_units": 0.4566,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6732,
+   "p_calibrated": 0.6741,
    "outcome": {
     "stat": "pra",
     "actual": 31,
@@ -21763,7 +21731,7 @@
    "result": "won",
    "payout_units": 0.5208,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6538,
+   "p_calibrated": 0.6517,
    "outcome": {
     "stat": "pra",
     "actual": 11,
@@ -21793,7 +21761,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6653,
+   "p_calibrated": 0.6642,
    "outcome": {
     "stat": "pra",
     "actual": 28,
@@ -21853,7 +21821,7 @@
    "result": "won",
    "payout_units": 0.5587,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6209,
+   "p_calibrated": 0.6215,
    "outcome": {
     "stat": "fta",
     "actual": 2,
@@ -21883,7 +21851,7 @@
    "result": "won",
    "payout_units": 0.5155,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6418,
+   "p_calibrated": 0.6417,
    "outcome": {
     "stat": "fta",
     "actual": 6,
@@ -21973,7 +21941,7 @@
    "result": "won",
    "payout_units": 0.4831,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6496,
+   "p_calibrated": 0.6484,
    "outcome": {
     "stat": "fta",
     "actual": 0,
@@ -22003,7 +21971,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6685,
+   "p_calibrated": 0.6611,
    "outcome": {
     "stat": "fta",
     "actual": 7,
@@ -22093,7 +22061,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6952,
+   "p_calibrated": 0.696,
    "outcome": {
     "final_score": "MIA 85 @ BOS 131",
     "team_total": 131,
@@ -22123,7 +22091,7 @@
    "result": "won",
    "payout_units": 0.4926,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6952,
+   "p_calibrated": 0.696,
    "outcome": {
     "final_score": "PHI 126 @ LAL 104",
     "team_total": 104,
@@ -22153,7 +22121,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6952,
+   "p_calibrated": 0.696,
    "outcome": {
     "final_score": "PHI 126 @ LAL 104",
     "team_total": 126,
@@ -22183,7 +22151,7 @@
    "result": "won",
    "payout_units": 0.4878,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6952,
+   "p_calibrated": 0.696,
    "outcome": {
     "final_score": "OKC 114 @ MIN 107",
     "team_total": 114,
@@ -22213,7 +22181,7 @@
    "result": "won",
    "payout_units": 0.4762,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6952,
+   "p_calibrated": 0.696,
    "outcome": {
     "final_score": "MIA 85 @ BOS 131",
     "team_total": 85,
@@ -22243,7 +22211,7 @@
    "result": "won",
    "payout_units": 0.5376,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6952,
+   "p_calibrated": 0.696,
    "outcome": {
     "final_score": "OKC 114 @ MIN 107",
     "team_total": 107,
@@ -22273,7 +22241,7 @@
    "result": "won",
    "payout_units": 0.5848,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6044,
+   "p_calibrated": 0.6042,
    "outcome": {
     "stat": "pts_ast",
     "actual": 25,
@@ -22303,7 +22271,7 @@
    "result": "won",
    "payout_units": 0.5263,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6931,
+   "p_calibrated": 0.697,
    "outcome": {
     "stat": "pts_ast",
     "actual": 13,
@@ -22333,7 +22301,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.5983,
+   "p_calibrated": 0.5969,
    "outcome": {
     "stat": "pts_reb",
     "actual": 36,
@@ -22363,7 +22331,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6227,
+   "p_calibrated": 0.6149,
    "outcome": {
     "stat": "pts_reb",
     "actual": 23,
@@ -22453,7 +22421,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6786,
+   "p_calibrated": 0.6739,
    "outcome": {
     "stat": "reb_ast",
     "actual": 18,
@@ -22483,7 +22451,7 @@
    "result": "won",
    "payout_units": 0.5525,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.7273,
+   "p_calibrated": 0.7308,
    "outcome": {
     "stat": "reb_ast",
     "actual": 10,
@@ -22513,7 +22481,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T19:33:12",
-   "p_calibrated": 0.6786,
+   "p_calibrated": 0.6739,
    "outcome": {
     "stat": "reb_ast",
     "actual": 11,
@@ -22543,7 +22511,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T20:03:19",
-   "p_calibrated": 0.6173,
+   "p_calibrated": 0.6161,
    "outcome": {
     "final_score": "SA 93 @ NY 91",
     "team_total": 91,
@@ -22573,7 +22541,7 @@
    "result": "won",
    "payout_units": 0.4464,
    "recorded_at": "2026-12-24T20:03:19",
-   "p_calibrated": 0.6173,
+   "p_calibrated": 0.6161,
    "outcome": {
     "final_score": "MIA 85 @ BOS 131",
     "team_total": 131,
@@ -22603,7 +22571,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T20:03:19",
-   "p_calibrated": 0.6173,
+   "p_calibrated": 0.6161,
    "outcome": {
     "final_score": "PHI 126 @ LAL 104",
     "team_total": 104,
@@ -22633,7 +22601,7 @@
    "result": "lost",
    "payout_units": -1.0,
    "recorded_at": "2026-12-24T20:03:19",
-   "p_calibrated": 0.6173,
+   "p_calibrated": 0.6161,
    "outcome": {
     "final_score": "OKC 114 @ MIN 107",
     "team_total": 107,
@@ -22704,6 +22672,68 @@
     "verify": "jonah coleman \u2014 rush_yds = 30 (line 79.5, bet under) on 2026-12-25"
    },
    "settled_at": "2026-12-26T02:06:41"
+  },
+  {
+   "source": "nfl_pass_cmp",
+   "sport": "NFL",
+   "player_or_matchup": "sam darnold",
+   "market": "PASS_CMP_UNDER_21.5",
+   "prob": 0.796,
+   "fair_american": -391,
+   "p_predicted": 0.78,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_pass_cmp|NFL|sam_darnold|PASS_CMP_UNDER_21_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.2558,
+   "recorded_at": "2026-12-25T13:07:31",
+   "p_calibrated": 0.8005,
+   "outcome": {
+    "stat": "pass_cmp",
+    "actual": 19,
+    "line": 21.5,
+    "side": "UNDER",
+    "verify": "sam darnold \u2014 pass_cmp = 19 (line 21.5, bet under) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
+  },
+  {
+   "source": "nfl_rec_yds",
+   "sport": "NFL",
+   "player_or_matchup": "jaxon smithnjigba",
+   "market": "REC_YDS_OVER_59.5",
+   "prob": 0.746,
+   "fair_american": -294,
+   "p_predicted": 0.834,
+   "matchup": "LAR @ SEA",
+   "model_rule": "form_v3",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-25",
+   "pick_id": "nfl_rec_yds|NFL|jaxon_smithnjigba|REC_YDS_OVER_59_5|2026-12-25",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3401,
+   "recorded_at": "2026-12-25T13:07:31",
+   "p_calibrated": 0.7591,
+   "outcome": {
+    "stat": "rec_yds",
+    "actual": 121,
+    "line": 59.5,
+    "side": "OVER",
+    "verify": "jaxon smithnjigba \u2014 rec_yds = 121 (line 59.5, bet over) on 2026-12-25"
+   },
+   "settled_at": "2026-12-26T05:06:59"
   },
   {
    "source": "nfl_rush_yds",
@@ -22804,5 +22834,5 @@
   "2026-05-19",
   "2026-12-25"
  ],
- "digest_generated_at": "2026-12-26T04:08:02"
+ "digest_generated_at": "2026-12-26T05:07:07"
 }
