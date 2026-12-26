@@ -70,7 +70,7 @@ def run() -> Dict[str, Any]:
     for p in picks:
         if p.get("voided") or p.get("result") not in ("won", "lost"):   # ledger uses won/lost/push/pending
             continue
-        fam = pc.canon_market_family(p.get("market"))
+        fam = pc.canon_market_family(p.get("market"), p.get("sport"))
         pred = p.get("p_predicted")
         if pred is None:
             pred = p.get("prob")
@@ -137,7 +137,7 @@ def run() -> Dict[str, Any]:
         for p in picks:
             if p.get("voided") or p.get("result") not in ("won", "lost"):
                 continue
-            if not keep(pc.canon_market_family(p.get("market"))):
+            if not keep(pc.canon_market_family(p.get("market"), p.get("sport"))):
                 continue
             n += 1
             w += 1 if p.get("result") == "won" else 0

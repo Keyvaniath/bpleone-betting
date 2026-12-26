@@ -93,7 +93,7 @@ def _pairs_by_family() -> Dict[str, List[Tuple[float, int]]]:
         if not (0.0 < pr < 1.0):
             continue
         y = 1 if p.get("result") == "won" else 0
-        fam = pc.canon_market_family(p.get("market"))
+        fam = pc.canon_market_family(p.get("market"), p.get("sport"))   # per sport (2026-12-26 audit)
         out.setdefault(fam, []).append((pr, y))
         sp = str(p.get("sport") or "").upper()
         if sp and _direction(fam):
@@ -217,16 +217,17 @@ def _maps() -> Dict[str, Dict[str, Any]]:
     return _MAP_CACHE
 
 
-def recalibrate(raw_prob, market) -> float:
+def recalibrate(raw_prob, market, sport=None) -> float:
     """Public transform: model-predicted prob -> calibrated prob for `market`.
-    Identity if the market's family has too little settled history."""
+    Identity if the market's family has too little settled history. Pass the pick's
+    sport: NHL / NBA / WNBA families are keyed by sport (2026-12-26 audit)."""
     try:
         raw = float(raw_prob)
     except (TypeError, ValueError):
         return raw_prob
     if not (0.0 < raw < 1.0):
         return raw_prob
-    fit = _maps().get(pc.canon_market_family(market)) or _maps().get(pc.market_family(market))
+    fit = _maps().get(pc.canon_market_family(market, sport)) or _maps().get(pc.market_family(market, sport))
     return _apply(fit, raw) if fit else raw
 
 

@@ -117,7 +117,7 @@ def run() -> Dict[str, Any]:
         if sport not in sp_idx:
             sp_idx[sport] = len(sports)
             sports.append(sport)
-        fam = pc.canon_market_family(p.get("market"))
+        fam = pc.canon_market_family(p.get("market"), p.get("sport"))
         if fam not in f_idx:
             f_idx[fam] = len(fams)
             fams.append({"f": fam, "neg": 1 if fam in neg else 0, "oc": 1 if fam in oc else 0})
@@ -125,7 +125,7 @@ def run() -> Dict[str, Any]:
         p_raw = _f3(p.get("p_predicted") if p.get("p_predicted") is not None else p.get("prob"))
         p_cal = _f3(p.get("p_calibrated"))
         if p_cal is None and p_raw is not None:
-            p_cal = _f3(rc.recalibrate(p_raw, p.get("market")))
+            p_cal = _f3(rc.recalibrate(p_raw, p.get("market"), p.get("sport")))
         fair = p.get("fair_american")
         fair = int(fair) if isinstance(fair, (int, float)) else None
         payout = p.get("payout_units")

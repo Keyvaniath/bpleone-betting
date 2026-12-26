@@ -25,7 +25,7 @@ same-line / same-side variants pool.
 from __future__ import annotations
 
 import re
-from typing import Optional, Tuple
+from typing import Optional, Tuple, List
 
 # "1+"-style yes/no props that ALWAYS sit on a 0.5 line (count >= 1). When such a
 # market carries no explicit number we can safely assume the 0.5 line.
@@ -135,6 +135,73 @@ def canonical_market(market: str, sport: Optional[str] = None) -> Optional[str]:
     stat, line, side = comp
     line_s = f"{line:g}"                       # 0.5 -> "0.5", 1.5 -> "1.5"
     return f"mlb_{stat}_{line_s}_{side}"
+
+
+# Families never span sports (2026-12-26 audit). canonical_market() parses the market NAME, so an NHL
+# "HITS_OVER_1.5" came out as mlb_hit_1.5_over: 805 of the 871 picks in that "MLB" family were NHL hits, and its
+# calibration curve, proven-negative verdict and learned weight were NHL's (mlb_hit_2.5_over: 195 NHL, 0 MLB).
+# The line-stripped families pooled NBA with NHL (blocks_over) and NBA with WNBA (home_total_over, 3pm_under ...).
+# Every NHL / NBA / WNBA family now carries its sport (nhl_hits_1.5_over, nba_blocks_over, wnba_3pm_under);
+# MLB keeps its mlb_* keys, now MLB-only; every other sport's family is unchanged. Moneylines (ml_home / ml_away)
+# stay one pool across sports: NFL shares them, and splitting them would change NFL's families.
+FAMILY_SPORTS = frozenset({"NHL", "NBA", "WNBA"})
+POOLED_FAMILIES = frozenset({"ml_home", "ml_away"})
+
+
+def sport_family(family: Optional[str], sport: Optional[str] = None) -> Optional[str]:
+    """`family` keyed by its sport for NHL / NBA / WNBA picks; unchanged for any other sport, for the pooled
+    moneyline families and when the sport is unknown (sport=None keeps the old, sport-blind key)."""
+    sp = str(sport or "").strip().upper()
+    if not family or sp not in FAMILY_SPORTS or family in POOLED_FAMILIES:
+        return family
+    pre = sp.lower() + "_"
+    if family.startswith(pre):
+        return family
+    if family.startswith("mlb_"):                    # a name-parsed MLB key on another sport's pick
+        family = family[4:]
+        if family.startswith("hit_"):
+            family = "hits_" + family[4:]            # nhl_hits_1.5_over, not nhl_hit_
+    return pre + family
+
+
+_SPORT_PREFIXES = tuple(sp.lower() + "_" for sp in sorted(FAMILY_SPORTS))
+
+
+def legacy_family_keys(family: Optional[str]) -> List[str]:
+    """The keys a per-sport family had before the 2026-12-26 split, most specific first:
+    nhl_hits_1.5_over -> [mlb_hit_1.5_over, mlb_hits_1.5_over, hits_1.5_over]; nba_reb_over -> [mlb_reb_over, reb_over].
+    Empty for a family without a sport prefix."""
+    if not family:
+        return []
+    for pre in _SPORT_PREFIXES:
+        if family.startswith(pre):
+            rest = family[len(pre):]
+            out = []
+            if rest.startswith("hits_"):
+                out.append("mlb_hit_" + rest[5:])
+            out += ["mlb_" + rest, rest]
+            return out
+    return []
+
+
+def has_sport_keys(keys) -> bool:
+    """True once a saved family table is on the per-sport names (holds any nhl_ / nba_ / wnba_ key)."""
+    return any(str(k).startswith(_SPORT_PREFIXES) for k in keys)
+
+
+def resolve_family(family: Optional[str], keys) -> Optional[str]:
+    """The key to look `family` up under in a saved table (`keys`: the table's FULL key set, not a filtered subset).
+    Until the tracker and self_learn_weights rebuild their files after the split, the saved ledger stats and learned
+    weights still use the old sport-blind names, and a per-sport lookup would miss every NHL / NBA / WNBA family --
+    switching off the proven-negative and overconfident filters for that run. While the table holds no per-sport key,
+    fall back to the old name; once it does, the per-sport key is used as is (never the old one, which by then may be
+    a different sport's family, e.g. MLB's mlb_hit_1.5_over)."""
+    if not family or family in keys or has_sport_keys(keys):
+        return family
+    for k in legacy_family_keys(family):
+        if k in keys:
+            return k
+    return family
 
 
 # DraftKings prop-market keys (from props.json) -> the same canonical key, so prop

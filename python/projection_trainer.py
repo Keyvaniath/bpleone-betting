@@ -53,7 +53,7 @@ def _pairs_by_family() -> Dict[str, List[Tuple[float, float]]]:
         actual = (p.get("outcome") or {}).get("actual")
         if not isinstance(proj, (int, float)) or not isinstance(actual, (int, float)):
             continue
-        fam = pc.canon_market_family(p.get("market"))
+        fam = pc.canon_market_family(p.get("market"), p.get("sport"))
         out.setdefault(fam, []).append((float(proj), float(actual)))
     return out
 

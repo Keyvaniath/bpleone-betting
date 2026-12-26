@@ -96,7 +96,7 @@ def build():
     cut = set(proven_negative_families())
     by_fam = {}
     for p in settled:
-        fam = canon_market_family(p.get("market"))
+        fam = canon_market_family(p.get("market"), p.get("sport"))
         if not fam or fam == "?" or fam in cut:
             continue
         by_fam.setdefault(fam, []).append(p)
