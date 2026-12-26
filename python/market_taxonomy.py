@@ -137,6 +137,33 @@ def canonical_market(market: str, sport: Optional[str] = None) -> Optional[str]:
     return f"mlb_{stat}_{line_s}_{side}"
 
 
+# Families never span sports (2026-12-26 audit). canonical_market() parses the market NAME, so an NHL
+# "HITS_OVER_1.5" came out as mlb_hit_1.5_over: 805 of the 871 picks in that "MLB" family were NHL hits, and its
+# calibration curve, proven-negative verdict and learned weight were NHL's (mlb_hit_2.5_over: 195 NHL, 0 MLB).
+# The line-stripped families pooled NBA with NHL (blocks_over) and NBA with WNBA (home_total_over, 3pm_under ...).
+# Every NHL / NBA / WNBA family now carries its sport (nhl_hits_1.5_over, nba_blocks_over, wnba_3pm_under);
+# MLB keeps its mlb_* keys, now MLB-only; every other sport's family is unchanged. Moneylines (ml_home / ml_away)
+# stay one pool across sports: NFL shares them, and splitting them would change NFL's families.
+FAMILY_SPORTS = frozenset({"NHL", "NBA", "WNBA"})
+POOLED_FAMILIES = frozenset({"ml_home", "ml_away"})
+
+
+def sport_family(family: Optional[str], sport: Optional[str] = None) -> Optional[str]:
+    """`family` keyed by its sport for NHL / NBA / WNBA picks; unchanged for any other sport, for the pooled
+    moneyline families and when the sport is unknown (sport=None keeps the old, sport-blind key)."""
+    sp = str(sport or "").strip().upper()
+    if not family or sp not in FAMILY_SPORTS or family in POOLED_FAMILIES:
+        return family
+    pre = sp.lower() + "_"
+    if family.startswith(pre):
+        return family
+    if family.startswith("mlb_"):                    # a name-parsed MLB key on another sport's pick
+        family = family[4:]
+        if family.startswith("hit_"):
+            family = "hits_" + family[4:]            # nhl_hits_1.5_over, not nhl_hit_
+    return pre + family
+
+
 # DraftKings prop-market keys (from props.json) -> the same canonical key, so prop
 # CLV (keyed by DK market) joins the ledger. DK keys are always the 1+ / standard
 # line for the yes side unless the row carries its own line (handled by caller).

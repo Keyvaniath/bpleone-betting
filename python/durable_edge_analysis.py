@@ -43,7 +43,7 @@ def build():
     d = json.load(open(LEDGER, encoding="utf-8"))
     picks = [p for p in (d.get("picks") or [])
              if p.get("settled") and not p.get("voided") and p.get("result") in ("won", "lost")
-             and canon_market_family(p.get("market")) == FAMILY]
+             and canon_market_family(p.get("market"), p.get("sport")) == FAMILY]
     if len(picks) < 30:
         return {"generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
                 "family": FAMILY, "insufficient": True, "n": len(picks)}

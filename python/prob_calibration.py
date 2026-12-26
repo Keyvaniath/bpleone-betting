@@ -92,28 +92,38 @@ def _load_ledger() -> Dict[str, Any]:
         return {}
 
 
-def market_family(market) -> str:
+def _sport_family(family, sport):
+    try:
+        from market_taxonomy import sport_family
+        return sport_family(family, sport)
+    except Exception:
+        return family
+
+
+def market_family(market, sport=None) -> str:
     """Line-stripped family so HRR_under_3.5 / HRR_under_4.5 collapse. Mirrors
-    all_picks_tracker._market_family so the key matches the ledger's families."""
+    all_picks_tracker._market_family so the key matches the ledger's families.
+    (2026-12-26 audit) NHL / NBA / WNBA families carry the sport: pass the pick's sport."""
     if not market:
-        return "unknown"
+        return _sport_family("unknown", sport)
     m = re.sub(r"_(?:over|under)?_?-?\d+(?:\.\d+)?$", "", str(market))
     m = re.sub(r"_(over|under)$", r"_\1", m)
-    return m.lower() or "unknown"
+    return _sport_family(m.lower() or "unknown", sport)
 
 
-def canon_market_family(market) -> str:
+def canon_market_family(market, sport=None) -> str:
     """Canonical family (pools duplicate-named bets: 1_plus_hr / to_hit_hr_yes /
     pp_batter_home_runs -> mlb_hr_0.5_over) via market_taxonomy when recognized,
-    else the line-stripped family."""
+    else the line-stripped family. (2026-12-26 audit) With the pick's sport an NHL
+    hits prop is nhl_hits_1.5_over, no longer pooled into mlb_hit_1.5_over."""
     try:
         from market_taxonomy import canonical_market
         c = canonical_market(market)
         if c:
-            return c
+            return _sport_family(c, sport)
     except Exception:
         pass
-    return market_family(market)
+    return market_family(market, sport)
 
 
 _STATS_CACHE: Optional[Dict[str, Tuple[int, float, float]]] = None
@@ -159,12 +169,12 @@ def proven_negative_families() -> set:
     return out
 
 
-def is_proven_negative(market) -> bool:
+def is_proven_negative(market, sport=None) -> bool:
     """True if this market's family (canonical OR line-stripped) is a proven loser."""
     neg = proven_negative_families()
     if not neg:
         return False
-    return canon_market_family(market) in neg or market_family(market) in neg
+    return canon_market_family(market, sport) in neg or market_family(market, sport) in neg
 
 
 # --- Desk-level (whole-sport) curation -------------------------------------
@@ -212,7 +222,7 @@ def sport_curation_report() -> Dict[str, Dict[str, Any]]:
         if res == "won":
             a["wins"] += 1
         a["net_raw"] += float(net or 0)
-        fam, famL = canon_market_family(p.get("market")), market_family(p.get("market"))
+        fam, famL = canon_market_family(p.get("market"), sport), market_family(p.get("market"), sport)
         if not (fam in neg or famL in neg or fam in over or famL in over):
             a["net_curated"] += float(net or 0)
             a["n_curated"] += 1
@@ -247,7 +257,7 @@ def is_proven_negative_sport(sport) -> bool:
     return bool(sport) and str(sport).upper() in proven_negative_sports()
 
 
-def empirical_calibrate(raw_prob, market) -> Tuple[Optional[float], Dict[str, Any]]:
+def empirical_calibrate(raw_prob, market, sport=None) -> Tuple[Optional[float], Dict[str, Any]]:
     """Bayesian-blend raw_prob toward the family's realized hit rate.
 
     Returns (calibrated_prob, meta). meta['method'] is:
@@ -262,7 +272,7 @@ def empirical_calibrate(raw_prob, market) -> Tuple[Optional[float], Dict[str, An
         return None, {"method": "none"}
     stats = _family_stats()
     # prefer the canonical family (better-pooled), then the line-stripped family
-    for key in (canon_market_family(market), market_family(market)):
+    for key in (canon_market_family(market, sport), market_family(market, sport)):
         s = stats.get(key)
         if s and s[0] >= CAL_MIN_N:
             n, realized, _net = s
@@ -319,7 +329,7 @@ def overconfident_families(min_gap: float = OVERCONF_MIN_GAP, min_n: int = OVERC
             continue
         if not judged(p):
             continue
-        fam = canon_market_family(p.get("market"))
+        fam = canon_market_family(p.get("market"), p.get("sport"))
         pred = p.get("p_predicted")
         if pred is None:
             pred = p.get("prob")
@@ -351,12 +361,12 @@ def overconfident_families(min_gap: float = OVERCONF_MIN_GAP, min_n: int = OVERC
     return out
 
 
-def is_overconfident(market) -> bool:
+def is_overconfident(market, sport=None) -> bool:
     """True if this market's family is provably overconfident (fake edge at any line)."""
     oc = overconfident_families()
     if not oc:
         return False
-    return canon_market_family(market) in oc or market_family(market) in oc
+    return canon_market_family(market, sport) in oc or market_family(market, sport) in oc
 
 
 # Book-prop vocabulary (DraftKings / PrizePicks) -> the ledger's canonical stat

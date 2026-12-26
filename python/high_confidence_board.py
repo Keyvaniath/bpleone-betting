@@ -74,11 +74,11 @@ def _add(out, *, sport, subject, matchup, market, prob, fair, family, source):
         return
     # Guard 1 -- CURATION: never surface a market family the settled ledger proves
     # loses money (e.g. to_hit_hr -122u, k_1plus -189u), no matter the raw hit rate.
-    if pc.is_proven_negative(market):
+    if pc.is_proven_negative(market, sport):     # families are per sport (2026-12-26 audit)
         return
     # Guard 2 -- EMPIRICAL CALIBRATION: blend the raw model prob toward the family's
     # realized hit rate from the ledger, so the displayed number is honest.
-    cal, meta = pc.empirical_calibrate(raw, market)
+    cal, meta = pc.empirical_calibrate(raw, market, sport)
     if cal is None or cal < MIN_PROB:
         return
     # Display the fair price implied by the CALIBRATED prob, so probability and odds

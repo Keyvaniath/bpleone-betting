@@ -100,16 +100,16 @@ V2_MIN_EDGE = 0.02  # min calibrated EV -- clears fair-odds rounding noise, dema
 V3_RULE_DATE = "2026-11-04"
 
 
-def _v2_gate(raw_prob: float, dec_odds: float, market: Any):
+def _v2_gate(raw_prob: float, dec_odds: float, market: Any, sport: Any = None):
     """Curation gate for v2 days. None = excluded; else
     (calibrated_EV, calibrated_prob, why) -- `why` is the full published
     reasoning chain: raw prob, the calibration family's real evidence
     (n settled, realized rate, shift applied), the implied probability at the
     recorded odds, and the edge that cleared the gate. Numbers with sources,
     not vibes."""
-    if pc.is_proven_negative(market) or pc.is_overconfident(market):
+    if pc.is_proven_negative(market, sport) or pc.is_overconfident(market, sport):   # per-sport families
         return None
-    p_cal, meta = pc.empirical_calibrate(raw_prob, market)
+    p_cal, meta = pc.empirical_calibrate(raw_prob, market, sport)
     if p_cal is None:
         p_cal = raw_prob   # unmapped family: raw prob at fair odds = EV 0 -> fails the edge bar
         meta = {"method": "identity (unmapped family)", "family": None}
@@ -382,7 +382,7 @@ def run() -> Dict[str, Any]:
             seen.add(dedup_key)
             p["market_family"] = _family(p.get("market"))
             ungated_by_day.setdefault(day, {})[dedup_key] = p
-            gate = _v2_gate(prob, d, _market_for_cal(p))
+            gate = _v2_gate(prob, d, _market_for_cal(p), p.get("sport"))
             if gate is None:
                 continue
             p["_roi"], p["_p_cal"], p["_why"] = gate
@@ -414,11 +414,11 @@ def run() -> Dict[str, Any]:
         if "_roi" not in p:
             d = _dec(_px(p)) or 1.0
             mk_cal = _market_for_cal(p)
-            gate = _v2_gate(p.get("prob") or 0, d, mk_cal)
+            gate = _v2_gate(p.get("prob") or 0, d, mk_cal, p.get("sport"))
             if gate is not None:
                 p["_roi"], p["_p_cal"], p["_why"] = gate
                 return
-            p_cal, meta = pc.empirical_calibrate(p.get("prob"), mk_cal)
+            p_cal, meta = pc.empirical_calibrate(p.get("prob"), mk_cal, p.get("sport"))
             pc_eff = p_cal if p_cal is not None else (p.get("prob") or 0)
             p["_roi"] = pc_eff * d - 1
             p["_p_cal"] = round(pc_eff, 4)

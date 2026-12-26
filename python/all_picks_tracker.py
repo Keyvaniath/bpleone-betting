@@ -37,6 +37,11 @@ try:
     from market_taxonomy import canonical_market as _canonical_market
 except Exception:  # taxonomy is optional; fall back to the generic family
     _canonical_market = None
+try:
+    from market_taxonomy import sport_family as _sport_family
+except Exception:
+    def _sport_family(family, sport=None):
+        return family
 from team_aliases import same_team as _same_team
 
 
@@ -100,26 +105,29 @@ def _pick_id(source, sport, player_or_matchup, market, date_str):
     return f"{_safe_id(source)}|{_safe_id(sport)}|{_safe_id(player_or_matchup)}|{_safe_id(market)}|{date_str}"
 
 
-def _market_family(market):
-    if not market: return "unknown"
+def _market_family(market, sport=None):
+    """Line-stripped family; NHL / NBA / WNBA families carry the sport (market_taxonomy.sport_family)."""
+    if not market: return _sport_family("unknown", sport)
     m = re.sub(r"_(?:over|under)?_?-?\d+(?:\.\d+)?$", "", str(market))
     m = re.sub(r"_(over|under)$", r"_\1", m)
-    return m.lower() or "unknown"
+    return _sport_family(m.lower() or "unknown", sport)
 
 
-def _canon_family(market):
+def _canon_family(market, sport=None):
     """Canonical (deduplicated) family for a recognized MLB prop, else the generic
     line-stripped family -- so the SAME bet under different names pools into one
     key (1_plus_hr / to_hit_hr_yes / pp_batter_home_runs -> mlb_hr_0.5_over),
-    instead of fragmenting the learning signal across 3-4 families."""
+    instead of fragmenting the learning signal across 3-4 families.
+    (2026-12-26 audit) Pass the pick's sport: an NHL hits prop parsed as mlb_hit_1.5_over and pooled into the
+    MLB family; with the sport it is nhl_hits_1.5_over (see market_taxonomy.sport_family)."""
     if _canonical_market is not None:
         try:
             c = _canonical_market(market)
             if c:
-                return c
+                return _sport_family(c, sport)
         except Exception:
             pass
-    return _market_family(market)
+    return _market_family(market, sport)
 
 
 def _american_to_decimal(a):
@@ -128,7 +136,7 @@ def _american_to_decimal(a):
     return 1 + 100 / abs(a)
 
 
-def _calibrated_prob(raw, market):
+def _calibrated_prob(raw, market, sport=None):
     """Isotonic recalibration of a RAW model prob -> honest prob for `market`,
     keyed by the canonical market family (identity if the family has too little
     settled history).
@@ -147,7 +155,7 @@ def _calibrated_prob(raw, market):
         return None
     try:
         import recalibration as _rc
-        return round(float(_rc.recalibrate(rv, market)), 4)
+        return round(float(_rc.recalibrate(rv, market, sport)), 4)
     except Exception:
         return None
 
@@ -4865,7 +4873,7 @@ def run() -> Dict[str, Any]:
     n_calibrated = 0
     for p in history:
         cal = _calibrated_prob(p.get("p_predicted") if p.get("p_predicted") is not None
-                               else p.get("prob"), p.get("market"))
+                               else p.get("prob"), p.get("market"), p.get("sport"))
         if cal is not None:
             p["p_calibrated"] = cal
             n_calibrated += 1
@@ -5063,7 +5071,7 @@ def run() -> Dict[str, Any]:
     # By market family
     by_mkt: Dict[str, Dict[str, Any]] = {}
     for p in judged:
-        m = _market_family(p.get("market"))
+        m = _market_family(p.get("market"), p.get("sport"))
         b = by_mkt.setdefault(m, {"n": 0, "wins": 0, "losses": 0, "pushes": 0, "net_units": 0.0})
         b["n"] += 1
         if p["result"] == "won": b["wins"] += 1
@@ -5080,7 +5088,7 @@ def run() -> Dict[str, Any]:
     # by_market_family is kept alongside for back-compat / stat continuity.
     by_canon: Dict[str, Dict[str, Any]] = {}
     for p in judged:
-        cm = _canon_family(p.get("market"))
+        cm = _canon_family(p.get("market"), p.get("sport"))
         b = by_canon.setdefault(cm, {"n": 0, "wins": 0, "losses": 0, "pushes": 0, "net_units": 0.0})
         b["n"] += 1
         if p["result"] == "won": b["wins"] += 1

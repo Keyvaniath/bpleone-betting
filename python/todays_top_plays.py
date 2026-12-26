@@ -199,15 +199,24 @@ def _load_family_weights():
         return {}
 
 
-def _market_family(market):
-    """Mirror of all_picks_tracker._market_family so families match the ledger."""
-    if not market: return "unknown"
+def _sport_family(family, sport):
+    try:
+        from market_taxonomy import sport_family
+        return sport_family(family, sport)
+    except Exception:
+        return family
+
+
+def _market_family(market, sport=None):
+    """Mirror of all_picks_tracker._market_family so families match the ledger (NHL / NBA / WNBA families carry
+    the sport since the 2026-12-26 audit)."""
+    if not market: return _sport_family("unknown", sport)
     m = re.sub(r"_(?:over|under)?_?-?\d+(?:\.\d+)?$", "", str(market))
     m = re.sub(r"_(over|under)$", r"_\1", m)
-    return m.lower() or "unknown"
+    return _sport_family(m.lower() or "unknown", sport)
 
 
-def _canon_market_family(market):
+def _canon_market_family(market, sport=None):
     """Canonical family (pools duplicate-named bets: 1_plus_hr / to_hit_hr_yes /
     pp_batter_home_runs -> mlb_hr_0.5_over) when recognized, else the line-stripped
     family. Mirrors all_picks_tracker._canon_family so this board's lookup key
@@ -216,10 +225,10 @@ def _canon_market_family(market):
         from market_taxonomy import canonical_market
         c = canonical_market(market)
         if c:
-            return c
+            return _sport_family(c, sport)
     except Exception:
         pass
-    return _market_family(market)
+    return _market_family(market, sport)
 
 
 def _load_canonical_weights():
@@ -291,7 +300,7 @@ def _load_ungradeable_markets():
     return {k for k, n in voids.items() if n >= UNGRADEABLE_MIN_VOIDS and k not in graded}
 
 
-def _shrink_prob(raw_prob, source, fair_american=None, market=None):
+def _shrink_prob(raw_prob, source, fair_american=None, market=None, sport=None):
     """Two-stage calibration:
 
        1. If a market line is available (fair_american), shrink the raw
@@ -324,9 +333,9 @@ def _shrink_prob(raw_prob, source, fair_american=None, market=None):
         # Prefer the CANONICAL family weight (pooled across duplicate names, so
         # better-sampled); fall back to the line-stripped family for anything not
         # yet canonicalized (game lines, other sports).
-        w_learned = _CANON_W_CACHE.get(_canon_market_family(market))
+        w_learned = _CANON_W_CACHE.get(_canon_market_family(market, sport))
         if w_learned is None:
-            w_learned = _FAMILY_W_CACHE.get(_market_family(market))
+            w_learned = _FAMILY_W_CACHE.get(_market_family(market, sport))
     w = w_learned if w_learned is not None else SOURCE_SHRINKAGE_W.get(source or "", DEFAULT_SHRINKAGE_W)
     market_p = _market_implied_prob(fair_american)
     if market_p is not None:
@@ -369,7 +378,7 @@ def run() -> Dict[str, Any]:
             source = x.get("source")
             # CURATION: never publish a market family proven to lose money over a
             # real sample (e.g. to_hit_hr -92u, k_1plus -84u). ROI, not hit rate.
-            if _market_family(x.get("market")) in _PROVEN_NEG_CACHE:
+            if _market_family(x.get("market"), x.get("sport")) in _PROVEN_NEG_CACHE:
                 n_curated_out += 1
                 continue
             if (str(x.get("sport") or "").upper(), str(x.get("market") or "").lower()) in ungradeable:
@@ -404,7 +413,7 @@ def run() -> Dict[str, Any]:
                                         "actionable": False, "reason": pr["reason"]})
                 continue
             q = pr["quote"]
-            calibrated_prob = _shrink_prob(raw_prob, source, q["american"], market=x.get("market"))
+            calibrated_prob = _shrink_prob(raw_prob, source, q["american"], market=x.get("market"), sport=x.get("sport"))
             if calibrated_prob is None or calibrated_prob < MIN_PROB:
                 rejected["below_min_prob"] = rejected.get("below_min_prob", 0) + 1
                 continue

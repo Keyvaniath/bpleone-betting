@@ -52,8 +52,8 @@ def net(p):
 
 
 def fams(p):
-    m = p.get("market")
-    return {canon_market_family(m), market_family(m)}
+    m, sp = p.get("market"), p.get("sport")      # families are per sport (2026-12-26 audit)
+    return {canon_market_family(m, sp), market_family(m, sp)}
 
 
 def family_stats(pks):
@@ -151,7 +151,7 @@ def _concentration(test, tcut):
             continue
         if p.get("result") not in ("won", "lost"):
             continue
-        fam = canon_market_family(p.get("market"))
+        fam = canon_market_family(p.get("market"), p.get("sport"))
         a = agg.setdefault(fam, [0, 0.0, 0])
         a[0] += 1
         a[1] += net(p)
@@ -242,7 +242,7 @@ def build():
     # ...and the CONSERVATIVE check: held-out, ALSO excluding small-sample-flagged families.
     _flag = {c["family"] for c in concentration.get("flagged_families", [])}
     robust_nets = [net(p) for p in test if not (fams(p) & tcut)
-                   and canon_market_family(p.get("market")) not in _flag
+                   and canon_market_family(p.get("market"), p.get("sport")) not in _flag
                    and p.get("result") in ("won", "lost")]
     holdout_robust_ci = _bootstrap_roi_ci(robust_nets)
 

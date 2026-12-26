@@ -55,8 +55,8 @@ def _net(p):
 
 
 def _fams(p):
-    m = p.get("market")
-    return {canon_market_family(m), market_family(m)}
+    m, sp = p.get("market"), p.get("sport")      # families are per sport (2026-12-26 audit)
+    return {canon_market_family(m, sp), market_family(m, sp)}
 
 
 def _cut_set(picks):
