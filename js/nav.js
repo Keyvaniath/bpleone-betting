@@ -113,6 +113,7 @@ window.etStamp = function (v) {
     { href: "strategy-sim.html",        label: "🎛️ Strategy Simulator" },
     { href: "clv.html",                 label: "🎯 Closing Line Value" },
     { href: "scorecard.html",           label: "📬 Weekly Scorecard" },
+    { href: "skill.html",               label: "🎲 Skill or Luck? (NHL / NBA)" },
     { section: "Lab" },
     { href: "methodology.html",         label: "📐 Methodology" },
     { href: "ml-lab.html",              label: "ML Lab" },
