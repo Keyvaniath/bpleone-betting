@@ -2541,6 +2541,8 @@ def _grade_wnba_team_total(pick: Dict[str, Any], games: List[Dict[str, Any]]) ->
     # UTC-shear dating (see _bball_game_day): the exact day first, the day
     # before only when it is the one candidate
     exact = [g for g in cands if (g.get("date") or "")[:10] == pd]
+    if str(pick.get("sport") or "").upper() == "NBA" and pd >= _NBA_ET_DATED_FROM:
+        cands = exact                   # (2026-12-26 audit) ET-dated NBA pick: its own date only, as for props
     pick_g = exact[:1] or (cands if len(cands) == 1 else [])
     for g in pick_g:
         if stat == "_team_pts":
@@ -2600,7 +2602,9 @@ def _grade_wnba_pick(pick: Dict[str, Any], by_name: Dict[str, Any],
         if eid:
             g = next((x for x in games if str(x.get("id") or "") == eid), None)
         if g is None:
-            g = _find_nhl_game((pick.get("player_or_matchup") or "").strip(), pick.get("date") or "", games)
+            g = _find_nhl_game((pick.get("player_or_matchup") or "").strip(), pick.get("date") or "", games,
+                               et_dated_from=_NBA_ET_DATED_FROM if str(pick.get("sport") or "").upper() == "NBA"
+                               else "9999-12-31")     # WNBA: always UTC-dated (season ended before ET dating)
         if not g or g.get("home_score") is None or g.get("away_score") is None:
             return None
         hs, as_ = g["home_score"], g["away_score"]
@@ -3188,21 +3192,27 @@ def _nhl_stat(source: str, market: str) -> Optional[str]:
     return None
 
 
-def _find_nhl_game(matchup: str, pdate: str, games: List[Dict[str, Any]]):
+def _find_nhl_game(matchup: str, pdate: str, games: List[Dict[str, Any]],
+                   et_dated_from: Optional[str] = None):
+    """The final for this matchup that settles a pick dated `pdate`. (2026-12-26 audit) Only the game ON the
+    pick date, or -- for a pick dated before `et_dated_from` (default _NHL_ET_DATED_FROM), when picks still
+    carried the runner's UTC date -- the day before; never a later game, never a guess between two."""
     parts = re.split(r"\s+@\s+|\s+vs\.?\s+", matchup or "", maxsplit=1, flags=re.IGNORECASE)
     if len(parts) != 2:
         return None
     away, home = parts[0].strip(), parts[1].strip()
+    pdate = str(pdate or "")[:10]
+    allowed = (0,) if pdate >= (et_dated_from or _NHL_ET_DATED_FROM) else (0, 1)
     # Nearest date wins (2026-10-22): the old loop returned the FIRST game
     # within +/-2 days in list order, so a home-and-home pair could grade a
     # pick on the other night. Equal-distance candidates -> None (never guess).
     best, best_d, tie = None, 99, False
     for g in games:
         try:
-            gap = abs((dt.date.fromisoformat((g.get("date") or "")[:10]) - dt.date.fromisoformat(pdate)).days)
+            gap = (dt.date.fromisoformat(pdate) - dt.date.fromisoformat((g.get("date") or "")[:10])).days
         except Exception:
             continue
-        if gap > 2:
+        if gap not in allowed:          # gap = days the game is BEFORE the pick date; a later game never counts
             continue
         ga, gh = g.get("away_abbrev", ""), g.get("home_abbrev", "")
         ga_nm, gh_nm = g.get("away_name", ""), g.get("home_name", "")
@@ -3223,30 +3233,46 @@ def _find_nhl_game(matchup: str, pdate: str, games: List[Dict[str, Any]]):
 
 
 
-def _nearest_row(prec: Optional[Dict[str, Any]], pdate: str, max_days: int = 1) -> Optional[Dict[str, Any]]:
-    """The player's box row closest to the pick date (exact date preferred),
-    within max_days; None when absent or when two rows tie for nearest
-    (ambiguous back-to-back -- never guess)."""
+# First NHL pick date stamped with its game's US/Eastern date (_nhl_intake, 2026-10-22 evening). Before it, picks
+# carried the runner's UTC date, so a late game could sit a day before the pick's date.
+_NHL_ET_DATED_FROM = "2026-10-23"
+
+
+def _pick_day_row(prec: Optional[Dict[str, Any]], pick: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """(2026-12-26 audit) The player's box row that settles this NHL pick: the row ON the pick date; for a
+    legacy pick (dated before _NHL_ET_DATED_FROM, UTC-dated) the day before when the pick date has none. Never
+    a later game: replaces _nearest_row, which (with the rows before the pick dropped) graded a player who sat
+    on 12/22 off his 12/24 game. Pass rows already filtered by _rows_not_before_pick."""
     if not prec:
         return None
+    pdate = str(pick.get("date") or "")[:10]
     try:
-        d0 = dt.date.fromisoformat(str(pdate)[:10])
+        prev = (dt.date.fromisoformat(pdate) - dt.timedelta(days=1)).isoformat()
     except Exception:
         return None
-    scored = []
-    for g in (prec.get("games") or []):
-        try:
-            off = abs((dt.date.fromisoformat(str(g.get("date"))[:10]) - d0).days)
-        except Exception:
-            continue
-        if off <= max_days:
-            scored.append((off, g))
-    if not scored:
-        return None
-    scored.sort(key=lambda x: x[0])
-    if len(scored) > 1 and scored[0][0] == scored[1][0] and scored[0][0] > 0:
-        return None
-    return scored[0][1]
+    days = (pdate,) if pdate >= _NHL_ET_DATED_FROM else (pdate, prev)
+    for day in days:
+        rows = [g for g in (prec.get("games") or []) if str(g.get("date") or "")[:10] == day]
+        if len(rows) == 1:
+            return rows[0]
+        if rows:
+            return None                 # two rows on one date: never guess
+    return None
+
+
+def _utc_stamp_et_day(stamp: Any) -> str:
+    """A recorded_at stamp (naive = the runner's UTC clock) -> its US/Eastern date, EDT/EST-aware ('' when
+    unparseable). (2026-12-26 audit: was a fixed 5-hour offset, an hour off all summer.)"""
+    try:
+        t = dt.datetime.fromisoformat(str(stamp or "")[:19])
+    except Exception:
+        return ""
+    t = t.replace(tzinfo=dt.timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        return t.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+    except Exception:
+        return (t - dt.timedelta(hours=5)).date().isoformat()
 
 
 def _rows_not_before_pick(prec: Optional[Dict[str, Any]], pick: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -3259,11 +3285,9 @@ def _rows_not_before_pick(prec: Optional[Dict[str, Any]], pick: Dict[str, Any]) 
     before that game, are kept. No recorded_at -> rows unchanged."""
     if not prec:
         return prec
-    try:
-        rec = dt.datetime.fromisoformat(str(pick.get("recorded_at") or "")[:19])
-    except Exception:
+    rec_et = _utc_stamp_et_day(pick.get("recorded_at"))
+    if not rec_et:
         return prec
-    rec_et = (rec - dt.timedelta(hours=5)).date().isoformat()   # recorded_at is the runner's UTC clock
     pdate = str(pick.get("date") or "")[:10]
     keep = [g for g in (prec.get("games") or [])
             if not (str(g.get("date") or "")[:10] < pdate and str(g.get("date") or "")[:10] < rec_et)]
@@ -3340,7 +3364,7 @@ def _grade_nhl_pick(pick: Dict[str, Any], by_name: Dict[str, Any],
     ag = re.search(r"ANYTIME_GOAL_(YES|NO)", market) or re.search(r"anytime_goal_(yes|no)", source)
     if ag:
         prec = _rows_not_before_pick(by_name.get(_norm_name(subj)), pick)
-        row = _nearest_row(prec, pdate, max_days=1)
+        row = _pick_day_row(prec, pick)
         if row is None or row.get("goals") is None:
             return None
         scored = row["goals"] >= 1
@@ -3359,9 +3383,9 @@ def _grade_nhl_pick(pick: Dict[str, Any], by_name: Dict[str, Any],
     prec = _rows_not_before_pick(by_name.get(_norm_name(subj)), pick)
     if not prec:
         return None
-    # NEAREST game, not the first within +/-2 days: NHL teams play back-to-backs,
-    # and list order could grade a prop against the adjacent night's game.
-    game = _nearest_row(prec, pdate, max_days=2)
+    # The pick date's own game only (2026-12-26 audit; was the nearest row within +/-2 days, which could
+    # read a back-to-back's other night or, for a player who sat, a LATER game).
+    game = _pick_day_row(prec, pick)
     for game in ([game] if game else []):
         val = game.get(stat)
         if val is None:
