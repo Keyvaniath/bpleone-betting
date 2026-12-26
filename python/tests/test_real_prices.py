@@ -180,3 +180,10 @@ def test_report_coverage_and_cards():
     assert fam[("NHL", "Prop: hits")]["n_book"] == 0 and not fam[("NHL", "Prop: hits")]["free_feed"]
     assert all(c["sport"] in ("NHL", "NBA") for c in rep["coverage"])
     assert len(rep["cards"]) == 2 and rep["cards"][0]["book_american"] == -225
+
+
+def test_card_uses_provenance_for_board_moneylines():
+    p = _pick("ML_AWAY", book_american=150, date="2026-12-26",
+              price_provenance={"class": "A", "book": "draftkings", "observed_at": "2026-12-26T22:01:32"})
+    r = R.card_row(p)
+    assert r["book_source"] == R.BOOK_SOURCE and r["book_captured_at"] == "2026-12-26T22:01:32Z"

@@ -320,6 +320,17 @@ def _label(p: Dict[str, Any]) -> str:
 
 
 def card_row(p: Dict[str, Any]) -> Dict[str, Any]:
+    row = _card_fields(p)
+    prov = p.get("price_provenance") or {}
+    # picks priced before this module (board moneylines) carry the book and time in their provenance
+    if row["book_american"] is not None and not row["book_source"] and str(prov.get("book") or "").lower() == "draftkings":
+        row["book_source"] = BOOK_SOURCE
+    if row["book_american"] is not None and not row["book_captured_at"] and prov.get("class") == "A":
+        row["book_captured_at"] = _utc(prov.get("observed_at"))
+    return row
+
+
+def _card_fields(p: Dict[str, Any]) -> Dict[str, Any]:
     return {k: p.get(k) for k in (
         "pick_id", "sport", "date", "player_or_matchup", "matchup", "market", "prob", "p_calibrated",
         "fair_american", "book_american", "book_source", "book_captured_at", "book_line", "book_status",
