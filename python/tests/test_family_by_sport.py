@@ -95,3 +95,49 @@ def test_real_ledger_nfl_identical_and_mlb_families_mlb_only():
         if sp in ("NHL", "NBA", "WNBA") and fam not in ("ml_home", "ml_away"):
             assert fam.startswith(sp.lower() + "_"), (sp, m, fam)
     assert all(s <= {"MLB", "MLB-PP"} for s in seen_mlb.values()), seen_mlb
+
+
+# --- Rollout: saved state still on the pre-split names ------------------------------------------------------------
+# The boards run before the tracker / self_learn_weights rebuild their files, so right after the merge the saved
+# ledger stats and learned weights still use the old sport-blind names. Until they are rebuilt, lookups fall back to
+# the old name, so the proven-negative / overconfident filters never switch off for a run.
+
+def test_legacy_family_keys():
+    assert MT.legacy_family_keys("nhl_hits_1.5_over")[0] == "mlb_hit_1.5_over"
+    assert "hits_over" in MT.legacy_family_keys("nhl_hits_over")
+    assert "reb_over" in MT.legacy_family_keys("nba_reb_over")
+    assert "blocks_over" in MT.legacy_family_keys("nhl_blocks_over")
+    assert MT.legacy_family_keys("pass_yds_over") == [] and MT.legacy_family_keys("mlb_hit_1.5_over") == []
+
+
+def test_resolve_family_only_while_stale():
+    old = {"reb_over", "mlb_hit_1.5_over", "pass_yds_over"}
+    assert MT.resolve_family("nba_reb_over", old) == "reb_over"
+    assert MT.resolve_family("nhl_hits_1.5_over", old) == "mlb_hit_1.5_over"
+    assert MT.resolve_family("pass_yds_over", old) == "pass_yds_over"
+    # rebuilt table: per-sport keys present -> never fall back (mlb_hit_1.5_over is MLB's own family by then)
+    new = {"nba_reb_over", "nhl_hits_1.5_over", "mlb_hit_1.5_over"}
+    assert MT.resolve_family("nhl_hits_1.5_over", new) == "nhl_hits_1.5_over"
+    assert MT.resolve_family("nhl_blocks_over", new) == "nhl_blocks_over"        # missing, but no fallback
+    assert MT.resolve_family("nhl_hits_2.5_over", new | {"mlb_hit_2.5_over"}) == "nhl_hits_2.5_over"
+
+
+def _ledger_with(block):
+    return {"by_market_family": block, "by_canonical": {}, "picks": []}
+
+
+def test_filters_survive_stale_ledger(monkeypatch):
+    stale = _ledger_with({"reb_over": {"wins": 300, "losses": 500, "net_units": -150.0},
+                          "pass_yds_over": {"wins": 50, "losses": 50, "net_units": 1.0}})
+    monkeypatch.setattr(pc, "_load_ledger", lambda: stale)
+    pc.reset_caches()
+    try:
+        assert pc.is_proven_negative("REB_OVER_8.5", "NBA")          # old name still catches it
+        assert not pc.is_proven_negative("PASS_YDS_OVER_250.5", "NFL")
+        rebuilt = _ledger_with({"nba_reb_over": {"wins": 300, "losses": 500, "net_units": -150.0},
+                                "reb_over": {"wins": 500, "losses": 300, "net_units": 150.0}})
+        monkeypatch.setattr(pc, "_load_ledger", lambda: rebuilt)
+        pc.reset_caches()
+        assert pc.is_proven_negative("REB_OVER_8.5", "NBA")          # per-sport key used once rebuilt
+    finally:
+        pc.reset_caches()

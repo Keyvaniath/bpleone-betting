@@ -155,6 +155,16 @@ def _family_stats() -> Dict[str, Tuple[int, float, float]]:
     return out
 
 
+def _resolve(family):
+    """Look-up key for `family` in the saved ledger stats: the old sport-blind name while those stats predate the
+    2026-12-26 per-sport split (see market_taxonomy.resolve_family), else the family itself."""
+    try:
+        from market_taxonomy import resolve_family
+        return resolve_family(family, _family_stats())
+    except Exception:
+        return family
+
+
 def proven_negative_families() -> set:
     """Families PROVEN to lose money over a real sample (n>=CURATE_MIN_N and
     net_units<=CURATE_MAX_NET). Boards hard-exclude these."""
@@ -174,7 +184,7 @@ def is_proven_negative(market, sport=None) -> bool:
     neg = proven_negative_families()
     if not neg:
         return False
-    return canon_market_family(market, sport) in neg or market_family(market, sport) in neg
+    return _resolve(canon_market_family(market, sport)) in neg or _resolve(market_family(market, sport)) in neg
 
 
 # --- Desk-level (whole-sport) curation -------------------------------------
@@ -273,7 +283,7 @@ def empirical_calibrate(raw_prob, market, sport=None) -> Tuple[Optional[float], 
     stats = _family_stats()
     # prefer the canonical family (better-pooled), then the line-stripped family
     for key in (canon_market_family(market, sport), market_family(market, sport)):
-        s = stats.get(key)
+        s = stats.get(key) or stats.get(_resolve(key))   # saved stats may still be on the pre-split names
         if s and s[0] >= CAL_MIN_N:
             n, realized, _net = s
             # Prefer the per-prediction-bucket ISOTONIC curve (recalibration.py) --
@@ -366,7 +376,7 @@ def is_overconfident(market, sport=None) -> bool:
     oc = overconfident_families()
     if not oc:
         return False
-    return canon_market_family(market, sport) in oc or market_family(market, sport) in oc
+    return _resolve(canon_market_family(market, sport)) in oc or _resolve(market_family(market, sport)) in oc
 
 
 # Book-prop vocabulary (DraftKings / PrizePicks) -> the ledger's canonical stat

@@ -250,6 +250,16 @@ def _load_canonical_weights():
 
 
 _PROVEN_NEG_CACHE = None
+_FAMILY_KEYS_CACHE = None   # every family key in the ledger's by_market_family (staleness check for the split)
+
+
+def _resolve_fam(family, keys):
+    """Old sport-blind key while a saved table predates the 2026-12-26 per-sport split (market_taxonomy.resolve_family)."""
+    try:
+        from market_taxonomy import resolve_family
+        return resolve_family(family, keys or ())
+    except Exception:
+        return family
 CURATE_MIN_N = 25          # need a real sample before calling a family a loser
 CURATE_MAX_NET = -5.0      # lost > 5u over that sample => proven -EV, do not publish
 
@@ -263,6 +273,8 @@ def _load_proven_negative_families():
     if not os.path.exists(p): return set()
     try:
         with open(p) as f: d = json.load(f)
+        global _FAMILY_KEYS_CACHE
+        _FAMILY_KEYS_CACHE = set((d.get("by_market_family") or {}).keys())
         out = set()
         for fam, v in (d.get("by_market_family") or {}).items():
             n = (v.get("wins") or 0) + (v.get("losses") or 0)
@@ -333,9 +345,9 @@ def _shrink_prob(raw_prob, source, fair_american=None, market=None, sport=None):
         # Prefer the CANONICAL family weight (pooled across duplicate names, so
         # better-sampled); fall back to the line-stripped family for anything not
         # yet canonicalized (game lines, other sports).
-        w_learned = _CANON_W_CACHE.get(_canon_market_family(market, sport))
+        w_learned = _CANON_W_CACHE.get(_resolve_fam(_canon_market_family(market, sport), _CANON_W_CACHE))
         if w_learned is None:
-            w_learned = _FAMILY_W_CACHE.get(_market_family(market, sport))
+            w_learned = _FAMILY_W_CACHE.get(_resolve_fam(_market_family(market, sport), _FAMILY_W_CACHE))
     w = w_learned if w_learned is not None else SOURCE_SHRINKAGE_W.get(source or "", DEFAULT_SHRINKAGE_W)
     market_p = _market_implied_prob(fair_american)
     if market_p is not None:
@@ -378,7 +390,7 @@ def run() -> Dict[str, Any]:
             source = x.get("source")
             # CURATION: never publish a market family proven to lose money over a
             # real sample (e.g. to_hit_hr -92u, k_1plus -84u). ROI, not hit rate.
-            if _market_family(x.get("market"), x.get("sport")) in _PROVEN_NEG_CACHE:
+            if _resolve_fam(_market_family(x.get("market"), x.get("sport")), _FAMILY_KEYS_CACHE) in _PROVEN_NEG_CACHE:
                 n_curated_out += 1
                 continue
             if (str(x.get("sport") or "").upper(), str(x.get("market") or "").lower()) in ungradeable:
