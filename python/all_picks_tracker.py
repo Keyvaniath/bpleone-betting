@@ -5159,10 +5159,13 @@ def run() -> Dict[str, Any]:
             if p["result"] == "won": b["wins"] += 1
             elif p["result"] == "lost": b["losses"] += 1
             elif p["result"] == "push": b["pushes"] += 1
-            b["net_units"] = round(b["net_units"] + (p.get("payout_units") or 0), 3)
+            # (2026-12-26) sum unrounded, round once below: rounding the running
+            # total at every pick drifted the record line (NHL +0.10u, NBA -0.07u).
+            b["net_units"] += (p.get("payout_units") or 0)
         else:
             b["pending"] += 1
     for sp, b in by_sport.items():
+        b["net_units"] = round(b["net_units"], 3)
         d = b["wins"] + b["losses"]
         b["hit_rate"] = round(b["wins"] / d, 4) if d > 0 else None
         b["roi_pct"] = round(b["net_units"] / d * 100, 2) if d > 0 else None
