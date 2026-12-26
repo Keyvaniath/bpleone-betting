@@ -1,8 +1,8 @@
-# EdgeStat Daily Summary — 2026-12-25
+# EdgeStat Daily Summary — 2026-12-26
 
 ## 🏥 Model Health: 66.5/100 [OK]
 - Operational but room to improve - check yellow components
-  - 🟢 Calibration Freshness: 100.0/100
+  - 🟢 Calibration Freshness: 99.9/100
   - 🟡 Hit Rate Trend: 61.0/100
   - 🔴 Brier Trend: 21.4/100
   - 🟢 Pipeline Audit: 100.0/100
@@ -10,9 +10,9 @@
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** BALANCED (avg P(home)=0.542)
-- **Total games on board:** 163
-- **Strong home favorites:** 24 | **Strong road dogs:** 12
+- **Regime today:** BALANCED (avg P(home)=0.545)
+- **Total games on board:** 158
+- **Strong home favorites:** 22 | **Strong road dogs:** 10
 
 ## 🎯 Best Bets (sportsbook-priced only)
 - No best bet today: a best bet needs a real sportsbook price — 20 model-only projections excluded (LOL 6, EPL 4, NBA 3, NHL 3, NFL 2, NCAAB 2).
@@ -29,21 +29,21 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 3 desk verdict NO EDGE; NHL: 11 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 7 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 14 desk verdict UNPROVEN; NCAAF: 28 no validated model probability (not from the game-lines desk); NCAAB: 4 no validated model probability (not from the game-lines desk); CWS: 90 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 4 not pre-game; NHL: 11 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 7 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 12 desk verdict UNPROVEN; NCAAF: 28 no validated model probability (not from the game-lines desk); NCAAB: 4 no validated model probability (not from the game-lines desk); CWS: 90 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
-- Hot teams: **7** | Cold teams: **13** | Over-heavy: 0 | Under-heavy: 32
+- Hot teams: **8** | Cold teams: **14** | Over-heavy: 0 | Under-heavy: 29
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (57)
-- RESIDUAL_DIVERGENCE: **17**
+## ⚠️ Anomaly Detector (50)
+- RESIDUAL_DIVERGENCE: **15**
 - STREAK_MISMATCH: **2**
-- STEAM_MOVE: **38**
-  - New York Knicks (NBA): New York Knicks UNDERPERFORMING expected margin by 7.8pts in recent games -- model bias may persist
-  - Miami Heat (NBA): Miami Heat UNDERPERFORMING expected margin by 6.5pts in recent games -- model bias may persist
+- STEAM_MOVE: **33**
   - Denver Nuggets (NBA): Denver Nuggets OUTPERFORMING expected margin by 6.7pts in recent games -- model bias may persist
   - Boston Bruins (NHL): Boston Bruins OUTPERFORMING expected margin by 8.0pts in recent games -- model bias may persist
   - Buffalo Sabres (NHL): Buffalo Sabres on W6 streak but model rates as 46% -- may be undervalued
+  - Buffalo Sabres (NHL): Buffalo Sabres UNDERPERFORMING expected margin by 9.0pts in recent games -- model bias may persist
+  - Carolina Hurricanes (NHL): Carolina Hurricanes UNDERPERFORMING expected margin by 11.7pts in recent games -- model bias may persist
 
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
@@ -55,15 +55,11 @@
   - Utah Mammoth @ Los Angeles Kings : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
   - Vegas Golden Knights @ San Jose Sharks : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
 
-## 🏀 NBA Player Heat (5 HOT / 5 COLD)
-  - 🔥 **Jayson Tatum** (BOS): L5 33.6/6.8/7.2 vs season 26.8/7.6/6.6 [PTS +6.8]
-  - 🔥 **Mikal Bridges** (NY): L5 18.8/3.2/3.8 vs season 12.2/3.7/3.0 [PTS +6.6]
+## 🏀 NBA Player Heat (3 HOT / 1 COLD)
   - 🔥 **Bones Hyland** (MIN): L5 18.6/3.8/4.0 vs season 12.0/2.1/3.3 [PTS +6.6]
   - 🔥 **LaMelo Ball** (MIN): L5 25.8/4.2/9.4 vs season 19.3/4.4/6.6 [PTS +6.5, AST +2.8]
   - 🔥 **Jared McCain** (OKC): L5 20.2/2.6/2.4 vs season 14.5/2.9/1.7 [PTS +5.7]
-  - ❄️ **Jaylen Brown** (PHI): L5 15.4 vs season 22.4 [PTS -7.0, REB -3.1]
   - ❄️ **Nikola Jokic** (DEN): L5 20.8 vs season 24.0 [REB -3.6]
-  - ❄️ **Tyrese Maxey** (PHI): L5 22.0 vs season 24.6 [AST -2.7]
 
 ## 🥊 UFC Fight Matchups (UFC Fight Night: Rodriguez vs. Garcia) — model projection — unvalidated, no sportsbook price, not a recommendation
   - model favourite **Chris Curtis** (32-13-0) vs Geoff Neal
@@ -97,7 +93,7 @@
   - ⚠️ batter_rbis (Brier Δ -0.0052)
 
 ## 🤖 Self-Training Status
-- **NBA**: n=98 games · hit rate 59.2% · bias +6.2pp
-- **NHL**: n=91 games · hit rate 54.9% · bias +4.0pp
+- **NBA**: n=100 games · hit rate 59.0% · bias +7.6pp
+- **NHL**: n=87 games · hit rate 49.4% · bias +4.3pp
 - **MLS**: n=7 games · hit rate 85.7% · bias -27.2pp
 - **EPL**: n=30 games · hit rate 40.0% · bias +0.2pp
