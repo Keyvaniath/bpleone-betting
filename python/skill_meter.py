@@ -22,11 +22,18 @@ is the record so far distinguishable from luck?
     percentages were right, not whether it beat a sportsbook.
   * Calibration: the model's average predicted chance vs the actual hit rate.
 
-Deterministic (fixed seed, no clock, no network). Input data/all_picks_ledger.json,
-output data/skill_meter.json, rendered by skill.html + js/skill_meter.js.
+Which picks (2026-12-26, matches the site's own record line, ledger by_sport / Track
+record "By sport"): every NHL / NBA pick in the working ledger plus the settled NHL / NBA
+picks kept in data/ledger_archive.json (the all-time basis, headline_basis). Voids and
+pending are counted but left out of the record; pushes likewise. Units are the ledger's
+own payout_units (1u flat), so the totals are the site's, not a re-derivation.
+
+Deterministic (fixed seed, no clock, no network). Input data/all_picks_ledger.json +
+data/ledger_archive.json, output data/skill_meter.json, rendered by skill.html +
+js/skill_meter.js.
 Analysis only: EdgeStat never places bets.
 
-    python python/skill_meter.py [--ledger PATH] [--out PATH]
+    python python/skill_meter.py [--ledger PATH] [--archive PATH] [--out PATH]
 """
 from __future__ import annotations
 
@@ -49,6 +56,7 @@ except Exception:  # pragma: no cover - fallback keeps the script standalone
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(HERE, "..", "data")
 LEDGER = os.path.join(DATA_DIR, "all_picks_ledger.json")
+ARCHIVE = os.path.join(DATA_DIR, "ledger_archive.json")
 OUT = os.path.join(DATA_DIR, "skill_meter.json")
 
 SPORTS = ("NHL", "NBA")
@@ -155,14 +163,22 @@ FAMILY_FN: Dict[str, Callable[[str], Any]] = {"NHL": family_nhl, "NBA": family_n
 
 
 # ---------------------------------------------------------------- rows
-def collect(picks: List[dict], sport: str) -> Dict[str, Any]:
-    """Graded rows plus void / pending / push / unpriced counts, per family."""
+def collect(picks: List[dict], sport: str, archived: Optional[List[dict]] = None) -> Dict[str, Any]:
+    """Graded rows plus void / pending / push / unpriced counts, per family.
+
+    `archived` are the settled picks the tracker moved to data/ledger_archive.json;
+    like the ledger's by_sport they count as settled (all-time record)."""
     fam_fn = FAMILY_FN[sport]
     rows: List[dict] = []
     extra = collections.defaultdict(lambda: collections.Counter())
     labels: Dict[str, str] = {}
     latest = ""
-    for p in picks:
+    first = ""
+    first_working = ""
+    arch_dates: List[str] = []
+    n_arch = 0
+    tagged = [(p, False) for p in picks] + [(dict(r, settled=True), True) for r in (archived or [])]
+    for p, from_archive in tagged:
         if str(p.get("sport") or "").upper() != sport:
             continue
         key, label = fam_fn(str(p.get("market") or ""))
@@ -194,12 +210,28 @@ def collect(picks: List[dict], sport: str) -> Dict[str, Any]:
             pp = None
         date = str(p.get("date") or "")[:10]
         latest = max(latest, date)
+        if date:
+            first = min(first, date) if first else date
+            if from_archive:
+                arch_dates.append(date)
+            else:
+                first_working = min(first_working, date) if first_working else date
+        n_arch += from_archive
         won = res == "won"
+        # the ledger's own graded payout (what the site's record line sums); price only if missing
+        pay = p.get("payout_units")
+        try:
+            pay = float(pay) if pay is not None else None
+        except (TypeError, ValueError):
+            pay = None
         rows.append({"family": key, "date": date, "dec": dec, "won": won,
-                     "units": (dec - 1) if won else -1.0,
+                     "units": pay if pay is not None else ((dec - 1) if won else -1.0),
                      "book": p.get("book_american") is not None,
                      "side": side_of(str(p.get("market") or "")), "p_pred": pp})
-    return {"rows": rows, "extra": extra, "labels": labels, "latest": latest}
+    return {"rows": rows, "extra": extra, "labels": labels, "latest": latest, "first": first or None,
+            "first_working": first_working or None, "n_archive": n_arch,
+            "archive_from": min(arch_dates) if arch_dates else None,
+            "archive_to": max(arch_dates) if arch_dates else None}
 
 
 def day_block_ci(rows: List[dict], rng: random.Random, n_boot: int = N_BOOT):
@@ -313,14 +345,17 @@ def desk_verdict(row: Dict[str, Any], p_adj: float, m: int) -> Dict[str, Any]:
 
 
 # ---------------------------------------------------------------- build
-def build(ledger: Dict[str, Any]) -> Dict[str, Any]:
+def build(ledger: Dict[str, Any], archive: Optional[Any] = None) -> Dict[str, Any]:
     picks = ledger.get("picks") or []
+    if isinstance(archive, dict):
+        archive = archive.get("picks") or []
+    archived = [r for r in (archive or []) if isinstance(r, dict)]
     rng = random.Random(SEED)
     desks = []
     market_rows = []   # (desk index, row) for the Holm pass
     latest = ""
     for sport in SPORTS:
-        c = collect(picks, sport)
+        c = collect(picks, sport, archived)
         latest = max(latest, c["latest"])
         rows = c["rows"]
         total_extra = collections.Counter()
@@ -340,7 +375,10 @@ def build(ledger: Dict[str, Any]) -> Dict[str, Any]:
             s.update({"key": f, "label": c["labels"].get(f, f)})
             markets.append(s)
         markets.sort(key=lambda s: (-s["n"], s["key"]))
-        desks.append({"sport": sport, "overall": overall, "price_check": price_check, "markets": markets})
+        scope = {"first_date": c["first"], "first_working_date": c["first_working"], "data_through": c["latest"] or None,
+                 "n_archive": c["n_archive"], "archive_from": c["archive_from"], "archive_to": c["archive_to"]}
+        desks.append({"sport": sport, "overall": overall, "price_check": price_check, "markets": markets,
+                      "scope": scope})
         for s in markets:
             if s.get("tested"):
                 market_rows.append(s)
@@ -366,9 +404,12 @@ def build(ledger: Dict[str, Any]) -> Dict[str, Any]:
         "desk_bar_z": round(z_for_p(ALPHA / max(1, len(dm))), 2),
         "alpha": ALPHA,
         "min_test_n": MIN_TEST_N,
+        "scope": ("Same picks as the site's own per-sport record line (Track record, By sport): every graded "
+                  "pick in the working ledger plus the settled picks kept in the archive; voids, pushes and "
+                  "pending left out of the record."),
         "method": {
-            "units": "1u flat per pick, paid at the real sportsbook price when the ledger has one, "
-                     "else at the model's own fair price (all_picks_tracker._price_american).",
+            "units": "1u flat per pick: the ledger's own graded payout, paid at the real sportsbook price when "
+                     "the ledger has one, else at the model's own fair price (all_picks_tracker._price_american).",
             "luck_test": "Null: each pick's price was fair, so it wins with the chance its own price implies "
                          "(expected payout 0). Variance per pick p0(1-p0)d^2 from the price. z = units / sd; "
                          "two-sided p from the normal curve.",
@@ -390,11 +431,16 @@ def build(ledger: Dict[str, Any]) -> Dict[str, Any]:
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--ledger", default=LEDGER)
+    ap.add_argument("--archive", default=ARCHIVE, help="settled picks moved out of the working ledger ('' = none)")
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args(argv)
     with open(a.ledger, encoding="utf-8") as f:
         ledger = json.load(f)
-    out = build(ledger)
+    archive = None
+    if a.archive and os.path.exists(a.archive):
+        with open(a.archive, encoding="utf-8") as f:
+            archive = json.load(f)
+    out = build(ledger, archive)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, sort_keys=False)
         f.write("\n")

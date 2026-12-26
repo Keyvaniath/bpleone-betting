@@ -1,14 +1,15 @@
 {
- "generated_at": "2026-12-26T23:07:46",
+ "generated_at": "2026-12-26T23:18:02",
  "data_through": "2026-12-25",
- "ledger_generated_at": "2026-12-26T23:07:46",
+ "ledger_generated_at": "2026-12-26T23:18:02",
  "n_market_rows_tested": 22,
  "holm_bar_z": 3.05,
  "desk_bar_z": 2.24,
  "alpha": 0.05,
  "min_test_n": 20,
+ "scope": "Same picks as the site's own per-sport record line (Track record, By sport): every graded pick in the working ledger plus the settled picks kept in the archive; voids, pushes and pending left out of the record.",
  "method": {
-  "units": "1u flat per pick, paid at the real sportsbook price when the ledger has one, else at the model's own fair price (all_picks_tracker._price_american).",
+  "units": "1u flat per pick: the ledger's own graded payout, paid at the real sportsbook price when the ledger has one, else at the model's own fair price (all_picks_tracker._price_american).",
   "luck_test": "Null: each pick's price was fair, so it wins with the chance its own price implies (expected payout 0). Variance per pick p0(1-p0)d^2 from the price. z = units / sd; two-sided p from the normal curve.",
   "interval": "90% interval for units: day-block bootstrap (whole slate days resampled, 2000 draws, seed 20261226), so same-night picks that move together are kept together.",
   "multiple_testing": "Holm correction across all 22 market rows tested (both desks; rows with at least 20 graded picks). Desk totals are corrected across the two desks.",
@@ -19,48 +20,48 @@
   {
    "sport": "NHL",
    "overall": {
-    "n": 2079,
-    "wins": 1395,
+    "n": 2100,
+    "wins": 1403,
     "voids": 53,
     "pending": 64,
     "pushes": 0,
     "unpriced": 0,
-    "losses": 684,
-    "units": 19.21,
-    "roi_pct": 0.9,
-    "hit_pct": 67.1,
-    "breakeven_hit_pct": 66.5,
-    "sd_units": 32.63,
-    "z": 0.59,
-    "p": 0.5562,
+    "losses": 697,
+    "units": 10.02,
+    "roi_pct": 0.5,
+    "hit_pct": 66.8,
+    "breakeven_hit_pct": 66.6,
+    "sd_units": 32.78,
+    "z": 0.31,
+    "p": 0.7599,
     "ci90_units": [
-     -26.0,
-     64.0
+     -36.9,
+     57.5
     ],
-    "n_days": 77,
+    "n_days": 87,
     "n_book_priced": 89,
-    "share_book_pct": 4.3,
-    "avg_pred_pct": 66.4,
-    "n_pred": 2079,
+    "share_book_pct": 4.2,
+    "avg_pred_pct": 66.5,
+    "n_pred": 2100,
     "sides": {
-     "over": 1533,
+     "over": 1546,
      "under": 25
     },
     "tested": true,
-    "hit_pct_pred_rows": 67.1,
-    "calibration_gap_pts": -0.7,
-    "p_holm": 0.5562,
+    "hit_pct_pred_rows": 66.8,
+    "calibration_gap_pts": -0.3,
+    "p_holm": 0.7599,
     "verdict": {
      "code": "cant_tell",
-     "text": "Can't tell yet: ahead so far; need about 21,900 more picks at this pace.",
-     "more_picks": 21900,
+     "text": "Can't tell yet: the average result is so close to break-even that even 20x today's picks may not settle it.",
+     "more_picks": null,
      "target_z": 2.0
     }
    },
    "price_check": {
     "n_book": 89,
-    "n_model": 1990,
-    "share_book_pct": 4.3,
+    "n_model": 2011,
+    "share_book_pct": 4.2,
     "book": {
      "n": 89,
      "wins": 56,
@@ -77,8 +78,8 @@
      "z": 0.11,
      "p": 0.9136,
      "ci90_units": [
-      -11.6,
-      14.6
+      -11.9,
+      12.9
      ],
      "n_days": 28,
      "n_book_priced": 89,
@@ -91,36 +92,36 @@
      "calibration_gap_pts": -3.7
     },
     "model": {
-     "n": 1990,
-     "wins": 1339,
+     "n": 2011,
+     "wins": 1347,
      "voids": 0,
      "pending": 0,
      "pushes": 0,
      "unpriced": 0,
-     "losses": 651,
-     "units": 18.4,
-     "roi_pct": 0.9,
-     "hit_pct": 67.3,
-     "breakeven_hit_pct": 66.7,
-     "sd_units": 31.79,
-     "z": 0.58,
-     "p": 0.5626,
+     "losses": 664,
+     "units": 9.21,
+     "roi_pct": 0.5,
+     "hit_pct": 67.0,
+     "breakeven_hit_pct": 66.8,
+     "sd_units": 31.94,
+     "z": 0.29,
+     "p": 0.7729,
      "ci90_units": [
-      -30.9,
-      72.0
+      -39.2,
+      59.8
      ],
-     "n_days": 75,
+     "n_days": 85,
      "n_book_priced": 0,
      "share_book_pct": 0.0,
      "avg_pred_pct": 66.8,
-     "n_pred": 1990,
+     "n_pred": 2011,
      "sides": {
-      "over": 1533,
+      "over": 1546,
       "under": 25
      },
      "tested": true,
-     "hit_pct_pred_rows": 67.3,
-     "calibration_gap_pts": -0.5
+     "hit_pct_pred_rows": 67.0,
+     "calibration_gap_pts": -0.2
     }
    },
    "markets": [
@@ -140,8 +141,8 @@
      "z": 2.97,
      "p": 0.003,
      "ci90_units": [
-      27.5,
-      88.3
+      26.1,
+      86.7
      ],
      "n_days": 54,
      "n_book_priced": 0,
@@ -178,10 +179,10 @@
      "breakeven_hit_pct": 63.5,
      "sd_units": 15.72,
      "z": 0.49,
-     "p": 0.6211,
+     "p": 0.6213,
      "ci90_units": [
-      -18.4,
-      33.9
+      -19.3,
+      33.7
      ],
      "n_days": 59,
      "n_book_priced": 0,
@@ -205,80 +206,80 @@
      }
     },
     {
-     "n": 411,
-     "wins": 268,
+     "n": 419,
+     "wins": 271,
      "voids": 2,
      "pending": 10,
      "pushes": 0,
      "unpriced": 0,
-     "losses": 143,
-     "units": -29.51,
-     "roi_pct": -7.2,
-     "hit_pct": 65.2,
+     "losses": 148,
+     "units": -33.08,
+     "roi_pct": -7.9,
+     "hit_pct": 64.7,
      "breakeven_hit_pct": 70.0,
-     "sd_units": 13.28,
-     "z": -2.22,
-     "p": 0.0263,
+     "sd_units": 13.42,
+     "z": -2.46,
+     "p": 0.0137,
      "ci90_units": [
-      -51.3,
-      -7.9
+      -57.2,
+      -9.8
      ],
-     "n_days": 59,
+     "n_days": 65,
      "n_book_priced": 0,
      "share_book_pct": 0.0,
      "avg_pred_pct": 70.0,
-     "n_pred": 411,
+     "n_pred": 419,
      "sides": {},
      "tested": true,
-     "hit_pct_pred_rows": 65.2,
-     "calibration_gap_pts": 4.8,
+     "hit_pct_pred_rows": 64.7,
+     "calibration_gap_pts": 5.3,
      "key": "nhl_puck_plus",
      "label": "Puck line +1.5",
-     "p_holm": 0.4997,
+     "p_holm": 0.2466,
      "verdict": {
       "code": "lean_down",
-      "text": "Can't tell yet: behind luck on its own, but not after correcting for 22 markets. Need about 370 more picks at this pace.",
-      "more_picks": 370,
+      "text": "Can't tell yet: behind luck on its own, but not after correcting for 22 markets. Need about 230 more picks at this pace.",
+      "more_picks": 230,
       "target_z": 3.05
      }
     },
     {
-     "n": 174,
-     "wins": 95,
+     "n": 187,
+     "wins": 100,
      "voids": 8,
      "pending": 5,
      "pushes": 0,
      "unpriced": 0,
-     "losses": 79,
-     "units": -21.01,
-     "roi_pct": -12.1,
-     "hit_pct": 54.6,
-     "breakeven_hit_pct": 62.0,
-     "sd_units": 10.37,
-     "z": -2.03,
-     "p": 0.0428,
+     "losses": 87,
+     "units": -26.63,
+     "roi_pct": -14.2,
+     "hit_pct": 53.5,
+     "breakeven_hit_pct": 62.5,
+     "sd_units": 10.64,
+     "z": -2.5,
+     "p": 0.0123,
      "ci90_units": [
-      -37.8,
-      -4.8
+      -44.5,
+      -9.5
      ],
-     "n_days": 62,
+     "n_days": 70,
      "n_book_priced": 0,
      "share_book_pct": 0.0,
-     "avg_pred_pct": 62.0,
-     "n_pred": 174,
+     "avg_pred_pct": 62.5,
+     "n_pred": 187,
      "sides": {
-      "over": 174
+      "over": 187
      },
      "tested": true,
-     "hit_pct_pred_rows": 54.6,
-     "calibration_gap_pts": 7.4,
+     "hit_pct_pred_rows": 53.5,
+     "calibration_gap_pts": 9.0,
      "key": "nhl_blocks",
      "label": "Blocked shots over",
-     "p_holm": 0.7276,
+     "p_holm": 0.246,
      "verdict": {
       "code": "lean_down",
-      "text": "Can't tell yet: behind luck on its own, but not after correcting for 22 markets. Need about 220 more picks at this pace.",
-      "more_picks": 220,
+      "text": "Can't tell yet: behind luck on its own, but not after correcting for 22 markets. Need about 100 more picks at this pace.",
+      "more_picks": 100,
       "target_z": 3.05
      }
     },
@@ -298,8 +299,8 @@
      "z": 0.3,
      "p": 0.7624,
      "ci90_units": [
-      -10.7,
-      16.6
+      -10.9,
+      16.4
      ],
      "n_days": 59,
      "n_book_priced": 0,
@@ -338,8 +339,8 @@
      "z": 0.11,
      "p": 0.9136,
      "ci90_units": [
-      -11.4,
-      14.2
+      -11.8,
+      13.1
      ],
      "n_days": 28,
      "n_book_priced": 89,
@@ -393,7 +394,7 @@
      "calibration_gap_pts": 18.3,
      "key": "nhl_anytime_goal",
      "label": "Anytime goal",
-     "p_holm": 0.252,
+     "p_holm": 0.246,
      "verdict": {
       "code": "lean_down",
       "text": "Can't tell yet: behind luck on its own, but not after correcting for 22 markets. Need about 20 more picks at this pace.",
@@ -417,8 +418,8 @@
      "z": 1.43,
      "p": 0.1528,
      "ci90_units": [
-      -5.0,
-      21.5
+      -4.7,
+      21.2
      ],
      "n_days": 8,
      "n_book_priced": 0,
@@ -439,52 +440,60 @@
       "target_z": 2.0
      }
     }
-   ]
+   ],
+   "scope": {
+    "first_date": "2026-05-26",
+    "first_working_date": "2026-09-30",
+    "data_through": "2026-12-22",
+    "n_archive": 21,
+    "archive_from": "2026-05-26",
+    "archive_to": "2026-06-14"
+   }
   },
   {
    "sport": "NBA",
    "overall": {
-    "n": 4561,
-    "wins": 2982,
+    "n": 4585,
+    "wins": 3000,
     "voids": 56,
     "pending": 80,
     "pushes": 0,
     "unpriced": 0,
-    "losses": 1579,
-    "units": -83.46,
+    "losses": 1585,
+    "units": -81.27,
     "roi_pct": -1.8,
     "hit_pct": 65.4,
     "breakeven_hit_pct": 66.6,
-    "sd_units": 47.9,
-    "z": -1.74,
-    "p": 0.0814,
+    "sd_units": 48.02,
+    "z": -1.69,
+    "p": 0.0906,
     "ci90_units": [
-     -157.6,
-     -8.7
+     -155.8,
+     -5.0
     ],
-    "n_days": 61,
+    "n_days": 63,
     "n_book_priced": 35,
     "share_book_pct": 0.8,
     "avg_pred_pct": 66.7,
-    "n_pred": 4561,
+    "n_pred": 4585,
     "sides": {
-     "over": 1013,
-     "under": 3513
+     "over": 1019,
+     "under": 3531
     },
     "tested": true,
     "hit_pct_pred_rows": 65.4,
     "calibration_gap_pts": 1.3,
-    "p_holm": 0.1628,
+    "p_holm": 0.1812,
     "verdict": {
      "code": "cant_tell",
-     "text": "Can't tell yet: behind so far; need about 1,500 more picks at this pace.",
-     "more_picks": 1500,
+     "text": "Can't tell yet: behind so far; need about 1,900 more picks at this pace.",
+     "more_picks": 1900,
      "target_z": 2.0
     }
    },
    "price_check": {
     "n_book": 35,
-    "n_model": 4526,
+    "n_model": 4550,
     "share_book_pct": 0.8,
     "book": {
      "n": 35,
@@ -502,8 +511,8 @@
      "z": -0.72,
      "p": 0.4686,
      "ci90_units": [
-      -9.9,
-      3.1
+      -10.4,
+      3.7
      ],
      "n_days": 17,
      "n_book_priced": 35,
@@ -516,76 +525,76 @@
      "calibration_gap_pts": 9.4
     },
     "model": {
-     "n": 4526,
-     "wins": 2962,
+     "n": 4550,
+     "wins": 2980,
      "voids": 0,
      "pending": 0,
      "pushes": 0,
      "unpriced": 0,
-     "losses": 1564,
-     "units": -80.19,
-     "roi_pct": -1.8,
-     "hit_pct": 65.4,
+     "losses": 1570,
+     "units": -78.0,
+     "roi_pct": -1.7,
+     "hit_pct": 65.5,
      "breakeven_hit_pct": 66.7,
-     "sd_units": 47.68,
-     "z": -1.68,
-     "p": 0.0926,
+     "sd_units": 47.8,
+     "z": -1.63,
+     "p": 0.1028,
      "ci90_units": [
-      -150.2,
-      -5.1
+      -152.9,
+      -1.6
      ],
-     "n_days": 61,
+     "n_days": 63,
      "n_book_priced": 0,
      "share_book_pct": 0.0,
      "avg_pred_pct": 66.7,
-     "n_pred": 4526,
+     "n_pred": 4550,
      "sides": {
-      "over": 1013,
-      "under": 3513
+      "over": 1019,
+      "under": 3531
      },
      "tested": true,
-     "hit_pct_pred_rows": 65.4,
-     "calibration_gap_pts": 1.3
+     "hit_pct_pred_rows": 65.5,
+     "calibration_gap_pts": 1.2
     }
    },
    "markets": [
     {
-     "n": 834,
-     "wins": 544,
+     "n": 840,
+     "wins": 550,
      "voids": 21,
      "pending": 15,
      "pushes": 0,
      "unpriced": 0,
      "losses": 290,
-     "units": -24.07,
-     "roi_pct": -2.9,
-     "hit_pct": 65.2,
+     "units": -21.6,
+     "roi_pct": -2.6,
+     "hit_pct": 65.5,
      "breakeven_hit_pct": 67.2,
-     "sd_units": 20.21,
-     "z": -1.19,
-     "p": 0.2336,
+     "sd_units": 20.27,
+     "z": -1.07,
+     "p": 0.2866,
      "ci90_units": [
-      -57.5,
-      8.8
+      -55.4,
+      12.6
      ],
-     "n_days": 60,
+     "n_days": 62,
      "n_book_priced": 0,
      "share_book_pct": 0.0,
      "avg_pred_pct": 67.2,
-     "n_pred": 834,
+     "n_pred": 840,
      "sides": {
-      "under": 834
+      "under": 840
      },
      "tested": true,
-     "hit_pct_pred_rows": 65.2,
-     "calibration_gap_pts": 2.0,
+     "hit_pct_pred_rows": 65.5,
+     "calibration_gap_pts": 1.7,
      "key": "nba_prop_pra",
      "label": "Props: Points + rebounds + assists",
      "p_holm": 1.0,
      "verdict": {
       "code": "cant_tell",
-      "text": "Can't tell yet: behind so far; need about 1,600 more picks at this pace.",
-      "more_picks": 1600,
+      "text": "Can't tell yet: behind so far; need about 2,100 more picks at this pace.",
+      "more_picks": 2100,
       "target_z": 2.0
      }
     },
@@ -605,8 +614,8 @@
      "z": 2.17,
      "p": 0.0296,
      "ci90_units": [
-      8.0,
-      72.4
+      10.3,
+      73.3
      ],
      "n_days": 54,
      "n_book_priced": 0,
@@ -621,7 +630,7 @@
      "calibration_gap_pts": -4.0,
      "key": "nba_team_total",
      "label": "Team totals",
-     "p_holm": 0.5328,
+     "p_holm": 0.5032,
      "verdict": {
       "code": "lean_up",
       "text": "Can't tell yet: ahead of luck on its own, but not after correcting for 22 markets. Need about 660 more picks at this pace.",
@@ -645,8 +654,8 @@
      "z": -1.64,
      "p": 0.1007,
      "ci90_units": [
-      -59.6,
-      -1.8
+      -60.6,
+      -0.4
      ],
      "n_days": 56,
      "n_book_priced": 0,
@@ -671,36 +680,36 @@
      }
     },
     {
-     "n": 473,
+     "n": 477,
      "wins": 315,
      "voids": 4,
      "pending": 8,
      "pushes": 0,
      "unpriced": 0,
-     "losses": 158,
-     "units": -0.65,
-     "roi_pct": -0.1,
-     "hit_pct": 66.6,
-     "breakeven_hit_pct": 66.7,
-     "sd_units": 15.42,
-     "z": -0.04,
-     "p": 0.9664,
+     "losses": 162,
+     "units": -4.65,
+     "roi_pct": -1.0,
+     "hit_pct": 66.0,
+     "breakeven_hit_pct": 66.6,
+     "sd_units": 15.49,
+     "z": -0.3,
+     "p": 0.7641,
      "ci90_units": [
-      -23.6,
-      19.8
+      -27.2,
+      17.9
      ],
-     "n_days": 59,
+     "n_days": 61,
      "n_book_priced": 0,
      "share_book_pct": 0.0,
-     "avg_pred_pct": 66.7,
-     "n_pred": 473,
+     "avg_pred_pct": 66.6,
+     "n_pred": 477,
      "sides": {
       "over": 78,
-      "under": 395
+      "under": 399
      },
      "tested": true,
-     "hit_pct_pred_rows": 66.6,
-     "calibration_gap_pts": 0.1,
+     "hit_pct_pred_rows": 66.0,
+     "calibration_gap_pts": 0.6,
      "key": "nba_prop_tov",
      "label": "Props: Turnovers",
      "p_holm": 1.0,
@@ -719,7 +728,7 @@
      "pushes": 0,
      "unpriced": 0,
      "losses": 162,
-     "units": -60.21,
+     "units": -60.22,
      "roi_pct": -15.4,
      "hit_pct": 58.5,
      "breakeven_hit_pct": 69.1,
@@ -727,8 +736,8 @@
      "z": -4.56,
      "p": 0.0,
      "ci90_units": [
-      -81.6,
-      -38.3
+      -83.6,
+      -38.1
      ],
      "n_days": 56,
      "n_book_priced": 0,
@@ -750,36 +759,36 @@
      }
     },
     {
-     "n": 377,
-     "wins": 255,
+     "n": 385,
+     "wins": 263,
      "voids": 4,
      "pending": 6,
      "pushes": 0,
      "unpriced": 0,
      "losses": 122,
-     "units": 0.1,
-     "roi_pct": 0.0,
-     "hit_pct": 67.6,
-     "breakeven_hit_pct": 67.6,
-     "sd_units": 13.49,
-     "z": 0.01,
-     "p": 0.9942,
+     "units": 4.14,
+     "roi_pct": 1.1,
+     "hit_pct": 68.3,
+     "breakeven_hit_pct": 67.5,
+     "sd_units": 13.64,
+     "z": 0.3,
+     "p": 0.7616,
      "ci90_units": [
-      -19.5,
-      18.7
+      -16.8,
+      24.5
      ],
-     "n_days": 60,
+     "n_days": 62,
      "n_book_priced": 0,
      "share_book_pct": 0.0,
-     "avg_pred_pct": 67.6,
-     "n_pred": 377,
+     "avg_pred_pct": 67.5,
+     "n_pred": 385,
      "sides": {
       "over": 61,
-      "under": 316
+      "under": 324
      },
      "tested": true,
-     "hit_pct_pred_rows": 67.6,
-     "calibration_gap_pts": -0.0,
+     "hit_pct_pred_rows": 68.3,
+     "calibration_gap_pts": -0.8,
      "key": "nba_prop_3pm",
      "label": "Props: 3-pointers made",
      "p_holm": 1.0,
@@ -806,8 +815,8 @@
      "z": 1.52,
      "p": 0.1278,
      "ci90_units": [
-      0.7,
-      29.3
+      1.6,
+      30.5
      ],
      "n_days": 57,
      "n_book_priced": 0,
@@ -847,8 +856,8 @@
      "z": -0.26,
      "p": 0.7916,
      "ci90_units": [
-      -20.3,
-      14.2
+      -19.3,
+      14.5
      ],
      "n_days": 54,
      "n_book_priced": 0,
@@ -872,42 +881,42 @@
      }
     },
     {
-     "n": 211,
-     "wins": 146,
+     "n": 215,
+     "wins": 150,
      "voids": 0,
      "pending": 3,
      "pushes": 0,
      "unpriced": 0,
      "losses": 65,
-     "units": 5.91,
-     "roi_pct": 2.8,
-     "hit_pct": 69.2,
-     "breakeven_hit_pct": 67.3,
-     "sd_units": 10.14,
-     "z": 0.58,
-     "p": 0.5602,
+     "units": 7.6,
+     "roi_pct": 3.5,
+     "hit_pct": 69.8,
+     "breakeven_hit_pct": 67.4,
+     "sd_units": 10.23,
+     "z": 0.74,
+     "p": 0.4574,
      "ci90_units": [
-      -12.1,
-      24.0
+      -9.3,
+      25.2
      ],
-     "n_days": 50,
+     "n_days": 52,
      "n_book_priced": 0,
      "share_book_pct": 0.0,
-     "avg_pred_pct": 67.3,
-     "n_pred": 211,
+     "avg_pred_pct": 67.4,
+     "n_pred": 215,
      "sides": {
-      "over": 211
+      "over": 215
      },
      "tested": true,
-     "hit_pct_pred_rows": 69.2,
-     "calibration_gap_pts": -1.9,
+     "hit_pct_pred_rows": 69.8,
+     "calibration_gap_pts": -2.4,
      "key": "nba_prop_steals",
      "label": "Props: Steals",
      "p_holm": 1.0,
      "verdict": {
       "code": "cant_tell",
-      "text": "Can't tell yet: ahead so far; need about 2,300 more picks at this pace.",
-      "more_picks": 2300,
+      "text": "Can't tell yet: ahead so far; need about 1,400 more picks at this pace.",
+      "more_picks": 1400,
       "target_z": 2.0
      }
     },
@@ -927,7 +936,7 @@
      "z": -1.5,
      "p": 0.134,
      "ci90_units": [
-      -29.7,
+      -30.2,
       1.5
      ],
      "n_days": 43,
@@ -952,43 +961,43 @@
      }
     },
     {
-     "n": 144,
+     "n": 146,
      "wins": 95,
      "voids": 0,
      "pending": 2,
      "pushes": 0,
      "unpriced": 0,
-     "losses": 49,
-     "units": 4.0,
-     "roi_pct": 2.8,
-     "hit_pct": 66.0,
-     "breakeven_hit_pct": 64.2,
-     "sd_units": 8.98,
-     "z": 0.45,
-     "p": 0.6563,
+     "losses": 51,
+     "units": 2.0,
+     "roi_pct": 1.4,
+     "hit_pct": 65.1,
+     "breakeven_hit_pct": 64.1,
+     "sd_units": 9.04,
+     "z": 0.22,
+     "p": 0.8253,
      "ci90_units": [
-      -9.7,
-      18.1
+      -11.7,
+      16.5
      ],
-     "n_days": 54,
+     "n_days": 56,
      "n_book_priced": 0,
      "share_book_pct": 0.0,
      "avg_pred_pct": 64.2,
-     "n_pred": 144,
+     "n_pred": 146,
      "sides": {
-      "over": 58,
+      "over": 60,
       "under": 86
      },
      "tested": true,
-     "hit_pct_pred_rows": 66.0,
-     "calibration_gap_pts": -1.8,
+     "hit_pct_pred_rows": 65.1,
+     "calibration_gap_pts": -0.9,
      "key": "nba_prop_ast",
      "label": "Props: Assists",
      "p_holm": 1.0,
      "verdict": {
       "code": "cant_tell",
-      "text": "Can't tell yet: ahead so far; need about 2,800 more picks at this pace.",
-      "more_picks": 2800,
+      "text": "Can't tell yet: the average result is so close to break-even that even 20x today's picks may not settle it.",
+      "more_picks": null,
       "target_z": 2.0
      }
     },
@@ -1008,8 +1017,8 @@
      "z": -1.46,
      "p": 0.1447,
      "ci90_units": [
-      -25.5,
-      0.3
+      -26.2,
+      0.2
      ],
      "n_days": 28,
      "n_book_priced": 0,
@@ -1049,7 +1058,7 @@
      "z": -0.74,
      "p": 0.4599,
      "ci90_units": [
-      -15.7,
+      -16.2,
       6.8
      ],
      "n_days": 42,
@@ -1089,8 +1098,8 @@
      "z": -0.72,
      "p": 0.4686,
      "ci90_units": [
-      -9.7,
-      3.2
+      -9.9,
+      3.4
      ],
      "n_days": 17,
      "n_book_priced": 35,
@@ -1149,7 +1158,15 @@
       "text": "Too few picks to test (under 20 graded)."
      }
     }
-   ]
+   ],
+   "scope": {
+    "first_date": "2026-06-03",
+    "first_working_date": "2026-10-22",
+    "data_through": "2026-12-25",
+    "n_archive": 24,
+    "archive_from": "2026-06-03",
+    "archive_to": "2026-06-04"
+   }
   }
  ],
  "note": "Analysis only: EdgeStat never places bets. Informational only, 21+."
