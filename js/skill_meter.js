@@ -48,12 +48,12 @@
       '<p class="vd">' + E(v.text) + '</p>' + (r.tested ? meter(r.z, bar) : '') +
       '<dl><dt>Record</dt><dd>' + record(r) + '</dd>' +
       '<dt>Units (ROI)</dt><dd>' + U(r.units) + (r.n ? ' (' + SG(r.roi_pct, '%') + ')' : '') + '</dd>' +
-      '<dt>Luck test z</dt><dd>' + SG(r.z) + '</dd>' +
-      '<dt>p / after correction</dt><dd>' + P(r.p) + ' / ' + (r.p_holm == null ? 'not tested' : P(r.p_holm)) + '</dd>' +
+      '<dt>Luck z</dt><dd>' + SG(r.z) + '</dd>' +
+      '<dt>p / corrected</dt><dd>' + P(r.p) + ' / ' + (r.p_holm == null ? 'not tested' : P(r.p_holm)) + '</dd>' +
       '<dt>90% range</dt><dd>' + range(r.ci90_units) + '</dd>' +
-      '<dt>Model said / hit</dt><dd>' + cal + '</dd>' +
-      '<dt>Break-even hit</dt><dd>' + (r.breakeven_hit_pct == null ? '–' : r.breakeven_hit_pct + '%') + '</dd>' +
-      '<dt>Real book price</dt><dd>' + (r.n ? r.share_book_pct + '%' : '–') + '</dd>' +
+      '<dt>Model / hit</dt><dd>' + cal + '</dd>' +
+      '<dt>Break-even</dt><dd>' + (r.breakeven_hit_pct == null ? '–' : r.breakeven_hit_pct + '%') + '</dd>' +
+      '<dt>Book price</dt><dd>' + (r.n ? r.share_book_pct + '%' : '–') + '</dd>' +
       (sides(r) ? '<dt>Sides</dt><dd>' + sides(r) + '</dd>' : '') +
       '</dl></div>';
     return h;
