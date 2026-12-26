@@ -2352,6 +2352,12 @@ def _bball_stat(market: str):
     (pts/reb/ast/fg3m/stl/blk/to), a combo sentinel (_blk_stl/_pra/_reb_ast/_dd),
     or a team-total sentinel (_home_total/_away_total)."""
     m = (market or "").lower()
+    # DOUBLE_DOUBLE_YES / _NO and TRIPLE_DOUBLE_YES / _NO (2026-12-26 audit): no over/under and no number in
+    # the market, so every one of these (new 12/21) parsed with no side and sat pending until it voided as
+    # "unsettleable". YES = the count of 10+ categories reaches 2 (3), i.e. over 0.5 on a yes/no reading.
+    yn = re.search(r"(double|triple)_double_(yes|no)", m)
+    if yn:
+        return ("_dd" if yn.group(1) == "double" else "_td"), 0.5, ("over" if yn.group(2) == "yes" else "under")
     side = "under" if "under" in m else ("over" if "over" in m else None)
     # The LINE is the number after over/under (e.g. 3pm_under_3.5 -> 3.5). Never
     # the first digit, or "3PM"/"blk_stl" would be mis-read as the line.
@@ -2399,9 +2405,10 @@ def _bball_value(stat: str, game: Dict[str, Any]):
     if stat == "_pts_reb":
         if all(game.get(k) is None for k in ("pts", "reb")): return None
         return (game.get("pts") or 0) + (game.get("reb") or 0)
-    if stat == "_dd":
+    if stat in ("_dd", "_td"):
+        if all(game.get(k) is None for k in ("pts", "reb", "ast")): return None
         cats = [game.get(k) or 0 for k in ("pts", "reb", "ast", "stl", "blk")]
-        return 1.0 if sum(1 for c in cats if c >= 10) >= 2 else 0.0
+        return 1.0 if sum(1 for c in cats if c >= 10) >= (2 if stat == "_dd" else 3) else 0.0
     return game.get(stat)
 
 
@@ -2420,6 +2427,14 @@ def _bball_game_day(pick: Dict[str, Any], dates: set, games: List[Dict[str, Any]
     if pd in dates and prev not in dates:
         return pd
     if prev in dates and pd not in dates:
+        # (2026-12-26 audit) Not when the pick's own game is a final ON the pick date: the player simply has no
+        # row for it (sat out), and the day-before row is another game -- 80 NBA props since 11/4 were graded
+        # off the previous night (e.g. Anthony Davis DD 12/23 CLE @ WSH off his 12/22 TOR @ WSH line).
+        mu = _norm_bball_matchup(pick.get("matchup") or "")
+        if mu and any(str(g.get("date"))[:10] == pd
+                      and _norm_bball_matchup(f"{g.get('away_abbrev','')} @ {g.get('home_abbrev','')}") == mu
+                      for g in games):
+            return None
         return prev if (not rec or rec <= pd) else None
     if pd in dates and prev in dates:
         mu = _norm_bball_matchup(pick.get("matchup") or "")

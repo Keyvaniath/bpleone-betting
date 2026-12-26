@@ -46,3 +46,27 @@ def test_nhl_utc_shear_row_kept_when_recorded_before_it():
     pick = {"sport": "NHL", "player_or_matchup": "x y", "market": "HITS_OVER_1.5",
             "source": "nhl_skater_hits_over_1.5", "date": "2026-12-22", "recorded_at": "2026-12-21T15:00:00"}
     assert T._grade_nhl_pick(pick, by, []) == "won"
+
+
+def test_double_and_triple_double_yes_no_parse_and_grade():
+    assert T._bball_stat("DOUBLE_DOUBLE_YES") == ("_dd", 0.5, "over")
+    assert T._bball_stat("DOUBLE_DOUBLE_NO") == ("_dd", 0.5, "under")
+    assert T._bball_stat("TRIPLE_DOUBLE_YES") == ("_td", 0.5, "over")
+    by = {"victor wembanyama": {"games": [{"date": "2026-12-23", "pts": 25, "reb": 16, "ast": 3, "stl": 1, "blk": 4}]}}
+    p = {"sport": "NBA", "player_or_matchup": "victor wembanyama", "market": "DOUBLE_DOUBLE_YES",
+         "date": "2026-12-23", "recorded_at": "2026-12-23T12:00:00"}
+    assert T._grade_wnba_prop(p, by, []) == "won"
+    p = dict(p, market="TRIPLE_DOUBLE_YES")
+    assert T._grade_wnba_prop(p, by, []) == "lost"
+
+
+def test_nba_prop_not_graded_off_the_night_before_when_its_game_was_played():
+    by = {"anthony davis": {"games": [{"date": "2026-12-22", "pts": 15, "reb": 16, "ast": 2}]}}
+    games = [{"date": "2026-12-22", "away_abbrev": "TOR", "home_abbrev": "WSH"},
+             {"date": "2026-12-23", "away_abbrev": "CLE", "home_abbrev": "WSH"}]
+    p = {"sport": "NBA", "player_or_matchup": "anthony davis", "market": "DOUBLE_DOUBLE_YES", "matchup": "CLE @ WAS",
+         "date": "2026-12-23", "recorded_at": "2026-12-23T12:00:00"}
+    assert T._grade_wnba_prop(p, by, games) is None
+    # an old UTC-dated pick (its game is NOT a final on the pick date) still reads the day before
+    p2 = dict(p, matchup="TOR @ WSH")
+    assert T._grade_wnba_prop(p2, by, games) == "won"
