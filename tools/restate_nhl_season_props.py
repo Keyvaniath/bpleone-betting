@@ -16,6 +16,17 @@ tools/restate_nhl_season_evidence.json (game, stat value, old -> new, and the of
                 player with no game that day; 3 puck lines / 3rd-period totals written two days after their game.
                 The pick leaves W-L and units; the old grade is kept under outcome.graded_off_wrong_game.
 
+Second pass (same day): 8 more picks, from the official NHL per-game figures and the team alias matcher
+(python/team_aliases.py, which replaces the part-of-a-name team test):
+  regrade (2): Garnet Hathaway hits over 2.5 on 11/14 (ESPN's revised 3 hits; the official NHL boxscore says 2:
+                won -> lost); the Clippers team total under 119.5 on 11/02 written 'LA' (graded off Toronto's 125;
+                the Clippers scored 118: lost -> won -- the tracker's own team-total pass makes the same flip once
+                the alias table is merged, and this script then skips it).
+  void    (3): NYI @ NYR puck line on 10/22 (no such game; graded off LA @ NYI), two MIA @ LA team totals dated
+                11/03 (no such game that day; graded off MIA @ LAL).
+  reverify (3): result unchanged, the record's game corrected (PHI @ OTT puck line on 11/19 graded off LA @ TOR;
+                two Clippers 'LA' team totals graded off the opponent's score with the same result).
+
     python tools/restate_nhl_season_props.py                  # dry run: prints every change, writes nothing
     python tools/restate_nhl_season_props.py --apply          # writes data/all_picks_ledger.json
     python tools/restate_nhl_season_props.py --undo data/backup/restate_nhl_season.<stamp>.undo.json
@@ -44,14 +55,17 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.join(ROOT, "python"))
 import all_picks_tracker as T  # noqa: E402
 
-TAG = "restate 2026-12-26: NHL pick graded off the wrong game (full season)"
+TAG = "restate 2026-12-26: NHL pick graded off the wrong game (full season)"   # also tags the second pass's picks
 EVIDENCE = os.path.join(HERE, "restate_nhl_season_evidence.json")
 BACKUP_DIR = os.path.join(ROOT, "data", "backup")
 
 
 def grader_fixed() -> bool:
-    """PR #65's NHL grader: pick-date row only (_pick_day_row) with the ET-dating cut-over constant."""
-    return hasattr(T, "_pick_day_row") and hasattr(T, "_NHL_ET_DATED_FROM") and not hasattr(T, "_nearest_row")
+    """PR #65's NHL grader (pick-date row only: _pick_day_row, with the ET-dating cut-over constant) and the team
+    alias matcher (_same_team): a voided pick is retried by every tracker run, so with the old part-of-a-name
+    matcher the NYI @ NYR puck line would re-settle off LA @ NYI."""
+    return (hasattr(T, "_pick_day_row") and hasattr(T, "_NHL_ET_DATED_FROM") and not hasattr(T, "_nearest_row")
+            and hasattr(T, "_same_team"))
 
 
 def _sha(path: str) -> str:
@@ -79,6 +93,9 @@ def _state(p, e):
     verify = str((p.get("outcome") or {}).get("verify") or "")
     if e["action"] == "void" and p.get("voided") and not p.get("settled"):
         return "already void"
+    if (e["action"] == "reverify" and p.get("settled") and not p.get("voided") and p.get("result") == e["to"]
+            and verify == e["outcome"]["verify"]):
+        return "already correct (re-graded by the tracker)"
     if (e["action"] == "regrade" and p.get("settled") and not p.get("voided") and p.get("result") == e["to"]
             and verify.endswith(" on " + pd)):
         return "already correct (re-graded by the tracker)"
@@ -102,6 +119,9 @@ def _restate(p, e, now):
         p["voided_reason"] = note
         p["outcome"] = {"no_action": note, "graded_off_wrong_game": old_out}
         new = "void"
+    elif e["action"] == "reverify":       # same result, the right game on the record; units unchanged
+        new = e["to"]
+        p["outcome"] = dict(e["outcome"], check=f"re-verified ({new} unchanged): was graded off {old_out.get('verify')}")
     else:
         dec = T._american_to_decimal(T._price_american(p))
         if dec is None:
@@ -147,15 +167,14 @@ def main(argv=None):
         return undo(args.undo, args.force)
     if not grader_fixed():
         sys.exit("refusing to run: all_picks_tracker lacks PR #65's NHL grader fix (_pick_day_row / "
-                 "_NHL_ET_DATED_FROM); merge it first")
+                 "_NHL_ET_DATED_FROM) or the team alias matcher (_same_team); merge both first")
     with open(args.evidence) as f:
         manifest = json.load(f)["picks"]
     with open(args.ledger) as f:
         doc = json.load(f)
     by_id = {p.get("pick_id"): p for p in (doc.get("picks") or [])}
     now = dt.datetime.now().isoformat(timespec="seconds")
-    before = {"won": 0, "lost": 0, "units": 0.0}
-    after = {"won": 0, "lost": 0, "void": 0, "units": 0.0}
+    tot = {}
     done, skipped = [], []
     for e in manifest:
         p = by_id.get(e["pick_id"])
@@ -171,17 +190,20 @@ def main(argv=None):
         if new is None:
             skipped.append((e["pick_id"], "no price on record"))
             continue
+        before, after = tot.setdefault(e.get("sport") or "NHL", ({"won": 0, "lost": 0, "units": 0.0},
+                                                                  {"won": 0, "lost": 0, "void": 0, "units": 0.0}))
         before[e["was"]] += 1
         before["units"] += b_units
         after[new] += 1
         after["units"] += float(p.get("payout_units") or 0) if new != "void" else 0.0
         done.append(e["pick_id"])
-        print(f"  {e['action']:7s} {e['was']:4s} -> {new:4s}  {e['pick_id']}  [{e['cause']}]")
+        print(f"  {e['action']:8s} {e['was']:4s} -> {new:4s}  {e['pick_id']}  [{e['cause']}]")
     print(f"\n{len(done)} restated, {len(skipped)} skipped")
     for pid, why in skipped:
         print(f"  skipped {pid}: {why}")
-    print(f"these picks before: {before['won']}-{before['lost']}, {before['units']:+.3f}u")
-    print(f"these picks after:  {after['won']}-{after['lost']}, {after['void']} void, {after['units']:+.3f}u")
+    for sport, (before, after) in sorted(tot.items()):
+        print(f"{sport} picks before: {before['won']}-{before['lost']}, {before['units']:+.3f}u")
+        print(f"{sport} picks after:  {after['won']}-{after['lost']}, {after['void']} void, {after['units']:+.3f}u")
     if not args.apply:
         print("dry run: nothing written (add --apply to write the ledger)")
         return 0

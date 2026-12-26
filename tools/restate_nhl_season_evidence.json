@@ -1,6 +1,6 @@
 {
  "audit": "2026-12-26",
- "about": "NHL picks re-graded with PR #65 rules (pick-date game only) against the full season of box scores rebuilt from git history of data/nhl_player_gamelogs.json and data/nhl_historical.json; official_check = api-web.nhle.com boxscore numbers as fetched by python/nhl_skaters.py, recovered from the git history of data/nhl_skater_rates.json (available from 2026-11-02) and data/nhl_xg_games.json finals",
+ "about": "NHL picks re-graded with PR #65 rules (pick-date game only) against the full season of box scores rebuilt from git history of data/nhl_player_gamelogs.json and data/nhl_historical.json; official_check = api-web.nhle.com boxscore numbers as fetched by python/nhl_skaters.py, recovered from the git history of data/nhl_skater_rates.json (available from 2026-11-02) and data/nhl_xg_games.json finals; second pass (2026-12-26, later): NHL skater props from 11/02 checked against the official per-game figures decoded from the git history of data/nhl_skater_rates.json (13,251 skater-games; 1,040 settled props checked, 1 grade differs); game-level NHL/NBA picks re-matched with the team alias table (python/team_aliases.py) against the season's finals rebuilt from the git history of data/nhl_historical.json, data/nba_historical.json and data/game_finals_nba.json. action 'reverify' = result unchanged, the record's game is corrected.",
  "causes": {
   "prev_game_before_box": "graded the evening of the game, before that night's box score existed, off the player's previous game (2+ days earlier)",
   "prev_game_before_box_b2b": "graded the evening of the game, before that night's box score existed, off the player's game the night before (back-to-back)",
@@ -9,7 +9,13 @@
   "outage_stale_matchup": "written during the Sept 22-Oct 22 data outage on a stale matchup; the player had no game on the pick date (or a game already over when the pick was written); graded at recovery off another day's game",
   "game_not_on_pick_date": "the matchup's game was two days before the pick was written; graded off that finished game",
   "wrong_game_matched": "matched to another game within two days (e.g. 'Ottawa Senators' read as TOR); re-graded on the pick-date game",
-  "box_corrected": "graded off an in-progress box score (period goals did not add up to the final); the corrected box score agrees with the official final"
+  "box_corrected": "graded off an in-progress box score (period goals did not add up to the final); the corrected box score agrees with the official final",
+  "official_stat_differs": "ESPN's box score (as stored at grading, or revised later) differs from the official NHL boxscore for the pick-date game, and the grade differs; graded off the official figure",
+  "team_substring_no_game": "no game between these teams on the pick date; the old team matcher accepted part of a name ('LA' inside 'Islanders') and graded another game",
+  "team_substring_same_result": "graded off another game by the old part-of-a-name team matcher ('LA' inside 'Philadelphia', 'TOR' inside 'Senators'); the right game gives the same result, so only the record is corrected",
+  "nba_la_read_as_away": "NBA team total on the Clippers written 'LA': the old code did not know LA = LAC and graded the home team's total off the away team's score",
+  "nba_la_read_as_away_same_result": "same as nba_la_read_as_away; the right score gives the same result, so only the record is corrected",
+  "nba_substring_no_game": "NBA team total with no game on the pick date; the old substring matcher read 'mia @ la' inside 'mia @ lal' and graded another game"
  },
  "picks": [
   {
@@ -2509,6 +2515,150 @@
     "side": "OVER",
     "verify": "tanner jeannot — hits = 2 (line 1.5, bet over) on 2026-12-22"
    }
+  },
+  {
+   "pick_id": "nhl_skater_hits_over_2_5|NHL|garnet_hathaway|HITS_OVER_2_5|2026-11-14",
+   "sport": "NHL",
+   "cause": "official_stat_differs",
+   "was": "won",
+   "was_units": 0.4065,
+   "was_verify": "garnet hathaway — hits = 4 (line 2.5, bet over) on 2026-11-12",
+   "action": "regrade",
+   "to": "lost",
+   "official_check": "official NHL boxscore (api-web.nhle.com, game 2026020320 FLA 4 @ STL 1): 2 hits; ESPN box 401892716 read 2 at 11/15 07:11Z, revised to 3 at 11/16 18:31Z",
+   "official_agrees": true,
+   "nhl_game_id": 2026020320,
+   "espn_id": "401892716",
+   "espn_value": 3,
+   "official_value": 2,
+   "outcome": {
+    "stat": "hits",
+    "actual": 2,
+    "line": 2.5,
+    "side": "OVER",
+    "source": "official NHL boxscore (ESPN later showed 3)",
+    "verify": "garnet hathaway — hits = 2 (line 2.5, bet over) on 2026-11-14"
+   }
+  },
+  {
+   "pick_id": "nhl_pl_away_plus_1_5|NHL|New_York_Islanders___New_York_Rangers|AWAY_PLUS_1_5|2026-10-22",
+   "sport": "NHL",
+   "cause": "team_substring_no_game",
+   "was": "won",
+   "was_units": 0.4808,
+   "was_verify": "LA 3 @ NYI 2: away +1.5 — AWAY_PLUS_1.5",
+   "action": "void",
+   "to": "void",
+   "official_check": "official: no NYI-NYR game on 10/21 or 10/22 (10/22: LA 3 @ NYI 2, game 2026020159; NYR 4 @ TOR 5, game 2026020155)",
+   "official_agrees": true,
+   "note": "no New York Islanders @ New York Rangers game on the pick date or the day before; the old matcher read 'LA' inside 'New York Islanders' and graded it off LA @ NYI"
+  },
+  {
+   "pick_id": "nhl_pl_away_plus_1_5|NHL|Philadelphia_Flyers___Ottawa_Senators|AWAY_PLUS_1_5|2026-11-19",
+   "sport": "NHL",
+   "cause": "team_substring_same_result",
+   "was": "won",
+   "was_units": 0.4348,
+   "was_verify": "LA 4 @ TOR 3: away +1.5 — AWAY_PLUS_1.5",
+   "action": "reverify",
+   "to": "won",
+   "official_check": "PHI 6 @ OTT 5 (https://api-web.nhle.com/v1/gamecenter/2026020348/boxscore)",
+   "official_agrees": true,
+   "nhl_game_id": 2026020348,
+   "espn_id": "401892743",
+   "official_final": "PHI 6 @ OTT 5",
+   "outcome": {
+    "final_score": "PHI 6 @ OTT 5",
+    "side": "away",
+    "line": 1.5,
+    "market": "AWAY_PLUS_1.5",
+    "verify": "PHI 6 @ OTT 5: away +1.5 — AWAY_PLUS_1.5"
+   }
+  },
+  {
+   "pick_id": "nba_tt_team_pts_under_119_5|NBA|LA___TOR___LA__|TEAM_PTS_UNDER_119_5|2026-11-02",
+   "sport": "NBA",
+   "cause": "nba_la_read_as_away",
+   "was": "lost",
+   "was_units": -1.0,
+   "was_verify": "TOR @ LAC: away scored 125 (line 119.5, bet under) on 2026-11-02",
+   "action": "regrade",
+   "to": "won",
+   "official_check": "ESPN final 401909920 TOR 125 @ LAC 118 (game_finals_nba.json)",
+   "official_agrees": null,
+   "espn_id": "401909920",
+   "outcome": {
+    "final_score": "TOR 125 @ LAC 118",
+    "team_total": 118,
+    "line": 119.5,
+    "side": "UNDER",
+    "verify": "TOR @ LAC: home scored 118 (line 119.5, bet under) on 2026-11-02"
+   }
+  },
+  {
+   "pick_id": "nba_tt_team_pts_under_118_5|NBA|LA___LAL___LA__|TEAM_PTS_UNDER_118_5|2026-10-28",
+   "sport": "NBA",
+   "cause": "nba_la_read_as_away_same_result",
+   "was": "won",
+   "was_units": 0.4902,
+   "was_verify": "LAL @ LAC: away scored 103 (line 118.5, bet under) on 2026-10-28",
+   "action": "reverify",
+   "to": "won",
+   "official_check": "ESPN final 401909892 LAL 103 @ LAC 87 (game_finals_nba.json)",
+   "official_agrees": null,
+   "espn_id": "401909892",
+   "outcome": {
+    "final_score": "LAL 103 @ LAC 87",
+    "team_total": 87,
+    "line": 118.5,
+    "side": "UNDER",
+    "verify": "LAL @ LAC: home scored 87 (line 118.5, bet under) on 2026-10-28"
+   }
+  },
+  {
+   "pick_id": "nba_tt_team_pts_under_117_5|NBA|LA___MIA___LA__|TEAM_PTS_UNDER_117_5|2026-11-04",
+   "sport": "NBA",
+   "cause": "nba_la_read_as_away_same_result",
+   "was": "won",
+   "was_units": 0.4831,
+   "was_verify": "MIA @ LAC: away scored 117 (line 117.5, bet under) on 2026-11-04",
+   "action": "reverify",
+   "to": "won",
+   "official_check": "ESPN final MIA 117 @ LAC 116 on 11/04 (game_finals_nba.json)",
+   "official_agrees": null,
+   "outcome": {
+    "final_score": "MIA 117 @ LAC 116",
+    "team_total": 116,
+    "line": 117.5,
+    "side": "UNDER",
+    "verify": "MIA @ LAC: home scored 116 (line 117.5, bet under) on 2026-11-04"
+   }
+  },
+  {
+   "pick_id": "nba_tt_team_pts_under_117_5|NBA|MIA__MIA___LA__|TEAM_PTS_UNDER_117_5|2026-11-03",
+   "sport": "NBA",
+   "cause": "nba_substring_no_game",
+   "was": "won",
+   "was_units": 0.5291,
+   "was_verify": "MIA @ LAL: away scored 117 (line 117.5, bet under) on 2026-11-02",
+   "action": "void",
+   "to": "void",
+   "official_check": "ESPN finals: no MIA @ LAC game on 11/02 or 11/03 (MIA 117 @ LAL 138 on 11/02, game 401909921; MIA @ LAC was 11/04)",
+   "official_agrees": null,
+   "note": "no MIA @ LAC game on the pick date or the day before; the old matcher read 'mia @ la' inside 'mia @ lal' and graded it off MIA @ LAL"
+  },
+  {
+   "pick_id": "nba_tt_team_pts_under_117_5|NBA|LA___MIA___LA__|TEAM_PTS_UNDER_117_5|2026-11-03",
+   "sport": "NBA",
+   "cause": "nba_substring_no_game",
+   "was": "won",
+   "was_units": 0.4831,
+   "was_verify": "MIA @ LAL: away scored 117 (line 117.5, bet under) on 2026-11-02",
+   "action": "void",
+   "to": "void",
+   "official_check": "ESPN finals: no MIA @ LAC game on 11/02 or 11/03 (MIA 117 @ LAL 138 on 11/02, game 401909921; MIA @ LAC was 11/04)",
+   "official_agrees": null,
+   "note": "no MIA @ LAC game on the pick date or the day before; the old matcher read 'mia @ la' inside 'mia @ lal' and graded it off MIA @ LAL"
   }
  ]
 }

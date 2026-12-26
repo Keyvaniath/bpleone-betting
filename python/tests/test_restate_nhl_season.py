@@ -24,7 +24,7 @@ def _sha(path):
 
 def _pick(e, n):
     """A ledger row in the state the audit found it in."""
-    return {"pick_id": e["pick_id"], "sport": "NHL", "date": e["pick_id"].rsplit("|", 1)[1],
+    return {"pick_id": e["pick_id"], "sport": e.get("sport", "NHL"), "date": e["pick_id"].rsplit("|", 1)[1],
             "player_or_matchup": e["pick_id"].split("|")[2].replace("_", " "), "market": e["pick_id"].split("|")[3],
             "settled": True, "result": e["was"], "payout_units": e["was_units"], "book_american": -120 - n % 40,
             "settled_at": "2026-12-01T00:00:00", "outcome": {"verify": e["was_verify"]}}
@@ -51,12 +51,14 @@ def _load(path):
 
 
 def test_evidence_is_consistent():
-    assert len(EVIDENCE) == len({e["pick_id"] for e in EVIDENCE}) == 139
+    assert len(EVIDENCE) == len({e["pick_id"] for e in EVIDENCE}) == 147
     for e in EVIDENCE:
         pd = e["pick_id"].rsplit("|", 1)[1]
-        assert e["action"] in ("regrade", "void") and e["was"] in ("won", "lost")
-        assert e["was_verify"]
-        if e["action"] == "regrade":
+        assert e["action"] in ("regrade", "void", "reverify") and e["was"] in ("won", "lost")
+        assert e["was_verify"] and e.get("sport", "NHL") in ("NHL", "NBA") and e["pick_id"].split("|")[1] == e.get("sport", "NHL")
+        if e["action"] == "reverify":         # same result, another game on the record
+            assert e["to"] == e["was"] and e["outcome"]["verify"] != e["was_verify"]
+        elif e["action"] == "regrade":
             assert e["to"] in ("won", "lost") and e["to"] != e["was"]
             v = e["outcome"]["verify"]
             if "stat" in e["outcome"]:              # skater props: the pick-date row, never another game
@@ -75,16 +77,19 @@ def test_apply_is_idempotent_and_undo_restores_byte_for_byte(ledger, tmp_path, c
     h0 = _sha(ledger)
     assert _run(ledger, tmp_path, "--apply") == 0
     out = capsys.readouterr().out
-    assert "139 restated, 0 skipped" in out
+    assert "147 restated, 0 skipped" in out
     after = _load(ledger)
     n_void = sum(1 for e in EVIDENCE if e["action"] == "void")
-    assert sum(1 for p in after.values() if p.get("voided") and not p.get("settled")) == n_void == 52
+    assert sum(1 for p in after.values() if p.get("voided") and not p.get("settled")) == n_void == 55
     for e in EVIDENCE:
         p = after[e["pick_id"]]
         assert p["resettle_log"][-1]["reason"] == R.TAG
         if e["action"] == "void":
             assert p["result"] == "pending" and p["payout_units"] is None and "settled_at" not in p
             assert p["outcome"]["graded_off_wrong_game"]["verify"] == e["was_verify"]
+        elif e["action"] == "reverify":
+            assert p["result"] == e["to"] and p["payout_units"] == e["was_units"] and p["settled"]
+            assert p["outcome"]["verify"] == e["outcome"]["verify"] and e["was_verify"] in p["outcome"]["check"]
         else:
             assert p["result"] == e["to"]
             dec = T._american_to_decimal(p["book_american"])
@@ -99,7 +104,7 @@ def test_apply_is_idempotent_and_undo_restores_byte_for_byte(ledger, tmp_path, c
     h1 = _sha(ledger)                       # second apply: nothing left to do, file untouched
     assert _run(ledger, tmp_path, "--apply") == 0
     out = capsys.readouterr().out
-    assert "0 restated, 139 skipped" in out and "nothing to write" in out
+    assert "0 restated, 147 skipped" in out and "nothing to write" in out
     assert _sha(ledger) == h1
 
     assert R.main(["--undo", str(tmp_path / "backup" / manifest[0])]) == 0
@@ -132,7 +137,7 @@ def test_skips_picks_changed_since_the_audit(ledger, tmp_path, capsys):
         json.dump(doc, f, indent=2)
     _run(ledger, tmp_path, "--apply")
     out = capsys.readouterr().out
-    assert "137 restated, 2 skipped" in out
+    assert "145 restated, 2 skipped" in out
     assert "already correct (re-graded by the tracker)" in out and "changed since the audit" in out
     after = _load(ledger)
     assert after[reg["pick_id"]]["result"] == reg["to"] and "resettle_log" not in after[reg["pick_id"]]
@@ -147,3 +152,41 @@ def test_refuses_without_the_grader_fix(ledger, tmp_path, monkeypatch):
     with pytest.raises(SystemExit):
         _run(ledger, tmp_path)
     assert _sha(ledger) == h
+
+
+def test_second_pass_entries():
+    """Hathaway hits 11/14 off the official NHL figure; the alias-matcher picks (NYI @ NYR void, Clippers 'LA')."""
+    by = {e["pick_id"]: e for e in EVIDENCE}
+    h = by["nhl_skater_hits_over_2_5|NHL|garnet_hathaway|HITS_OVER_2_5|2026-11-14"]
+    assert (h["action"], h["was"], h["to"], h["outcome"]["actual"]) == ("regrade", "won", "lost", 2)
+    n = by["nhl_pl_away_plus_1_5|NHL|New_York_Islanders___New_York_Rangers|AWAY_PLUS_1_5|2026-10-22"]
+    assert n["action"] == "void" and "LA @ NYI" in n["note"]
+    c = by["nba_tt_team_pts_under_119_5|NBA|LA___TOR___LA__|TEAM_PTS_UNDER_119_5|2026-11-02"]
+    assert (c["sport"], c["was"], c["to"], c["outcome"]["team_total"]) == ("NBA", "lost", "won", 118)
+    # the restatement's NBA regrade is exactly what the merged grader computes for that game
+    p = {"sport": "NBA", "player_or_matchup": "LA  (TOR @ LA )", "market": "TEAM_PTS_UNDER_119.5", "date": "2026-11-02"}
+    games = [{"date": "2026-11-02", "away_abbrev": "TOR", "home_abbrev": "LAC", "away_score": 125, "home_score": 118}]
+    assert T._grade_wnba_team_total(p, games) == c["to"] and p["outcome"]["verify"] == c["outcome"]["verify"]
+
+
+def test_tracker_flip_first_is_skipped(ledger, tmp_path, capsys):
+    """The tracker's own team-total pass flips the Clippers pick once merged; the script then leaves it alone."""
+    c = next(e for e in EVIDENCE if e["cause"] == "nba_la_read_as_away")
+    with open(ledger) as f:
+        doc = json.load(f)
+    for p in doc["picks"]:
+        if p["pick_id"] == c["pick_id"]:
+            p["result"], p["payout_units"] = "won", 0.5
+            p["outcome"] = dict(c["outcome"], check="re-graded from lost: team total read off the wrong team")
+    with open(ledger, "w") as f:
+        json.dump(doc, f, indent=2)
+    _run(ledger, tmp_path, "--apply")
+    out = capsys.readouterr().out
+    assert "146 restated, 1 skipped" in out and "already correct (re-graded by the tracker)" in out
+    assert _load(ledger)[c["pick_id"]]["payout_units"] == 0.5
+
+
+def test_refuses_without_the_alias_matcher(ledger, tmp_path, monkeypatch):
+    monkeypatch.delattr(T, "_same_team")
+    with pytest.raises(SystemExit):
+        _run(ledger, tmp_path)
