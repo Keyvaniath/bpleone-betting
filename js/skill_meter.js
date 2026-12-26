@@ -58,9 +58,21 @@
       '</dl></div>';
     return h;
   }
+  function SPAN(a, b) { return a && b && a !== b ? DAY(a).replace(/, \d{4}$/, a.slice(0, 4) === b.slice(0, 4) ? '' : ', ' + a.slice(0, 4)) + ' to ' + DAY(b) : DAY(a || b); }
+  function scope(d) {
+    var s = d.scope || {}, o = d.overall || {};
+    if (!s.data_through) return '';
+    var t = '<b>What this counts:</b> every graded ' + E(d.sport) + ' pick on the site\'s own ' + E(d.sport) +
+      ' record line (<a href="track-record.html">Track record</a>, By sport): ' + SPAN(s.first_working_date, s.data_through) + ' from the working ledger';
+    if (s.n_archive) t += ', plus ' + N(s.n_archive) + ' older pick' + (s.n_archive === 1 ? '' : 's') + ' kept in the archive (' + SPAN(s.archive_from, s.archive_to) + ')';
+    t += '. Left out of the record: ' + N(o.voids) + ' void, ' + N(o.pending) + ' pending' + (o.pushes ? ', ' + N(o.pushes) + ' push' : '') +
+      (o.unpriced ? ', ' + N(o.unpriced) + ' with no usable price' : '') + '.';
+    return '<p class="pc scope">' + t + '</p>';
+  }
   function desk(d, data) {
     var o = d.overall || {}, v = o.verdict || {}, pc = d.price_check || {}, b = pc.book || {}, m = pc.model || {};
     var h = '<h2>' + E(d.sport) + ' desk <span class="tag ' + E(v.code) + '">' + E(TAG[v.code] || '') + '</span></h2>';
+    h += scope(d);
     h += '<div class="tot">' +
       '<div><div class="k">Record</div><div class="v">' + o.wins + '-' + o.losses + '</div></div>' +
       '<div><div class="k">Units</div><div class="v">' + U(o.units) + '</div></div>' +
@@ -83,13 +95,15 @@
     var share = ds.map(function (d) { return (d.price_check || {}).share_book_pct + '% of ' + E(d.sport); }).join(' and ');
     document.getElementById('pricenote').innerHTML = '<b>Read this first:</b> only ' + share +
       ' picks have a real sportsbook price. The rest are priced at the model\'s own fair odds, so they can show whether the model\'s percentages were right, not whether it can beat a sportsbook.';
-    document.getElementById('sub').insertAdjacentHTML('afterbegin', '<b>Data through ' + E(DAY(data.data_through)) + '.</b> ');
+    var thru = ds.filter(function (d) { return (d.scope || {}).data_through; })
+      .map(function (d) { return E(d.sport) + ' through ' + E(DAY(d.scope.data_through)); });
+    document.getElementById('sub').insertAdjacentHTML('afterbegin', '<b>' + (thru.length ? thru.join(', ') : 'Data through ' + E(DAY(data.data_through))) + '.</b> ');
     document.getElementById('howto').innerHTML = 'How to read it: the dot is the luck test (z). Luck alone lands inside the shaded band (-2 to +2) about 95% of the time. ' +
       'Because ' + N(data.n_market_rows_tested) + ' markets are tested at once, a market has to pass the outer marks (about ±' + data.holm_bar_z +
       ') before it reads as skill or a leak; a whole desk needs about ±' + data.desk_bar_z + '. "Can\'t tell yet" gives the extra picks at which today\'s average result would get there.';
     document.getElementById('desks').innerHTML = ds.map(function (d) { return desk(d, data); }).join('');
     var mt = data.method || {};
-    document.getElementById('meta').innerHTML = [mt.units, mt.luck_test, mt.interval, mt.multiple_testing, mt.more_picks, mt.price_check]
+    document.getElementById('meta').innerHTML = [data.scope, mt.units, mt.luck_test, mt.interval, mt.multiple_testing, mt.more_picks, mt.price_check]
       .filter(Boolean).map(E).join('<br>') + '<br>Markets with fewer than ' + (data.min_test_n || 20) + ' graded picks are shown but not tested. Ledger updated ' +
       E((window.etStamp && window.etStamp(data.ledger_generated_at)) || data.ledger_generated_at || '') + '. ' + E(data.note || '');
   }

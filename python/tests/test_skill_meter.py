@@ -121,5 +121,27 @@ def test_deterministic(tmp_path):
     led = tmp_path / "l.json"
     led.write_text(json.dumps({"picks": picks}))
     out = tmp_path / "o.json"
-    sm.main(["--ledger", str(led), "--out", str(out)])
+    sm.main(["--ledger", str(led), "--archive", "", "--out", str(out)])
     assert json.loads(out.read_text())["desks"][1]["overall"]["n"] == 90
+
+
+def test_counts_match_the_site_record_line_archive_included_and_payout_units():
+    # working ledger: a won pick graded +0.467 by the ledger, a void, a pending; archive: one settled loss
+    picks = [_pick("NBA", "TEAM_PTS_UNDER_115.5", "won", fair=-110, payout_units=0.467, date="2026-11-27"),
+             _pick("NBA", "TEAM_PTS_UNDER_115.5", "won", fair=-110, voided=True, date="2026-11-28"),
+             _pick("NBA", "TEAM_PTS_UNDER_115.5", "pending", fair=-110, date="2026-12-26")]
+    archive = {"picks": [{"sport": "NBA", "market": "3PM_UNDER_2.5", "result": "lost", "fair_american": -120,
+                          "payout_units": -1.0, "date": "2026-06-03", "p_predicted": 0.6},
+                         {"sport": "MLB", "market": "ML_HOME", "result": "won", "fair_american": 100,
+                          "payout_units": 1.0, "date": "2026-06-03"}]}
+    out = sm.build({"picks": picks}, archive)
+    nba = out["desks"][1]
+    o = nba["overall"]
+    assert (o["wins"], o["losses"], o["voids"], o["pending"]) == (1, 1, 1, 1)
+    assert o["units"] == round(0.467 - 1.0, 2)          # the ledger's payout, not re-derived from the price
+    sc = nba["scope"]
+    assert sc["n_archive"] == 1 and sc["archive_from"] == "2026-06-03" and sc["first_working_date"] == "2026-11-27"
+    assert sc["data_through"] == "2026-11-27"            # pending picks do not move the date
+    # without the archive only the working ledger counts
+    o2 = sm.build({"picks": picks})["desks"][1]["overall"]
+    assert (o2["wins"], o2["losses"]) == (1, 0)
