@@ -2412,6 +2412,11 @@ def _bball_value(stat: str, game: Dict[str, Any]):
     return game.get(stat)
 
 
+# First NBA pick date written with the game's US/Eastern date (nba_slate, 2026-11-03 fix): no NBA games fall on
+# 11/03 ET, and every pick dated 11/04 is for an 11/04 game. Before it, a late game carried the next UTC day.
+_NBA_ET_DATED_FROM = "2026-11-04"
+
+
 def _bball_game_day(pick: Dict[str, Any], dates: set, games: List[Dict[str, Any]]) -> Optional[str]:
     """Which day's box score settles this basketball pick. Picks were dated by
     the UTC date of tip-off until 2026-11-03 (nba_slate), so a 10 PM ET game
@@ -2419,6 +2424,15 @@ def _bball_game_day(pick: Dict[str, Any], dates: set, games: List[Dict[str, Any]
     day before when only it has a game and the pick was recorded by then; when
     both have games, the pick's matchup decides against the finals; else refuse."""
     pd = str(pick.get("date") or "")[:10]
+    # (2026-12-26 audit) NBA picks dated from 2026-11-04 carry the game's US/Eastern date (nba_slate._et_day), the
+    # same date the box rows use, so the day-before fallback below never applies to them: only the pick date's own
+    # row grades. The pick is first tried 12 hours after it was written -- the evening of its game, before that
+    # game's box row exists -- and the fallback then read the player's previous-night line whenever the player had
+    # played the night before. 80 NBA props from 11/9 to 12/23 were graded that way (54 of those players then sat
+    # their own game: no action; tools/restate_nba_prev_day_props.py corrects them). No row on the pick date ->
+    # None: the pick waits, and a player who sat never grades (it voids at the 4-day mark).
+    if str(pick.get("sport") or "").upper() == "NBA" and pd >= _NBA_ET_DATED_FROM:
+        return pd if pd in dates else None
     try:
         prev = (dt.date.fromisoformat(pd) - dt.timedelta(days=1)).isoformat()
     except Exception:
@@ -2428,8 +2442,8 @@ def _bball_game_day(pick: Dict[str, Any], dates: set, games: List[Dict[str, Any]
         return pd
     if prev in dates and pd not in dates:
         # (2026-12-26 audit) Not when the pick's own game is a final ON the pick date: the player simply has no
-        # row for it (sat out), and the day-before row is another game -- 80 NBA props since 11/4 were graded
-        # off the previous night (e.g. Anthony Davis DD 12/23 CLE @ WSH off his 12/22 TOR @ WSH line).
+        # row for it (sat out), and the day-before row is another game. (Only reached by WNBA and NBA picks
+        # dated before _NBA_ET_DATED_FROM now; later NBA picks never fall back, see above.)
         mu = _norm_bball_matchup(pick.get("matchup") or "")
         if mu and any(str(g.get("date"))[:10] == pd
                       and _norm_bball_matchup(f"{g.get('away_abbrev','')} @ {g.get('home_abbrev','')}") == mu

@@ -67,6 +67,19 @@ def test_nba_prop_not_graded_off_the_night_before_when_its_game_was_played():
     p = {"sport": "NBA", "player_or_matchup": "anthony davis", "market": "DOUBLE_DOUBLE_YES", "matchup": "CLE @ WAS",
          "date": "2026-12-23", "recorded_at": "2026-12-23T12:00:00"}
     assert T._grade_wnba_prop(p, by, games) is None
-    # an old UTC-dated pick (its game is NOT a final on the pick date) still reads the day before
-    p2 = dict(p, matchup="TOR @ WSH")
-    assert T._grade_wnba_prop(p2, by, games) == "won"
+    # graded the evening of its game, before that game is a final: still no fallback (the usual case -- 64 of 80)
+    assert T._grade_wnba_prop(dict(p), by, games[:1]) is None
+    # its own row arrives -> grades off it
+    by["anthony davis"]["games"].insert(0, {"date": "2026-12-23", "pts": 9, "reb": 7, "ast": 1})
+    q = dict(p)
+    assert T._grade_wnba_prop(q, by, games) == "lost"
+    assert q["outcome"]["verify"].endswith("on 2026-12-23")
+
+
+def test_old_utc_dated_nba_pick_still_reads_the_day_before():
+    # before 2026-11-04 a late game carried the next UTC day: the 11/02 TOR @ WSH pick played on 11/01 ET
+    by = {"x y": {"games": [{"date": "2026-11-01", "pts": 15, "reb": 16, "ast": 2}]}}
+    games = [{"date": "2026-11-01", "away_abbrev": "TOR", "home_abbrev": "WSH"}]
+    p = {"sport": "NBA", "player_or_matchup": "x y", "market": "DOUBLE_DOUBLE_YES", "matchup": "TOR @ WSH",
+         "date": "2026-11-02", "recorded_at": "2026-11-01T15:00:00"}
+    assert T._grade_wnba_prop(p, by, games) == "won"
