@@ -1,22 +1,22 @@
-# Tonight's Slate Brief — 2026-12-25
+# Tonight's Slate Brief — 2026-12-26
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 20 model-only projections excluded (LOL 6, EPL 4, NBA 3, NHL 3, NFL 2, NCAAB 2)
+- **No best bet today:** a best bet needs a real sportsbook price — 21 model-only projections excluded (LOL 6, NCAAF 4, NBA 3, EPL 3, NHL 3, NCAAB 2)
 
 ## NBA -- REGULAR
-- 12/25 12:00 PM ET: San Antonio Spurs @ New York Knicks (26-6 vs 15-15) 85-80 | no DK price | no validated model probability | In Progress
-- 12/25 02:30 PM ET: Miami Heat @ Boston Celtics (20-10 vs 22-8)  | DK +191/-230 | desk P(home) 67.0% (NO EDGE) | Scheduled
-- 12/25 05:00 PM ET: Philadelphia 76ers @ Los Angeles Lakers (19-11 vs 23-7)  | DK -105/-112 | desk P(home) 50.8% (NO EDGE) | Scheduled
-- 12/25 08:00 PM ET: Oklahoma City Thunder @ Minnesota Timberwolves (16-14 vs 21-10)  | DK +155/-185 | desk P(home) 62.3% (NO EDGE) | Scheduled
-- 12/25 10:30 PM ET: Denver Nuggets @ Golden State Warriors (16-12 vs 15-15)  | DK -185/+155 | desk P(home) 37.7% (NO EDGE) | Scheduled
+- 12/25 12:00 PM ET: San Antonio Spurs @ New York Knicks (27-6 vs 15-16) 93-91 | no DK price | no validated model probability | Final
+- 12/25 02:30 PM ET: Miami Heat @ Boston Celtics (20-11 vs 23-8) 85-131 | no DK price | no validated model probability | Final
+- 12/25 05:00 PM ET: Philadelphia 76ers @ Los Angeles Lakers (20-11 vs 23-8) 126-104 | no DK price | no validated model probability | Final
+- 12/25 08:00 PM ET: Oklahoma City Thunder @ Minnesota Timberwolves (17-14 vs 21-11) 114-107 | no DK price | no validated model probability | Final
+- 12/25 10:30 PM ET: Denver Nuggets @ Golden State Warriors (17-12 vs 15-16) 116-108 | no DK price | no validated model probability | Final
 
 ## NHL -- REGULAR
-- 12/26 06:00 PM ET: Tampa Bay Lightning @ Florida Panthers (20-12-5 vs 21-11-5)  | DK +105/-125 | desk P(home) 49.3% (UNPROVEN) | Scheduled
-- 12/26 07:00 PM ET: New York Islanders @ Boston Bruins (18-12-7 vs 19-17-1)  | DK +105/-125 | desk P(home) 51.2% (UNPROVEN) | Scheduled
+- 12/26 06:00 PM ET: Tampa Bay Lightning @ Florida Panthers (20-12-5 vs 21-11-5)  | DK +100/-120 | desk P(home) 48.7% (UNPROVEN) | Scheduled
+- 12/26 07:00 PM ET: New York Islanders @ Boston Bruins (18-12-7 vs 19-17-1)  | DK +110/-130 | desk P(home) 51.9% (UNPROVEN) | Scheduled
 - 12/26 07:00 PM ET: New Jersey Devils @ Buffalo Sabres (27-11-0 vs 19-13-5)  | DK -142/+120 | desk P(home) 44.5% (UNPROVEN) | Scheduled
-- 12/26 07:00 PM ET: Toronto Maple Leafs @ Montreal Canadiens (12-21-6 vs 18-12-8)  | DK +160/-192 | desk P(home) 60.8% (UNPROVEN) | Scheduled
-- 12/26 07:00 PM ET: Pittsburgh Penguins @ Carolina Hurricanes (15-19-3 vs 27-6-3)  | DK +260/-325 | desk P(home) 72.1% (UNPROVEN) | Scheduled
+- 12/26 07:00 PM ET: Toronto Maple Leafs @ Montreal Canadiens (12-21-6 vs 18-12-8)  | DK +154/-185 | desk P(home) 60.2% (UNPROVEN) | Scheduled
+- 12/26 07:00 PM ET: Pittsburgh Penguins @ Carolina Hurricanes (15-19-3 vs 27-6-3)  | DK +275/-345 | desk P(home) 72.7% (UNPROVEN) | Scheduled
 
 ## LoL Esports -- 0 live, 30 upcoming — model projection — unvalidated, no sportsbook price, not a recommendation
 - [LEC] 01/15 11:00 AM ET: Team Vitality vs GIANTX BO3 | model P(A) 58.5%

@@ -1,5 +1,5 @@
 **EdgeStat -- Tonight's Slate**
-_NO_ACTION_NIGHT_ | L:0 S:5 F:130
+_NO_ACTION_NIGHT_ | L:0 S:5 F:141
 
 :dart: **Top Picks:**
 1. [GOLF] Rico Hoey -- Rico Hoey (PLAYER_STRONG)
