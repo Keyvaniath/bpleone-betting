@@ -37,6 +37,7 @@ try:
     from market_taxonomy import canonical_market as _canonical_market
 except Exception:  # taxonomy is optional; fall back to the generic family
     _canonical_market = None
+from team_aliases import same_team as _same_team
 
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
@@ -2522,7 +2523,10 @@ def _grade_wnba_team_total(pick: Dict[str, Any], games: List[Dict[str, Any]]) ->
         if not mt:
             return None
         team_ab, pom = mt.group(1).upper(), mt.group(2)
-    matchup = _norm_bball_matchup(pom)
+    league = "NBA" if str(pick.get("sport") or "").upper() == "NBA" else "WNBA"
+    sides = [x.strip() for x in pom.split("@")]
+    if len(sides) != 2 or not sides[0] or not sides[1]:
+        return None
     pd = str(pick.get("date") or "")[:10]
     try:
         days = (pd, (dt.date.fromisoformat(pd) - dt.timedelta(days=1)).isoformat())
@@ -2532,11 +2536,11 @@ def _grade_wnba_team_total(pick: Dict[str, Any], games: List[Dict[str, Any]]) ->
     for g in games:
         if (g.get("date") or "")[:10] not in days:
             continue
-        g_mu = _norm_bball_matchup(f"{g.get('away_abbrev','')} @ {g.get('home_abbrev','')}")
-        # full names too ('MIAMI HEAT @ LOS ANGELES LAKERS' never matched the
-        # abbreviation form and every alt-total voided)
-        g_full = f"{g.get('away_name','')} @ {g.get('home_name','')}".lower()
-        if matchup in (g_mu, g_full) or (len(matchup) > 5 and (matchup in g_mu or g_mu in matchup)):
+        # Each side by the team alias table (codes, full names, nicknames: 'MIAMI HEAT @ LOS ANGELES LAKERS'
+        # and 'NYK @ BOS' both resolve). (2026-12-26 audit) Was a substring test on the whole 'awy @ hom'
+        # string, so 'lal @ la' sat inside 'lal @ lac' and one game could stand in for another.
+        if (_same_team(league, sides[0], g.get("away_abbrev", ""), g.get("away_name", ""))
+                and _same_team(league, sides[1], g.get("home_abbrev", ""), g.get("home_name", ""))):
             cands.append(g)
     # UTC-shear dating (see _bball_game_day): the exact day first, the day
     # before only when it is the one candidate
@@ -2546,8 +2550,13 @@ def _grade_wnba_team_total(pick: Dict[str, Any], games: List[Dict[str, Any]]) ->
     pick_g = exact[:1] or (cands if len(cands) == 1 else [])
     for g in pick_g:
         if stat == "_team_pts":
-            h_ab = _BBALL_AB_NORM.get(str(g.get("home_abbrev", "")).upper(), str(g.get("home_abbrev", "")).upper())
-            stat_side = "_home_total" if _BBALL_AB_NORM.get(team_ab, team_ab) == h_ab else "_away_total"
+            # the named team must be one side of THIS game (by the alias table), else no grade
+            if _same_team(league, team_ab, g.get("home_abbrev", ""), g.get("home_name", "")):
+                stat_side = "_home_total"
+            elif _same_team(league, team_ab, g.get("away_abbrev", ""), g.get("away_name", "")):
+                stat_side = "_away_total"
+            else:
+                return None
         else:
             stat_side = stat
         score = g.get("home_score") if stat_side == "_home_total" else g.get("away_score")
@@ -2602,9 +2611,11 @@ def _grade_wnba_pick(pick: Dict[str, Any], by_name: Dict[str, Any],
         if eid:
             g = next((x for x in games if str(x.get("id") or "") == eid), None)
         if g is None:
+            is_nba = str(pick.get("sport") or "").upper() == "NBA"
             g = _find_nhl_game((pick.get("player_or_matchup") or "").strip(), pick.get("date") or "", games,
-                               et_dated_from=_NBA_ET_DATED_FROM if str(pick.get("sport") or "").upper() == "NBA"
-                               else "9999-12-31")     # WNBA: always UTC-dated (season ended before ET dating)
+                               et_dated_from=_NBA_ET_DATED_FROM if is_nba
+                               else "9999-12-31",     # WNBA: always UTC-dated (season ended before ET dating)
+                               league="NBA" if is_nba else "WNBA")
         if not g or g.get("home_score") is None or g.get("away_score") is None:
             return None
         hs, as_ = g["home_score"], g["away_score"]
@@ -3193,14 +3204,19 @@ def _nhl_stat(source: str, market: str) -> Optional[str]:
 
 
 def _find_nhl_game(matchup: str, pdate: str, games: List[Dict[str, Any]],
-                   et_dated_from: Optional[str] = None):
+                   et_dated_from: Optional[str] = None, league: str = "NHL"):
     """The final for this matchup that settles a pick dated `pdate`. (2026-12-26 audit) Only the game ON the
     pick date, or -- for a pick dated before `et_dated_from` (default _NHL_ET_DATED_FROM), when picks still
-    carried the runner's UTC date -- the day before; never a later game, never a guess between two."""
+    carried the runner's UTC date -- the day before; never a later game, never a guess between two.
+    Teams match by the explicit alias table in team_aliases (`league` = NHL / NBA / WNBA), never by part of a
+    name: the old substring test read "LA" inside "New York Islanders" / "Philadelphia Flyers", "TOR" inside
+    "Ottawa Senators" and "FLA" inside "Calgary Flames", and graded picks off another game (2026-12-26 audit)."""
     parts = re.split(r"\s+@\s+|\s+vs\.?\s+", matchup or "", maxsplit=1, flags=re.IGNORECASE)
     if len(parts) != 2:
         return None
     away, home = parts[0].strip(), parts[1].strip()
+    if not away or not home:
+        return None
     pdate = str(pdate or "")[:10]
     allowed = (0,) if pdate >= (et_dated_from or _NHL_ET_DATED_FROM) else (0, 1)
     # Nearest date wins (2026-10-22): the old loop returned the FIRST game
@@ -3214,16 +3230,9 @@ def _find_nhl_game(matchup: str, pdate: str, games: List[Dict[str, Any]],
             continue
         if gap not in allowed:          # gap = days the game is BEFORE the pick date; a later game never counts
             continue
-        ga, gh = g.get("away_abbrev", ""), g.get("home_abbrev", "")
-        ga_nm, gh_nm = g.get("away_name", ""), g.get("home_name", "")
-        # NHL pick matchups use full team names; the game carries both the full
-        # name and the abbrev -- match on either.
-        away_ok = (_team_match(away, ga_nm) or _team_match(away, ga)
-                   or (_last(away) and _last(away) in (ga_nm or "").lower())
-                   or (ga and ga.lower() in away.lower()))
-        home_ok = (_team_match(home, gh_nm) or _team_match(home, gh)
-                   or (_last(home) and _last(home) in (gh_nm or "").lower())
-                   or (gh and gh.lower() in home.lower()))
+        # NHL pick matchups use full team names or codes; the game carries both the full name and the abbrev.
+        away_ok = _same_team(league, away, g.get("away_abbrev", ""), g.get("away_name", ""))
+        home_ok = _same_team(league, home, g.get("home_abbrev", ""), g.get("home_name", ""))
         if away_ok and home_ok:
             if gap < best_d:
                 best, best_d, tie = g, gap, False
@@ -4368,7 +4377,7 @@ def _regrade_nba_team_totals(history: List[Dict[str, Any]]) -> int:
         p["outcome"] = dict(q.get("outcome") or {}, check=f"re-graded from {prev}: team total read off the wrong team")
         p.setdefault("resettle_log", []).append({
             "at": dt.datetime.now().isoformat(timespec="seconds"), "from": prev, "to": r,
-            "reason": "team total graded on the other team's score (NYK/GSW/SAS/NOP/UTA abbreviation); re-graded vs ESPN final"})
+            "reason": "team total graded on the other team's score (NYK/GSW/SAS/NOP/UTA, or LA for the Clippers); re-graded vs ESPN final"})
         n += 1
     return n
 
