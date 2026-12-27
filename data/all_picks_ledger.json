@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-27T22:28:31",
+  "generated_at": "2026-12-27T23:07:29",
   "stake_assumption": "1u flat per pick",
   "total_picks": 20000,
   "n_settled": 33066,
-  "n_pending": 519,
+  "n_pending": 520,
   "n_void": 0,
   "wins": 17885,
   "losses": 15169,
@@ -13,11 +13,11 @@
   "roi_pct": -11.07,
   "n_calibrated_picks": 19974,
   "calibrated_reliability": {
-    "n": 19452,
+    "n": 19451,
     "ece_raw": 0.0304,
     "ece_calibrated": 0.008,
     "brier_raw": 0.21122,
-    "brier_calibrated": 0.20428,
+    "brier_calibrated": 0.20429,
     "note": "In-sample over the settled ledger (the isotonic transform is fit on these same outcomes); held-out 70/30 validation is in recalibration_map.json. p_predicted = raw model prob (kept untouched for the learning loop); p_calibrated = honest prob stamped per pick. Lower ECE/Brier on the calibrated column = the displayed % is truer."
   },
   "curated": {
@@ -444,7 +444,7 @@
       "losses": 41,
       "net_units": -14.495,
       "roi_pct": -19.86,
-      "n_pending": 11,
+      "n_pending": 12,
       "n_clv": 55,
       "n_clv_early_close": 21,
       "avg_clv_pts": -0.49,
@@ -499,7 +499,7 @@
         "losses": 41,
         "net_units": -14.495,
         "roi_pct": -19.86,
-        "n_pending": 11,
+        "n_pending": 12,
         "n_clv": 55,
         "n_clv_early_close": 21,
         "avg_clv_pts": -0.49,
@@ -557,7 +557,7 @@
         "losses": 6,
         "net_units": 0.089,
         "roi_pct": 0.59,
-        "n_pending": 4,
+        "n_pending": 5,
         "n_clv": 12,
         "n_clv_early_close": 5,
         "avg_clv_pts": -2.76,
@@ -613,7 +613,7 @@
         "losses": 39,
         "net_units": -12.495,
         "roi_pct": -17.6,
-        "n_pending": 11,
+        "n_pending": 12,
         "n_clv": 53,
         "n_clv_early_close": 21,
         "avg_clv_pts": -0.5,
@@ -1229,6 +1229,23 @@
         "team": "ARI",
         "market": "ML_HOME",
         "book_american": 139,
+        "result": "pending",
+        "payout_units": null,
+        "close_price": null,
+        "clv_pts": null,
+        "close_early": false,
+        "close_min_before": null,
+        "final": null
+      },
+      {
+        "date": "2027-01-03",
+        "sport": "NFL",
+        "grade": "B",
+        "is_alpha": false,
+        "matchup": "NO @ ATL",
+        "team": "NO",
+        "market": "ML_AWAY",
+        "book_american": -136,
         "result": "pending",
         "payout_units": null,
         "close_price": null,
@@ -2154,23 +2171,6 @@
         "close_early": false,
         "close_min_before": -1,
         "final": "BAL 23 @ HOU 26"
-      },
-      {
-        "date": "2026-11-29",
-        "sport": "NFL",
-        "grade": "B",
-        "is_alpha": true,
-        "matchup": "LV @ CLE",
-        "team": "CLE",
-        "market": "ML_HOME",
-        "book_american": -253,
-        "result": "lost",
-        "payout_units": -1.0,
-        "close_price": -271,
-        "clv_pts": 1.37,
-        "close_early": false,
-        "close_min_before": -1,
-        "final": "LV 16 @ CLE 13"
       }
     ],
     "open": [
@@ -2360,25 +2360,42 @@
         "close_early": false,
         "close_min_before": null,
         "final": null
+      },
+      {
+        "date": "2027-01-03",
+        "sport": "NFL",
+        "grade": "B",
+        "is_alpha": false,
+        "matchup": "NO @ ATL",
+        "team": "NO",
+        "market": "ML_AWAY",
+        "book_american": -136,
+        "result": "pending",
+        "payout_units": null,
+        "close_price": null,
+        "clv_pts": null,
+        "close_early": false,
+        "close_min_before": null,
+        "final": null
       }
     ],
     "definition": "Every bet on The Board (grades A and B, the desk picks), graded on the final score at the DraftKings price the board showed when its edge first appeared; an Alpha pick at its locked price. Alpha = the day's locked top-scored bets. Grade C model leans are shown for information only since Dec 15, 2026: not an edge, not a bet, and not in any total here. Leans logged before then are listed on their own line. None of this is part of the curated record."
   },
   "by_price_class": {
     "all": {
-      "C": {
-        "n": 32285,
-        "wins": 17469,
-        "losses": 14816,
-        "net_units": -3634.619,
-        "roi_pct": -11.26
-      },
       "B": {
         "n": 562,
         "wins": 299,
         "losses": 252,
         "net_units": -4.092,
         "roi_pct": -0.74
+      },
+      "C": {
+        "n": 32285,
+        "wins": 17469,
+        "losses": 14816,
+        "net_units": -3634.619,
+        "roi_pct": -11.26
       },
       "A": {
         "n": 219,
@@ -2420,11 +2437,11 @@
   "headline_basis": "all-time: working ledger + data/ledger_archive.json",
   "working_ledger_only": {
     "all": {
-      "n_settled": 19481,
+      "n_settled": 19480,
       "wins": 12268,
-      "losses": 7210,
-      "net_units": -844.476,
-      "roi_pct": -4.34
+      "losses": 7209,
+      "net_units": -843.476,
+      "roi_pct": -4.33
     },
     "curated": {
       "n_settled": 250,
@@ -2518,41 +2535,17 @@
   "restatement": {
     "date": "2026-10-23",
     "note": "The headline became ALL-TIME on 2026-10-23. 5,946 settled picks that the old tail-cut eviction had destroyed (May-June 2026, the 07-06 erosion and the run-up to 09-03) were rebuilt from git history at each pick's final state, with today's duplicate-wager rule re-applied, and folded back in. They are mostly the raw May-June MLB prop firehose (2,961-2,983, -1,256.9u), so the firehose ROI fell; the curated record changed by the curated picks among them. Before this date the published numbers covered the working window only -- working_ledger_only keeps that basis.",
-    "n_archived_in_headline": 13585
+    "n_archived_in_headline": 13586
   },
-  "n_added_this_run": 2,
+  "n_added_this_run": 3,
   "n_newly_settled_this_run": 2,
   "n_resettled_this_run": 0,
   "n_voided_this_run": 0,
   "n_duplicates_collapsed_this_run": 3,
-  "n_duplicate_adds_blocked_this_run": 12,
+  "n_duplicate_adds_blocked_this_run": 18,
   "n_reconciled_settled_voids": 0,
   "n_bootstrapped_from_locks_history": 1,
   "by_source": {
-    "mlb_hrr_3_plus_hrr": {
-      "n": 969,
-      "wins": 198,
-      "losses": 771,
-      "pushes": 0,
-      "net_units": -608.63,
-      "hit_rate": 0.2043,
-      "roi_pct": -62.81,
-      "by_price_class": {
-        "C": {
-          "n": 969,
-          "wins": 198,
-          "losses": 771,
-          "net_units": -608.619,
-          "roi_pct": -62.81
-        }
-      },
-      "sportsbook": {
-        "wins": 0,
-        "losses": 0,
-        "net_units": 0,
-        "roi_pct": null
-      }
-    },
     "pod": {
       "n": 58,
       "wins": 29,
@@ -3007,6 +3000,30 @@
           "losses": 2688,
           "net_units": -879.31,
           "roi_pct": -23.37
+        }
+      },
+      "sportsbook": {
+        "wins": 0,
+        "losses": 0,
+        "net_units": 0,
+        "roi_pct": null
+      }
+    },
+    "mlb_hrr_3_plus_hrr": {
+      "n": 969,
+      "wins": 198,
+      "losses": 771,
+      "pushes": 0,
+      "net_units": -608.63,
+      "hit_rate": 0.2043,
+      "roi_pct": -62.81,
+      "by_price_class": {
+        "C": {
+          "n": 969,
+          "wins": 198,
+          "losses": 771,
+          "net_units": -608.619,
+          "roi_pct": -62.81
         }
       },
       "sportsbook": {
@@ -14655,14 +14672,6 @@
     }
   },
   "by_market_family": {
-    "3_plus_hrr": {
-      "n": 187,
-      "wins": 35,
-      "losses": 152,
-      "pushes": 0,
-      "net_units": -122.742,
-      "hit_rate": 0.1872
-    },
     "over": {
       "n": 42,
       "wins": 17,
@@ -14782,6 +14791,14 @@
       "pushes": 0,
       "net_units": -223.9,
       "hit_rate": 0.2727
+    },
+    "3_plus_hrr": {
+      "n": 186,
+      "wins": 35,
+      "losses": 151,
+      "pushes": 0,
+      "net_units": -121.742,
+      "hit_rate": 0.1882
     },
     "to_record_hit_no": {
       "n": 140,
@@ -15601,14 +15618,6 @@
     }
   },
   "by_canonical": {
-    "mlb_hrr_2.5_over": {
-      "n": 187,
-      "wins": 35,
-      "losses": 152,
-      "pushes": 0,
-      "net_units": -122.742,
-      "hit_rate": 0.1872
-    },
     "over": {
       "n": 42,
       "wins": 17,
@@ -15728,6 +15737,14 @@
       "pushes": 0,
       "net_units": -223.9,
       "hit_rate": 0.2727
+    },
+    "mlb_hrr_2.5_over": {
+      "n": 186,
+      "wins": 35,
+      "losses": 151,
+      "pushes": 0,
+      "net_units": -121.742,
+      "hit_rate": 0.1882
     },
     "mlb_hit_0.5_under": {
       "n": 140,
@@ -16731,12 +16748,12 @@
       "markets": 1
     },
     "NFL": {
-      "n": 8447,
+      "n": 8448,
       "settled": 8110,
       "wins": 5827,
       "losses": 2282,
       "pushes": 1,
-      "pending": 337,
+      "pending": 338,
       "void": 0,
       "net_units": -136.08,
       "hit_rate": 0.7186,
@@ -16818,12 +16835,12 @@
         "label": "10/23-11/2 -- season-to-date form (judged)"
       },
       "form_v3": {
-        "n": 5953,
+        "n": 5954,
         "settled": 5616,
         "wins": 4067,
         "losses": 1548,
         "pushes": 1,
-        "pending": 337,
+        "pending": 338,
         "void": 0,
         "net_units": -40.967,
         "hit_rate": 0.7243,
@@ -16842,38 +16859,6 @@
     "hit_rate": 0.678
   },
   "picks": [
-    {
-      "source": "mlb_hrr_3_plus_hrr",
-      "projection": 2.72,
-      "sport": "MLB",
-      "player_or_matchup": "Chase Meidroth",
-      "market": "3_plus_hrr",
-      "prob": 0.512,
-      "fair_american": -105,
-      "p_predicted": 0.512,
-      "matchup": "CHW @ CHC",
-      "date": "2026-08-17",
-      "pick_id": "mlb_hrr_3_plus_hrr|MLB|Chase_Meidroth|3_plus_hrr|2026-08-17",
-      "settled": true,
-      "result": "lost",
-      "payout_units": -1.0,
-      "recorded_at": "2026-08-17T22:44:36",
-      "p_calibrated": 0.2502,
-      "outcome": {
-        "stat": "hrr",
-        "actual": 0,
-        "line": 3.0,
-        "side": "OVER/YES",
-        "verify": "Chase Meidroth \u2014 hrr = 0 (line 3.0, bet OVER/YES) on 2026-08-17",
-        "check": "verified"
-      },
-      "settled_at": "2026-08-18T10:49:56",
-      "price_provenance": {
-        "inferred": true,
-        "class": "C",
-        "kind": "model_fair"
-      }
-    },
     {
       "source": "pod",
       "sport": "MLB",
@@ -633756,7 +633741,11 @@
       "result": "pending",
       "payout_units": null,
       "recorded_at": "2026-12-27T16:01:20",
-      "p_calibrated": 0.6464
+      "p_calibrated": 0.6464,
+      "book_close_at": "2026-12-27T23:06:48Z",
+      "book_close_status": "closed",
+      "book_close_american": -175,
+      "book_clv_pp": -0.65
     },
     {
       "source": "nhl_pl_home_plus_1.5",
@@ -635143,6 +635132,42 @@
       "payout_units": null,
       "recorded_at": "2026-12-27T18:59:16",
       "p_calibrated": 0.6243
+    },
+    {
+      "source": "nfl_game_ml",
+      "sport": "NFL",
+      "player_or_matchup": "NO @ ATL",
+      "market": "ML_AWAY",
+      "prob": 0.6145,
+      "edge_pct": 6.64,
+      "fair_american": -159,
+      "book_american": -136,
+      "event_id": "401873164",
+      "desk_verdict": "unproven",
+      "desk_model": "v2-qb (2026-10-29)",
+      "model_rule": "form_v3",
+      "price_provenance": {
+        "inferred": false,
+        "class": "A",
+        "kind": "book_snapshot",
+        "book": "draftkings",
+        "observed_at": "2026-12-27T23:06:48",
+        "snapshot_id": "espn_odds@2026-12-27T23:06:48#401873164",
+        "event_id": "401873164"
+      },
+      "date": "2027-01-03",
+      "pick_id": "nfl_game_ml|NFL|NO___ATL|ML_AWAY|2027-01-03",
+      "settled": false,
+      "result": "pending",
+      "payout_units": null,
+      "recorded_at": "2026-12-27T23:07:29",
+      "also_sources": [
+        "board_pick"
+      ],
+      "board_price": -136,
+      "board_grade": "B",
+      "board_score": 69,
+      "p_calibrated": 0.4753
     }
   ],
   "note": "Unified pick ledger -- records every pick the model surfaces (top_25 board, whales, consensus, unders, sharp action, locks, POD) and settles each against actual outcomes. Per-source W-L feeds back into calibration so the model learns which modules are reliable. THIS is the training signal."
