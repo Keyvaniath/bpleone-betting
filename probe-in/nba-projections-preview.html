@@ -4,9 +4,9 @@
 <style>
   :root { --muted:#8a93a6; }
   html,body { margin:0; background:#0d1017; color:#e6e9ef; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; }
-  .pbar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 22px; border-bottom:1px solid rgba(255,255,255,.08); font-size:13px; }
+  .pbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 22px; border-bottom:1px solid rgba(255,255,255,.08); font-size:13px; }
   .pbar b { font-size:15px; } .pbar b span { color:#5b8cff; }
-  .pbar .tag { color:#f0b84a; font-size:11.5px; border:1px solid rgba(240,184,74,.4); border-radius:9px; padding:2px 8px; white-space:nowrap; }
+  .pbar .tag { color:#f0b84a; font-size:11.5px; border:1px solid rgba(240,184,74,.4); border-radius:9px; padding:2px 8px; }
   .lk { color:#9db6ff; }
   * { box-sizing:border-box; }
 
@@ -17,18 +17,23 @@
   .note { border:1px solid rgba(240,184,74,.35); background:rgba(240,184,74,.07); border-radius:12px; padding:11px 14px; font-size:13px; line-height:1.5; margin:0 0 10px; overflow-wrap:anywhere; }
   .verdict { border:1px solid rgba(91,140,255,.35); background:rgba(91,140,255,.07); border-radius:12px; padding:11px 14px; font-size:13.5px; line-height:1.5; margin:0 0 12px; }
   .pc { font-size:12.5px; line-height:1.55; margin:8px 2px; color:var(--muted,#8a93a6); }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:12px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; }
   .card { border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:12px 14px; min-width:0; }
   .card h3 { margin:0 0 6px; font-size:14.5px; }
   .card .when { color:var(--muted,#8a93a6); font-weight:400; font-size:11.5px; margin-left:4px; }
   .card .alt { font-size:11.5px; color:var(--muted,#8a93a6); margin:6px 0 0; line-height:1.4; }
   .t { width:100%; border-collapse:collapse; table-layout:fixed; font-size:12.5px; }
-  .t th, .t td { padding:5px 6px; border-bottom:1px solid rgba(255,255,255,.07); text-align:right; vertical-align:top; overflow-wrap:anywhere; }
+  .t th, .t td { padding:5px 6px; border-bottom:1px solid rgba(255,255,255,.07); text-align:right; vertical-align:top; }
+  .t td { white-space:nowrap; }
+  .t th { overflow-wrap:break-word; }
   .t th:first-child { text-align:left; font-weight:500; }
   .t thead th { color:var(--muted,#8a93a6); font-weight:500; font-size:11.5px; }
   .t td { font-family:'JetBrains Mono',monospace; }
   .t tr.tot th, .t tr.tot td { border-top:1px solid rgba(255,255,255,.18); }
-  .card .t th:first-child { width:36%; }
+  .card .t th:first-child { width:31%; }
+  .card .t th, .card .t td { padding:5px 4px; }
+  .t.lg { table-layout:auto; }
+  .t.lg th, .t.lg td { padding:5px 4px; }
   .t td.big { color:#f0b84a; }
   .bt th:first-child { width:34%; }
   .bt .b, .bt .n { display:block; color:var(--muted,#8a93a6); font-size:11px; }
@@ -191,8 +196,8 @@
           "</b></td><td class=\"" + (b.units >= 0 ? "pos" : "neg") + "\">" + sgn(b.units) + "</td></tr>";
       }).join("");
     };
-    $("ledger").innerHTML = '<table class="t bt"><thead><tr><th>New projection for the home team</th><th>n</th><th>W-L</th><th>Hit</th><th>Units</th></tr></thead><tbody>' +
-      bh(L.bands) + '</tbody></table><p class="pc">Held out only (12/1 on):</p><table class="t bt"><thead><tr><th>New projection</th><th>n</th><th>W-L</th><th>Hit</th><th>Units</th></tr></thead><tbody>' +
+    $("ledger").innerHTML = '<table class="t lg"><thead><tr><th>New projection for the home team</th><th>n</th><th>W-L</th><th>Hit</th><th>Units</th></tr></thead><tbody>' +
+      bh(L.bands) + '</tbody></table><p class="pc">Held out only (12/1 on):</p><table class="t lg"><thead><tr><th>New projection</th><th>n</th><th>W-L</th><th>Hit</th><th>Units</th></tr></thead><tbody>' +
       bh(L.holdout_bands) + "</tbody></table>";
     $("ledgernote").textContent = L.n_settled + " settled of " + L.n_picks + " logged picks (" + esc(L.first_date) + " to " +
       esc(L.last_date) + "), every one at the same line, 109.7. Units are the ledger's own, priced at the model's fair " +
