@@ -152,7 +152,9 @@ jobs:
           python golf_live_tracker.py || echo "golf_live_tracker.py" >> "$RUNNER_TEMP/failed_steps.txt"
       - name: Recent-picks digest (the site ticker reads this, not the 11MB ledger)
         working-directory: python
-        run: python recent_picks.py || echo "recent_picks.py" >> "$RUNNER_TEMP/failed_steps.txt"
+        run: |
+          python recent_picks.py || echo "recent_picks.py" >> "$RUNNER_TEMP/failed_steps.txt"
+          python real_prices.py || echo "real_prices.py" >> "$RUNNER_TEMP/failed_steps.txt"
       - name: Alpha Pick of the Day track record (settle slip legs off the ledger)
         working-directory: python
         run: python alpha_pod_tracker.py || echo "alpha_pod_tracker.py" >> "$RUNNER_TEMP/failed_steps.txt"

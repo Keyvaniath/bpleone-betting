@@ -608,7 +608,10 @@ jobs:
           python board.py --results-only || echo "board.py --results-only" >> "$RUNNER_TEMP/failed_steps.txt"
       - name: Recent-picks digest (lightweight ledger for client pages, ~150KB vs 7.4MB)
         working-directory: python
-        run: python recent_picks.py || echo "recent_picks.py" >> "$RUNNER_TEMP/failed_steps.txt"
+        run: |
+          python recent_picks.py || echo "recent_picks.py" >> "$RUNNER_TEMP/failed_steps.txt"
+          # (2026-12-26) NHL/NBA pick cards: real DraftKings price or "Model price only" (data/real_prices.json)
+          python real_prices.py || echo "real_prices.py" >> "$RUNNER_TEMP/failed_steps.txt"
       - name: Tamper-evident ledger fingerprint (hash chain over settled record)
         working-directory: python
         run: python ledger_hashchain.py || echo "ledger_hashchain.py" >> "$RUNNER_TEMP/failed_steps.txt"
@@ -1480,6 +1483,7 @@ jobs:
           # (2026-11-13) the board's results block, from the ledger summary just written
           python board.py --results-only || echo "board.py --results-only (late pass)" >> "$RUNNER_TEMP/failed_steps.txt"
           python recent_picks.py || echo "recent_picks.py (late pass)" >> "$RUNNER_TEMP/failed_steps.txt"
+          python real_prices.py || echo "real_prices.py (late pass)" >> "$RUNNER_TEMP/failed_steps.txt"
           python today_status.py || echo "today_status.py" >> "$RUNNER_TEMP/failed_steps.txt"
       - name: Site directory + live-status map (nav badges + Everything page)
         working-directory: python
