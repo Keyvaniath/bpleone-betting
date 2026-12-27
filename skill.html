@@ -59,6 +59,13 @@
   .meter .dot { position:absolute; top:3px; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:#5b8cff; }
   .meter .dot.pos { background:#58c878; } .meter .dot.neg { background:#e35a5a; }
   .scale { display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted,#8a93a6); margin:-10px 0 10px; }
+  .guide { border:1px solid rgba(91,140,255,.3); background:rgba(91,140,255,.06); border-radius:14px; padding:4px 16px 12px; margin:6px 0 18px; font-size:14px; line-height:1.6; }
+  .guide h2 { font-size:19px; margin:12px 0 6px; } .guide .gl { font-size:15.5px; font-weight:700; margin:0 0 8px; }
+  .gtry { border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:10px 12px; margin:8px 0 12px; display:flex; flex-wrap:wrap; gap:10px 16px; }
+  .gtry label { font-size:13px; font-weight:600; display:flex; align-items:center; gap:8px; }
+  .gtry input { width:84px; font-size:16px; padding:7px 9px; border-radius:9px; border:1px solid rgba(255,255,255,.2); background:rgba(0,0,0,.25); color:inherit; }
+  .gout { flex-basis:100%; margin:2px 0 0; font-weight:700; font-size:15px; } .gsm { flex-basis:100%; color:var(--muted,#8a93a6); font-size:12px; margin:4px 0 0; }
+  .gul { margin:0 0 10px; padding-left:20px; } .ghelp { border-left:3px solid #f0b84a; padding-left:10px; }
 </style>
 <script src="js/nav.js?v=20261129"></script>
 </head>
@@ -75,6 +82,7 @@
 <main class="wrap">
   <h1>Skill or luck?</h1>
   <div class="sub" id="sub">Is each NHL and NBA desk's record better, or worse, than luck alone would give? The same graded picks as the site's own record line, 1 unit each. Analysis only: no bets are placed. <a href="scorecard.html">Weekly scorecard</a> · <a href="edge-check.html">Edge check</a></div>
+  <section class="guide" id="guide"></section>
   <p class="note" id="pricenote">Loading…</p>
   <p class="howto" id="howto">How to read it: the dot is the luck test (z). Luck alone lands inside the shaded band (between -2 and +2) about 95% of the time; a market has to clear the outer marks to count, because many markets are tested at once.</p>
   <div id="desks"></div>
@@ -82,5 +90,6 @@
 </main>
 
 <script src="js/skill_meter.js?v=20261226b"></script>
+<script src="js/skill_guide.js?v=20261227"></script>
 </body>
 </html>
