@@ -678,6 +678,13 @@ jobs:
       - name: Weekly scorecard (compose)
         working-directory: python
         run: python weekly_scorecard.py || echo "weekly_scorecard.py" >> "$RUNNER_TEMP/failed_steps.txt"
+      # (2026-12-27, Brandon's yes) NHL/NBA report pages: skill.html and wins-losses.html.
+      # Read-only over the ledger; no picks or grades change.
+      - name: Skill or luck + Where it wins and loses (compose)
+        working-directory: python
+        run: |
+          python skill_meter.py || echo "skill_meter.py" >> "$RUNNER_TEMP/failed_steps.txt"
+          python wins_losses.py || echo "wins_losses.py" >> "$RUNNER_TEMP/failed_steps.txt"
       - name: Weekly scorecard email via GitHub issue (one comment per week)
         if: always()
         uses: actions/github-script@v7
