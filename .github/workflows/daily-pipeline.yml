@@ -685,6 +685,8 @@ jobs:
         run: |
           python skill_meter.py || echo "skill_meter.py" >> "$RUNNER_TEMP/failed_steps.txt"
           python wins_losses.py || echo "wins_losses.py" >> "$RUNNER_TEMP/failed_steps.txt"
+          # (2026-12-27, Brandon's yes) Tonight in a minute: one-screen summary of tonight's board.
+          python tonight_minute.py || echo "tonight_minute.py" >> "$RUNNER_TEMP/failed_steps.txt"
       - name: Weekly scorecard email via GitHub issue (one comment per week)
         if: always()
         uses: actions/github-script@v7
