@@ -1504,6 +1504,11 @@ jobs:
         working-directory: python
         run: python verify_pricing.py || echo "verify_pricing.py" >> "$RUNNER_TEMP/failed_steps.txt"
 
+      # (2026-12-27) Link-preview cards: the dated graded record, losses included, redrawn once per Eastern day.
+      - name: Share cards
+        working-directory: python
+        run: (pip install -q pillow && python share_cards.py) || echo "share_cards.py" >> "$RUNNER_TEMP/failed_steps.txt"
+
       - name: Commit + push if data changed
         # RESILIENCE (added 2026-06-02): run even when an earlier step failed, so a
         # single bad module can never again freeze the slate. On 2026-06-01 a
@@ -1525,7 +1530,7 @@ jobs:
           # 9/08, and the dirty tree made the rebase below refuse ("cannot
           # rebase: You have unstaged changes"), losing the whole run's data
           # whenever main moved mid-run. --autostash covers any other strays.
-          git add data/ emails/
+          git add data/ emails/ assets/share/ assets/og-card.png
           if git diff --cached --quiet; then
             echo "No data changes — nothing to commit."
           else
