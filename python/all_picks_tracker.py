@@ -2199,8 +2199,21 @@ def _block_past_dated(picks: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 # other alt lines and every other sport (NHL, NFL, WNBA ...) are untouched.
 # This gate runs on today's candidates only: picks already in the ledger, their
 # grades and the record lines are never edited, voided or regraded.
-# UNDO: remove the entry (or set NBA_DROPPED_MARKETS = ()) -- nothing else.
-NBA_DROPPED_MARKETS: Tuple[str, ...] = ("HOME_TOTAL_OVER",)
+# UNDO: empty NBA_HOME_OVER_STOP (or set NBA_DROPPED_MARKETS = ()) -- nothing else.
+NBA_HOME_OVER_STOP: Tuple[str, ...] = ("HOME_TOTAL_OVER",)
+# (2026-12-27, later) NBA TEAM PICKS STOPPED: no NEW NBA team-total pick of any
+# kind is written. That is every market the two team programs emit:
+#   nba_team_total_props.py  -> source nba_tt_*,   TEAM_PTS_OVER_x / TEAM_PTS_UNDER_x
+#   nba_team_alts_props.py   -> source nba_alts_*, HOME_/AWAY_TOTAL_OVER_x / _UNDER_x
+# Player props, the NBA game desk (moneyline / spread / game total) and every
+# other sport keep logging. The NBA team projections study page is not touched.
+# Past and pending team picks keep their rows and grades (intake gate only).
+# UNDO: set NBA_TEAM_PICKS_STOP = () -- the home-over stop above stays on its own.
+NBA_TEAM_PICKS_STOP: Tuple[str, ...] = (
+    "TEAM_PTS_OVER", "TEAM_PTS_UNDER",
+    "HOME_TOTAL_UNDER", "AWAY_TOTAL_OVER", "AWAY_TOTAL_UNDER",
+)
+NBA_DROPPED_MARKETS: Tuple[str, ...] = NBA_HOME_OVER_STOP + NBA_TEAM_PICKS_STOP
 DROPPED_MARKETS_BY_SPORT: Dict[str, Tuple[str, ...]] = {"NBA": NBA_DROPPED_MARKETS}
 DROPPED_MARKET_BLOCKED: List[str] = []
 

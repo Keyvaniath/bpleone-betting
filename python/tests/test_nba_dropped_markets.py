@@ -10,7 +10,17 @@ import copy
 import json
 import os
 
+import pytest
+
 import all_picks_tracker as apt
+
+
+@pytest.fixture(autouse=True)
+def _home_over_stop_only(monkeypatch):
+    """These tests cover the home-over stop on its own (as if NBA_TEAM_PICKS_STOP
+    were emptied -- its undo). The wider NBA team-pick stop has its own tests in
+    test_nba_team_picks_stop.py."""
+    monkeypatch.setitem(apt.DROPPED_MARKETS_BY_SPORT, "NBA", apt.NBA_HOME_OVER_STOP)
 
 
 def _cand(sport, market, matchup="MEMPHIS GRIZZLIES @ LA CLIPPERS", source=None, date="2099-01-02"):
