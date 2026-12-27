@@ -63,7 +63,7 @@
     function upd() {
       var b = +be.value, h = +hit.value, need = picksToTell(h, b);
       if (need == null) { out.textContent = (b > 0 && b < 100 && h === b) ? 'Exactly at break-even: no number of picks would show skill.' : 'Enter two percentages between 0 and 100.'; return; }
-      out.textContent = 'About ' + need.toLocaleString('en-US') + ' picks before luck alone would look this ' + (h > b ? 'good' : 'bad') + ' only about 1 time in 20.';
+      out.textContent = 'About ' + need.toLocaleString('en-US') + ' picks in all before luck alone would look this ' + (h > b ? 'good' : 'bad') + ' only about 1 time in 20.';
     }
     be.addEventListener('input', upd); hit.addEventListener('input', upd); upd();
   }
