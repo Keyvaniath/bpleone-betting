@@ -31,7 +31,7 @@ import json
 import re
 import unicodedata
 import datetime as dt
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 try:
     from market_taxonomy import canonical_market as _canonical_market
@@ -2173,6 +2173,41 @@ def _block_past_dated(picks: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         d = str(p.get("game_date") or p.get("date") or "")[:10]
         if len(d) == 10 and d < today:
             PAST_DATE_BLOCKED.append(p.get("pick_id"))
+            continue
+        keep.append(p)
+    return keep
+
+
+# (2026-12-27) DROPPED MARKETS: market-name prefixes the desk stops writing NEW
+# picks in, per sport. NBA "alternate home-team total, over" (HOME_TOTAL_OVER_x,
+# from nba_team_alts_props via source nba_alts_home_total_over_*) went 228-162,
+# -60.2 units over 390 settled picks -- the "alt home-team total overs" split on
+# the wins-and-losses / skill-or-luck pages. Scope is deliberately narrow: only
+# NBA, only the OVER side of the HOME team total. Unders, away-team totals,
+# other alt lines and every other sport (NHL, NFL, WNBA ...) are untouched.
+# This gate runs on today's candidates only: picks already in the ledger, their
+# grades and the record lines are never edited, voided or regraded.
+# UNDO: remove the entry (or set NBA_DROPPED_MARKETS = ()) -- nothing else.
+NBA_DROPPED_MARKETS: Tuple[str, ...] = ("HOME_TOTAL_OVER",)
+DROPPED_MARKETS_BY_SPORT: Dict[str, Tuple[str, ...]] = {"NBA": NBA_DROPPED_MARKETS}
+DROPPED_MARKET_BLOCKED: List[str] = []
+
+
+def _is_dropped_market(p: Dict[str, Any]) -> bool:
+    prefixes = DROPPED_MARKETS_BY_SPORT.get(str(p.get("sport") or "").upper())
+    if not prefixes:
+        return False
+    m = str(p.get("market") or "").upper()
+    return any(m == pre or m.startswith(pre + "_") for pre in prefixes)
+
+
+def _block_dropped_markets(picks: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Intake gate: never ledger a NEW pick in a dropped market (see NBA_DROPPED_MARKETS)."""
+    DROPPED_MARKET_BLOCKED.clear()
+    keep = []
+    for p in picks:
+        if _is_dropped_market(p):
+            DROPPED_MARKET_BLOCKED.append(p.get("pick_id") or f"{p.get('source')}|{p.get('player_or_matchup')}")
             continue
         keep.append(p)
     return keep
@@ -4667,7 +4702,8 @@ def run() -> Dict[str, Any]:
     n_bootstrapped = _bootstrap_from_locks_history(history, existing_ids)
 
     # Collect today's picks from every source
-    today_picks = _block_unpriced(_block_past_dated(_block_inactive_players(_collect_picks_from_sources())))
+    today_picks = _block_dropped_markets(
+        _block_unpriced(_block_past_dated(_block_inactive_players(_collect_picks_from_sources()))))
     if STARTED_BLOCKED:
         print(f"  started gate: {len(STARTED_BLOCKED)} pick(s) on games already live/final -- not logged")
     if PAST_DATE_BLOCKED:
@@ -4676,6 +4712,9 @@ def run() -> Dict[str, Any]:
         print(f"  price gate: {len(UNPRICED_BLOCKED)} pick(s) with no real price (placeholder -110) -- not logged")
     if INACTIVE_BLOCKED:
         print(f"  activity gate: {len(INACTIVE_BLOCKED)} NFL/NHL player props on players not playing -- not logged")
+    if DROPPED_MARKET_BLOCKED:
+        print(f"  dropped-market gate: {len(DROPPED_MARKET_BLOCKED)} pick(s) in a dropped market "
+              "(NBA_DROPPED_MARKETS) -- not logged")
     n_added = 0
     now_iso = dt.datetime.now().isoformat(timespec="seconds")
 
