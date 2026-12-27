@@ -19,14 +19,14 @@
   function cal(r) {
     if (r.avg_pred_pct == null || r.hit_pct_pred_rows == null) return 'hit ' + (r.hit_pct == null ? '–' : r.hit_pct + '%');
     var g = r.calibration_gap_pts;
-    return 'hit ' + r.hit_pct_pred_rows + '% vs model ' + r.avg_pred_pct + '% (' + SG(g, ' pts') + ')';
+    return 'hit ' + r.hit_pct_pred_rows + '% vs model ' + r.avg_pred_pct + '% (' + SG(g, ' pts', 1) + ')';
   }
   function row(r) {
     var l2 = ['n ' + N(r.n), r.wins + '-' + r.losses];
     if (r.n) l2.push(cal(r));
     if (r.tested) l2.push('z ' + SG(r.z));
     return '<div class="wl"><div class="l1"><span class="lab">' + E(r.label) + '</span><span class="u">' + U(r.units) + '</span></div>' +
-      '<div class="l2">' + l2.join(' · ') + ' ' + tag(r.verdict) + '</div></div>';
+      '<div class="l2">' + l2.map(function (x) { return '<span class="nw">' + x + '</span>'; }).join(' · ') + ' ' + tag(r.verdict) + '</div></div>';
   }
   function rows(list) { return '<div class="rows">' + (list || []).map(row).join('') + '</div>'; }
   function hl(id, list, empty) {
@@ -39,7 +39,7 @@
   function desk(d) {
     var o = d.overall || {}, s = d.scope || {};
     var h = '<h2>' + E(d.sport) + ' desk</h2>';
-    h += '<div class="tot"><b class="big">' + o.wins + '-' + o.losses + ' · ' + U(o.units) + '</b> over ' + N(o.n) + ' graded picks (n ' + N(o.n) + '), ' +
+    h += '<div class="tot"><div class="big">' + o.wins + '-' + o.losses + ' · ' + U(o.units) + ' · n ' + N(o.n) + '</div>' + N(o.n) + ' graded picks, ' +
       cal(o) + '. Data through ' + E(DAY(s.data_through)) + ' (picks from ' + E(DAY(s.first_date)) + '). Left out of the record: ' +
       N(s.void) + ' void, ' + N(s.pending) + ' pending' + (s.push ? ', ' + N(s.push) + ' push' : '') + (s.unpriced ? ', ' + N(s.unpriced) + ' with no usable price' : '') +
       '. ' + s.share_book_pct + '% have a real sportsbook price.</div>';
