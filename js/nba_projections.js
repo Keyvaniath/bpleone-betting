@@ -119,8 +119,8 @@
           "</b></td><td class=\"" + (b.units >= 0 ? "pos" : "neg") + "\">" + sgn(b.units) + "</td></tr>";
       }).join("");
     };
-    $("ledger").innerHTML = '<table class="t bt"><thead><tr><th>New projection for the home team</th><th>n</th><th>W-L</th><th>Hit</th><th>Units</th></tr></thead><tbody>' +
-      bh(L.bands) + '</tbody></table><p class="pc">Held out only (12/1 on):</p><table class="t bt"><thead><tr><th>New projection</th><th>n</th><th>W-L</th><th>Hit</th><th>Units</th></tr></thead><tbody>' +
+    $("ledger").innerHTML = '<table class="t lg"><thead><tr><th>New projection for the home team</th><th>n</th><th>W-L</th><th>Hit</th><th>Units</th></tr></thead><tbody>' +
+      bh(L.bands) + '</tbody></table><p class="pc">Held out only (12/1 on):</p><table class="t lg"><thead><tr><th>New projection</th><th>n</th><th>W-L</th><th>Hit</th><th>Units</th></tr></thead><tbody>' +
       bh(L.holdout_bands) + "</tbody></table>";
     $("ledgernote").textContent = L.n_settled + " settled of " + L.n_picks + " logged picks (" + esc(L.first_date) + " to " +
       esc(L.last_date) + "), every one at the same line, 109.7. Units are the ledger's own, priced at the model's fair " +
