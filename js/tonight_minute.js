@@ -43,12 +43,14 @@
     var lbl = L
       ? '<div class="lbl"><span class="muted">' + E(L.lead) + '</span> <span class="tag ' + E(L.code) + '">' + E(L.tag) + '</span></div>' +
         '<details><summary>Record behind the label</summary>' + record(L) +
-        (c.lineup ? '<p>' + E(c.lineup) + '</p>' : '') + (c.desk_note ? '<p class="muted">' + E(c.desk_note) + '</p>' : '') + '</details>'
-      : '<div class="lbl muted">No record label for this kind of pick yet.</div>';
+        (c.desk_note ? '<p class="muted">' + E(c.desk_note) + '</p>' : '') + '</details>'
+      : '<div class="lbl muted">No record label for this kind of pick yet.</div>' +
+        (c.desk_note ? '<p class="lu">' + E(c.desk_note) + '</p>' : '');
     return '<article class="gc' + (started ? ' started' : '') + '" data-sport="' + E(c.sport) + '">' +
       '<div class="top"><span class="mu"><span class="sp">' + E(c.sport) + '</span>' + E(c.matchup) +
       (started ? '<span class="st">started</span>' : '') + '</span><span class="tm">' + E(c.start_pt) + '</span></div>' +
-      kv + '<p class="diff">' + E(c.diff) + '</p>' + (c.pick ? '<p class="pk">' + E(c.pick) + '</p>' : '') + lbl + '</article>';
+      kv + '<p class="diff">' + E(c.diff) + '</p>' + (c.pick ? '<p class="pk">' + E(c.pick) + '</p>' : '') +
+      (c.lineup ? '<p class="lu">' + E(c.lineup) + '</p>' : '') + lbl + '</article>';
   }
 
   function render(d) {

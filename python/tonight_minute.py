@@ -265,7 +265,7 @@ def label_for(sport: str, kind: str, idx: Dict[str, Dict[str, Any]], nfl: Option
         if not nfl:
             return None
         return {"code": "paper", "tag": "NFL desk: paper test, %d-%d" % (nfl["wins"], nfl["losses"]),
-                "lead": "NFL desk so far:",
+                "lead": "So far:",
                 "source": "Track record (The Board's graded NFL bets, each at the DraftKings price it was logged at)",
                 "record": {"wins": nfl["wins"], "losses": nfl["losses"], "units": nfl.get("net_units"),
                            "roi_pct": nfl.get("roi_pct"), "n": nfl.get("n_settled"), "open": nfl.get("n_pending"),

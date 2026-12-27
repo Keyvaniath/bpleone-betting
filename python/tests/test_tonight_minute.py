@@ -116,7 +116,7 @@ def test_nfl_label_is_the_desks_own_paper_record_and_nfl_inputs_are_untouched():
     before = json.dumps(g, sort_keys=True)
     out = tm.build(_board([g]), _wl(), now=NOW)
     L = out["cards"][0]["label"]
-    assert L["code"] == "paper" and L["tag"] == "NFL desk: paper test, 31-33"
+    assert L["code"] == "paper" and L["tag"] == "NFL desk: paper test, 31-33" and L["lead"] == "So far:"
     assert L["record"]["units"] == -6.923 and "Track record" in L["source"]
     assert json.dumps(g, sort_keys=True) == before          # read-only
     # no NFL record on the board -> no label rather than an invented one
