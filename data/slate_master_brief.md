@@ -1,33 +1,33 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-27T15:58:01 UTC_
+_Generated 2026-12-27T18:57:31 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -77
+- **Score:** -75
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
 - **Total STRONG:** 7
-- **Total FADES:** 105
+- **Total FADES:** 103
 
 ## Top 5 Curated Picks
-1. **GOLF / Thomas Ponder** (GOLF_PLAYER, score=219.29)
-   - Play: Thomas Ponder (PLAYER_STRONG)
+1. **GOLF / Matthew Watkins** (GOLF_PLAYER, score=219.29)
+   - Play: Matthew Watkins (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / Adrien Dumont de Chassart** (GOLF_PLAYER, score=219.29)
-   - Play: Adrien Dumont de Chassart (PLAYER_STRONG)
+2. **GOLF / Greyson Sigg** (GOLF_PLAYER, score=219.29)
+   - Play: Greyson Sigg (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
-3. **NBA / SAC** (NBA_TEAM, score=70.0)
-   - Play: SAC (TEAM_STRONG)
-   - Rationale: Cross-sport top pick (NBA_TEAM)
-4. **NBA / CLE** (NBA_TEAM, score=70.0)
+3. **NBA / CLE** (NBA_TEAM, score=70.0)
    - Play: CLE (TEAM_STRONG)
+   - Rationale: Cross-sport top pick (NBA_TEAM)
+4. **NBA / SAC** (NBA_TEAM, score=70.0)
+   - Play: SAC (TEAM_STRONG)
    - Rationale: Cross-sport top pick (NBA_TEAM)
 
 ## Top Events Board
 - **GOLF** / ? (TOURNAMENT_STRONG)
-  - Thomas Ponder top 10 finish
+  - Matthew Watkins top 10 finish
+  - Greyson Sigg top 10 finish
   - Adrien Dumont de Chassart top 10 finish
-  - Rico Hoey top 10 finish
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -42,7 +42,7 @@ _Generated 2026-12-27T15:58:01 UTC_
   - Fade angle: team total UNDER
 - **NBA** / CHA (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / MIL (TEAM_FADE)
+- **NBA** / WAS (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / ORL (TEAM_FADE)
+- **NBA** / MIL (TEAM_FADE)
   - Fade angle: team total UNDER
