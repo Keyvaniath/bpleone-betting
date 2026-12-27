@@ -328,6 +328,11 @@ def ledger_facts(ledger: Optional[Dict[str, Any]], day: str) -> Dict[str, Any]:
         tt = [p for p in on if is_nba_team_market(p.get("market"))]
         out["nba_other"] = {"date": last, "n": len(on), "team_totals": len(tt), "props": len(on) - len(tt),
                             "n_book_priced": sum(1 for p in on if p.get("book_american") is not None)}
+    props = [str(p.get("date"))[:10] for p in rows if p.get("sport") == "NBA"
+             and not str(p.get("market") or "").upper().startswith("ML_") and not is_nba_team_market(p.get("market"))
+             and str(p.get("date"))[:10] <= day]
+    if props:
+        out["nba_prop_last"] = max(props)
     team = [str(p.get("date"))[:10] for p in rows if p.get("sport") == "NBA" and is_nba_team_market(p.get("market"))
             and str(p.get("date"))[:10] <= day]
     if team:
@@ -382,9 +387,18 @@ def nba_other_text(facts: Dict[str, Any], status: Optional[Dict[str, Any]] = Non
         last = facts.get("nba_team_last")
         stopped = (" NBA team totals are no longer logged%s; past ones keep "
                    "their grades." % ((" (last one on %s)" % short_day(last)) if last else ""))
+    props_stopped = ""
+    if _is_dropped_market({"sport": "NBA", "market": "PRA_UNDER_30.5"}):
+        plast = facts.get("nba_prop_last")
+        props_stopped = (" NBA player props are no longer logged%s; past ones keep their grades." % (
+            (" (last one on %s)" % short_day(plast)) if plast else ""))
+    if stopped and props_stopped and facts.get("nba_team_last") and facts.get("nba_team_last") == facts.get("nba_prop_last"):
+        stopped, props_stopped = (" NBA team totals and player props are no longer logged (last ones on %s); past "
+                                  "ones keep their grades." % short_day(facts["nba_team_last"])), ""
     if not o:
-        return {"text": "Other NBA picks are separate from the game desk." + stopped + " Listed on:",
-                "links": [{"href": "nba.html", "label": "NBA page"}]} if stopped else None
+        stops = stopped + props_stopped
+        return {"text": "Other NBA picks are separate from the game desk." + stops + " Listed on:",
+                "links": [{"href": "nba.html", "label": "NBA page"}]} if stops else None
     priced = ("graded at the model's own price, since no sportsbook price is stored for them" if not o["n_book_priced"]
               else "%d of %d graded at a real sportsbook price" % (o["n_book_priced"], o["n"]))
     if st["team_totals_logged"]:

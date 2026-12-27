@@ -2213,7 +2213,18 @@ NBA_TEAM_PICKS_STOP: Tuple[str, ...] = (
     "TEAM_PTS_OVER", "TEAM_PTS_UNDER",
     "HOME_TOTAL_UNDER", "AWAY_TOTAL_OVER", "AWAY_TOTAL_UNDER",
 )
-NBA_DROPPED_MARKETS: Tuple[str, ...] = NBA_HOME_OVER_STOP + NBA_TEAM_PICKS_STOP
+# (2026-12-27, Brandon) NBA PLAYER PROPS STOPPED: no NEW NBA player-prop pick is written
+# (points/rebounds/assists combos, free throws, turnovers, threes, steals, blocks, double/triple
+# doubles). They were graded only at the model's own price (no sportsbook price stored); since
+# Nov 27 they went 877-470 but -28.8 units at that price. The NBA game desk (ML_*, spreads,
+# game totals) and every other sport keep logging. Past and pending props keep rows and grades
+# (intake gate only). UNDO: set NBA_PLAYER_PROPS_STOP = () -- the team stops above stay.
+NBA_PLAYER_PROPS_STOP: Tuple[str, ...] = (
+    "PTS", "REB", "AST", "PRA", "PR", "PA", "RA",
+    "FTA", "FTM", "TOV", "3PM", "STEALS", "STL", "BLOCKS", "BLK",
+    "DOUBLE_DOUBLE", "TRIPLE_DOUBLE",
+)
+NBA_DROPPED_MARKETS: Tuple[str, ...] = NBA_HOME_OVER_STOP + NBA_TEAM_PICKS_STOP + NBA_PLAYER_PROPS_STOP
 DROPPED_MARKETS_BY_SPORT: Dict[str, Tuple[str, ...]] = {"NBA": NBA_DROPPED_MARKETS}
 DROPPED_MARKET_BLOCKED: List[str] = []
 

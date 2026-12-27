@@ -32,12 +32,7 @@ TEAM_PICKS = [
     _cand("nba", "team_pts_under_120.5"),                       # case-insensitive
 ]
 
-KEPT = [
-    _cand("NBA", "PRA_UNDER_32.5", matchup="Some Player", source="nba_pra_pra_under_32.5"),
-    _cand("NBA", "FTA_UNDER_5.5", matchup="Some Player", source="nba_fta_fta_under_5.5"),
-    _cand("NBA", "3PM_OVER_2.5", matchup="Some Player", source="nba_3pm_3pm_over_2.5"),
-    _cand("NBA", "TOV_UNDER_3.5", matchup="Some Player", source="nba_tov_tov_under_3.5"),
-    _cand("NBA", "DOUBLE_DOUBLE_YES", matchup="Some Player", source="nba_dd_double_double_yes"),
+KEPT = [  # NBA player props were stopped too on 2026-12-27: see test_nba_props_stop.py
     _cand("NBA", "ML_HOME", source="board_pick"),
     _cand("NBA", "ML_AWAY", source="sport_lean"),
     _cand("NBA", "OVER_224.5", source="board_pick"),             # game total, not a team total
@@ -82,7 +77,7 @@ def test_undo_is_one_constant(monkeypatch):
 
 def test_run_keeps_existing_team_rows_and_grades(tmp_path, monkeypatch):
     """End to end on a temp data folder: settled and pending NBA team picks keep
-    their rows and grades; no new team pick is added; props and NHL are added."""
+    their rows and grades; no new team pick is added; other sports' picks are added."""
     old = [
         dict(_cand("NBA", "TEAM_PTS_UNDER_118.5", source="nba_tt_team_pts_under_118.5", date="2026-12-20"),
              settled=True, result="won", payout_units=0.91, recorded_at="2026-12-20T10:00:00",
@@ -106,7 +101,7 @@ def test_run_keeps_existing_team_rows_and_grades(tmp_path, monkeypatch):
         _cand("NBA", "HOME_TOTAL_UNDER_120.7", matchup="CHI BULLS @ MIA HEAT", source="nba_alts_home_total_under_120.7"),
     ]
     new_kept = [
-        _cand("NBA", "PRA_UNDER_32.5", matchup="Some Player", source="nba_pra_pra_under_32.5"),
+        _cand("WNBA", "PRA_UNDER_25.5", matchup="Some Player", source="wnba_pra_pra_under_25.5"),
         _cand("NHL", "HOME_TOTAL_UNDER_3.5", matchup="BOS BRUINS @ NY RANGERS"),
     ]
     monkeypatch.setattr(apt, "_collect_picks_from_sources", lambda: copy.deepcopy(new_team + new_kept))
