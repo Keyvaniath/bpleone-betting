@@ -157,7 +157,66 @@ def test_nfl_label_is_the_desks_own_forward_test_with_its_span_and_nfl_inputs_ar
     assert tm.build(_board([g]), _wl(), _desk(), now=NOW)["cards"][0]["label"]["tag"] == "NFL desk paper test: 45-45"
 
 
-def test_nba_card_separates_the_game_desk_from_the_sites_other_nba_picks():
+def _choice(monkeypatch, team_stopped=False, projections=False):
+    """Pin the NBA team-pick setup the card reads: the tracker's stop list and the team-total program's
+    projection source (choice 1 = team picks stopped, 2 = on projections, 3 = as today)."""
+    import sys
+    import types
+    stop = ("HOME_TOTAL_OVER",) + (tm.NBA_TEAM_MARKETS if team_stopped else ())
+
+    def dropped(p):
+        m = str(p.get("market") or "").upper()
+        return str(p.get("sport") or "").upper() == "NBA" and any(m == x or m.startswith(x + "_") for x in stop)
+    monkeypatch.setattr(tm, "_is_dropped_market", dropped)
+    monkeypatch.setitem(sys.modules, "nba_team_total_props",
+                        types.SimpleNamespace(PROJECTION_SOURCE="nba_team_projections" if projections else None))
+
+
+def _nba_card(**kw):
+    g = _game(sport="NBA", away="OKC", home="HOU", verdict="NO EDGE", p_home=0.77, nv_home=0.87, ml_home=-920, ml_away=620)
+    return tm.build(_board([g]), _wl(), _desk(), now=NOW, ledger=_ledger(), **kw)
+
+
+def test_nba_other_picks_choice_1_team_totals_stopped(monkeypatch):
+    _choice(monkeypatch, team_stopped=True)
+    out = _nba_card()
+    assert out["nba_team_picks"]["team_totals_logged"] is False
+    t = out["cards"][0]["other_picks"]["text"]
+    assert t == ("Other NBA picks are separate from the game desk and still logged: player props (2 on Dec 26), "
+                 "graded at the model's own price, since no sportsbook price is stored for them. NBA team totals "
+                 "are no longer logged (last one on Dec 26); past ones keep their grades. Listed on:")
+    assert "and team totals" not in t
+
+
+def test_nba_other_picks_choice_2_on_projections(monkeypatch):
+    _choice(monkeypatch, projections=True)
+    out = _nba_card()
+    assert out["nba_team_picks"]["on_projections"] is True
+    t = out["cards"][0]["other_picks"]["text"]
+    assert t.startswith("Other NBA picks are separate from the game desk and still logged: player props and team "
+                        "totals (3 on Dec 26: 2 props, 1 team totals)")
+    assert t.endswith("New team totals come from the team-by-team projections. Listed on:")
+    assert "no longer logged" not in t
+
+
+def test_nba_other_picks_choice_3_as_today(monkeypatch):
+    _choice(monkeypatch)
+    t = _nba_card()["cards"][0]["other_picks"]["text"]
+    assert t.endswith("team totals (3 on Dec 26: 2 props, 1 team totals), graded at the model's own price, since no "
+                      "sportsbook price is stored for them. Listed on:")
+    assert "projections" not in t and "no longer logged" not in t
+
+
+def test_nba_status_follows_the_real_tracker_stop_list():
+    import all_picks_tracker as apt
+    st = tm.nba_team_status()
+    for m in tm.NBA_TEAM_MARKETS:
+        assert (m in st["logged"]) == (not apt._is_dropped_market({"sport": "NBA", "market": m + "_110.5"}))
+    assert "HOME_TOTAL_OVER" not in st["logged"]
+
+
+def test_nba_card_separates_the_game_desk_from_the_sites_other_nba_picks(monkeypatch):
+    _choice(monkeypatch)
     g = _game(sport="NBA", away="OKC", home="HOU", verdict="NO EDGE", p_home=0.77, nv_home=0.87, ml_home=-920, ml_away=620)
     c = tm.build(_board([g]), _wl(), _desk(), now=NOW, ledger=_ledger())["cards"][0]
     assert c["pick"] is None and c["logged"] is None
@@ -176,7 +235,8 @@ def test_nba_card_separates_the_game_desk_from_the_sites_other_nba_picks():
     assert nhl["other_picks"] is None
 
 
-def test_ledger_facts_skip_dropped_markets_and_future_dates():
+def test_ledger_facts_skip_dropped_markets_and_future_dates(monkeypatch):
+    _choice(monkeypatch)
     f = tm.ledger_facts(_ledger(), "2026-12-25")
     assert f["nba_other"] == {"date": "2026-12-25", "n": 1, "team_totals": 0, "props": 1, "n_book_priced": 0}
     assert f["nfl_desk"] == {"first": "2026-11-01", "last_settled": "2026-12-26", "pushes": 1}

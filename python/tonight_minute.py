@@ -15,14 +15,20 @@ pipeline already writes:
   data/game_lines_desk.json  model version + verdict per desk, and the NFL desk's forward test (the record
                          its card on the NFL page publishes: every logged NFL desk moneyline pick)
   data/all_picks_ledger.json dates only: the span each record covers, and the other NBA picks the site
-                         still logs (player props, team totals) on the latest NBA date
+                         still logs (player props, and team totals while they are logged) on the latest
+                         NBA date
 No game is called a good bet; no stake is suggested. NFL is read-only here: nothing about the NFL desk's
 picks or rules is touched, and its label is the desk's own forward test (wins_losses covers NHL/NBA only).
 
 NBA (2026-12-27 wording fix). The NBA v3 GAME desk (moneyline) has the verdict "no edge" and logs no game
 picks, but the site still logs other NBA picks every day from its prop modules: player props (PRA, free
-throws, turnovers, threes, steals, blocks, combos...) and team-total unders (nba_tt). The alt home-total
-overs stopped on Dec 26 (NBA_DROPPED_MARKETS in all_picks_tracker.py). The card keeps the two apart.
+throws, turnovers, threes, steals, blocks, combos...) and, unless they are stopped, team totals (nba_tt
+team-total picks and nba_alts alt team totals). The card keeps the two apart.
+WHICH NBA team picks are still logged is read from the tracker's own stop list (all_picks_tracker
+_is_dropped_market / NBA_DROPPED_MARKETS), not written into the text: with the team totals stopped the card
+says so (and names the last day one was logged; past ones keep their grades); with them logged it counts
+them, and says they come from the team projections when nba_team_total_props.PROJECTION_SOURCE says so.
+The alt home-total over stop (Dec 26) is always left out of the counts.
 
 NFL record (2026-12-27). Two NFL records exist on the site and they count different things:
   * the NFL desk's forward test (game_lines_desk.json sports.nfl.forward_test; the NFL page's desk card):
@@ -81,6 +87,27 @@ except Exception:  # pragma: no cover
     def _is_dropped_market(p):
         return str(p.get("sport") or "").upper() == "NBA" and str(p.get("market") or "").upper().startswith("HOME_TOTAL_OVER")
 LINEUP_WORD = {"goalies": "Goalies", "qbs": "QBs", "injuries": "Injuries"}
+# The two NBA team-pick programs and every market they can write (see all_picks_tracker):
+#   nba_team_total_props -> TEAM_PTS_OVER/UNDER     nba_team_alts_props -> HOME_/AWAY_TOTAL_OVER/UNDER
+NBA_TEAM_MARKETS = ("TEAM_PTS_UNDER", "TEAM_PTS_OVER",
+                    "HOME_TOTAL_UNDER", "AWAY_TOTAL_UNDER", "AWAY_TOTAL_OVER", "HOME_TOTAL_OVER")
+
+
+def is_nba_team_market(market: Any) -> bool:
+    m = str(market or "").upper()
+    return any(m == pre or m.startswith(pre + "_") for pre in NBA_TEAM_MARKETS)
+
+
+def nba_team_status() -> Dict[str, Any]:
+    """Which NBA team-pick markets the tracker still logs (its own stop list decides), and whether the
+    team-total program runs on the team projections (nba_team_total_props.PROJECTION_SOURCE)."""
+    logged = [m for m in NBA_TEAM_MARKETS if not _is_dropped_market({"sport": "NBA", "market": m + "_110.5"})]
+    try:
+        import nba_team_total_props as _ntt
+        proj = getattr(_ntt, "PROJECTION_SOURCE", None)
+    except Exception:  # pragma: no cover
+        proj = None
+    return {"logged": logged, "team_totals_logged": bool(logged), "on_projections": bool(proj)}
 
 
 # ---------------------------------------------------------------- small formatters
@@ -283,8 +310,9 @@ def lineup_text(g: Dict[str, Any]) -> Optional[str]:
 
 
 def ledger_facts(ledger: Optional[Dict[str, Any]], day: str) -> Dict[str, Any]:
-    """Dates and counts only, from the pick ledger: the span behind each label, and the other NBA picks
-    (player props, team totals) the site logged on the latest NBA date up to today."""
+    """Dates and counts only, from the pick ledger: the span behind each label, the other NBA picks
+    (player props, team totals) the site logged on the latest NBA date up to today, counting only markets
+    the tracker still logs, and the last date an NBA team pick was logged."""
     rows = [p for p in ((ledger or {}).get("picks") or []) if not p.get("voided")]
     done = ("won", "lost", "push")
     out: Dict[str, Any] = {}
@@ -297,9 +325,13 @@ def ledger_facts(ledger: Optional[Dict[str, Any]], day: str) -> Dict[str, Any]:
     if other:
         last = max(str(p.get("date"))[:10] for p in other)
         on = [p for p in other if str(p.get("date"))[:10] == last]
-        tt = [p for p in on if str(p.get("market") or "").upper().startswith("TEAM_PTS")]
+        tt = [p for p in on if is_nba_team_market(p.get("market"))]
         out["nba_other"] = {"date": last, "n": len(on), "team_totals": len(tt), "props": len(on) - len(tt),
                             "n_book_priced": sum(1 for p in on if p.get("book_american") is not None)}
+    team = [str(p.get("date"))[:10] for p in rows if p.get("sport") == "NBA" and is_nba_team_market(p.get("market"))
+            and str(p.get("date"))[:10] <= day]
+    if team:
+        out["nba_team_last"] = max(team)
     nfl = [p for p in rows if p.get("source") == "nfl_game_ml"]
     if nfl:
         st = [p for p in nfl if p.get("settled") and p.get("result") in done]
@@ -340,16 +372,30 @@ def no_pick_text(g: Dict[str, Any], logged: Optional[List[Dict[str, Any]]] = Non
     return "The %s made no pick and no lean on this game." % SPORT_DESK.get(sport, "desk")
 
 
-def nba_other_text(facts: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """The site's OTHER NBA picks (not the game desk's): still logged daily from the prop modules."""
+def nba_other_text(facts: Dict[str, Any], status: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    """The site's OTHER NBA picks (not the game desk's): still logged daily from the prop modules. Whether
+    team totals are among them comes from the tracker's stop list (status), never from fixed wording."""
     o = facts.get("nba_other")
+    st = status if status is not None else (facts.get("nba_team_status") or nba_team_status())
+    stopped = ""
+    if not st["team_totals_logged"]:
+        last = facts.get("nba_team_last")
+        stopped = (" NBA team totals are no longer logged%s; past ones keep "
+                   "their grades." % ((" (last one on %s)" % short_day(last)) if last else ""))
     if not o:
-        return None
+        return {"text": "Other NBA picks are separate from the game desk." + stopped + " Listed on:",
+                "links": [{"href": "nba.html", "label": "NBA page"}]} if stopped else None
     priced = ("graded at the model's own price, since no sportsbook price is stored for them" if not o["n_book_priced"]
               else "%d of %d graded at a real sportsbook price" % (o["n_book_priced"], o["n"]))
-    return {"text": ("Other NBA picks are separate from the game desk and still logged: player props and team "
-                     "totals (%d on %s: %d props, %d team totals), %s. Listed on:" % (
-                         o["n"], short_day(o["date"]), o["props"], o["team_totals"], priced)),
+    if st["team_totals_logged"]:
+        proj = (" New team totals come from the team-by-team projections." if st.get("on_projections") else "")
+        text = ("Other NBA picks are separate from the game desk and still logged: player props and team "
+                "totals (%d on %s: %d props, %d team totals), %s.%s Listed on:" % (
+                    o["n"], short_day(o["date"]), o["props"], o["team_totals"], priced, proj))
+    else:
+        text = ("Other NBA picks are separate from the game desk and still logged: player props (%d on %s), %s.%s "
+                "Listed on:" % (o["props"], short_day(o["date"]), priced, stopped))
+    return {"text": text,
             "links": [{"href": "nba.html", "label": "NBA page"}, {"href": "real-prices.html", "label": "Real prices"}]}
 
 
@@ -478,6 +524,7 @@ def build(board: Dict[str, Any], wl: Optional[Dict[str, Any]] = None, desk: Opti
     games = [g for g in (board or {}).get("games") or [] if g.get("sport") in SPORTS]
     day = (board or {}).get("date_et") or (et_date(now.isoformat()) if ET else now.strftime("%Y-%m-%d"))
     facts, opened = ledger_facts(ledger, day), open_index(board)
+    facts["nba_team_status"] = nba_team_status()
     idx, nfl = wl_index(wl), nfl_record(desk, board, facts)
     data_through = (wl or {}).get("data_through")
 
@@ -512,6 +559,7 @@ def build(board: Dict[str, Any], wl: Optional[Dict[str, Any]] = None, desk: Opti
         "book": (board or {}).get("book"),
         "wins_losses_through": data_through,
         "sports": sports, "cards": cards, "n_cards": len(cards),
+        "nba_team_picks": facts["nba_team_status"],
         "sources": {
             "games, start times, model win chances, DraftKings line, desk pick / lean, lineup line": "data/board.json",
             "labels (NHL, NBA)": "data/wins_losses.json",
@@ -519,6 +567,8 @@ def build(board: Dict[str, Any], wl: Optional[Dict[str, Any]] = None, desk: Opti
                            "The Board's NFL line from data/board.json results.by_sport.NFL (Track record)",
             "desk model version / verdict": "data/game_lines_desk.json",
             "record spans, other NBA picks": "data/all_picks_ledger.json (dates and counts only)",
+            "which NBA team picks are still logged": "all_picks_tracker stop list (NBA_DROPPED_MARKETS); "
+                                                     "nba_team_total_props.PROJECTION_SOURCE",
         },
         "note": "Analysis only: EdgeStat never places bets. Informational only, 21+.",
     }
