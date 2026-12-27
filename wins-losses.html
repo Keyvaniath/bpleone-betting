@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EdgeStat">
+<meta name="description" content="Where it wins and loses · EdgeStat — the NHL and NBA desks' graded record split by bet type, home vs away, favorite vs underdog and price range, with the biggest leaks and best spots in plain words, honest about sample size and multiple testing. Informational only, 21+.">
+<link rel="canonical" href="https://betting.bpleone.com/wins-losses.html">
+<meta name="theme-color" content="#0d1017">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EdgeStat">
+<meta property="og:title" content="Where It Wins and Loses | EdgeStat">
+<meta property="og:description" content="Where it wins and loses · EdgeStat — the NHL and NBA desks' graded record split by bet type, home vs away, favorite vs underdog and price range, with the biggest leaks and best spots in plain words, honest about sample size and multiple testing. Informational only, 21+.">
+<meta property="og:url" content="https://betting.bpleone.com/wins-losses.html">
+<meta property="og:image" content="https://betting.bpleone.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://betting.bpleone.com/assets/og-card.png">
+<meta name="twitter:title" content="Where It Wins and Loses | EdgeStat">
+<meta name="twitter:description" content="Where it wins and loses · EdgeStat — the NHL and NBA desks' graded record split by bet type, home vs away, favorite vs underdog and price range, with the biggest leaks and best spots in plain words, honest about sample size and multiple testing. Informational only, 21+.">
+<title>Where It Wins and Loses | EdgeStat</title>
+<link rel="stylesheet" href="css/style.css?v=20261129">
+<style>
+  .wrap { max-width: 880px; margin: 0 auto; padding: 26px 22px 10px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 28px 0 8px; }
+  h3 { font-size: 14px; margin: 20px 0 4px; }
+  .sub { color: var(--muted,#8a93a6); font-size: 13px; margin-bottom: 14px; line-height:1.5; }
+  .pos { color:#58c878; } .neg { color:#e35a5a; }
+  .muted { color:var(--muted,#8a93a6); }
+  .meta { color:var(--muted,#8a93a6); font-size:11px; margin-top:18px; font-family:'JetBrains Mono',monospace; line-height:1.6; overflow-wrap:anywhere; }
+  .note { border:1px solid rgba(240,184,74,.35); background:rgba(240,184,74,.07); border-radius:12px; padding:11px 14px; font-size:13px; line-height:1.5; margin:0 0 10px; }
+  .howto { font-size:12.5px; line-height:1.5; color:var(--muted,#8a93a6); margin:0 0 6px; }
+  .hl { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+  .hl li { border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:10px 13px; font-size:14px; line-height:1.5; min-width:0; overflow-wrap:anywhere; }
+  .hl li.real_leak { border-color:rgba(227,90,90,.45); background:rgba(227,90,90,.06); }
+  .hl li.real_edge { border-color:rgba(88,200,120,.45); background:rgba(88,200,120,.06); }
+  .chips { margin-top:4px; }
+  .tag { display:inline-block; font-size:11px; padding:2px 7px; border-radius:9px; margin-right:6px; background:rgba(255,255,255,.08); white-space:nowrap; font-family:'JetBrains Mono',monospace; }
+  .tag.real_leak { background:rgba(227,90,90,.18); color:#e35a5a; } .tag.real_edge { background:rgba(88,200,120,.18); color:#58c878; }
+  .tag.luck { background:rgba(255,255,255,.08); color:#c4cad6; } .tag.too_few { background:rgba(240,184,74,.12); color:#f0b84a; }
+  .tot { border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:12px 14px; font-size:13px; line-height:1.55; }
+  .tot .deskline { font-family:'JetBrains Mono',monospace; font-size:18px; font-weight:700; margin:0 0 4px; overflow-wrap:anywhere; }
+  .nw { white-space:nowrap; }
+  .dimnote { font-size:12px; color:var(--muted,#8a93a6); margin:0 0 6px; line-height:1.45; }
+  .rows { border:1px solid rgba(255,255,255,.08); border-radius:12px; overflow:hidden; }
+  .wl { padding:8px 12px; border-top:1px solid rgba(255,255,255,.06); min-width:0; }
+  .wl:first-child { border-top:0; }
+  .wl .l1 { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .wl .lab { font-size:13.5px; min-width:0; overflow-wrap:anywhere; }
+  .wl .u { font-family:'JetBrains Mono',monospace; font-size:13.5px; font-weight:700; white-space:nowrap; }
+  .wl .l2 { font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--muted,#8a93a6); margin-top:2px; line-height:1.5; overflow-wrap:anywhere; }
+  .wl .l2 .tag { margin:0 0 0 0; vertical-align:1px; }
+  details { margin:10px 0 0; border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:8px 12px; }
+  details summary { cursor:pointer; font-size:13.5px; font-weight:600; padding:2px 0; }
+  details h4 { font-size:12.5px; margin:12px 0 4px; color:#c4cad6; }
+  details .rows { margin-bottom:4px; }
+</style>
+<script src="js/nav.js?v=20261129"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="logo"><span class="logo-mark">⟁</span><span class="logo-text">Edge<span class="accent">Stat</span></span></a>
+    <span class="tagline">by bpleone</span>
+  </div>
+  <nav class="mainnav"><!-- nav.js injects here --></nav>
+  <div class="topbar-actions"><div class="ticker">WINS &amp; LOSSES</div></div>
+</header>
+
+<main class="wrap">
+  <h1>Where it wins and loses</h1>
+  <p class="note" id="pricenote">Loading…</p>
+  <div class="sub" id="sub">The NHL and NBA desks' graded picks, split by bet type, home vs away team, favorite vs underdog price, price range and over vs under. Same picks as the site's own record line, 1 unit each. Analysis only: no bets are placed. <a href="scorecard.html">Weekly scorecard</a> · <a href="edge-check.html">Edge check</a> · <a href="track-record.html">Track record</a></div>
+  <p class="howto" id="howto"></p>
+  <h2>Biggest leaks</h2>
+  <ol class="hl" id="leaks"></ol>
+  <h2>Best spots</h2>
+  <ol class="hl" id="best"></ol>
+  <div id="desks"></div>
+  <div class="meta" id="meta"></div>
+</main>
+
+<script src="js/wins_losses.js?v=20261227c"></script>
+</body>
+</html>
