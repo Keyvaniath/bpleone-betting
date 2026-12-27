@@ -12,9 +12,25 @@ pipeline already writes:
                          moneyline / spread / total and its no-vig split, the desk's own pick or lean,
                          the goalie / QB / injury line, and The Board's graded record by sport (NFL label)
   data/wins_losses.json  the NHL / NBA record split by bet type, with its multiple-testing verdicts
-  data/game_lines_desk.json  model version + verdict per desk (header only)
+  data/game_lines_desk.json  model version + verdict per desk, and the NFL desk's forward test (the record
+                         its card on the NFL page publishes: every logged NFL desk moneyline pick)
+  data/all_picks_ledger.json dates only: the span each record covers, and the other NBA picks the site
+                         still logs (player props, team totals) on the latest NBA date
 No game is called a good bet; no stake is suggested. NFL is read-only here: nothing about the NFL desk's
-picks or rules is touched, and its label is The Board's own NFL record (wins_losses covers NHL/NBA only).
+picks or rules is touched, and its label is the desk's own forward test (wins_losses covers NHL/NBA only).
+
+NBA (2026-12-27 wording fix). The NBA v3 GAME desk (moneyline) has the verdict "no edge" and logs no game
+picks, but the site still logs other NBA picks every day from its prop modules: player props (PRA, free
+throws, turnovers, threes, steals, blocks, combos...) and team-total unders (nba_tt). The alt home-total
+overs stopped on Dec 26 (NBA_DROPPED_MARKETS in all_picks_tracker.py). The card keeps the two apart.
+
+NFL record (2026-12-27). Two NFL records exist on the site and they count different things:
+  * the NFL desk's forward test (game_lines_desk.json sports.nfl.forward_test; the NFL page's desk card):
+    every NFL desk moneyline pick logged since Nov 1 (ledger source nfl_game_ml), at the logged DK price.
+    The Dec 15 desk review's 36-37 (-6.48u) was this number on Dec 15.
+  * The Board's NFL line (board.json results.by_sport.NFL; Track record): only the desk picks that were on
+    The Board (it started Nov 15), grades A/B, at the board's game-day DK price.
+The card uses the desk's own record and names The Board's line beside it.
 
 "TODAY" is the US Eastern calendar date (the date the board and the leagues use); times are shown in
 Pacific. If a sport has no game that date, the payload says so (and names its next listed date).
@@ -55,9 +71,15 @@ WL_ROW = {("NHL", "moneyline"): "nhl:market:nhl_moneyline",
 KIND_WORD = {"moneyline": "moneylines"}
 DESK_NOTE = {
     "UNPROVEN": "Desk verdict: unproven. Its picks are a paper test at the DraftKings price.",
-    "NO EDGE": ("Desk verdict: no edge. On this season's games the model adds nothing to DraftKings' price, "
-                "so the desk makes no picks; the win chance shown is the raw model's."),
+    "NO EDGE": ("Game desk verdict: no edge. On this season's games its model adds nothing to DraftKings' price, "
+                "so the game desk logs no moneyline picks; the win chance shown is the raw model's."),
 }
+SPORT_DESK = {"NHL": "NHL game desk", "NBA": "NBA game desk", "NFL": "NFL desk"}
+try:  # the markets the tracker no longer logs (Dec 26: NBA alt home-total overs)
+    from all_picks_tracker import _is_dropped_market
+except Exception:  # pragma: no cover
+    def _is_dropped_market(p):
+        return str(p.get("sport") or "").upper() == "NBA" and str(p.get("market") or "").upper().startswith("HOME_TOTAL_OVER")
 LINEUP_WORD = {"goalies": "Goalies", "qbs": "QBs", "injuries": "Injuries"}
 
 
@@ -125,6 +147,19 @@ def line_num(x: Any) -> str:
 
 def pct(p: Optional[float]) -> Optional[int]:
     return None if p is None else int(round(float(p) * 100))
+
+
+def short_day(ymd: Any) -> str:
+    """'2026-11-01' -> 'Nov 1'."""
+    try:
+        d = dt.date.fromisoformat(str(ymd)[:10])
+    except (TypeError, ValueError):
+        return str(ymd or "")
+    return "%s %d" % (d.strftime("%b"), d.day)
+
+
+def span(a: Any, b: Any) -> str:
+    return "%s–%s" % (short_day(a), short_day(b)) if a and b else ""
 
 
 # ---------------------------------------------------------------- one card's pieces
@@ -213,19 +248,24 @@ def diff_sentence(g: Dict[str, Any]) -> str:
             "so the model is %d point%s higher on %s.") % (team, m_p, am(price), k_p, pts, "" if pts == 1 else "s", team)
 
 
-def pick_text(g: Dict[str, Any]) -> Optional[str]:
-    """What the desk itself published on this game (a forward-test pick or an info-only lean), plainly."""
+def pick_text(g: Dict[str, Any], logged: Optional[List[Dict[str, Any]]] = None) -> Optional[str]:
+    """What the desk itself published on this game (a forward-test pick or an info-only lean), plainly.
+    When The Board logged the pick on an earlier run at another price, both prices are named."""
     p = g.get("pick")
     if not p or not p.get("team"):
         return None
     mk = KIND_OF_MARKET.get(p.get("market"), str(p.get("market") or "").lower())
     price = am(p.get("book_american"))
+    was = [r for r in (logged or []) if r.get("team") == p.get("team") and r.get("market") == p.get("market")
+           and r.get("book_american") is not None and r.get("book_american") != p.get("book_american")]
+    if was and p.get("kind") != "lean":
+        price = "%s now (logged on The Board at %s)" % (price, am(was[0].get("book_american")))
     if p.get("kind") == "lean":
         return "Model lean, shown for information only: %s %s at %s. Not a pick and not counted in any record." % (
             p["team"], mk, price)
     grade = g.get("grade") or p.get("grade")
-    return ("Desk forward-test pick: %s %s at %s%s, logged at the DraftKings price as a paper test. "
-            "The edge is not proven.") % (p["team"], mk, price, (" (Grade %s)" % grade) if grade else "")
+    return ("Desk forward-test pick%s: %s %s at %s, graded at a DraftKings price as a paper test. "
+            "The edge is not proven.") % ((" (Grade %s)" % grade) if grade else "", p["team"], mk, price)
 
 
 def lineup_text(g: Dict[str, Any]) -> Optional[str]:
@@ -242,6 +282,77 @@ def lineup_text(g: Dict[str, Any]) -> Optional[str]:
     return "%s — %s" % (LINEUP_WORD.get(lu.get("kind"), "Lineups"), " · ".join(parts))
 
 
+def ledger_facts(ledger: Optional[Dict[str, Any]], day: str) -> Dict[str, Any]:
+    """Dates and counts only, from the pick ledger: the span behind each label, and the other NBA picks
+    (player props, team totals) the site logged on the latest NBA date up to today."""
+    rows = [p for p in ((ledger or {}).get("picks") or []) if not p.get("voided")]
+    done = ("won", "lost", "push")
+    out: Dict[str, Any] = {}
+    nba_ml = [p for p in rows if p.get("sport") == "NBA" and str(p.get("market") or "").upper().startswith("ML_")]
+    if nba_ml:
+        ds = sorted(str(p.get("date"))[:10] for p in nba_ml)
+        out["nba_ml"] = {"first": ds[0], "last": ds[-1], "sources": sorted({p.get("source") for p in nba_ml})}
+    other = [p for p in rows if p.get("sport") == "NBA" and not str(p.get("market") or "").upper().startswith("ML_")
+             and not _is_dropped_market(p) and str(p.get("date"))[:10] <= day]
+    if other:
+        last = max(str(p.get("date"))[:10] for p in other)
+        on = [p for p in other if str(p.get("date"))[:10] == last]
+        tt = [p for p in on if str(p.get("market") or "").upper().startswith("TEAM_PTS")]
+        out["nba_other"] = {"date": last, "n": len(on), "team_totals": len(tt), "props": len(on) - len(tt),
+                            "n_book_priced": sum(1 for p in on if p.get("book_american") is not None)}
+    nfl = [p for p in rows if p.get("source") == "nfl_game_ml"]
+    if nfl:
+        st = [p for p in nfl if p.get("settled") and p.get("result") in done]
+        out["nfl_desk"] = {"first": min(str(p.get("date"))[:10] for p in nfl),
+                           "last_settled": max((str(p.get("date"))[:10] for p in st), default=None),
+                           "pushes": sum(1 for p in st if p.get("result") == "push")}
+    return out
+
+
+def open_index(board: Optional[Dict[str, Any]]) -> Dict[tuple, List[Dict[str, Any]]]:
+    """Board bets already logged and not yet graded, by (sport, matchup, date). A desk pick logged on an
+    earlier run stays open in the record even when today's price no longer puts it on the board."""
+    idx: Dict[tuple, List[Dict[str, Any]]] = {}
+    for r in (((board or {}).get("results") or {}).get("open") or []):
+        idx.setdefault((r.get("sport"), r.get("matchup"), str(r.get("date") or "")[:10]), []).append(r)
+    return idx
+
+
+def logged_text(g: Dict[str, Any], rows: List[Dict[str, Any]]) -> Optional[str]:
+    """No pick on the board now, but the desk logged one (or both sides) on an earlier run: say so."""
+    if not rows or (g.get("pick") or {}).get("team"):
+        return None
+    bits = ["%s moneyline at %s" % (r.get("team"), am(r.get("book_american"))) for r in rows]
+    both = len({r.get("team") for r in rows}) > 1
+    return ("Logged earlier as a desk forward-test pick%s, still open (paper test, edge not proven): %s. "
+            "Not on the board now." % (" on both sides (each scored on its own)" if both else "",
+                                       " and ".join(bits)))
+
+
+def no_pick_text(g: Dict[str, Any], logged: Optional[List[Dict[str, Any]]] = None) -> Optional[str]:
+    """Said on the card itself when the desk published nothing on this game and logged nothing on it."""
+    if (g.get("pick") or {}).get("team") or logged:
+        return None
+    sport = g.get("sport")
+    if str(g.get("desk_verdict") or "").upper() == "NO EDGE":
+        return ("The %s made no pick on this game: its verdict is no edge (on this season's games its model "
+                "adds nothing to DraftKings' price)." % SPORT_DESK.get(sport, "desk"))
+    return "The %s made no pick and no lean on this game." % SPORT_DESK.get(sport, "desk")
+
+
+def nba_other_text(facts: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """The site's OTHER NBA picks (not the game desk's): still logged daily from the prop modules."""
+    o = facts.get("nba_other")
+    if not o:
+        return None
+    priced = ("graded at the model's own price, since no sportsbook price is stored for them" if not o["n_book_priced"]
+              else "%d of %d graded at a real sportsbook price" % (o["n_book_priced"], o["n"]))
+    return {"text": ("Other NBA picks are separate from the game desk and still logged: player props and team "
+                     "totals (%d on %s: %d props, %d team totals), %s. Listed on:" % (
+                         o["n"], short_day(o["date"]), o["props"], o["team_totals"], priced)),
+            "links": [{"href": "nba.html", "label": "NBA page"}, {"href": "real-prices.html", "label": "Real prices"}]}
+
+
 # ---------------------------------------------------------------- labels
 def wl_index(wl: Optional[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
     idx: Dict[str, Dict[str, Any]] = {}
@@ -253,7 +364,7 @@ def wl_index(wl: Optional[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
     return idx
 
 
-def nfl_record(board: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def nfl_board_line(board: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     """The NFL line of The Board's graded record (Track record shows the same numbers)."""
     r = (((board or {}).get("results") or {}).get("by_sport") or {}).get("NFL")
     if not r or r.get("wins") is None:
@@ -261,19 +372,46 @@ def nfl_record(board: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     return r
 
 
+def nfl_record(desk: Optional[Dict[str, Any]], board: Optional[Dict[str, Any]] = None,
+               facts: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    """The NFL desk's own record: its forward test (every logged NFL desk moneyline pick, at the logged
+    DraftKings price), as the desk card on the NFL page publishes it. The Board's NFL line rides along."""
+    f = ((((desk or {}).get("sports") or {}).get("nfl") or {}).get("forward_test")) or {}
+    if f.get("settled_w") is None or f.get("settled_l") is None:
+        return None
+    nf = (facts or {}).get("nfl_desk") or {}
+    return {"wins": f["settled_w"], "losses": f["settled_l"], "units": f.get("units"), "n_logged": f.get("n_logged"),
+            "pushes": nf.get("pushes"), "first": nf.get("first"), "last_settled": nf.get("last_settled"),
+            "open": (f.get("open") or {}).get("n"), "beat_close_pct": f.get("beat_close_pct"), "n_clv": f.get("n_clv"),
+            "board": nfl_board_line(board)}
+
+
 def label_for(sport: str, kind: str, idx: Dict[str, Dict[str, Any]], nfl: Optional[Dict[str, Any]],
-              data_through: Optional[str]) -> Optional[Dict[str, Any]]:
+              data_through: Optional[str], facts: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    facts = facts or {}
     if sport == "NFL":
         if not nfl:
             return None
-        return {"code": "paper", "tag": "NFL desk: paper test, %d-%d" % (nfl["wins"], nfl["losses"]),
+        w, l_ = nfl["wins"], nfl["losses"]
+        sp = span(nfl.get("first"), nfl.get("last_settled"))
+        b = nfl.get("board") or {}
+        n_set = w + l_ + (nfl.get("pushes") or 0)
+        board_line = (" The Board's NFL line on Track record is narrower: only the desk picks that were on The Board "
+                      "(since Nov 15, grades A/B) at the board's game-day price, %d-%d (%s%.2fu)." % (
+                          b["wins"], b["losses"], "+" if (b.get("net_units") or 0) > 0 else "−",
+                          abs(b.get("net_units") or 0))) if b.get("wins") is not None else ""
+        return {"code": "paper", "tag": "NFL desk paper test%s: %d-%d" % ((", " + sp) if sp else "", w, l_),
                 "lead": "So far:",
-                "source": "Track record (The Board's graded NFL bets, each at the DraftKings price it was logged at)",
-                "record": {"wins": nfl["wins"], "losses": nfl["losses"], "units": nfl.get("net_units"),
-                           "roi_pct": nfl.get("roi_pct"), "n": nfl.get("n_settled"), "open": nfl.get("n_pending"),
-                           "beat_close_pct": nfl.get("beat_close_pct"), "n_clv": nfl.get("n_clv")},
-                "sentence": "Paper test, no edge proven. Where it wins and loses covers NHL and NBA only, "
-                            "so no label is made up for NFL."}
+                "source": ("NFL desk forward test, as its card on the NFL page shows: every NFL desk moneyline pick "
+                           "logged%s, graded at the DraftKings price it was logged at%s" % (
+                               (" since " + short_day(nfl["first"])) if nfl.get("first") else "",
+                               (", settled through " + short_day(nfl["last_settled"])) if nfl.get("last_settled") else "")),
+                "record": {"wins": w, "losses": l_, "pushes": nfl.get("pushes"), "units": nfl.get("units"),
+                           "n": n_set, "n_logged": nfl.get("n_logged"), "open": nfl.get("open"),
+                           "beat_close_pct": nfl.get("beat_close_pct"), "n_clv": nfl.get("n_clv"),
+                           "roi_pct": round(nfl["units"] / (w + l_) * 100, 1) if nfl.get("units") is not None and (w + l_) else None},
+                "sentence": ("Paper test, no edge proven." + board_line +
+                             " Where it wins and loses covers NHL and NBA only, so no label is made up for NFL.")}
     rid = WL_ROW.get((sport, kind))
     r = idx.get(rid) if rid else None
     if not r:
@@ -286,8 +424,12 @@ def label_for(sport: str, kind: str, idx: Dict[str, Dict[str, Any]], nfl: Option
         priced = "%d of %d graded at a real DraftKings price; the rest at the model's own price." % (nb, n)
     else:
         priced = "Graded at the model's own price (no sportsbook price stored), so units measure calibration."
+    lead = "%s %s so far:" % (sport, KIND_WORD.get(kind, kind))
+    nm = facts.get("nba_ml") if sport == "NBA" else None
+    if nm:   # the NBA game desk stopped making picks: say these are the earlier ones, and when
+        lead = "Earlier NBA moneyline picks and leans (%s, none since):" % span(nm["first"], nm["last"])
     return {"code": code, "tag": VERDICT_TAG.get(code, code),
-            "lead": "%s %s so far:" % (sport, KIND_WORD.get(kind, kind)),
+            "lead": lead,
             "source": "Where it wins and loses (%s, data through %s)" % (r.get("label") or kind, data_through or "—"),
             "record": {"wins": r.get("wins"), "losses": r.get("losses"), "units": r.get("units"), "n": n,
                        "roi_pct": r.get("roi_pct"), "hit_pct": r.get("hit_pct_pred_rows", r.get("hit_pct")),
@@ -297,7 +439,11 @@ def label_for(sport: str, kind: str, idx: Dict[str, Dict[str, Any]], nfl: Option
 
 
 # ---------------------------------------------------------------- build
-def build_card(g: Dict[str, Any], idx, nfl, data_through, now: dt.datetime) -> Dict[str, Any]:
+def build_card(g: Dict[str, Any], idx, nfl, data_through, now: dt.datetime,
+               facts: Optional[Dict[str, Any]] = None, opened: Optional[Dict[tuple, Any]] = None) -> Dict[str, Any]:
+    facts = facts or {}
+    matchup = g.get("matchup") or "%s @ %s" % (g["away"], g["home"])
+    logged = (opened or {}).get((g.get("sport"), matchup, str(g.get("date") or et_date(g.get("start")) or "")[:10])) or []
     p = g.get("pick") or {}
     kind = KIND_OF_MARKET.get(p.get("market"), "moneyline")
     mp, kp = model_probs(g), market_probs(g)
@@ -316,19 +462,23 @@ def build_card(g: Dict[str, Any], idx, nfl, data_through, now: dt.datetime) -> D
         "line_note": None if has_line(g) else "No real line stored",
         "market": {"p_home": round(kp["p_home"], 4), "p_away": round(kp["p_away"], 4)} if kp and has_line(g) else None,
         "diff": diff_sentence(g),
-        "pick": pick_text(g),
+        "pick": pick_text(g, logged),
+        "logged": logged_text(g, logged),
+        "no_pick": no_pick_text(g, logged),
+        "other_picks": nba_other_text(facts) if g.get("sport") == "NBA" else None,
         "lineup": lineup_text(g),
         "kind": kind,
-        "label": label_for(g.get("sport"), kind, idx, nfl, data_through),
+        "label": label_for(g.get("sport"), kind, idx, nfl, data_through, facts),
     }
 
 
 def build(board: Dict[str, Any], wl: Optional[Dict[str, Any]] = None, desk: Optional[Dict[str, Any]] = None,
-          now: Optional[dt.datetime] = None) -> Dict[str, Any]:
+          now: Optional[dt.datetime] = None, ledger: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     now = now or dt.datetime.now(dt.timezone.utc)
     games = [g for g in (board or {}).get("games") or [] if g.get("sport") in SPORTS]
     day = (board or {}).get("date_et") or (et_date(now.isoformat()) if ET else now.strftime("%Y-%m-%d"))
-    idx, nfl = wl_index(wl), nfl_record(board)
+    facts, opened = ledger_facts(ledger, day), open_index(board)
+    idx, nfl = wl_index(wl), nfl_record(desk, board, facts)
     data_through = (wl or {}).get("data_through")
 
     def gday(g):
@@ -347,7 +497,7 @@ def build(board: Dict[str, Any], wl: Optional[Dict[str, Any]] = None, desk: Opti
                 s, day_label(day), (" · next listed: %s" % day_label(later[0])) if later else ""),
             "model_version": sd.get("model_version"), "verdict": verdict,
         })
-        cards += [build_card(g, idx, nfl, data_through, now) for g in todays]
+        cards += [build_card(g, idx, nfl, data_through, now, facts, opened) for g in todays]
     cards.sort(key=lambda c: (c["start_utc"] or "9", SPORTS.index(c["sport"]), c["matchup"]))
     return {
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -365,8 +515,10 @@ def build(board: Dict[str, Any], wl: Optional[Dict[str, Any]] = None, desk: Opti
         "sources": {
             "games, start times, model win chances, DraftKings line, desk pick / lean, lineup line": "data/board.json",
             "labels (NHL, NBA)": "data/wins_losses.json",
-            "label (NFL)": "data/board.json results.by_sport.NFL (the Track record numbers)",
+            "label (NFL)": "data/game_lines_desk.json sports.nfl.forward_test (the NFL page's desk card); "
+                           "The Board's NFL line from data/board.json results.by_sport.NFL (Track record)",
             "desk model version / verdict": "data/game_lines_desk.json",
+            "record spans, other NBA picks": "data/all_picks_ledger.json (dates and counts only)",
         },
         "note": "Analysis only: EdgeStat never places bets. Informational only, 21+.",
     }
@@ -382,7 +534,7 @@ def _load(name: str) -> Optional[Dict[str, Any]]:
 
 def main(argv=None) -> int:
     board = _load("board.json") or {}
-    out = build(board, _load("wins_losses.json"), _load("game_lines_desk.json"))
+    out = build(board, _load("wins_losses.json"), _load("game_lines_desk.json"), ledger=_load("all_picks_ledger.json"))
     tmp = OUT + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)

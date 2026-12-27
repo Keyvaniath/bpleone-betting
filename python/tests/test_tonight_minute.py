@@ -111,17 +111,102 @@ def test_labels_come_from_wins_losses_for_nhl_and_nba():
     assert nba["priced"] == "3 of 12 graded at a real DraftKings price; the rest at the model's own price."
 
 
-def test_nfl_label_is_the_desks_own_paper_record_and_nfl_inputs_are_untouched():
+def _desk(w=45, l=45, units=-4.01, n_logged=110, open_n=19):
+    return {"sports": {"nfl": {"model_version": "v2-qb", "verdict": "UNPROVEN: ...",
+                               "forward_test": {"n_logged": n_logged, "settled_w": w, "settled_l": l, "units": units,
+                                                "beat_close_pct": 52.8, "n_clv": 53, "open": {"n": open_n}}},
+                       "nba": {"model_version": "v3-lineup-rest", "verdict": "NO EDGE: ... -- no picks"}}}
+
+
+def _ledger():
+    def r(src, sport, market, date, result="won", settled=True, **kw):
+        d = {"source": src, "sport": sport, "market": market, "date": date, "result": result if settled else "pending",
+             "settled": settled, "book_american": None}
+        d.update(kw)
+        return d
+    return {"picks": [
+        r("nfl_game_ml", "NFL", "ML_HOME", "2026-11-01", book_american=120),
+        r("nfl_game_ml", "NFL", "ML_AWAY", "2026-12-26", result="push", book_american=-110),
+        r("nfl_game_ml", "NFL", "ML_AWAY", "2026-12-27", settled=False, book_american=109),
+        r("sport_lean", "NBA", "ML_HOME", "2026-11-11", book_american=-150),
+        r("board_pick", "NBA", "ML_AWAY", "2026-12-13", book_american=-140),
+        r("nba_tt_team_pts_under_118.5", "NBA", "TEAM_PTS_UNDER_118.5", "2026-12-26", settled=False),
+        r("nba_pra_pra_under_33.5", "NBA", "PRA_UNDER_33.5", "2026-12-26", settled=False),
+        r("nba_fta_fta_under_6.0", "NBA", "FTA_UNDER_6.0", "2026-12-26", settled=False),
+        r("nba_alts_home_total_over_109.7", "NBA", "HOME_TOTAL_OVER_109.7", "2026-12-26", settled=False),
+        r("nba_pra_pra_under_30.5", "NBA", "PRA_UNDER_30.5", "2026-12-25"),
+        r("nba_pra_pra_under_31.5", "NBA", "PRA_UNDER_31.5", "2026-12-26", voided=True),
+    ]}
+
+
+def test_nfl_label_is_the_desks_own_forward_test_with_its_span_and_nfl_inputs_are_untouched():
     g = _game(sport="NFL", away="ARI", home="NO", p_home=0.74, nv_home=0.75)
     before = json.dumps(g, sort_keys=True)
-    out = tm.build(_board([g]), _wl(), now=NOW)
+    out = tm.build(_board([g]), _wl(), _desk(), now=NOW, ledger=_ledger())
     L = out["cards"][0]["label"]
-    assert L["code"] == "paper" and L["tag"] == "NFL desk: paper test, 31-33" and L["lead"] == "So far:"
-    assert L["record"]["units"] == -6.923 and "Track record" in L["source"]
+    assert L["code"] == "paper" and L["tag"] == "NFL desk paper test, Nov 1–Dec 26: 45-45" and L["lead"] == "So far:"
+    assert L["record"]["units"] == -4.01 and L["record"]["n_logged"] == 110 and L["record"]["pushes"] == 1
+    assert L["record"]["n"] == 91 and L["record"]["open"] == 19
+    assert "every NFL desk moneyline pick logged since Nov 1" in L["source"] and "settled through Dec 26" in L["source"]
+    # The Board's narrower NFL line is named beside it, never mixed in
+    assert "The Board's NFL line on Track record is narrower" in L["sentence"] and "31-33 (−6.92u)" in L["sentence"]
     assert json.dumps(g, sort_keys=True) == before          # read-only
-    # no NFL record on the board -> no label rather than an invented one
-    b = _board([g]); b["results"] = {}
-    assert tm.build(b, _wl(), now=NOW)["cards"][0]["label"] is None
+    # no desk forward test -> no label rather than an invented one (The Board's line alone is not the desk's record)
+    assert tm.build(_board([g]), _wl(), None, now=NOW)["cards"][0]["label"] is None
+    # without the ledger the tag simply drops the dates
+    assert tm.build(_board([g]), _wl(), _desk(), now=NOW)["cards"][0]["label"]["tag"] == "NFL desk paper test: 45-45"
+
+
+def test_nba_card_separates_the_game_desk_from_the_sites_other_nba_picks():
+    g = _game(sport="NBA", away="OKC", home="HOU", verdict="NO EDGE", p_home=0.77, nv_home=0.87, ml_home=-920, ml_away=620)
+    c = tm.build(_board([g]), _wl(), _desk(), now=NOW, ledger=_ledger())["cards"][0]
+    assert c["pick"] is None and c["logged"] is None
+    assert c["no_pick"] == ("The NBA game desk made no pick on this game: its verdict is no edge (on this season's "
+                            "games its model adds nothing to DraftKings' price).")
+    o = c["other_picks"]
+    # Dec 26: 1 team total + 2 props; the alt home-total over (dropped market) and the voided row are not counted
+    assert o["text"].startswith("Other NBA picks are separate from the game desk and still logged: player props and "
+                                "team totals (3 on Dec 26: 2 props, 1 team totals), graded at the model's own price")
+    assert [a["href"] for a in o["links"]] == ["nba.html", "real-prices.html"]
+    assert "moneyline" in c["desk_note"] and "no edge" in c["desk_note"].lower()
+    # the NBA moneyline label is about the earlier picks, and says when
+    assert c["label"]["lead"] == "Earlier NBA moneyline picks and leans (Nov 11–Dec 13, none since):"
+    # NHL / NFL cards carry no NBA line
+    nhl = tm.build(_board([_game()]), _wl(), _desk(), now=NOW, ledger=_ledger())["cards"][0]
+    assert nhl["other_picks"] is None
+
+
+def test_ledger_facts_skip_dropped_markets_and_future_dates():
+    f = tm.ledger_facts(_ledger(), "2026-12-25")
+    assert f["nba_other"] == {"date": "2026-12-25", "n": 1, "team_totals": 0, "props": 1, "n_book_priced": 0}
+    assert f["nfl_desk"] == {"first": "2026-11-01", "last_settled": "2026-12-26", "pushes": 1}
+    assert tm.ledger_facts(None, "2026-12-27") == {}
+
+
+def test_a_pick_logged_earlier_but_off_the_board_now_is_named_not_called_no_pick():
+    g = _game(sport="NFL", away="ARI", home="NO", p_home=0.74, nv_home=0.75)
+    b = _board([g, _game(sport="NFL", away="TB", home="ATL", p_home=0.44, nv_home=0.39)])
+    b["results"]["open"] = [
+        {"date": "2026-12-27", "sport": "NFL", "matchup": "ARI @ NO", "team": "ARI", "market": "ML_AWAY", "book_american": 152},
+        {"date": "2026-12-27", "sport": "NFL", "matchup": "ARI @ NO", "team": "NO", "market": "ML_HOME", "book_american": -234},
+        {"date": "2027-01-03", "sport": "NFL", "matchup": "TB @ ATL", "team": "ATL", "market": "ML_HOME", "book_american": 135}]
+    by = {c["matchup"]: c for c in tm.build(b, _wl(), _desk(), now=NOW)["cards"]}
+    a = by["ARI @ NO"]
+    assert a["no_pick"] is None and "on both sides" in a["logged"] and "ARI moneyline at +152 and NO moneyline at −234" in a["logged"]
+    # a logged pick on another date is not this game
+    t = by["TB @ ATL"]
+    assert t["logged"] is None and t["no_pick"] == "The NFL desk made no pick and no lean on this game."
+
+
+def test_desk_pick_names_the_price_the_board_logged_when_it_moved():
+    pick = {"kind": "desk", "team": "CLE", "market": "ML_AWAY", "book_american": 131, "grade": "B"}
+    g = _game(sport="NFL", away="CLE", home="BAL", pick=pick, grade="B", p_home=0.5, nv_home=0.45)
+    b = _board([g])
+    b["results"]["open"] = [{"date": "2026-12-27", "sport": "NFL", "matchup": "CLE @ BAL", "team": "CLE",
+                             "market": "ML_AWAY", "book_american": 109}]
+    c = tm.build(b, _wl(), _desk(), now=NOW)["cards"][0]
+    assert c["pick"].startswith("Desk forward-test pick (Grade B): CLE moneyline at +131 now (logged on The Board at +109)")
+    assert c["logged"] is None and c["no_pick"] is None
 
 
 def test_missing_wins_losses_gives_no_label_not_a_guess():

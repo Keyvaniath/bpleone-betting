@@ -22,8 +22,9 @@
   function record(L) {
     var r = L.record || {}, out = [];
     if (L.code === 'paper') {
-      out.push('<p class="mono">' + E(r.wins) + '-' + E(r.losses) + ' · ' + SG(r.units, 'u', 2) + ' · ROI ' + SG(r.roi_pct, '%', 1) +
-        ' · ' + E(r.n) + ' settled, ' + E(r.open) + ' open' + (r.beat_close_pct != null ? ' · beat the close ' + E(r.beat_close_pct) + '% (n ' + E(r.n_clv) + ')' : '') + '</p>');
+      out.push('<p class="mono">' + E(r.wins) + '-' + E(r.losses) + (r.pushes ? '-' + E(r.pushes) + ' push' : '') + ' · ' + SG(r.units, 'u', 2) + ' · ROI ' + SG(r.roi_pct, '%', 1) +
+        ' · ' + E(r.n) + ' settled' + (r.open != null ? ', ' + E(r.open) + ' open' : '') + (r.n_logged != null ? ' of ' + E(r.n_logged) + ' logged' : '') +
+        (r.beat_close_pct != null ? ' · beat the close ' + E(r.beat_close_pct) + '% (n ' + E(r.n_clv) + ')' : '') + '</p>');
     } else {
       out.push('<p class="mono">' + E(r.wins) + '-' + E(r.losses) + ' · ' + SG(r.units, 'u', 2) + ' · n ' + E(r.n) +
         (r.hit_pct != null && r.model_pct != null ? ' · hit ' + E(r.hit_pct) + '% vs model ' + E(r.model_pct) + '% (' + SG(r.gap_pts, ' pts', 1) + ')' : '') + '</p>');
@@ -50,6 +51,10 @@
       '<div class="top"><span class="mu"><span class="sp">' + E(c.sport) + '</span>' + E(c.matchup) +
       (started ? '<span class="st">started</span>' : '') + '</span><span class="tm">' + E(c.start_pt) + '</span></div>' +
       kv + '<p class="diff">' + E(c.diff) + '</p>' + (c.pick ? '<p class="pk">' + E(c.pick) + '</p>' : '') +
+      (c.logged ? '<p class="pk">' + E(c.logged) + '</p>' : '') + (c.no_pick ? '<p class="pk">' + E(c.no_pick) + '</p>' : '') +
+      (c.other_picks ? '<p class="lu">' + E(c.other_picks.text) + ' ' + (c.other_picks.links || []).map(function (a) {
+        return /^[a-z0-9-]+\.html$/.test(a.href || '') ? '<a href="' + E(a.href) + '">' + E(a.label) + '</a>' : E(a.label);
+      }).join(' · ') + '</p>' : '') +
       (c.lineup ? '<p class="lu">' + E(c.lineup) + '</p>' : '') + lbl + '</article>';
   }
 
