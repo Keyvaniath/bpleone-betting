@@ -1,0 +1,40 @@
+name: Probe NBA projections layout (temporary)
+on:
+  push:
+    branches: [probe/nba-projections]
+    paths: ['tools/probe/**', '.github/workflows/probe-nba-projections.yml']
+permissions:
+  contents: write
+concurrency:
+  group: probe-nba-projections
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Playwright + Chromium
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+      - name: Serve and probe
+        run: |
+          python -m http.server 8000 --bind 127.0.0.1 > /tmp/http.log 2>&1 &
+          sleep 2
+          set +e
+          python tools/probe/nba_proj_probe.py
+          echo "PROBE_RC=$?" >> "$GITHUB_ENV"
+      - name: Commit screenshots back to the probe branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -f probe-out
+          git commit -m "probe: nba projections screenshots" || exit 0
+          git push origin HEAD:probe/nba-projections
+      - name: Result
+        run: test "${PROBE_RC:-1}" = "0"

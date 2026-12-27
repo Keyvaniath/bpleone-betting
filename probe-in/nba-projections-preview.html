@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA Team Projections (preview) | EdgeStat</title>
+<style>
+  :root { --muted:#8a93a6; }
+  html,body { margin:0; background:#0d1017; color:#e6e9ef; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; }
+  .pbar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 22px; border-bottom:1px solid rgba(255,255,255,.08); font-size:13px; }
+  .pbar b { font-size:15px; } .pbar b span { color:#5b8cff; }
+  .pbar .tag { color:#f0b84a; font-size:11.5px; border:1px solid rgba(240,184,74,.4); border-radius:9px; padding:2px 8px; white-space:nowrap; }
+  .lk { color:#9db6ff; }
+  * { box-sizing:border-box; }
+
+  .wrap { max-width: 920px; margin: 0 auto; padding: 26px 22px 10px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 28px 0 8px; }
+  .sub { color: var(--muted,#8a93a6); font-size: 13px; margin-bottom: 14px; line-height:1.5; }
+  .note { border:1px solid rgba(240,184,74,.35); background:rgba(240,184,74,.07); border-radius:12px; padding:11px 14px; font-size:13px; line-height:1.5; margin:0 0 10px; overflow-wrap:anywhere; }
+  .verdict { border:1px solid rgba(91,140,255,.35); background:rgba(91,140,255,.07); border-radius:12px; padding:11px 14px; font-size:13.5px; line-height:1.5; margin:0 0 12px; }
+  .pc { font-size:12.5px; line-height:1.55; margin:8px 2px; color:var(--muted,#8a93a6); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:12px; }
+  .card { border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:12px 14px; min-width:0; }
+  .card h3 { margin:0 0 6px; font-size:14.5px; }
+  .card .when { color:var(--muted,#8a93a6); font-weight:400; font-size:11.5px; margin-left:4px; }
+  .card .alt { font-size:11.5px; color:var(--muted,#8a93a6); margin:6px 0 0; line-height:1.4; }
+  .t { width:100%; border-collapse:collapse; table-layout:fixed; font-size:12.5px; }
+  .t th, .t td { padding:5px 6px; border-bottom:1px solid rgba(255,255,255,.07); text-align:right; vertical-align:top; overflow-wrap:anywhere; }
+  .t th:first-child { text-align:left; font-weight:500; }
+  .t thead th { color:var(--muted,#8a93a6); font-weight:500; font-size:11.5px; }
+  .t td { font-family:'JetBrains Mono',monospace; }
+  .t tr.tot th, .t tr.tot td { border-top:1px solid rgba(255,255,255,.18); }
+  .card .t th:first-child { width:36%; }
+  .t td.big { color:#f0b84a; }
+  .bt th:first-child { width:34%; }
+  .bt .b, .bt .n { display:block; color:var(--muted,#8a93a6); font-size:11px; }
+  .pos { color:#58c878; } .neg { color:#e35a5a; }
+  .scroll { overflow-x:auto; }
+  ul.m { font-size:12.5px; line-height:1.55; color:var(--muted,#8a93a6); padding-left:18px; }
+  .meta { color:var(--muted,#8a93a6); font-size:11px; margin-top:16px; font-family:'JetBrains Mono',monospace; line-height:1.6; overflow-wrap:anywhere; }
+</style></head>
+<body>
+<div class="pbar"><b>Edge<span>Stat</span></b><span class="tag">Preview · branch feature/nba-team-projections · not live</span></div>
+<main class="wrap">
+  <h1>NBA team projections</h1>
+  <div class="sub">How many points each team should score, built from this season's results, next to the old number and the DraftKings line. A study: nothing on this page feeds a pick, and no bets are placed. <span class="lk">NBA desk</span> · <span class="lk">Weekly scorecard</span></div>
+  <p class="note" id="pricenote">Loading…</p>
+
+  <h2 id="slatehead">Next slate</h2>
+  <p class="pc" id="slatenote"></p>
+  <div class="cards" id="slate"></div>
+
+  <h2>How far each method missed on past games</h2>
+  <p class="verdict" id="verdict"></p>
+  <p class="pc">Average miss in points (lower is better). Bias + means the method projected too high. n = team scores (two per game) or games.</p>
+  <h3 class="pc">Team points</h3>
+  <div id="bt_team"></div>
+  <h3 class="pc">Game totals</h3>
+  <div id="bt_game"></div>
+  <p class="pc">DraftKings only has a close captured within an hour of tip for some games, so here are all four on exactly the same games:</p>
+  <div id="bt_same"></div>
+
+  <h2>The old alt-total rule, re-checked</h2>
+  <p class="pc">The old picker always took the home team over (projection − 5.5) and called it a 69.1% shot. How often that actually came in, by which projection it starts from:</p>
+  <div id="rules"></div>
+  <h3 class="pc">The 109.7 picks that were logged, split by what the new projection said</h3>
+  <div id="ledger"></div>
+  <p class="pc" id="ledgernote"></p>
+
+  <h2>Method</h2>
+  <ul class="m" id="method"></ul>
+  <div class="meta" id="meta"></div>
+</main>
+<script>window.NBA_PROJ_DATA = {"generated_at":"2026-12-27T04:58:13","status":"study only: not used by any pick, board or workflow","old_method":{"flat_team_points":115.2,"cause":"nba_pace_adjusted.py looks teams up by 3-letter code (TEAM_PACE_ORTG['BOS']) but nba_state.json names them in full ('BOSTON CELTICS'), so every team falls back to league pace 99.5 x ORtg 115.8 / 100 = 115.2. Unchanged since the module was added (2026-05-20); every committed nba_pace_adjusted.json checked (May 31, Oct 26, Nov 5, Nov 20, Dec 5, Dec 20, Dec 27) is 115.2 for every team.","alt_rule":"nba_team_alts_props.py: alt line = projection - 5.5 = 109.7, p_over = 0.691, home side kept"},"method":{"formula":"team points = L + off[team] + def[opponent] +/- home edge","inputs":"data/game_finals_nba.json (ESPN finals, 2025-26 season onward); games on earlier ET dates only","train_window":"2025-26 season + 2026-27 through 2026-11-30","holdout_window":"2026-27 games after 2026-11-30","league_prior_obs":200.0,"home_edge_per_side":0.863,"params":{"k":4.0,"half_life_days":30.0,"carry":0.7},"selection_grid":[{"k":4.0,"half_life_days":null,"carry":0.4,"train_mae_team":9.7,"n_train_games":1613},{"k":4.0,"half_life_days":null,"carry":0.7,"train_mae_team":9.697,"n_train_games":1613},{"k":4.0,"half_life_days":30.0,"carry":0.4,"train_mae_team":9.606,"n_train_games":1613},{"k":4.0,"half_life_days":30.0,"carry":0.7,"train_mae_team":9.604,"n_train_games":1613},{"k":4.0,"half_life_days":60.0,"carry":0.4,"train_mae_team":9.636,"n_train_games":1613},{"k":4.0,"half_life_days":60.0,"carry":0.7,"train_mae_team":9.635,"n_train_games":1613},{"k":8.0,"half_life_days":null,"carry":0.4,"train_mae_team":9.669,"n_train_games":1613},{"k":8.0,"half_life_days":null,"carry":0.7,"train_mae_team":9.667,"n_train_games":1613},{"k":8.0,"half_life_days":30.0,"carry":0.4,"train_mae_team":9.613,"n_train_games":1613},{"k":8.0,"half_life_days":30.0,"carry":0.7,"train_mae_team":9.608,"n_train_games":1613},{"k":8.0,"half_life_days":60.0,"carry":0.4,"train_mae_team":9.622,"n_train_games":1613},{"k":8.0,"half_life_days":60.0,"carry":0.7,"train_mae_team":9.619,"n_train_games":1613},{"k":16.0,"half_life_days":null,"carry":0.4,"train_mae_team":9.681,"n_train_games":1613},{"k":16.0,"half_life_days":null,"carry":0.7,"train_mae_team":9.674,"n_train_games":1613},{"k":16.0,"half_life_days":30.0,"carry":0.4,"train_mae_team":9.698,"n_train_games":1613},{"k":16.0,"half_life_days":30.0,"carry":0.7,"train_mae_team":9.688,"n_train_games":1613},{"k":16.0,"half_life_days":60.0,"carry":0.4,"train_mae_team":9.669,"n_train_games":1613},{"k":16.0,"half_life_days":60.0,"carry":0.7,"train_mae_team":9.66,"n_train_games":1613}],"residual_sd_train":11.97,"close_rule":"DK close counted only if captured within 60 min of tip (repo standard)"},"backtest":{"train":{"n_games":303,"flat":{"team":{"n":606,"mae":10.31,"bias":2.41},"game":{"n":303,"mae":16.09,"bias":4.82},"home":{"n":303,"mae":10.15,"bias":1.75}},"static":{"team":{"n":606,"mae":10.41,"bias":2.57},"game":{"n":303,"mae":16.17,"bias":5.14},"home":{"n":303,"mae":10.24,"bias":1.87}},"new":{"team":{"n":606,"mae":9.72,"bias":1.22},"game":{"n":303,"mae":15.08,"bias":2.44},"home":{"n":303,"mae":9.74,"bias":1.38}},"close":{"team":{"n":404,"mae":9.05,"bias":0.24},"game":{"n":202,"mae":13.81,"bias":0.49},"home":{"n":202,"mae":9.05,"bias":0.69}}},"holdout":{"n_games":162,"flat":{"team":{"n":324,"mae":9.6,"bias":3.32},"game":{"n":162,"mae":14.56,"bias":6.64},"home":{"n":162,"mae":9.63,"bias":3.1}},"static":{"team":{"n":324,"mae":9.73,"bias":3.5},"game":{"n":162,"mae":14.95,"bias":7.0},"home":{"n":162,"mae":9.57,"bias":3.31}},"new":{"team":{"n":324,"mae":9.09,"bias":0.63},"game":{"n":162,"mae":13.99,"bias":1.26},"home":{"n":162,"mae":9.1,"bias":1.28}},"close":{"team":{"n":194,"mae":8.71,"bias":0.84},"game":{"n":97,"mae":13.83,"bias":1.69},"home":{"n":97,"mae":8.62,"bias":1.94}}},"train_with_close":{"n_games":202,"flat":{"team":{"n":404,"mae":9.94,"bias":1.67},"game":{"n":202,"mae":15.22,"bias":3.34},"home":{"n":202,"mae":9.83,"bias":1.66}},"static":{"team":{"n":404,"mae":10.17,"bias":1.84},"game":{"n":202,"mae":15.53,"bias":3.68},"home":{"n":202,"mae":10.23,"bias":1.88}},"new":{"team":{"n":404,"mae":9.57,"bias":0.97},"game":{"n":202,"mae":14.47,"bias":1.95},"home":{"n":202,"mae":9.63,"bias":1.48}},"close":{"team":{"n":404,"mae":9.05,"bias":0.24},"game":{"n":202,"mae":13.81,"bias":0.49},"home":{"n":202,"mae":9.05,"bias":0.69}}},"holdout_with_close":{"n_games":97,"flat":{"team":{"n":194,"mae":9.57,"bias":4.0},"game":{"n":97,"mae":14.51,"bias":8.0},"home":{"n":97,"mae":9.5,"bias":4.46}},"static":{"team":{"n":194,"mae":9.84,"bias":4.26},"game":{"n":97,"mae":14.97,"bias":8.52},"home":{"n":97,"mae":9.55,"bias":4.76}},"new":{"team":{"n":194,"mae":9.07,"bias":1.52},"game":{"n":97,"mae":14.1,"bias":3.03},"home":{"n":97,"mae":8.9,"bias":2.99}},"close":{"team":{"n":194,"mae":8.71,"bias":0.84},"game":{"n":97,"mae":13.83,"bias":1.69},"home":{"n":97,"mae":8.62,"bias":1.94}}},"gap_new_minus_flat":{"train":{"n_games":303,"gap":-0.59,"ci90":[-0.9,-0.25]},"holdout":{"n_games":162,"gap":-0.51,"ci90":[-0.96,-0.08]}},"gap_new_minus_close":{"train":{"n_games":202,"gap":0.52,"ci90":[0.29,0.75]},"holdout":{"n_games":97,"gap":0.36,"ci90":[0.07,0.64]}},"first_game":"2026-10-20","last_game":"2026-12-26"},"alt_rule_check":{"train":{"flat":{"n":303,"hit_rate":0.601,"claimed":0.691},"new":{"n":303,"hit_rate":0.624,"claimed":0.691},"close":{"n":202,"hit_rate":0.668,"claimed":0.691}},"holdout":{"flat":{"n":162,"hit_rate":0.593,"claimed":0.691},"new":{"n":162,"hit_rate":0.642,"claimed":0.691},"close":{"n":97,"hit_rate":0.619,"claimed":0.691}},"ledger_109_by_new_projection":{"n_picks":399,"n_settled":390,"n_unmatched":0,"holdout_bands":[{"band":"under 110","n":34,"won":14,"lost":20,"units":-13.75,"hit_rate":0.412},{"band":"110 to 115","n":53,"won":26,"lost":27,"units":-15.39,"hit_rate":0.491},{"band":"115 to 120","n":43,"won":31,"lost":12,"units":1.84,"hit_rate":0.721},{"band":"120 or more","n":10,"won":9,"lost":1,"units":3.02,"hit_rate":0.9}],"first_date":"2026-10-26","last_date":"2026-12-26","lines":["HOME_TOTAL_OVER_109.7"],"bands":[{"band":"under 110","n":82,"won":32,"lost":50,"units":-35.72,"hit_rate":0.39},{"band":"110 to 115","n":133,"won":68,"lost":65,"units":-34.64,"hit_rate":0.511},{"band":"115 to 120","n":117,"won":84,"lost":33,"units":4.5,"hit_rate":0.718},{"band":"120 or more","n":58,"won":44,"lost":14,"units":5.64,"hit_rate":0.759}]}},"slate":{"date":"2026-12-27","line_observed_at":"2026-12-27T04:08:01","n_finals_used":465,"games":[{"matchup":"OKC @ HOU","home":"HOU","away":"OKC","commence":"2026-12-27T20:30Z","new_home":116.3,"new_away":109.8,"new_total":226.0,"flat_home":115.2,"flat_away":115.2,"flat_total":230.4,"static_home":109.1,"static_away":114.9,"line_home":116.5,"line_away":101.0,"line_total":217.5,"line_spread_home":-15.5,"old_alt_line_home":109.7,"new_alt_line_home":110.8},{"matchup":"WSH @ CLE","home":"CLE","away":"WSH","commence":"2026-12-27T23:00Z","new_home":118.4,"new_away":113.9,"new_total":232.4,"flat_home":115.2,"flat_away":115.2,"flat_total":230.4,"static_home":123.8,"static_away":113.1,"line_home":120.0,"line_away":108.5,"line_total":228.5,"line_spread_home":-11.5,"old_alt_line_home":109.7,"new_alt_line_home":112.9},{"matchup":"CHA @ MIA","home":"MIA","away":"CHA","commence":"2026-12-27T23:00Z","new_home":112.9,"new_away":112.5,"new_total":225.4,"flat_home":115.2,"flat_away":115.2,"flat_total":230.4,"static_home":116.6,"static_away":112.6,"line_home":114.0,"line_away":104.5,"line_total":218.5,"line_spread_home":-9.5,"old_alt_line_home":109.7,"new_alt_line_home":107.4},{"matchup":"BKN @ NY","home":"NY","away":"BKN","commence":"2026-12-27T23:00Z","new_home":109.2,"new_away":103.4,"new_total":212.6,"flat_home":115.2,"flat_away":115.2,"flat_total":230.4,"static_home":115.8,"static_away":110.4,"line_home":112.5,"line_away":101.0,"line_total":213.5,"line_spread_home":-11.5,"old_alt_line_home":109.7,"new_alt_line_home":103.7},{"matchup":"MIL @ ORL","home":"ORL","away":"MIL","commence":"2026-12-27T23:00Z","new_home":116.4,"new_away":105.2,"new_total":221.7,"flat_home":115.2,"flat_away":115.2,"flat_total":230.4,"static_home":111.0,"static_away":112.8,"line_home":114.0,"line_away":106.5,"line_total":220.5,"line_spread_home":-7.5,"old_alt_line_home":109.7,"new_alt_line_home":110.9},{"matchup":"UTAH @ SAC","home":"SAC","away":"UTAH","commence":"2026-12-27T23:00Z","new_home":114.2,"new_away":117.9,"new_total":232.1,"flat_home":115.2,"flat_away":115.2,"flat_total":230.4,"static_home":120.6,"static_away":116.4,"line_home":115.5,"line_away":118.0,"line_total":233.5,"line_spread_home":2.5,"old_alt_line_home":109.7,"new_alt_line_home":108.7},{"matchup":"POR @ DET","home":"DET","away":"POR","commence":"2026-12-28T00:00Z","new_home":111.4,"new_away":107.5,"new_total":218.9,"flat_home":115.2,"flat_away":115.2,"flat_total":230.4,"static_home":117.0,"static_away":116.0,"line_home":110.5,"line_away":107.0,"line_total":217.5,"line_spread_home":-3.5,"old_alt_line_home":109.7,"new_alt_line_home":105.9},{"matchup":"ATL @ SA","home":"SA","away":"ATL","commence":"2026-12-28T00:00Z","new_home":111.2,"new_away":105.5,"new_total":216.7,"flat_home":115.2,"flat_away":115.2,"flat_total":230.4,"static_home":116.1,"static_away":118.0,"line_home":112.5,"line_away":107.0,"line_total":219.5,"line_spread_home":-5.5,"old_alt_line_home":109.7,"new_alt_line_home":105.7},{"matchup":"IND @ DEN","home":"DEN","away":"IND","commence":"2026-12-28T01:00Z","new_home":116.8,"new_away":114.5,"new_total":231.3,"flat_home":115.2,"flat_away":115.2,"flat_total":230.4,"static_home":117.7,"static_away":117.8,"line_home":121.0,"line_away":111.5,"line_total":232.5,"line_spread_home":-9.5,"old_alt_line_home":109.7,"new_alt_line_home":111.3},{"matchup":"MIN @ GS","home":"GS","away":"MIN","commence":"2026-12-28T01:30Z","new_home":112.0,"new_away":114.2,"new_total":226.2,"flat_home":115.2,"flat_away":115.2,"flat_total":230.4,"static_home":113.7,"static_away":114.7,"line_home":112.0,"line_away":114.5,"line_total":226.5,"line_spread_home":2.5,"old_alt_line_home":109.7,"new_alt_line_home":106.5},{"matchup":"PHI @ LAC","home":"LAC","away":"PHI","commence":"2026-12-28T02:00Z","new_home":109.9,"new_away":112.1,"new_total":222.0,"flat_home":115.2,"flat_away":115.2,"flat_total":230.4,"static_home":114.2,"static_away":113.3,"line_home":106.0,"line_away":114.5,"line_total":220.5,"line_spread_home":8.5,"old_alt_line_home":109.7,"new_alt_line_home":104.4},{"matchup":"MEM @ LAL","home":"LAL","away":"MEM","commence":"2026-12-28T02:00Z","new_home":112.6,"new_away":112.4,"new_total":225.0,"flat_home":115.2,"flat_away":115.2,"flat_total":230.4,"static_home":117.8,"static_away":115.9,"line_home":112.0,"line_away":109.5,"line_total":221.5,"line_spread_home":-2.5,"old_alt_line_home":109.7,"new_alt_line_home":107.1}]}};</script>
+<script>/* NBA team projections study page (nba-projections.html). Reads data/nba_team_projections.json,
+   or window.NBA_PROJ_DATA when the data is inlined (offline preview). Study only: nothing here
+   feeds a pick. */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var f1 = function (v) { return v == null || isNaN(v) ? "–" : Number(v).toFixed(1); };
+  var f2 = function (v) { return v == null || isNaN(v) ? "–" : Number(v).toFixed(2); };
+  var sgn = function (v) { return v == null || isNaN(v) ? "–" : (v > 0 ? "+" : "") + Number(v).toFixed(2); };
+  var pct = function (v) { return v == null ? "–" : Math.round(v * 1000) / 10 + "%"; };
+  var stamp = function (v) {
+    if (window.etStamp) return window.etStamp(v);
+    var t = Date.parse(String(v || "").replace(" ", "T") + (/[zZ]|[+-]\d\d:?\d\d$/.test(String(v)) ? "" : "Z"));
+    if (isNaN(t)) return String(v || "");
+    return new Date(t).toLocaleString("en-US", { timeZone: "America/New_York", month: "numeric", day: "numeric",
+                                                 hour: "numeric", minute: "2-digit" }) + " ET";
+  };
+  var METHODS = [
+    ["flat", "Old: flat 115.2"],
+    ["static", "Old table (team-total picks)"],
+    ["new", "New projection"],
+    ["close", "DraftKings close"]
+  ];
+
+  function slate(d) {
+    var s = d.slate || {};
+    var g = s.games || [];
+    if (!g.length) {
+      $("slate").innerHTML = '<p class="pc">No upcoming NBA games with lines in the data right now.</p>';
+      return;
+    }
+    $("slatehead").textContent = "Next slate: " + (window.etStamp ? window.etStamp(s.date) : s.date) +
+      " (" + g.length + " games)";
+    $("slatenote").textContent = "Line = DraftKings game total and spread split into team points, as of " +
+      stamp(s.line_observed_at) + " (a current line, not the close). New = built from " + s.n_finals_used +
+      " finished games this season.";
+    $("slate").innerHTML = g.map(function (x) {
+      var row = function (lab, o, n, l, cls) {
+        var diff = n != null && l != null ? n - l : null;
+        return "<tr" + (cls ? ' class="' + cls + '"' : "") + "><th>" + esc(lab) + "</th><td>" + f1(o) +
+          "</td><td><b>" + f1(n) + "</b></td><td>" + f1(l) + "</td><td class=\"" +
+          (diff == null ? "" : Math.abs(diff) >= 4 ? "big" : "") + "\">" + (diff == null ? "–" : (diff > 0 ? "+" : "") + diff.toFixed(1)) + "</td></tr>";
+      };
+      return '<div class="card"><h3>' + esc(x.matchup) + ' <span class="when">' + esc(stamp(x.commence)) + "</span></h3>" +
+        '<table class="t"><thead><tr><th></th><th>Old</th><th>New</th><th>Line</th><th>New − line</th></tr></thead><tbody>' +
+        row(x.away, x.flat_away, x.new_away, x.line_away) +
+        row(x.home + " (home)", x.flat_home, x.new_home, x.line_home) +
+        row("Game total", x.flat_total, x.new_total, x.line_total, "tot") +
+        "</tbody></table>" +
+        '<p class="alt">Old alt pick: ' + esc(x.home) + " over " + f1(x.old_alt_line_home) +
+        " · same rule on the new number: over " + f1(x.new_alt_line_home) + "</p></div>";
+    }).join("");
+  }
+
+  function table(bt, key, unit) {
+    var w = [["train", "Training (" + esc(bt.first_game) + " to 11/30)"], ["holdout", "Held out (12/1 on, never tuned on)"]];
+    var h = "<thead><tr><th>Method</th>" + w.map(function (x) { return "<th>" + x[1] + "</th>"; }).join("") + "</tr></thead><tbody>";
+    METHODS.forEach(function (m) {
+      h += "<tr><th>" + esc(m[1]) + "</th>" + w.map(function (x) {
+        var s = ((bt[x[0]] || {})[m[0]] || {})[key] || {};
+        return "<td>" + (s.n ? "<b>" + f2(s.mae) + "</b> <span class=\"b\">bias " + sgn(s.bias) + "</span> <span class=\"n\">n=" + s.n + "</span>" : "–") + "</td>";
+      }).join("") + "</tr>";
+    });
+    return '<table class="t bt">' + h + "</tbody></table>";
+  }
+
+  function sameGames(bt) {
+    var w = [["train_with_close", "Training"], ["holdout_with_close", "Held out"]];
+    var h = "<thead><tr><th>Team points, games with a real close</th>" + w.map(function (x) {
+      return "<th>" + x[1] + " <span class=\"n\">(" + ((bt[x[0]] || {}).n_games || 0) + " games)</span></th>";
+    }).join("") + "</tr></thead><tbody>";
+    METHODS.forEach(function (m) {
+      h += "<tr><th>" + esc(m[1]) + "</th>" + w.map(function (x) {
+        var s = (((bt[x[0]] || {})[m[0]] || {}).team) || {};
+        return "<td>" + (s.n ? "<b>" + f2(s.mae) + "</b> <span class=\"b\">bias " + sgn(s.bias) + "</span> <span class=\"n\">n=" + s.n + "</span>" : "–") + "</td>";
+      }).join("") + "</tr>";
+    });
+    return '<table class="t bt">' + h + "</tbody></table>";
+  }
+
+  function verdict(bt) {
+    var h = bt.holdout || {}, hc = bt.holdout_with_close || {};
+    var gf = (bt.gap_new_minus_flat || {}).holdout || {}, gc = (bt.gap_new_minus_close || {}).holdout || {};
+    var nf = (h.new || {}).team || {}, ff = (h.flat || {}).team || {};
+    var nc = (hc.new || {}).team || {}, cc = (hc.close || {}).team || {};
+    if (!nf.n) return "Not enough held-out games yet.";
+    var better = gf.ci90 && gf.ci90[1] < 0;
+    var behind = gc.ci90 && gc.ci90[0] > 0;
+    return "Held out (" + h.n_games + " games): the new projection misses a team's score by " + f2(nf.mae) +
+      " points on average, the flat 115.2 by " + f2(ff.mae) + " — " +
+      (better ? "a real but small improvement" : "not a clear improvement") +
+      " (" + f2(Math.abs(gf.gap)) + " points, 90% range " + f2(Math.abs(gf.ci90[1])) + " to " + f2(Math.abs(gf.ci90[0])) + "). " +
+      "DraftKings' closing line misses by " + f2(cc.mae) + " on the " + hc.n_games + " games it has (new: " + f2(nc.mae) + "), so " +
+      (behind ? "the new number is still worse than the market and shows no betting edge." : "the new number is about level with the market on this small sample.");
+  }
+
+  function rules(d) {
+    var a = d.alt_rule_check || {};
+    var w = [["train", "Training"], ["holdout", "Held out"]];
+    var lab = [["flat", "Flat 115.2 → over 109.7"], ["new", "New projection − 5.5"], ["close", "DK close team line − 5.5"]];
+    var h = "<thead><tr><th>Home team over (projection − 5.5)</th>" + w.map(function (x) { return "<th>" + x[1] + "</th>"; }).join("") +
+      "</tr></thead><tbody>";
+    lab.forEach(function (l) {
+      h += "<tr><th>" + esc(l[1]) + "</th>" + w.map(function (x) {
+        var s = (a[x[0]] || {})[l[0]] || {};
+        return "<td><b>" + pct(s.hit_rate) + "</b> <span class=\"n\">n=" + (s.n || 0) + "</span></td>";
+      }).join("") + "</tr>";
+    });
+    $("rules").innerHTML = '<table class="t bt">' + h + "</tbody></table>";
+    var L = a.ledger_109_by_new_projection || {};
+    var bh = function (rows) {
+      return (rows || []).map(function (b) {
+        return "<tr><th>" + esc(b.band) + "</th><td>" + b.n + "</td><td>" + b.won + "-" + b.lost + "</td><td><b>" + pct(b.hit_rate) +
+          "</b></td><td class=\"" + (b.units >= 0 ? "pos" : "neg") + "\">" + sgn(b.units) + "</td></tr>";
+      }).join("");
+    };
+    $("ledger").innerHTML = '<table class="t bt"><thead><tr><th>New projection for the home team</th><th>n</th><th>W-L</th><th>Hit</th><th>Units</th></tr></thead><tbody>' +
+      bh(L.bands) + '</tbody></table><p class="pc">Held out only (12/1 on):</p><table class="t bt"><thead><tr><th>New projection</th><th>n</th><th>W-L</th><th>Hit</th><th>Units</th></tr></thead><tbody>' +
+      bh(L.holdout_bands) + "</tbody></table>";
+    $("ledgernote").textContent = L.n_settled + " settled of " + L.n_picks + " logged picks (" + esc(L.first_date) + " to " +
+      esc(L.last_date) + "), every one at the same line, 109.7. Units are the ledger's own, priced at the model's fair " +
+      "price (−224, needs 69.1% to break even), not a sportsbook price. Descriptive only: this split was not used to build anything.";
+  }
+
+  function method(d) {
+    var m = d.method || {}, p = m.params || {};
+    $("method").innerHTML = "<li>" + esc(m.formula) + ". L = this season's league average, pulled toward last season's with the weight of " +
+      m.league_prior_obs + " team-games.</li>" +
+      "<li>Ratings come from games on earlier dates only (no same-day games), weighted by age (half-life " + esc(p.half_life_days) +
+      " days), shrunk toward " + esc(p.carry) + " × last season's end rating with the weight of " + esc(p.k) + " games. Home edge " +
+      f2(m.home_edge_per_side) + " points per side, from 2025-26.</li>" +
+      "<li>The three knobs were picked from a fixed grid of " + (m.selection_grid || []).length +
+      " combinations by error on the training window only (" + esc(m.train_window) + "). Held-out games (" + esc(m.holdout_window) +
+      ") were scored once.</li>" +
+      "<li>No pace term: the repo keeps no possession history before 11/29, so points per game carry pace. Typical miss size (SD) on training: " +
+      f1(m.residual_sd_train) + " points per team; the old alt model assumed 11.</li>" +
+      "<li>" + esc(m.close_rule) + ".</li>";
+  }
+
+  function render(d) {
+    var o = d.old_method || {};
+    $("pricenote").innerHTML = "<b>Why this page exists:</b> the old NBA projection gives every team " + f1(o.flat_team_points) +
+      " points in every game. " + esc(o.cause) + " The alt-total picker then always took the home team over 109.7.";
+    slate(d);
+    var bt = d.backtest || {};
+    $("verdict").textContent = verdict(bt);
+    $("bt_team").innerHTML = table(bt, "team");
+    $("bt_game").innerHTML = table(bt, "game");
+    $("bt_same").innerHTML = sameGames(bt);
+    rules(d);
+    method(d);
+    $("meta").textContent = "Built " + stamp(d.generated_at) + " · " + (d.status || "") + " · source data/game_finals_nba.json, data/dk_lines_nba.json, data/espn_odds.json";
+  }
+
+  function fail(msg) { $("pricenote").textContent = msg; }
+
+  if (window.NBA_PROJ_DATA) { render(window.NBA_PROJ_DATA); return; }
+  fetch("data/nba_team_projections.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(function () { fail("The projections file is not published yet."); });
+})();
+</script>
+</body></html>
