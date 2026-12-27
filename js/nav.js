@@ -110,6 +110,7 @@ window.etStamp = function (v) {
     { section: "Performance & Proof" },
     { href: "track-record.html",        label: "⟁ Track Record (the proof)" },
     { href: "calibration-map.html",     label: "🎯 Model Calibration" },
+    { href: "wins-losses.html",         label: "📊 Where It Wins & Loses (NHL / NBA)" },
     { href: "strategy-sim.html",        label: "🎛️ Strategy Simulator" },
     { href: "clv.html",                 label: "🎯 Closing Line Value" },
     { href: "scorecard.html",           label: "📬 Weekly Scorecard" },
