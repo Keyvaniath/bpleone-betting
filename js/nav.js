@@ -119,6 +119,7 @@ window.etStamp = function (v) {
     { href: "methodology.html",         label: "📐 Methodology" },
     { href: "ml-lab.html",              label: "ML Lab" },
     { href: "model-health.html",        label: "🏥 Model Health" },
+    { href: "nba-projections.html",     label: "NBA Team Projections" },
     { href: "live-learning.html",       label: "📡 Live Learning (hub)" },
   ];
   // MORE -- account, system, daily read, education. SLIMMED 2026-07-12: legal
