@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EdgeStat">
+<meta name="description" content="NBA team projections · EdgeStat — team-by-team points for the next slate, and how far the old flat 115.2, the new projection and DraftKings' close missed on past games. Study only, 21+.">
+<link rel="canonical" href="https://betting.bpleone.com/nba-projections.html">
+<meta name="theme-color" content="#0d1017">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EdgeStat">
+<meta property="og:title" content="NBA Team Projections | EdgeStat">
+<meta property="og:description" content="NBA team projections · EdgeStat — team-by-team points and an honest back-test against the old flat number and DraftKings' close. Study only, 21+.">
+<meta property="og:url" content="https://betting.bpleone.com/nba-projections.html">
+<meta property="og:image" content="https://betting.bpleone.com/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://betting.bpleone.com/assets/og-card.png">
+<title>NBA Team Projections | EdgeStat</title>
+<link rel="stylesheet" href="css/style.css?v=20261129">
+<style>
+  .wrap { max-width: 920px; margin: 0 auto; padding: 26px 22px 10px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 28px 0 8px; }
+  .sub { color: var(--muted,#8a93a6); font-size: 13px; margin-bottom: 14px; line-height:1.5; }
+  .note { border:1px solid rgba(240,184,74,.35); background:rgba(240,184,74,.07); border-radius:12px; padding:11px 14px; font-size:13px; line-height:1.5; margin:0 0 10px; overflow-wrap:anywhere; }
+  .verdict { border:1px solid rgba(91,140,255,.35); background:rgba(91,140,255,.07); border-radius:12px; padding:11px 14px; font-size:13.5px; line-height:1.5; margin:0 0 12px; }
+  .pc { font-size:12.5px; line-height:1.55; margin:8px 2px; color:var(--muted,#8a93a6); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; }
+  .card { border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:12px 14px; min-width:0; }
+  .card h3 { margin:0 0 6px; font-size:14.5px; }
+  .card .when { color:var(--muted,#8a93a6); font-weight:400; font-size:11.5px; margin-left:4px; }
+  .card .alt { font-size:11.5px; color:var(--muted,#8a93a6); margin:6px 0 0; line-height:1.4; }
+  .t { width:100%; border-collapse:collapse; table-layout:fixed; font-size:12.5px; }
+  .t th, .t td { padding:5px 6px; border-bottom:1px solid rgba(255,255,255,.07); text-align:right; vertical-align:top; }
+  .t td { white-space:nowrap; }
+  .t th { overflow-wrap:break-word; }
+  .t th:first-child { text-align:left; font-weight:500; }
+  .t thead th { color:var(--muted,#8a93a6); font-weight:500; font-size:11.5px; }
+  .t td { font-family:'JetBrains Mono',monospace; }
+  .t tr.tot th, .t tr.tot td { border-top:1px solid rgba(255,255,255,.18); }
+  .card .t th:first-child { width:31%; }
+  .card .t th, .card .t td { padding:5px 4px; }
+  .t.lg { table-layout:auto; }
+  .t.lg th, .t.lg td { padding:5px 4px; }
+  .t td.big { color:#f0b84a; }
+  .bt th:first-child { width:34%; }
+  .bt .b, .bt .n { display:block; color:var(--muted,#8a93a6); font-size:11px; }
+  .pos { color:#58c878; } .neg { color:#e35a5a; }
+  .scroll { overflow-x:auto; }
+  ul.m { font-size:12.5px; line-height:1.55; color:var(--muted,#8a93a6); padding-left:18px; }
+  .meta { color:var(--muted,#8a93a6); font-size:11px; margin-top:16px; font-family:'JetBrains Mono',monospace; line-height:1.6; overflow-wrap:anywhere; }
+</style>
+<script src="js/nav.js?v=20261129"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="logo"><span class="logo-mark">⟁</span><span class="logo-text">Edge<span class="accent">Stat</span></span></a>
+    <span class="tagline">by bpleone</span>
+  </div>
+  <nav class="mainnav"><!-- nav.js injects here --></nav>
+  <div class="topbar-actions"><div class="ticker">NBA PROJECTIONS</div></div>
+</header>
+
+<main class="wrap">
+  <h1>NBA team projections</h1>
+  <div class="sub">How many points each team should score, built from this season's results, next to the old number and the DraftKings line. A study: nothing on this page feeds a pick, and no bets are placed. <a href="nba.html">NBA desk</a> · <a href="scorecard.html">Weekly scorecard</a></div>
+  <p class="note" id="pricenote">Loading…</p>
+
+  <h2 id="slatehead">Next slate</h2>
+  <p class="pc" id="slatenote"></p>
+  <div class="cards" id="slate"></div>
+
+  <h2>How far each method missed on past games</h2>
+  <p class="verdict" id="verdict"></p>
+  <p class="pc">Average miss in points (lower is better). Bias + means the method projected too high. n = team scores (two per game) or games.</p>
+  <h3 class="pc">Team points</h3>
+  <div id="bt_team"></div>
+  <h3 class="pc">Game totals</h3>
+  <div id="bt_game"></div>
+  <p class="pc">DraftKings only has a close captured within an hour of tip for some games, so here are all four on exactly the same games:</p>
+  <div id="bt_same"></div>
+
+  <h2>The old alt-total rule, re-checked</h2>
+  <p class="pc">The old picker always took the home team over (projection − 5.5) and called it a 69.1% shot. How often that actually came in, by which projection it starts from:</p>
+  <div id="rules"></div>
+  <h3 class="pc">The 109.7 picks that were logged, split by what the new projection said</h3>
+  <div id="ledger"></div>
+  <p class="pc" id="ledgernote"></p>
+
+  <h2>Method</h2>
+  <ul class="m" id="method"></ul>
+  <div class="meta" id="meta"></div>
+</main>
+
+<script src="js/nba_projections.js?v=20261227"></script>
+</body>
+</html>
