@@ -426,3 +426,11 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hide); else hide();
 })();
+
+// (2026-12-27) Anonymous page-view count (js/visits.js): no cookies, nothing personal; see privacy.html section 4.
+(function () {
+  try {
+    if (document.querySelector('script[src*="js/visits.js"]')) return;
+    var s = document.createElement('script'); s.src = 'js/visits.js?v=1'; s.async = true; document.head.appendChild(s);
+  } catch (e) {}
+})();
