@@ -17,6 +17,9 @@ Source data:
 When NBA is in offseason, emits an empty shell.
 
 Output: data/nba_pace_adjusted.json
+
+(2026-12-27) Team points now come from nba_team_projections.py (see build_rows); the 2024-25 table
+below never matched a team (full names vs 3-letter codes) and is kept only to document that.
 """
 from __future__ import annotations
 
@@ -80,13 +83,22 @@ def _team_lookup(code: str) -> Dict[str, float]:
     return TEAM_PACE_ORTG.get(code, {"pace": LEAGUE_PACE, "ortg": LEAGUE_ORTG, "drtg": LEAGUE_ORTG})
 
 
-def run() -> Dict[str, Any]:
-    state = _load(os.path.join(DATA_DIR, "nba_state.json"))
-    games = state.get("games") or state.get("events") or []
+PROJECTION_SOURCE = "nba_team_projections"
 
+
+def build_rows(games: List[Dict[str, Any]], projector: Any) -> Dict[str, Any]:
+    """Rows for every not-final game in `games` (nba_state.json shape: full team names + UTC 'date').
+
+    (2026-12-27) Team points come from nba_team_projections.Projector, keyed by full team name and the
+    game's ET date (only games finished before that date are used). The old code looked the full
+    names up in TEAM_PACE_ORTG, which is keyed by 3-letter codes, so every team got the league default
+    115.2 (see _team_lookup). That table is kept only to document the bug; nothing reads it here.
+    The projection has no pace term, so the pace fields are the league value (as they always were in
+    practice); the efficiency fields are the projected points per LEAGUE_PACE possessions.
+    A game whose team names are not recognised is skipped and counted, never defaulted to 115.2."""
     rows: List[Dict[str, Any]] = []
+    unmatched: List[str] = []
     for g in games:
-        # Skip non-pre-game states for projection (those use live model)
         status = (g.get("status") or g.get("state") or "").lower()
         if "final" in status: continue
 
@@ -94,18 +106,15 @@ def run() -> Dict[str, Any]:
         away = (g.get("away_team") or g.get("away") or "").upper()
         if not home or not away: continue
 
-        h = _team_lookup(home)
-        a = _team_lookup(away)
-
-        # Game pace = avg of both teams' pace
-        game_pace = (h["pace"] + a["pace"]) / 2
-        # Home ORtg gets hurt by away DRtg, and vice versa
-        # Expected home points = game_pace * (h.ortg + a.drtg)/2 / 100
-        home_eff = (h["ortg"] + a["drtg"]) / 2
-        away_eff = (a["ortg"] + h["drtg"]) / 2
-        home_pts_proj = game_pace * home_eff / 100
-        away_pts_proj = game_pace * away_eff / 100
+        et_date = projector_date(g)
+        proj = projector.project(home, away, et_date)
+        if proj is None:
+            unmatched.append(f"{away} @ {home}")
+            continue
+        home_pts_proj, away_pts_proj = proj
         total_proj = home_pts_proj + away_pts_proj
+        home_eff = home_pts_proj * 100 / LEAGUE_PACE
+        away_eff = away_pts_proj * 100 / LEAGUE_PACE
 
         # Note: book lines aren't in nba_state, so we just flag the projection
         # The /linemaker or live_edges page picks up the actual market
@@ -114,28 +123,52 @@ def run() -> Dict[str, Any]:
             "home_team": home,
             "away_team": away,
             "status": status,
-            "home_pace": h["pace"],
-            "away_pace": a["pace"],
-            "game_pace": round(game_pace, 1),
+            "game_date_et": et_date,
+            "home_pace": LEAGUE_PACE,
+            "away_pace": LEAGUE_PACE,
+            "game_pace": LEAGUE_PACE,
             "league_pace": LEAGUE_PACE,
             "home_eff_effective": round(home_eff, 1),
             "away_eff_effective": round(away_eff, 1),
             "home_pts_projected": round(home_pts_proj, 1),
             "away_pts_projected": round(away_pts_proj, 1),
             "total_projected": round(total_proj, 1),
-            "pace_advantage": "FAST" if game_pace >= 102 else ("SLOW" if game_pace <= 97 else "AVG"),
+            "pace_advantage": "AVG",
             "eff_diff": round(home_eff - away_eff, 1),
+            "n_finals_used": projector.n_games_before(et_date),
+            "projection_source": PROJECTION_SOURCE,
         })
 
     rows.sort(key=lambda r: -r["total_projected"])
+    return {"rows": rows, "unmatched": unmatched}
+
+
+def projector_date(g: Dict[str, Any]) -> str:
+    import nba_team_projections as ntp
+    return ntp.game_et_date(g)
+
+
+def run() -> Dict[str, Any]:
+    import nba_team_projections as ntp   # lazy: that module imports this one for the old flat number
+    state = _load(os.path.join(DATA_DIR, "nba_state.json"))
+    games = state.get("games") or state.get("events") or []
+    built = build_rows(games, ntp.Projector())
+    rows = built["rows"]
 
     out = {
         "generated_at": dt.datetime.utcnow().isoformat(timespec="seconds"),
         "n_games": len(rows),
         "league_pace": LEAGUE_PACE,
         "league_ortg": LEAGUE_ORTG,
+        "projection_source": PROJECTION_SOURCE,
+        "projection_params": ntp.PICK_PARAMS,
+        "n_unmatched": len(built["unmatched"]),
+        "unmatched": built["unmatched"],
         "rows": rows,
-        "method_note": "Game pace = avg(home,away pace). Team points = game_pace * (own_ortg+opp_drtg)/2 / 100.",
+        "method_note": ("Team points = league avg + team offense + opponent defense +/- home edge "
+                        "(nba_team_projections.py, fixed settings, games before the game's ET date only). "
+                        "No pace term: pace fields are the league value. Before 2026-12-27 every team was "
+                        "115.2 (name-lookup bug)."),
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f: json.dump(out, f, indent=2)

@@ -821,6 +821,16 @@ jobs:
       - name: NBA player 3-pointers (3PM) props
         working-directory: python
         run: python nba_player_threes_props.py || echo "nba_player_threes_props.py" >> "$RUNNER_TEMP/failed_steps.txt"
+      # (2026-12-27) NBA team projections feed the team pick programs (new picks only): the study
+      # page's data first, then nba_pace_adjusted (moved up from after the MLB stolen-base step) so
+      # nba_team_alts_props reads THIS run's per-team projections. nba_team_total_props projects
+      # directly from game_finals_nba.json (refreshed by game_lines_desk above).
+      - name: NBA team projections (team-by-team points)
+        working-directory: python
+        run: python nba_team_projections.py || echo "nba_team_projections.py" >> "$RUNNER_TEMP/failed_steps.txt"
+      - name: NBA pace-adjusted total projections
+        working-directory: python
+        run: python nba_pace_adjusted.py || echo "nba_pace_adjusted.py" >> "$RUNNER_TEMP/failed_steps.txt"
       - name: NBA team alt-totals + 1H/1Q totals + alt-spreads
         working-directory: python
         run: python nba_team_alts_props.py || echo "nba_team_alts_props.py" >> "$RUNNER_TEMP/failed_steps.txt"
@@ -985,9 +995,6 @@ jobs:
       - name: MLB Stolen Base props (delivery x pop time x runner speed)
         working-directory: python
         run: python mlb_steal_props.py || echo "mlb_steal_props.py" >> "$RUNNER_TEMP/failed_steps.txt"
-      - name: NBA pace-adjusted total projections
-        working-directory: python
-        run: python nba_pace_adjusted.py || echo "nba_pace_adjusted.py" >> "$RUNNER_TEMP/failed_steps.txt"
       - name: MLB starter quality composite (0-100 ranking)
         working-directory: python
         run: python mlb_starter_quality_composite.py || echo "mlb_starter_quality_composite.py" >> "$RUNNER_TEMP/failed_steps.txt"

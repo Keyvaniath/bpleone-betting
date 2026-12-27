@@ -10,6 +10,9 @@ Method:
   STRONG when 10%+ edge vs -120 book (p in [0.62, 0.72]).
 
 Output: data/nba_team_total_props.json
+
+(2026-12-27) Projections now come from nba_team_projections.py (see build_rows). The static 2024-25
+tables below are no longer used for picks; they stay as the projections study's baseline.
 """
 from __future__ import annotations
 
@@ -102,71 +105,97 @@ def _project_team(team: str, opp: str, game_pace: float) -> float:
     return eff_rating * game_pace / 100
 
 
-def run() -> Dict[str, Any]:
-    state = _load(os.path.join(DATA_DIR, "nba_state.json"))
-    games = state.get("games") or state.get("events") or []
+PROJECTION_SOURCE = "nba_team_projections"
 
+
+def pick_for(projected: float) -> Dict[str, Any]:
+    """The unchanged line scan + picker for one team projection (sigma = max(8.5, 8.5% of projection),
+    lines round(proj)+0.5 +/- 3 within 4.0 of it, STRONG when p in [0.62, 0.72])."""
+    sigma = max(8.5, 0.085 * projected)
+    edge_class = "NONE"
+    best_market = None
+    base_line = round(projected) + 0.5
+    for line_int in (base_line - 3, base_line - 2, base_line - 1, base_line, base_line + 1, base_line + 2, base_line + 3):
+        line = line_int
+        if line < 90.5 or line > 145.5: continue
+        if abs(projected - line) > 4.0: continue
+        p_over = _p_over(projected, sigma, line)
+        p_under = 1 - p_over
+        if 0.62 <= p_over <= 0.72:
+            if not best_market or p_over > best_market["p"]:
+                edge_class = "STRONG_OVER"
+                best_market = {"market": f"TEAM_PTS_OVER_{line}", "p": round(p_over, 3),
+                               "fair_odds": _american(p_over), "line": line}
+        elif 0.62 <= p_under <= 0.72:
+            if not best_market or p_under > best_market["p"]:
+                edge_class = "STRONG_UNDER"
+                best_market = {"market": f"TEAM_PTS_UNDER_{line}", "p": round(p_under, 3),
+                               "fair_odds": _american(p_under), "line": line}
+    return {"sigma": sigma, "edge_class": edge_class, "best_market": best_market}
+
+
+def build_rows(games: List[Dict[str, Any]], projector: Any) -> Dict[str, Any]:
+    """(2026-12-27) Each side's points come from nba_team_projections.Projector (full team name + the
+    game's ET date; games before that date only) instead of the static 2024-25 table above, which is
+    kept only as the study's baseline (nba_team_projections.static_projection). Team codes in the
+    output (matchup 'TOR @ ORL') keep the old 3-letter form, so grading matches as before.
+    Unrecognised names are skipped and counted."""
+    import nba_team_projections as ntp
     rows: List[Dict[str, Any]] = []
+    unmatched: List[str] = []
 
     for g in games:
         status = (g.get("status") or g.get("state") or "").lower()
         if "final" in status: continue
-        home = _abbr(g.get("home_team") or g.get("home") or "")
-        away = _abbr(g.get("away_team") or g.get("away") or "")
+        home_name = g.get("home_team") or g.get("home") or ""
+        away_name = g.get("away_team") or g.get("away") or ""
+        home = _abbr(home_name)
+        away = _abbr(away_name)
         if not home or not away: continue
-
-        home_pace = TEAM_PACE.get(home, LEAGUE_PACE)
-        away_pace = TEAM_PACE.get(away, LEAGUE_PACE)
-        game_pace = (home_pace + away_pace) / 2
+        et_date = ntp.game_et_date(g)
+        proj = projector.project(home_name, away_name, et_date)
+        if proj is None:
+            unmatched.append(f"{away_name} @ {home_name}")
+            continue
 
         # Each side projection
-        for team, opp, side in ((home, away, "home"), (away, home, "away")):
-            projected = _project_team(team, opp, game_pace)
-            # Sigma: team scoring SD ~9-11 points
-            sigma = max(8.5, 0.085 * projected)
-
-            edge_class = "NONE"
-            best_market = None
-            base_line = round(projected) + 0.5
-            for line_int in (base_line - 3, base_line - 2, base_line - 1, base_line, base_line + 1, base_line + 2, base_line + 3):
-                line = line_int
-                if line < 90.5 or line > 145.5: continue
-                if abs(projected - line) > 4.0: continue
-                p_over = _p_over(projected, sigma, line)
-                p_under = 1 - p_over
-                if 0.62 <= p_over <= 0.72:
-                    if not best_market or p_over > best_market["p"]:
-                        edge_class = "STRONG_OVER"
-                        best_market = {"market": f"TEAM_PTS_OVER_{line}", "p": round(p_over, 3),
-                                       "fair_odds": _american(p_over), "line": line}
-                elif 0.62 <= p_under <= 0.72:
-                    if not best_market or p_under > best_market["p"]:
-                        edge_class = "STRONG_UNDER"
-                        best_market = {"market": f"TEAM_PTS_UNDER_{line}", "p": round(p_under, 3),
-                                       "fair_odds": _american(p_under), "line": line}
-
+        for team, opp, side, projected in ((home, away, "home", proj[0]), (away, home, "away", proj[1])):
+            pk = pick_for(projected)
             rows.append({
                 "matchup": f"{away} @ {home}",
                 "team": team,
                 "opp": opp,
                 "side": side,
-                "game_pace": round(game_pace, 1),
-                "team_ortg": TEAM_ORTG.get(team, LEAGUE_ORTG),
-                "opp_drtg": TEAM_DRTG.get(opp, LEAGUE_DRTG),
+                "game_date_et": et_date,
                 "projected_pts": round(projected, 1),
-                "sigma": round(sigma, 1),
-                "edge_class": edge_class,
-                "best_market": best_market,
+                "sigma": round(pk["sigma"], 1),
+                "edge_class": pk["edge_class"],
+                "best_market": pk["best_market"],
+                "projection_source": PROJECTION_SOURCE,
             })
 
     rows.sort(key=lambda r: -r["projected_pts"])
+    return {"rows": rows, "unmatched": unmatched}
+
+
+def run() -> Dict[str, Any]:
+    import nba_team_projections as ntp
+    state = _load(os.path.join(DATA_DIR, "nba_state.json"))
+    games = state.get("games") or state.get("events") or []
+    built = build_rows(games, ntp.Projector())
+    rows = built["rows"]
     strong = [r for r in rows if r["edge_class"].startswith("STRONG")]
 
     out = {
         "generated_at": dt.datetime.utcnow().isoformat(timespec="seconds"),
         "n_team_projections": len(rows),
         "n_strong_edges": len(strong),
-        "method_note": "NBA team total = (ortg*0.55 + opp_drtg*0.45) * game_pace/100. "
+        "projection_source": PROJECTION_SOURCE,
+        "projection_params": ntp.PICK_PARAMS,
+        "n_unmatched": len(built["unmatched"]),
+        "unmatched": built["unmatched"],
+        "method_note": "NBA team points from nba_team_projections (league avg + offense + opponent defense "
+                       "+/- home edge, games before the game's ET date). "
                        "Normal CDF, sigma scaled to 8.5% of projection. STRONG = 10%+ edge.",
         "rows": rows,
         "strong_edges": strong,

@@ -12,6 +12,9 @@ Markets covered:
   - Spread alt-lines (-1.5 to +1.5 from main spread)
 
 Output: data/nba_team_alts_props.json
+
+(2026-12-27) Reads per-team projections (nba_team_projections via nba_pace_adjusted). Before that
+every team was the flat 115.2, so the logged pick was always HOME_TOTAL_OVER_109.7.
 """
 from __future__ import annotations
 
@@ -55,12 +58,20 @@ def _american(p: float) -> Optional[int]:
     return int(round(((1 / p) - 1) * 100))
 
 
-def run() -> Dict[str, Any]:
-    pace = _load(os.path.join(DATA_DIR, "nba_pace_adjusted.json"))
-    games = pace.get("rows") or []
+PROJECTION_SOURCE = "nba_team_projections"
 
+
+def build_rows(games: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Alt-line rows from nba_pace_adjusted rows. (2026-12-27) Each side uses its OWN team projection
+    (home_pts_projected / away_pts_projected from nba_team_projections); rows without that projection
+    (an old flat-115.2 file) are skipped, so the flat number can never come back by accident.
+    The probability rule (sigma 11, offsets, the 0.62-0.72 band, home side first on ties) is unchanged.
+    Note: p depends only on the offset, so the best market is always the home over at
+    projection - 5.5 -- a market all_picks_tracker stops at intake (NBA_DROPPED_MARKETS)."""
     rows: List[Dict[str, Any]] = []
     for g in games:
+        if g.get("projection_source") != PROJECTION_SOURCE: continue
+        if g.get("home_pts_projected") is None or g.get("away_pts_projected") is None: continue
         home_pts = g.get("home_pts_projected") or 0
         away_pts = g.get("away_pts_projected") or 0
         total = home_pts + away_pts
@@ -140,18 +151,27 @@ def run() -> Dict[str, Any]:
             "team_alts": team_alts,
             "h1_lines": h1_lines,
             "q1_lines": q1_lines,
+            "game_date_et": g.get("game_date_et"),
             "edge_class": edge_class,
             "best_market": best_market,
         })
+    return rows
 
+
+def run() -> Dict[str, Any]:
+    pace = _load(os.path.join(DATA_DIR, "nba_pace_adjusted.json"))
+    games = pace.get("rows") or []
+    rows = build_rows(games)
     strong = [r for r in rows if r["edge_class"].startswith("STRONG")]
 
     out = {
         "generated_at": dt.datetime.utcnow().isoformat(timespec="seconds"),
         "n_games": len(rows),
         "n_strong": len(strong),
-        "method_note": "Normal distribution per team_points (sigma=11). H1 = 52%% of game, "
+        "method_note": "Normal distribution per team_points (sigma=11) around each team's own projection "
+                       "(nba_team_projections). H1 = 52%% of game, "
                        "Q1 = 25%%. Alt-lines at +/- 1.5, 3.5, 5.5 from projection.",
+        "projection_source": PROJECTION_SOURCE,
         "rows": rows,
         "strong_edges": strong,
     }

@@ -1,5 +1,5 @@
 """
-EdgeStat -- NBA team-by-team scoring projections (study module, NOT wired into live picks).
+EdgeStat -- NBA team-by-team scoring projections (study + the projection the NBA team pick programs use).
 
 Why this exists
 ---------------
@@ -29,9 +29,10 @@ only: the whole 2025-26 season plus 2026-27 games through TRAIN_END. Games after
 held out and are scored once, never used to choose anything.
 
 Output: data/nba_team_projections.json (read by nba-projections.html).
-Not run by any workflow on this branch. To run it daily it would need one step in
-.github/workflows/daily-pipeline.yml:  run: python nba_team_projections.py || echo "nba_team_projections.py" >> "$RUNNER_TEMP/failed_steps.txt"
-Nothing reads its output for picks.
+(2026-12-27, branch feature/nba-picks-on-projections) The pick programs nba_pace_adjusted.py,
+nba_team_alts_props.py and nba_team_total_props.py project NEW picks with Projector below (fixed
+PICK_PARAMS, games before the slate's ET date only). daily-pipeline.yml runs this module first.
+Grading and past ledger entries are untouched. python/nba_picks_replay.py replays the held-out days.
 """
 from __future__ import annotations
 
@@ -61,6 +62,42 @@ CLOSE_STALE_MIN = 60               # same standard as all_picks_tracker / game_l
 N_PASSES = 8
 
 GRID = {"k": (4.0, 8.0, 16.0), "half_life_days": (None, 30.0, 60.0), "carry": (0.4, 0.7)}
+
+# (2026-12-27) The knobs the training window chose (select_params, train through TRAIN_END). The pick
+# programs use these FIXED values, so a pick never depends on a re-selection. A test checks that
+# select_params on the committed finals still returns exactly these.
+PICK_PARAMS = {"k": 4.0, "half_life_days": 30.0, "carry": 0.7}
+
+# Full team names (as data/nba_state.json writes them) -> the ESPN codes game_finals_nba.json uses.
+FULL_NAME_TO_CODE = {
+    "atlanta hawks": "ATL", "brooklyn nets": "BKN", "boston celtics": "BOS", "charlotte hornets": "CHA",
+    "chicago bulls": "CHI", "cleveland cavaliers": "CLE", "dallas mavericks": "DAL", "denver nuggets": "DEN",
+    "detroit pistons": "DET", "golden state warriors": "GS", "houston rockets": "HOU", "indiana pacers": "IND",
+    "la clippers": "LAC", "los angeles clippers": "LAC", "los angeles lakers": "LAL", "memphis grizzlies": "MEM",
+    "miami heat": "MIA", "milwaukee bucks": "MIL", "minnesota timberwolves": "MIN",
+    "new orleans pelicans": "NO", "new york knicks": "NY", "oklahoma city thunder": "OKC",
+    "orlando magic": "ORL", "philadelphia 76ers": "PHI", "phoenix suns": "PHX",
+    "portland trail blazers": "POR", "sacramento kings": "SAC", "san antonio spurs": "SA",
+    "toronto raptors": "TOR", "utah jazz": "UTAH", "washington wizards": "WSH",
+}
+CODE_TO_FULL = {}
+for _n, _c in FULL_NAME_TO_CODE.items():
+    CODE_TO_FULL.setdefault(_c, " ".join(w.capitalize() for w in _n.split()).replace("La ", "LA "))
+FROM_STATIC = {v: k for k, v in TO_STATIC.items()}
+
+
+def team_code(name: Optional[str]) -> Optional[str]:
+    """A full name ('Boston Celtics', 'LA Clippers'), an ESPN code ('GS') or an old static code ('GSW')
+    -> the ESPN code, or None when the name is not an NBA team (never a guess)."""
+    s = str(name or "").strip()
+    if not s:
+        return None
+    if s.lower() in FULL_NAME_TO_CODE:
+        return FULL_NAME_TO_CODE[s.lower()]
+    u = s.upper()
+    if u in NBA_TEAMS:
+        return u
+    return FROM_STATIC.get(u)
 
 try:  # the old flat number, read from the module that produces it
     import nba_pace_adjusted as _npa
@@ -246,6 +283,59 @@ def close_lines(path: Optional[str] = None) -> Dict[Tuple[str, str, str], Dict[s
     return out
 
 
+# ------------------------------------------------------ projector for picks ----
+class Projector:
+    """Team points for the pick programs (2026-12-27): the same model as the study, with the fixed
+    PICK_PARAMS. A game on ET date D is projected from finished games on dates strictly before D only
+    (fit() refuses anything else), so a pick made on D never sees D's results."""
+
+    def __init__(self, finals: Optional[List[Dict[str, Any]]] = None, params: Optional[Dict[str, Any]] = None):
+        self.finals = finals if finals is not None else load_finals()
+        self.p = dict(params or PICK_PARAMS)
+        prev = CURRENT_SEASON - 1
+        self.h = home_edge([g for g in self.finals if g["season"] == prev])
+        if any(g["season"] == prev for g in self.finals):
+            self.prior, self.L_prior = season_end(self.finals, prev, self.h, self.p["k"],
+                                                  self.p["half_life_days"], PRIOR_LEAGUE_2025)
+        else:  # no last-season games at all: league prior only
+            self.prior, self.L_prior = None, PRIOR_LEAGUE_2025
+        self._cache: Dict[str, Ratings] = {}
+
+    def ratings_for(self, et_date: str) -> Ratings:
+        if et_date not in self._cache:
+            cur = [g for g in self.finals if g["season"] == CURRENT_SEASON and g["date"] < et_date]
+            self._cache[et_date] = fit(cur, et_date, self.prior, self.L_prior, self.h, self.p["k"],
+                                       self.p["half_life_days"], self.p["carry"])
+        return self._cache[et_date]
+
+    def n_games_before(self, et_date: str) -> int:
+        return sum(1 for g in self.finals if g["season"] == CURRENT_SEASON and g["date"] < et_date)
+
+    def project(self, home: Optional[str], away: Optional[str], et_date: str) -> Optional[Tuple[float, float]]:
+        """(home points, away points) or None when either team is not recognised."""
+        hc, ac = team_code(home), team_code(away)
+        if not hc or not ac or hc == ac:
+            return None
+        hp, ap = self.ratings_for(et_date).project(hc, ac)
+        return float(hp), float(ap)
+
+
+def game_et_date(g: Dict[str, Any], default: Optional[str] = None) -> str:
+    """ET date of a slate row ('date' / 'commence_time' in UTC ISO), else `default`, else today ET."""
+    for k in ("date", "commence_time", "commence", "start_time"):
+        v = g.get(k)
+        if v and len(str(v)) > 10:
+            try:
+                return _et_date(str(v))
+            except Exception:
+                pass
+        elif v and len(str(v)) == 10:
+            return str(v)
+    if default:
+        return default
+    return _et_date(dt.datetime.now(dt.timezone.utc).isoformat())
+
+
 # --------------------------------------------------------------- baselines ----
 def static_projection(home: str, away: str) -> Tuple[float, float]:
     """What nba_team_total_props.py (the nba_tt picks) projects: 2024-25 static table, no home edge."""
@@ -405,7 +495,7 @@ def build(finals: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     resid = [r["new_h"] - r["hs"] for r in train] + [r["new_a"] - r["as"] for r in train]
     out = {
         "generated_at": dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds"),
-        "status": "study only: not used by any pick, board or workflow",
+        "status": "used by the NBA team pick programs for new picks (Projector, fixed PICK_PARAMS)",
         "old_method": {
             "flat_team_points": FLAT_TEAM,
             "cause": ("nba_pace_adjusted.py looks teams up by 3-letter code (TEAM_PACE_ORTG['BOS']) but "

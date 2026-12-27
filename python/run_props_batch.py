@@ -159,8 +159,8 @@ DEFAULT_MODULES = [
     "nba_player_matchup_adjusted",
     "nba_player_confluence_score",
     # NBA team props
+    "nba_pace_adjusted",      # (2026-12-27) before the alts: they read its per-team projections
     "nba_team_alts_props",
-    "nba_pace_adjusted",
     "nba_team_pace_points_projection",
     "nba_game_environment_tiers",
     "nba_team_total_props",

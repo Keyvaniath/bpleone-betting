@@ -1,6 +1,6 @@
 /* NBA team projections study page (nba-projections.html). Reads data/nba_team_projections.json,
-   or window.NBA_PROJ_DATA when the data is inlined (offline preview). Study only: nothing here
-   feeds a pick. */
+   or window.NBA_PROJ_DATA when the data is inlined (offline preview). Since 2026-12-27 the same
+   projection feeds the NBA team-total pick programs (new picks only). */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
