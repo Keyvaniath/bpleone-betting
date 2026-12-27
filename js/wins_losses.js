@@ -39,7 +39,7 @@
   function desk(d) {
     var o = d.overall || {}, s = d.scope || {};
     var h = '<h2>' + E(d.sport) + ' desk</h2>';
-    h += '<div class="tot"><div class="big">' + o.wins + '-' + o.losses + ' · ' + U(o.units) + ' · n ' + N(o.n) + '</div>' + N(o.n) + ' graded picks, ' +
+    h += '<div class="tot"><div class="deskline">' + o.wins + '-' + o.losses + ' · ' + U(o.units) + '</div>n ' + N(o.n) + ' graded picks, ' +
       cal(o) + '. Data through ' + E(DAY(s.data_through)) + ' (picks from ' + E(DAY(s.first_date)) + '). Left out of the record: ' +
       N(s.void) + ' void, ' + N(s.pending) + ' pending' + (s.push ? ', ' + N(s.push) + ' push' : '') + (s.unpriced ? ', ' + N(s.unpriced) + ' with no usable price' : '') +
       '. ' + s.share_book_pct + '% have a real sportsbook price.</div>';
