@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T18:53:46",
+  "generated_at": "2026-12-27T01:21:37",
   "fixes": [
     {
       "fix": "NFL DFS lineups on calibrated xFP (optimizer's curse) + form rule v2",
@@ -7,10 +7,10 @@
       "expected": "backtest: bias -64.6 -> ~+11 pts/slate, actual 106 -> ~131",
       "status": "graded",
       "new": {
-        "n_slates": 21,
-        "avg_projected": 120.27,
-        "avg_actual": 110.23,
-        "avg_bias": -10.04
+        "n_slates": 22,
+        "avg_projected": 119.79,
+        "avg_actual": 108.99,
+        "avg_bias": -10.79
       },
       "old": {
         "n_slates": 5,
@@ -18,7 +18,7 @@
         "avg_actual": 108.16,
         "avg_bias": -65.56
       },
-      "read": "calibrated: proj 120.27 -> actual 110.23 (bias -10.04) over 21 slate(s) vs raw-model bias -65.56 over 5"
+      "read": "calibrated: proj 119.79 -> actual 108.99 (bias -10.79) over 22 slate(s) vs raw-model bias -65.56 over 5"
     },
     {
       "fix": "NFL props priced on season-to-date form (v2) instead of last week's game (v1)",
@@ -53,12 +53,12 @@
       "expected": "next-10-game RMSE after 1 game: 6.45 -> 3.57 pts (K=5)",
       "status": "graded",
       "new": {
-        "n": 4556,
-        "wins": 2983,
-        "losses": 1573,
-        "net_units": -78.56,
-        "roi_pct": -1.72,
-        "hit_rate": 0.6547,
+        "n": 4514,
+        "wins": 2955,
+        "losses": 1559,
+        "net_units": -78.66,
+        "roi_pct": -1.74,
+        "hit_rate": 0.6546,
         "brier": 0.2261,
         "log_loss": 0.6445
       },
@@ -72,7 +72,7 @@
         "brier": 0.2421,
         "log_loss": 0.6768
       },
-      "read": "new 2983-1573 Brier 0.2261 vs old 7-5 Brier 0.2421"
+      "read": "new 2955-1559 Brier 0.2261 vs old 7-5 Brier 0.2421"
     },
     {
       "fix": "NHL props on live blended baselines + current teams (was 2024-25 tables)",
@@ -80,26 +80,26 @@
       "expected": "skater stat RMSE 2-3x lower early season (K=30)",
       "status": "graded",
       "new": {
-        "n": 1939,
-        "wins": 1330,
-        "losses": 609,
-        "net_units": 57.51,
-        "roi_pct": 2.97,
-        "hit_rate": 0.6859,
-        "brier": 0.2147,
-        "log_loss": 0.6205
+        "n": 1907,
+        "wins": 1292,
+        "losses": 615,
+        "net_units": 30.05,
+        "roi_pct": 1.58,
+        "hit_rate": 0.6775,
+        "brier": 0.2159,
+        "log_loss": 0.6227
       },
       "old": {
-        "n": 104,
-        "wins": 61,
-        "losses": 43,
-        "net_units": -12.48,
-        "roi_pct": -12.0,
-        "hit_rate": 0.5865,
-        "brier": 0.2569,
-        "log_loss": 0.7186
+        "n": 83,
+        "wins": 47,
+        "losses": 36,
+        "net_units": -11.65,
+        "roi_pct": -14.04,
+        "hit_rate": 0.5663,
+        "brier": 0.2706,
+        "log_loss": 0.7539
       },
-      "read": "new 1330-609 Brier 0.2147 vs old 61-43 Brier 0.2569"
+      "read": "new 1292-615 Brier 0.2159 vs old 47-36 Brier 0.2706"
     },
     {
       "fix": "Outage backfill + NFL/NHL/MLB grader repairs",
