@@ -1,21 +1,21 @@
 # EdgeStat Daily Summary — 2026-12-28
 
-## 🏥 Model Health: 67.0/100 [OK]
+## 🏥 Model Health: 67.8/100 [OK]
 - Operational but room to improve - check yellow components
   - 🟢 Calibration Freshness: 99.9/100
-  - 🟡 Hit Rate Trend: 62.4/100
-  - 🔴 Brier Trend: 22.5/100
+  - 🟡 Hit Rate Trend: 64.0/100
+  - 🔴 Brier Trend: 25.0/100
   - 🟢 Pipeline Audit: 100.0/100
   - 🟢 Data Health: 100.0/100
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.563)
-- **Total games on board:** 162
-- **Strong home favorites:** 24 | **Strong road dogs:** 3
+- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.564)
+- **Total games on board:** 160
+- **Strong home favorites:** 23 | **Strong road dogs:** 3
 
 ## 🎯 Best Bets (sportsbook-priced only)
-- No best bet today: a best bet needs a real sportsbook price — 17 model-only projections excluded (LOL 6, NHL 5, EPL 3, NBA 2, NCAAF 1).
+- No best bet today: a best bet needs a real sportsbook price — 15 model-only projections excluded (LOL 6, NHL 4, EPL 3, NBA 2).
 
 ## 🔒 Locks of the Day -- Track Record
 - Sportsbook-priced: **3-0** (n=3; net +0.05u, ROI +60.8%) -- too few to judge
@@ -29,31 +29,31 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 4 desk verdict UNPROVEN; NHL: 6 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 3 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 15 not pre-game; NCAAF: 29 not pre-game; NCAAB: 5 no validated model probability (not from the game-lines desk); CWS: 116 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 4 desk verdict UNPROVEN; NHL: 6 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 3 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 15 not pre-game; NCAAF: 30 not pre-game; NCAAB: 5 no validated model probability (not from the game-lines desk); CWS: 116 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
 - Hot teams: **9** | Cold teams: **13** | Over-heavy: 0 | Under-heavy: 25
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (50)
-- RESIDUAL_DIVERGENCE: **9**
+## ⚠️ Anomaly Detector (48)
+- RESIDUAL_DIVERGENCE: **8**
 - STREAK_MISMATCH: **1**
-- STEAM_MOVE: **40**
+- STEAM_MOVE: **39**
   - Cleveland Cavaliers (NBA): Cleveland Cavaliers OUTPERFORMING expected margin by 6.5pts in recent games -- model bias may persist
   - Phoenix Suns (NBA): Phoenix Suns UNDERPERFORMING expected margin by 8.0pts in recent games -- model bias may persist
-  - Denver Nuggets (NBA): Denver Nuggets OUTPERFORMING expected margin by 7.1pts in recent games -- model bias may persist
-  - Vegas Golden Knights (NHL): Vegas Golden Knights OUTPERFORMING expected margin by 10.1pts in recent games -- model bias may persist
+  - Denver Nuggets (NBA): Denver Nuggets OUTPERFORMING expected margin by 9.4pts in recent games -- model bias may persist
   - San Jose Sharks (NHL): San Jose Sharks on W5 streak but model rates as 47% -- may be undervalued
+  - Winnipeg Jets (NHL): Winnipeg Jets UNDERPERFORMING expected margin by 8.9pts in recent games -- model bias may persist
 
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (10 games with 2+ signals) — research, not picks
-  - Indiana Pacers @ Denver Nuggets : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
-  - Ottawa Senators @ New York Islanders : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
-  - Utah Jazz @ Sacramento Kings : 2 signals (HEAT_COLD, HEAT_COLD)
-  - Portland Trail Blazers @ Detroit Pistons : 2 signals (HEAT_COLD, ANOMALY)
-  - Atlanta Hawks @ San Antonio Spurs : 2 signals (HEAT_COLD, HEAT_COLD)
+## 🎯 Signal stacking (6 games with 2+ signals) — research, not picks
+  - San Jose Sharks @ Winnipeg Jets : 5 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
+  - Los Angeles Kings @ Vancouver Canucks : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
+  - Cleveland Cavaliers @ Boston Celtics : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Detroit Red Wings @ Buffalo Sabres : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
+  - New Orleans Pelicans @ Toronto Raptors : 2 signals (HEAT_COLD, HEAT_COLD)
 
 ## 🏀 NBA Player Heat (9 HOT / 4 COLD)
   - 🔥 **Devin Booker** (PHX): L5 33.2/5.4/4.6 vs season 26.5/3.2/5.1 [PTS +6.7, REB +2.2]
@@ -82,18 +82,17 @@
   - ❄️ **Corey Pereira** (USA): Sunday +4.5 vs tourney avg
   - ❄️ **Patrick Sheehan** (USA): Sunday +4.2 vs tourney avg
 
-## 😴 Back-to-back flags (6) — schedule fact, not a pick
-- [NBA] Atlanta Hawks @ San Antonio Spurs (2026-12-27): home team on a back-to-back
-- [NBA] Indiana Pacers @ Denver Nuggets (2026-12-27): home team on a back-to-back
-- [NHL] Dallas Stars @ Montreal Canadiens (2026-12-27): away team on a back-to-back
-- [NHL] Ottawa Senators @ New York Islanders (2026-12-27): away team on a back-to-back
+## 😴 Back-to-back flags (3) — schedule fact, not a pick
+- [NBA] Cleveland Cavaliers @ Boston Celtics (2026-12-28): home team on a back-to-back
+- [NBA] Golden State Warriors @ Phoenix Suns (2026-12-28): home team on a back-to-back
+- [NHL] Edmonton Oilers @ Washington Capitals (2026-12-28): home team on a back-to-back
 
-## 📈 Streaks (6) — record facts, not picks
-- [NBA] Portland Trail Blazers on L3 L10 2-3
-- [NBA] San Antonio Spurs on W4 L10 4-1
-- [NBA] Denver Nuggets on W3 L10 3-2
-- [NBA] Golden State Warriors on L3 L10 1-4
-- [NBA] Memphis Grizzlies on W3 L10 3-2
+## 📈 Streaks (12) — record facts, not picks
+- [NBA] Toronto Raptors on L3 L10 2-3
+- [NBA] New Orleans Pelicans on L7 L10 0-5
+- [NBA] Boston Celtics on W6 L10 5-0
+- [NBA] Cleveland Cavaliers on W4 L10 4-1
+- [NBA] Denver Nuggets on W4 L10 4-1
 
 ## 📉 Walk-Forward Trajectory (n_windows=3d × 8 markets)
 - 📈 Improving: **1** · ➖ Flat: 4 · 📉 Degrading: **3**
