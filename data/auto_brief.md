@@ -1,22 +1,21 @@
-# Tonight's Slate Brief — 2026-12-27
+# Tonight's Slate Brief — 2026-12-28
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 22 model-only projections excluded (NHL 7, LOL 6, NFL 4, NBA 2, NCAAB 2, EPL 1)
+- **No best bet today:** a best bet needs a real sportsbook price — 17 model-only projections excluded (LOL 6, NHL 5, EPL 3, NBA 2, NCAAF 1)
 
 ## NBA -- REGULAR
-- 12/27 03:30 PM ET: Oklahoma City Thunder @ Houston Rockets (17-14 vs 22-8)  | DK +800/-1320 | desk P(home) 89.3% (NO EDGE) | Scheduled
-- 12/27 06:00 PM ET: Washington Wizards @ Cleveland Cavaliers (12-20 vs 14-17)  | DK +313/-397 | desk P(home) 76.7% (NO EDGE) | Scheduled
-- 12/27 06:00 PM ET: Charlotte Hornets @ Miami Heat (12-18 vs 20-11)  | no DK price | no validated model probability | Scheduled
-- 12/27 06:00 PM ET: Brooklyn Nets @ New York Knicks (12-19 vs 15-16)  | DK +343/-441 | desk P(home) 78.3% (NO EDGE) | Scheduled
-- 12/27 06:00 PM ET: Milwaukee Bucks @ Orlando Magic (5-27 vs 16-14)  | DK +272/-339 | desk P(home) 74.2% (NO EDGE) | Scheduled
+- 12/28 07:30 PM ET: New Orleans Pelicans @ Toronto Raptors (8-25 vs 12-19)  | DK +145/-173 | desk P(home) 61.1% (UNPROVEN) | Scheduled
+- 12/28 08:00 PM ET: Cleveland Cavaliers @ Boston Celtics (15-17 vs 23-8)  | DK +319/-405 | desk P(home) 76.7% (UNPROVEN) | Scheduled
+- 12/28 09:00 PM ET: Golden State Warriors @ Phoenix Suns (16-16 vs 15-16)  | DK +296/-372 | desk P(home) 74.8% (UNPROVEN) | Scheduled
+- 12/28 10:30 PM ET: Minnesota Timberwolves @ Denver Nuggets (21-12 vs 18-12)  | DK +180/-216 | desk P(home) 65.2% (UNPROVEN) | Scheduled
 
 ## NHL -- REGULAR
-- 12/27 03:00 PM ET: Philadelphia Flyers @ Chicago Blackhawks (15-17-7 vs 13-21-2)  | DK -142/+120 | desk P(home) 42.1% (UNPROVEN) | Scheduled
-- 12/27 05:00 PM ET: New York Rangers @ St. Louis Blues (19-16-3 vs 21-14-4)  | DK +114/-135 | desk P(home) 55.9% (UNPROVEN) | Scheduled
-- 12/27 06:00 PM ET: Edmonton Oilers @ Columbus Blue Jackets (27-8-4 vs 18-18-1)  | DK -180/+150 | desk P(home) 39.2% (UNPROVEN) | Scheduled
-- 12/27 07:00 PM ET: Dallas Stars @ Montreal Canadiens (22-12-2 vs 19-12-8)  | DK -118/-102 | desk P(home) 44.1% (UNPROVEN) | Scheduled
-- 12/27 07:00 PM ET: Boston Bruins @ New Jersey Devils (20-17-1 vs 27-12-0)  | DK +164/-198 | desk P(home) 62.0% (UNPROVEN) | Scheduled
+- 12/28 02:00 PM ET: Vegas Golden Knights @ Minnesota Wild (20-9-10 vs 24-9-7) 0-1 | no DK price | no validated model probability | In Progress
+- 12/28 07:00 PM ET: Detroit Red Wings @ Buffalo Sabres (14-19-5 vs 20-13-5)  | DK +114/-135 | desk P(home) 55.7% (UNPROVEN) | Scheduled
+- 12/28 07:00 PM ET: Nashville Predators @ Florida Panthers (20-10-8 vs 22-11-5)  | DK +145/-175 | desk P(home) 58.5% (UNPROVEN) | Scheduled
+- 12/28 07:00 PM ET: Edmonton Oilers @ Washington Capitals (28-8-4 vs 20-15-0)  | DK +142/-170 | desk P(home) 61.0% (UNPROVEN) | Scheduled
+- 12/28 07:00 PM ET: Tampa Bay Lightning @ Carolina Hurricanes (20-13-5 vs 28-6-3)  | DK +195/-238 | desk P(home) 67.3% (UNPROVEN) | Scheduled
 
 ## LoL Esports -- 0 live, 30 upcoming — model projection — unvalidated, no sportsbook price, not a recommendation
 - [LEC] 01/15 11:00 AM ET: Team Vitality vs GIANTX BO3 | model P(A) 58.5%
