@@ -1,4 +1,4 @@
-# EdgeStat Daily Summary — 2026-12-27
+# EdgeStat Daily Summary — 2026-12-28
 
 ## 🏥 Model Health: 67.0/100 [OK]
 - Operational but room to improve - check yellow components
@@ -10,9 +10,9 @@
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** BALANCED (avg P(home)=0.548)
-- **Total games on board:** 172
-- **Strong home favorites:** 22 | **Strong road dogs:** 12
+- **Regime today:** BALANCED (avg P(home)=0.549)
+- **Total games on board:** 149
+- **Strong home favorites:** 17 | **Strong road dogs:** 5
 
 ## 🎯 Best Bets (sportsbook-priced only)
 - No best bet today: a best bet needs a real sportsbook price — 22 model-only projections excluded (NHL 7, LOL 6, NFL 4, NBA 2, NCAAB 2, EPL 1).
@@ -29,37 +29,37 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 11 desk verdict NO EDGE; NHL: 7 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 2 not pre-game; UCL: 9 not pre-game; NFL: 12 not pre-game; NCAAF: 28 not pre-game; NCAAB: 4 no validated model probability (not from the game-lines desk); CWS: 111 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 10 not pre-game; NHL: 7 not pre-game; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 3 not pre-game; UCL: 9 not pre-game; NFL: 14 not pre-game; NCAAF: 28 not pre-game; NCAAB: 4 not pre-game; CWS: 111 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
-- Hot teams: **10** | Cold teams: **11** | Over-heavy: 0 | Under-heavy: 28
+- Hot teams: **9** | Cold teams: **12** | Over-heavy: 0 | Under-heavy: 27
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (49)
-- RESIDUAL_DIVERGENCE: **13**
-- STEAM_MOVE: **36**
-  - Houston Rockets (NBA): Houston Rockets OUTPERFORMING expected margin by 10.7pts in recent games -- model bias may persist
+## ⚠️ Anomaly Detector (41)
+- RESIDUAL_DIVERGENCE: **12**
+- STEAM_MOVE: **29**
   - Cleveland Cavaliers (NBA): Cleveland Cavaliers OUTPERFORMING expected margin by 7.2pts in recent games -- model bias may persist
   - Miami Heat (NBA): Miami Heat UNDERPERFORMING expected margin by 10.1pts in recent games -- model bias may persist
   - New York Knicks (NBA): New York Knicks UNDERPERFORMING expected margin by 9.6pts in recent games -- model bias may persist
   - Detroit Pistons (NBA): Detroit Pistons OUTPERFORMING expected margin by 6.0pts in recent games -- model bias may persist
+  - Atlanta Hawks (NBA): Atlanta Hawks OUTPERFORMING expected margin by 6.4pts in recent games -- model bias may persist
 
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
 
-## 🎯 Signal stacking (25 games with 2+ signals) — research, not picks
-  - Charlotte Hornets @ Atlanta Hawks : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
-  - New York Islanders @ Boston Bruins : 4 signals (HEAT_COLD, HEAT_COLD, ANOMALY, ANOMALY)
-  - Portland Trail Blazers @ Washington Wizards : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
+## 🎯 Signal stacking (15 games with 2+ signals) — research, not picks
   - Utah Jazz @ Sacramento Kings : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
   - Atlanta Hawks @ San Antonio Spurs : 3 signals (HEAT_COLD, HEAT_COLD, ANOMALY)
+  - Ottawa Senators @ New York Islanders : 3 signals (HEAT_COLD, ANOMALY, ANOMALY)
+  - Oklahoma City Thunder @ Houston Rockets : 2 signals (HEAT_COLD, ANOMALY)
+  - Washington Wizards @ Cleveland Cavaliers : 2 signals (HEAT_COLD, ANOMALY)
 
-## 🏀 NBA Player Heat (14 HOT / 14 COLD)
-  - 🔥 **Jalen Suggs** (ORL): L5 22.2/6.4/6.6 vs season 13.3/5.3/5.2 [PTS +8.9]
-  - 🔥 **Jared McCain** (OKC): L5 23.2/3.4/2.4 vs season 14.9/2.9/1.6 [PTS +8.3]
+## 🏀 NBA Player Heat (7 HOT / 10 COLD)
   - 🔥 **Aaron Nesmith** (IND): L5 20.6/2.8/2.6 vs season 13.6/3.5/2.3 [PTS +7.0]
-  - 🔥 **Ryan Rollins** (MIL): L5 20.0/4.6/5.4 vs season 13.5/4.3/4.5 [PTS +6.5]
-  - 🔥 **Naz Reid** (CHA): L5 22.6/10.2/3.8 vs season 17.1/8.3/2.5 [PTS +5.5]
+  - 🔥 **Bones Hyland** (MIN): L5 18.6/3.8/4.0 vs season 12.3/2.1/3.3 [PTS +6.3]
+  - 🔥 **Onyeka Okongwu** (ATL): L5 20.8/7.8/3.0 vs season 15.4/7.9/2.8 [PTS +5.4]
+  - 🔥 **Toumani Camara** (POR): L5 19.0/5.6/1.4 vs season 13.7/4.6/1.6 [PTS +5.3]
+  - 🔥 **Luguentz Dort** (ATL): L5 15.6/5.0/2.0 vs season 10.3/3.4/1.4 [PTS +5.3]
   - ❄️ **Shaedon Sharpe** (POR): L5 7.2 vs season 20.8 [PTS -13.6, REB -2.7, AST -2.0]
   - ❄️ **Jaylen Brown** (PHI): L5 13.8 vs season 22.0 [PTS -8.2, REB -2.8]
   - ❄️ **Ty Jerome** (MEM): L5 14.6 vs season 21.4 [PTS -6.8]
@@ -103,7 +103,7 @@
   - ⚠️ batter_rbis (Brier Δ -0.0052)
 
 ## 🤖 Self-Training Status
-- **NBA**: n=102 games · hit rate 65.7% · bias +5.1pp
-- **NHL**: n=85 games · hit rate 57.6% · bias -7.0pp
-- **MLS**: n=6 games · hit rate 66.7% · bias -30.4pp
-- **EPL**: n=30 games · hit rate 46.7% · bias +3.2pp
+- **NBA**: n=102 games · hit rate 64.7% · bias +5.9pp
+- **NHL**: n=84 games · hit rate 58.3% · bias -5.7pp
+- **MLS**: n=3 games · hit rate 100.0% · bias -41.4pp
+- **EPL**: n=30 games · hit rate 46.7% · bias -2.1pp
