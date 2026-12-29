@@ -1,7 +1,7 @@
-# 🌙 Tonight's Brief — 2026-12-28
+# 🌙 Tonight's Brief — 2026-12-29
 
 _60-second read. Calibration tier: **PRODUCTION** (100% progress)._
 
 ---
-_Generated 2026-12-28T23:55:32_
+_Generated 2026-12-29T04:23:02_
 _Full breakdown: /tonight · Full history: /locks-of-day_

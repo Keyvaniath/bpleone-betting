@@ -1,4 +1,4 @@
-# EdgeStat Daily Summary — 2026-12-28
+# EdgeStat Daily Summary — 2026-12-29
 
 ## 🏥 Model Health: 67.8/100 [OK]
 - Operational but room to improve - check yellow components
@@ -10,9 +10,9 @@
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.564)
-- **Total games on board:** 160
-- **Strong home favorites:** 23 | **Strong road dogs:** 3
+- **Regime today:** HOME_FAVORITE_DAY (avg P(home)=0.552)
+- **Total games on board:** 148
+- **Strong home favorites:** 13 | **Strong road dogs:** 3
 
 ## 🎯 Best Bets (sportsbook-priced only)
 - No best bet today: a best bet needs a real sportsbook price — 15 model-only projections excluded (LOL 6, NHL 4, EPL 3, NBA 2).
@@ -29,21 +29,20 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 4 desk verdict UNPROVEN; NHL: 6 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 3 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 15 not pre-game; NCAAF: 30 not pre-game; NCAAB: 5 no validated model probability (not from the game-lines desk); CWS: 116 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 4 not pre-game; NHL: 7 not pre-game; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 3 no validated model probability (not from the game-lines desk); UCL: 9 not pre-game; NFL: 16 not pre-game; NCAAF: 30 not pre-game; NCAAB: 5 not pre-game; CWS: 116 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
-- Hot teams: **9** | Cold teams: **13** | Over-heavy: 0 | Under-heavy: 25
+- Hot teams: **7** | Cold teams: **15** | Over-heavy: 0 | Under-heavy: 32
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (48)
-- RESIDUAL_DIVERGENCE: **8**
-- STREAK_MISMATCH: **1**
-- STEAM_MOVE: **39**
+## ⚠️ Anomaly Detector (36)
+- RESIDUAL_DIVERGENCE: **6**
+- STEAM_MOVE: **30**
   - Cleveland Cavaliers (NBA): Cleveland Cavaliers OUTPERFORMING expected margin by 6.5pts in recent games -- model bias may persist
   - Phoenix Suns (NBA): Phoenix Suns UNDERPERFORMING expected margin by 8.0pts in recent games -- model bias may persist
   - Denver Nuggets (NBA): Denver Nuggets OUTPERFORMING expected margin by 9.4pts in recent games -- model bias may persist
-  - San Jose Sharks (NHL): San Jose Sharks on W5 streak but model rates as 47% -- may be undervalued
-  - Winnipeg Jets (NHL): Winnipeg Jets UNDERPERFORMING expected margin by 8.9pts in recent games -- model bias may persist
+  - Vancouver Canucks (NHL): Vancouver Canucks OUTPERFORMING expected margin by 6.9pts in recent games -- model bias may persist
+  - Los Angeles Kings (NHL): Los Angeles Kings OUTPERFORMING expected margin by 8.5pts in recent games -- model bias may persist
 
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
@@ -55,15 +54,12 @@
   - Detroit Red Wings @ Buffalo Sabres : 3 signals (HEAT_COLD, HEAT_COLD, HEAT_COLD)
   - New Orleans Pelicans @ Toronto Raptors : 2 signals (HEAT_COLD, HEAT_COLD)
 
-## 🏀 NBA Player Heat (9 HOT / 4 COLD)
+## 🏀 NBA Player Heat (4 HOT / 1 COLD)
   - 🔥 **Devin Booker** (PHX): L5 33.2/5.4/4.6 vs season 26.5/3.2/5.1 [PTS +6.7, REB +2.2]
   - 🔥 **Bones Hyland** (MIN): L5 18.6/3.8/4.0 vs season 12.3/2.1/3.3 [PTS +6.3]
-  - 🔥 **Collin Murray-Boyles** (TOR): L5 17.0/8.2/4.4 vs season 10.9/5.6/2.1 [PTS +6.1, REB +2.6, AST +2.3]
-  - 🔥 **Immanuel Quickley** (TOR): L5 23.4/2.8/5.8 vs season 17.6/3.8/6.8 [PTS +5.8]
-  - 🔥 **Jayson Tatum** (BOS): L5 32.4/6.4/6.8 vs season 26.9/7.5/6.7 [PTS +5.5]
-  - ❄️ **Bennedict Mathurin** (NO): L5 2.8 vs season 8.6 [PTS -5.8, REB -2.3]
+  - 🔥 **Rudy Gobert** (MIN): L5 15.2/13.8/3.0 vs season 9.9/10.7/2.1 [PTS +5.3, REB +3.1]
+  - 🔥 **Stephen Curry** (GS): L5 25.6/6.0/4.4 vs season 28.0/4.0/4.1 [REB +2.0]
   - ❄️ **Nikola Jokic** (DEN): L5 18.2 vs season 23.9 [PTS -5.7, REB -2.6]
-  - ❄️ **Derik Queen** (NO): L5 5.8 vs season 11.2 [PTS -5.4]
 
 ## 🥊 UFC Fight Matchups (UFC Fight Night: Rodriguez vs. Garcia) — model projection — unvalidated, no sportsbook price, not a recommendation
   - model favourite **Douglas da Lapa** (7-0-0) vs Jackson McVey
@@ -87,7 +83,7 @@
 - [NBA] Golden State Warriors @ Phoenix Suns (2026-12-28): home team on a back-to-back
 - [NHL] Edmonton Oilers @ Washington Capitals (2026-12-28): home team on a back-to-back
 
-## 📈 Streaks (12) — record facts, not picks
+## 📈 Streaks (11) — record facts, not picks
 - [NBA] Toronto Raptors on L3 L10 2-3
 - [NBA] New Orleans Pelicans on L7 L10 0-5
 - [NBA] Boston Celtics on W6 L10 5-0
@@ -102,7 +98,7 @@
   - ⚠️ batter_rbis (Brier Δ -0.0052)
 
 ## 🤖 Self-Training Status
-- **NBA**: n=108 games · hit rate 65.7% · bias +3.8pp
-- **NHL**: n=88 games · hit rate 59.1% · bias -5.9pp
+- **NBA**: n=99 games · hit rate 61.6% · bias +2.2pp
+- **NHL**: n=89 games · hit rate 53.9% · bias -5.0pp
 - **MLS**: n=3 games · hit rate 100.0% · bias -41.4pp
 - **EPL**: n=30 games · hit rate 46.7% · bias -2.1pp
