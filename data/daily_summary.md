@@ -4,7 +4,7 @@
 
 _Pipeline health: **WARNING** (7/15 artifacts ok; 8 empty, 0 stale)._ 
 
-_Generated at 2026-12-29T13:24:32 UTC. Game lines source: **DraftKings via ESPN (83 pre-game priced games, observed 2026-12-29T13:24:22 UTC)**._
+_Generated at 2026-12-29T21:19:21 UTC. Game lines source: **DraftKings via ESPN (78 pre-game priced games, observed 2026-12-29T21:19:13 UTC)**._
 
 ## Self-Learning Loop
 
