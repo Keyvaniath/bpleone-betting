@@ -1,4 +1,4 @@
-# EdgeStat Daily Summary — 2026-12-30
+# EdgeStat Daily Summary — 2026-12-31
 
 ## 🏥 Model Health: 69.9/100 [OK]
 - Operational but room to improve - check yellow components
@@ -10,9 +10,9 @@
   - 🔴 Edge Count: 0/100
 
 ## 🌐 Slate Overview
-- **Regime today:** BALANCED (avg P(home)=0.538)
-- **Total games on board:** 179
-- **Strong home favorites:** 21 | **Strong road dogs:** 16
+- **Regime today:** BALANCED (avg P(home)=0.539)
+- **Total games on board:** 169
+- **Strong home favorites:** 18 | **Strong road dogs:** 15
 
 ## 🎯 Best Bets (sportsbook-priced only)
 - No best bet today: a best bet needs a real sportsbook price — 21 model-only projections excluded (LOL 6, NBA 3, EPL 3, UCL 3, NCAAB 2, NHL 2, NFL 1, NCAAF 1).
@@ -29,20 +29,20 @@
 - **[CS]** torzsi OVER 40.5 Kills (BO3) · model 61.0%
 
 ## ⚡ Pre-Game
-- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 6 desk verdict UNPROVEN; NHL: 5 desk verdict UNPROVEN; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 5 not pre-game; UCL: 9 no validated model probability (not from the game-lines desk); NFL: 16 desk verdict UNPROVEN; NCAAF: 35 not pre-game; NCAAB: 3 no validated model probability (not from the game-lines desk); CWS: 121 no validated model probability (not from the game-lines desk)
+- No pre-game alerts: an alert needs a game-lines-desk probability whose verdict passed (not NO EDGE / UNPROVEN) and a DraftKings price. NBA: 3 not pre-game; NHL: 3 not pre-game; WNBA: 3 no validated model probability (not from the game-lines desk); MLS: 1 not pre-game; EPL: 7 not pre-game; UCL: 9 no validated model probability (not from the game-lines desk); NFL: 16 desk verdict UNPROVEN; NCAAF: 36 not pre-game; NCAAB: 4 not pre-game; CWS: 121 no validated model probability (not from the game-lines desk)
 
 ## 🔥/❄️ Heat / Cold Signals
-- Hot teams: **6** | Cold teams: **13** | Over-heavy: 0 | Under-heavy: 24
+- Hot teams: **4** | Cold teams: **13** | Over-heavy: 0 | Under-heavy: 27
 - Heating-up players: **20** | Cooling-down: 20
 
-## ⚠️ Anomaly Detector (78)
-- RESIDUAL_DIVERGENCE: **15**
-- STEAM_MOVE: **63**
+## ⚠️ Anomaly Detector (37)
+- RESIDUAL_DIVERGENCE: **8**
+- STEAM_MOVE: **29**
   - Toronto Raptors (NBA): Toronto Raptors UNDERPERFORMING expected margin by 7.7pts in recent games -- model bias may persist
   - Boston Celtics (NBA): Boston Celtics OUTPERFORMING expected margin by 7.5pts in recent games -- model bias may persist
   - Phoenix Suns (NBA): Phoenix Suns UNDERPERFORMING expected margin by 10.3pts in recent games -- model bias may persist
-  - New York Islanders (NHL): New York Islanders UNDERPERFORMING expected margin by 7.4pts in recent games -- model bias may persist
-  - Washington Capitals (NHL): Washington Capitals OUTPERFORMING expected margin by 9.2pts in recent games -- model bias may persist
+  - Buffalo Sabres (NHL): Buffalo Sabres UNDERPERFORMING expected margin by 6.4pts in recent games -- model bias may persist
+  - Boston Bruins (NHL): Boston Bruins OUTPERFORMING expected margin by 12.4pts in recent games -- model bias may persist
 
 ## 💰 Today's Portfolio
 - No priced picks: a stake is sized only at an actionable DraftKings quote.
@@ -103,7 +103,7 @@
   - ⚠️ batter_rbis (Brier Δ -0.0052)
 
 ## 🤖 Self-Training Status
-- **NBA**: n=108 games · hit rate 61.1% · bias -0.4pp
-- **NHL**: n=90 games · hit rate 54.4% · bias -8.6pp
+- **NBA**: n=95 games · hit rate 55.8% · bias +2.5pp
+- **NHL**: n=87 games · hit rate 49.4% · bias -6.6pp
 - **MLS**: n=3 games · hit rate 100.0% · bias -41.4pp
-- **EPL**: n=33 games · hit rate 42.4% · bias -2.5pp
+- **EPL**: n=40 games · hit rate 42.5% · bias +2.2pp
