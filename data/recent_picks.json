@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-31T04:06:50",
+ "generated_at": "2026-12-31T05:06:46",
  "stake_assumption": "1u flat per pick",
  "total_picks": 20000,
- "n_settled": 33504,
- "n_pending": 917,
- "n_void": 8,
- "wins": 18192,
- "losses": 15300,
+ "n_settled": 33546,
+ "n_pending": 874,
+ "n_void": 9,
+ "wins": 18214,
+ "losses": 15320,
  "pushes": 12,
  "hit_rate": 0.5432,
- "net_units": -3650.746,
- "roi_pct": -10.9,
+ "net_units": -3660.484,
+ "roi_pct": -10.92,
  "n_calibrated_picks": 19974,
  "calibrated_reliability": {
-  "n": 19046,
-  "ece_raw": 0.0266,
-  "ece_calibrated": 0.0065,
-  "brier_raw": 0.21147,
-  "brier_calibrated": 0.20504,
+  "n": 19088,
+  "ece_raw": 0.0269,
+  "ece_calibrated": 0.0068,
+  "brier_raw": 0.21159,
+  "brier_calibrated": 0.20515,
   "note": "In-sample over the settled ledger (the isotonic transform is fit on these same outcomes); held-out 70/30 validation is in recalibration_map.json. p_predicted = raw model prob (kept untouched for the learning loop); p_calibrated = honest prob stamped per pick. Lower ECE/Brier on the calibrated column = the displayed % is truer."
  },
  "curated": {
@@ -238,10 +238,22 @@
    "losses": 15,
    "net_units": -2.21,
    "roi_pct": -7.37,
-   "n_pending": 0
+   "n_pending": 1
   },
   "first_date": "2026-11-11",
   "recent": [
+   {
+    "date": "2026-12-31",
+    "sport": "NFL",
+    "kind": "desk pick",
+    "matchup": "BAL @ CIN",
+    "team": "BAL",
+    "market": "ML_AWAY",
+    "book_american": 264,
+    "result": "pending",
+    "payout_units": null,
+    "final": null
+   },
    {
     "date": "2026-12-27",
     "sport": "NFL",
@@ -421,18 +433,6 @@
     "result": "won",
     "payout_units": 0.5208,
     "final": "TOR 2 @ MIN 3"
-   },
-   {
-    "date": "2026-12-14",
-    "sport": "NHL",
-    "kind": "lean",
-    "matchup": "UTA @ COL",
-    "team": "COL",
-    "market": "ML_HOME",
-    "book_american": -148,
-    "result": "lost",
-    "payout_units": -1.0,
-    "final": "UTA 3 @ COL 2"
    }
   ],
   "definition": "The play shown for each major sport on each day, graded at the DraftKings price it was logged at. 'desk pick' = a pick with an edge under the desk's rule; 'lean' = the favourite the model and DraftKings both favour on a day the desk has no pick (not an edge). The two are counted separately and are never summed."
@@ -645,6 +645,42 @@
    }
   },
   "by_day": {
+   "2026-12-31": {
+    "n_settled": 0,
+    "wins": 0,
+    "losses": 0,
+    "net_units": 0,
+    "roi_pct": null,
+    "n_pending": 1,
+    "n_clv": 0,
+    "n_clv_early_close": 0,
+    "avg_clv_pts": null,
+    "beat_close_pct": null,
+    "n_clv_better": 0,
+    "n_clv_same": 0,
+    "n_clv_worse": 0,
+    "beat_when_moved_pct": null,
+    "avg_clv_ev_pct": null,
+    "median_close_min_before": null,
+    "alpha": {
+     "n_settled": 0,
+     "wins": 0,
+     "losses": 0,
+     "net_units": 0,
+     "roi_pct": null,
+     "n_pending": 0,
+     "n_clv": 0,
+     "n_clv_early_close": 0,
+     "avg_clv_pts": null,
+     "beat_close_pct": null,
+     "n_clv_better": 0,
+     "n_clv_same": 0,
+     "n_clv_worse": 0,
+     "beat_when_moved_pct": null,
+     "avg_clv_ev_pct": null,
+     "median_close_min_before": null
+    }
+   },
    "2026-12-27": {
     "n_settled": 11,
     "wins": 2,
@@ -1111,42 +1147,6 @@
      "beat_when_moved_pct": null,
      "avg_clv_ev_pct": null,
      "median_close_min_before": null
-    }
-   },
-   "2026-12-03": {
-    "n_settled": 1,
-    "wins": 0,
-    "losses": 1,
-    "net_units": -1.0,
-    "roi_pct": -100.0,
-    "n_pending": 0,
-    "n_clv": 1,
-    "n_clv_early_close": 0,
-    "avg_clv_pts": 1.54,
-    "beat_close_pct": 100.0,
-    "n_clv_better": 1,
-    "n_clv_same": 0,
-    "n_clv_worse": 0,
-    "beat_when_moved_pct": 100.0,
-    "avg_clv_ev_pct": -1.18,
-    "median_close_min_before": 17,
-    "alpha": {
-     "n_settled": 1,
-     "wins": 0,
-     "losses": 1,
-     "net_units": -1.0,
-     "roi_pct": -100.0,
-     "n_pending": 0,
-     "n_clv": 1,
-     "n_clv_early_close": 0,
-     "avg_clv_pts": 3.42,
-     "beat_close_pct": 100.0,
-     "n_clv_better": 1,
-     "n_clv_same": 0,
-     "n_clv_worse": 0,
-     "beat_when_moved_pct": 100.0,
-     "avg_clv_ev_pct": 2.51,
-     "median_close_min_before": 17
     }
    }
   },
@@ -2384,11 +2384,11 @@
  "by_price_class": {
   "all": {
    "C": {
-    "n": 32696,
-    "wins": 17757,
-    "losses": 14939,
-    "net_units": -3629.675,
-    "roi_pct": -11.1
+    "n": 32735,
+    "wins": 17778,
+    "losses": 14957,
+    "net_units": -3637.772,
+    "roi_pct": -11.11
    },
    "B": {
     "n": 562,
@@ -2398,11 +2398,11 @@
     "roi_pct": -0.74
    },
    "A": {
-    "n": 246,
-    "wins": 136,
-    "losses": 109,
-    "net_units": -16.979,
-    "roi_pct": -6.93
+    "n": 249,
+    "wins": 137,
+    "losses": 111,
+    "net_units": -18.62,
+    "roi_pct": -7.51
    }
   },
   "curated": {
@@ -2437,11 +2437,11 @@
  "headline_basis": "all-time: working ledger + data/ledger_archive.json",
  "working_ledger_only": {
   "all": {
-   "n_settled": 19075,
-   "wins": 12313,
-   "losses": 6759,
-   "net_units": -605.999,
-   "roi_pct": -3.18
+   "n_settled": 19117,
+   "wins": 12335,
+   "losses": 6779,
+   "net_units": -615.737,
+   "roi_pct": -3.22
   },
   "curated": {
    "n_settled": 236,
@@ -2530,7 +2530,7 @@
  "stale_sources_skipped": [],
  "inactive_player_props_blocked": 0,
  "started_game_picks_blocked": 29,
- "past_dated_picks_blocked": 9,
+ "past_dated_picks_blocked": 30,
  "unpriced_picks_blocked": 0,
  "restatement": {
   "date": "2026-10-23",
@@ -2538,11 +2538,11 @@
   "n_archived_in_headline": 14429
  },
  "n_added_this_run": 0,
- "n_newly_settled_this_run": 0,
+ "n_newly_settled_this_run": 43,
  "n_resettled_this_run": 0,
  "n_voided_this_run": 0,
- "n_duplicates_collapsed_this_run": 0,
- "n_duplicate_adds_blocked_this_run": 63,
+ "n_duplicates_collapsed_this_run": 1,
+ "n_duplicate_adds_blocked_this_run": 65,
  "n_reconciled_settled_voids": 0,
  "n_bootstrapped_from_locks_history": 0,
  "by_source": {
@@ -2842,20 +2842,20 @@
    }
   },
   "soccer_cards_cards_under_5.0": {
-   "n": 288,
+   "n": 291,
    "wins": 167,
-   "losses": 121,
+   "losses": 124,
    "pushes": 0,
-   "net_units": -40.864,
-   "hit_rate": 0.5799,
-   "roi_pct": -14.19,
+   "net_units": -43.864,
+   "hit_rate": 0.5739,
+   "roi_pct": -15.07,
    "by_price_class": {
     "C": {
-     "n": 288,
+     "n": 291,
      "wins": 167,
-     "losses": 121,
-     "net_units": -40.873,
-     "roi_pct": -14.19
+     "losses": 124,
+     "net_units": -43.873,
+     "roi_pct": -15.08
     }
    },
    "sportsbook": {
@@ -2866,20 +2866,20 @@
    }
   },
   "soccer_btts_btts_yes": {
-   "n": 202,
-   "wins": 114,
-   "losses": 88,
+   "n": 207,
+   "wins": 116,
+   "losses": 91,
    "pushes": 0,
-   "net_units": -23.602,
-   "hit_rate": 0.5644,
-   "roi_pct": -11.68,
+   "net_units": -25.405,
+   "hit_rate": 0.5604,
+   "roi_pct": -12.27,
    "by_price_class": {
     "C": {
-     "n": 202,
-     "wins": 114,
-     "losses": 88,
-     "net_units": -23.594,
-     "roi_pct": -11.68
+     "n": 207,
+     "wins": 116,
+     "losses": 91,
+     "net_units": -25.397,
+     "roi_pct": -12.27
     }
    },
    "sportsbook": {
@@ -2890,20 +2890,20 @@
    }
   },
   "soccer_total_total_under_3.5": {
-   "n": 250,
-   "wins": 159,
-   "losses": 91,
+   "n": 254,
+   "wins": 160,
+   "losses": 94,
    "pushes": 0,
-   "net_units": 1.79,
-   "hit_rate": 0.636,
-   "roi_pct": 0.72,
+   "net_units": -0.581,
+   "hit_rate": 0.6299,
+   "roi_pct": -0.23,
    "by_price_class": {
     "C": {
-     "n": 250,
-     "wins": 159,
-     "losses": 91,
-     "net_units": 1.818,
-     "roi_pct": 0.73
+     "n": 254,
+     "wins": 160,
+     "losses": 94,
+     "net_units": -0.553,
+     "roi_pct": -0.22
     }
    },
    "sportsbook": {
@@ -2914,20 +2914,20 @@
    }
   },
   "soccer_clean_sheet_home_clean_sheet_no": {
-   "n": 535,
-   "wins": 385,
-   "losses": 150,
+   "n": 542,
+   "wins": 391,
+   "losses": 151,
    "pushes": 0,
-   "net_units": -20.834,
-   "hit_rate": 0.7196,
-   "roi_pct": -3.89,
+   "net_units": -19.948,
+   "hit_rate": 0.7214,
+   "roi_pct": -3.68,
    "by_price_class": {
     "C": {
-     "n": 535,
-     "wins": 385,
-     "losses": 150,
-     "net_units": -20.868,
-     "roi_pct": -3.9
+     "n": 542,
+     "wins": 391,
+     "losses": 151,
+     "net_units": -19.988,
+     "roi_pct": -3.69
     }
    },
    "sportsbook": {
@@ -4543,20 +4543,20 @@
    }
   },
   "nhl_skater_hits_over_1.5": {
-   "n": 831,
-   "wins": 598,
-   "losses": 233,
+   "n": 843,
+   "wins": 606,
+   "losses": 237,
    "pushes": 0,
-   "net_units": 51.562,
-   "hit_rate": 0.7196,
-   "roi_pct": 6.2,
+   "net_units": 51.49,
+   "hit_rate": 0.7189,
+   "roi_pct": 6.11,
    "by_price_class": {
     "C": {
-     "n": 831,
-     "wins": 598,
-     "losses": 233,
-     "net_units": 51.544,
-     "roi_pct": 6.2
+     "n": 843,
+     "wins": 606,
+     "losses": 237,
+     "net_units": 51.473,
+     "roi_pct": 6.11
     }
    },
    "sportsbook": {
@@ -4567,20 +4567,20 @@
    }
   },
   "nhl_skater_hits_over_2.5": {
-   "n": 193,
-   "wins": 132,
-   "losses": 61,
+   "n": 197,
+   "wins": 134,
+   "losses": 63,
    "pushes": 0,
-   "net_units": 1.586,
-   "hit_rate": 0.6839,
-   "roi_pct": 0.82,
+   "net_units": 0.704,
+   "hit_rate": 0.6802,
+   "roi_pct": 0.36,
    "by_price_class": {
     "C": {
-     "n": 193,
-     "wins": 132,
-     "losses": 61,
-     "net_units": 1.576,
-     "roi_pct": 0.82
+     "n": 197,
+     "wins": 134,
+     "losses": 63,
+     "net_units": 0.694,
+     "roi_pct": 0.35
     }
    },
    "sportsbook": {
@@ -4622,20 +4622,20 @@
    }
   },
   "nhl_period_p3_over_1.5": {
-   "n": 465,
-   "wins": 301,
-   "losses": 164,
+   "n": 469,
+   "wins": 303,
+   "losses": 166,
    "pushes": 0,
-   "net_units": 9.075,
-   "hit_rate": 0.6473,
-   "roi_pct": 1.95,
+   "net_units": 8.225,
+   "hit_rate": 0.6461,
+   "roi_pct": 1.75,
    "by_price_class": {
     "C": {
-     "n": 465,
-     "wins": 301,
-     "losses": 164,
-     "net_units": 8.985,
-     "roi_pct": 1.93
+     "n": 469,
+     "wins": 303,
+     "losses": 166,
+     "net_units": 8.134,
+     "roi_pct": 1.73
     }
    },
    "sportsbook": {
@@ -4838,13 +4838,13 @@
    }
   },
   "nhl_pl_home_plus_1.5": {
-   "n": 199,
-   "wins": 132,
-   "losses": 67,
+   "n": 202,
+   "wins": 133,
+   "losses": 69,
    "pushes": 0,
-   "net_units": -11.183,
-   "hit_rate": 0.6633,
-   "roi_pct": -5.62,
+   "net_units": -12.823,
+   "hit_rate": 0.6584,
+   "roi_pct": -6.35,
    "by_price_class": {
     "C": {
      "n": 189,
@@ -4854,18 +4854,18 @@
      "roi_pct": -7.05
     },
     "A": {
-     "n": 10,
-     "wins": 8,
-     "losses": 2,
-     "net_units": 2.149,
-     "roi_pct": 21.49
+     "n": 13,
+     "wins": 9,
+     "losses": 4,
+     "net_units": 0.508,
+     "roi_pct": 3.91
     }
    },
    "sportsbook": {
-    "wins": 8,
-    "losses": 2,
-    "net_units": 2.149,
-    "roi_pct": 21.49
+    "wins": 9,
+    "losses": 4,
+    "net_units": 0.508,
+    "roi_pct": 3.91
    }
   },
   "nhl_anytime_goal_yes": {
@@ -14830,36 +14830,36 @@
    "hit_rate": 0.4091
   },
   "cards_under": {
-   "n": 243,
+   "n": 246,
    "wins": 138,
-   "losses": 105,
+   "losses": 108,
    "pushes": 0,
-   "net_units": -38.85,
-   "hit_rate": 0.5679
+   "net_units": -41.85,
+   "hit_rate": 0.561
   },
   "btts_yes": {
-   "n": 181,
-   "wins": 104,
-   "losses": 77,
+   "n": 186,
+   "wins": 106,
+   "losses": 80,
    "pushes": 0,
-   "net_units": -18.577,
-   "hit_rate": 0.5746
+   "net_units": -20.38,
+   "hit_rate": 0.5699
   },
   "total_under": {
-   "n": 151,
-   "wins": 97,
-   "losses": 54,
+   "n": 155,
+   "wins": 98,
+   "losses": 57,
    "pushes": 0,
-   "net_units": 4.357,
-   "hit_rate": 0.6424
+   "net_units": 1.986,
+   "hit_rate": 0.6323
   },
   "home_clean_sheet_no": {
-   "n": 326,
-   "wins": 233,
-   "losses": 93,
+   "n": 333,
+   "wins": 239,
+   "losses": 94,
    "pushes": 0,
-   "net_units": -15.234,
-   "hit_rate": 0.7147
+   "net_units": -14.352,
+   "hit_rate": 0.7177
   },
   "wnba_home_total_over": {
    "n": 12,
@@ -15238,12 +15238,12 @@
    "hit_rate": 0.7037
   },
   "nhl_hits_over": {
-   "n": 1024,
-   "wins": 730,
-   "losses": 294,
+   "n": 1040,
+   "wins": 740,
+   "losses": 300,
    "pushes": 0,
-   "net_units": 53.139,
-   "hit_rate": 0.7129
+   "net_units": 52.185,
+   "hit_rate": 0.7115
   },
   "nhl_away_plus": {
    "n": 251,
@@ -15254,12 +15254,12 @@
    "hit_rate": 0.6534
   },
   "nhl_p3_over": {
-   "n": 465,
-   "wins": 301,
-   "losses": 164,
+   "n": 469,
+   "wins": 303,
+   "losses": 166,
    "pushes": 0,
-   "net_units": 9.075,
-   "hit_rate": 0.6473
+   "net_units": 8.225,
+   "hit_rate": 0.6461
   },
   "nba_steals_over": {
    "n": 217,
@@ -15302,12 +15302,12 @@
    "hit_rate": 0.55
   },
   "nhl_home_plus": {
-   "n": 195,
-   "wins": 131,
-   "losses": 64,
+   "n": 198,
+   "wins": 132,
+   "losses": 66,
    "pushes": 0,
-   "net_units": -8.627,
-   "hit_rate": 0.6718
+   "net_units": -10.267,
+   "hit_rate": 0.6667
   },
   "nhl_anytime_goal_yes": {
    "n": 1,
@@ -15768,36 +15768,36 @@
    "hit_rate": 0.4091
   },
   "cards_under": {
-   "n": 243,
+   "n": 246,
    "wins": 138,
-   "losses": 105,
+   "losses": 108,
    "pushes": 0,
-   "net_units": -38.85,
-   "hit_rate": 0.5679
+   "net_units": -41.85,
+   "hit_rate": 0.561
   },
   "btts_yes": {
-   "n": 181,
-   "wins": 104,
-   "losses": 77,
+   "n": 186,
+   "wins": 106,
+   "losses": 80,
    "pushes": 0,
-   "net_units": -18.577,
-   "hit_rate": 0.5746
+   "net_units": -20.38,
+   "hit_rate": 0.5699
   },
   "total_under": {
-   "n": 151,
-   "wins": 97,
-   "losses": 54,
+   "n": 155,
+   "wins": 98,
+   "losses": 57,
    "pushes": 0,
-   "net_units": 4.357,
-   "hit_rate": 0.6424
+   "net_units": 1.986,
+   "hit_rate": 0.6323
   },
   "home_clean_sheet_no": {
-   "n": 326,
-   "wins": 233,
-   "losses": 93,
+   "n": 333,
+   "wins": 239,
+   "losses": 94,
    "pushes": 0,
-   "net_units": -15.234,
-   "hit_rate": 0.7147
+   "net_units": -14.352,
+   "hit_rate": 0.7177
   },
   "wnba_home_total_over": {
    "n": 12,
@@ -16200,20 +16200,20 @@
    "hit_rate": 0.7037
   },
   "nhl_hits_1.5_over": {
-   "n": 831,
-   "wins": 598,
-   "losses": 233,
+   "n": 843,
+   "wins": 606,
+   "losses": 237,
    "pushes": 0,
-   "net_units": 51.562,
-   "hit_rate": 0.7196
+   "net_units": 51.49,
+   "hit_rate": 0.7189
   },
   "nhl_hits_2.5_over": {
-   "n": 193,
-   "wins": 132,
-   "losses": 61,
+   "n": 197,
+   "wins": 134,
+   "losses": 63,
    "pushes": 0,
-   "net_units": 1.586,
-   "hit_rate": 0.6839
+   "net_units": 0.704,
+   "hit_rate": 0.6802
   },
   "nhl_away_plus": {
    "n": 251,
@@ -16224,12 +16224,12 @@
    "hit_rate": 0.6534
   },
   "nhl_p3_over": {
-   "n": 465,
-   "wins": 301,
-   "losses": 164,
+   "n": 469,
+   "wins": 303,
+   "losses": 166,
    "pushes": 0,
-   "net_units": 9.075,
-   "hit_rate": 0.6473
+   "net_units": 8.225,
+   "hit_rate": 0.6461
   },
   "nba_steals_over": {
    "n": 217,
@@ -16272,12 +16272,12 @@
    "hit_rate": 0.55
   },
   "nhl_home_plus": {
-   "n": 195,
-   "wins": 131,
-   "losses": 64,
+   "n": 198,
+   "wins": 132,
+   "losses": 66,
    "pushes": 0,
-   "net_units": -8.627,
-   "hit_rate": 0.6718
+   "net_units": -10.267,
+   "hit_rate": 0.6667
   },
   "nhl_anytime_goal_yes": {
    "n": 1,
@@ -16674,15 +16674,15 @@
   },
   "EPL": {
    "n": 497,
-   "settled": 476,
-   "wins": 289,
-   "losses": 187,
+   "settled": 495,
+   "wins": 298,
+   "losses": 197,
    "pushes": 0,
-   "pending": 21,
+   "pending": 2,
    "void": 0,
-   "net_units": -45.71,
-   "hit_rate": 0.6071,
-   "roi_pct": -9.6,
+   "net_units": -52.003,
+   "hit_rate": 0.602,
+   "roi_pct": -10.51,
    "markets": 5
   },
   "MLS": {
@@ -16791,15 +16791,15 @@
   },
   "NHL": {
    "n": 2318,
-   "settled": 2283,
-   "wins": 1524,
-   "losses": 759,
+   "settled": 2306,
+   "wins": 1537,
+   "losses": 769,
    "pushes": 0,
-   "pending": 33,
-   "void": 2,
-   "net_units": 8.047,
-   "hit_rate": 0.6675,
-   "roi_pct": 0.35,
+   "pending": 9,
+   "void": 3,
+   "net_units": 4.602,
+   "hit_rate": 0.6665,
+   "roi_pct": 0.2,
    "markets": 12
   },
   "NBA": {
@@ -16882,1434 +16882,13 @@
   "note": "NFL props are judged from 10/23 forward: the simulator's form rule changed, so earlier picks are a different model. They stay on the record as their own line and never feed a family verdict."
  },
  "last_7_days": {
-  "wins": 803,
-  "losses": 354,
-  "net_units": -7.079,
-  "hit_rate": 0.694
+  "wins": 825,
+  "losses": 374,
+  "net_units": -16.817,
+  "hit_rate": 0.6881
  },
  "note": "Unified pick ledger -- records every pick the model surfaces (top_25 board, whales, consensus, unders, sharp action, locks, POD) and settles each against actual outcomes. Per-source W-L feeds back into calibration so the model learns which modules are reliable. THIS is the training signal.",
  "picks": [
-  {
-   "source": "nba_fta_fta_under_5.0",
-   "sport": "NBA",
-   "player_or_matchup": "domantas sabonis",
-   "market": "FTA_UNDER_5.0",
-   "prob": 0.71,
-   "fair_american": -244,
-   "p_predicted": 0.71,
-   "matchup": "UTA @ SAC",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nba_fta_fta_under_5_0|NBA|domantas_sabonis|FTA_UNDER_5_0|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4098,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6718,
-   "outcome": {
-    "stat": "fta",
-    "actual": 4,
-    "line": 5.0,
-    "side": "UNDER",
-    "verify": "domantas sabonis \u2014 fta = 4 (line 5.0, bet under) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nba_fta_fta_under_4.5",
-   "sport": "NBA",
-   "player_or_matchup": "ja morant",
-   "market": "FTA_UNDER_4.5",
-   "prob": 0.646,
-   "fair_american": -182,
-   "p_predicted": 0.646,
-   "matchup": "POR @ DET",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nba_fta_fta_under_4_5|NBA|ja_morant|FTA_UNDER_4_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5495,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6177,
-   "outcome": {
-    "stat": "fta",
-    "actual": 4,
-    "line": 4.5,
-    "side": "UNDER",
-    "verify": "ja morant \u2014 fta = 4 (line 4.5, bet under) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nba_fta_fta_under_4.0",
-   "sport": "NBA",
-   "player_or_matchup": "brandon miller",
-   "market": "FTA_UNDER_4.0",
-   "prob": 0.706,
-   "fair_american": -240,
-   "p_predicted": 0.706,
-   "matchup": "CHA @ MIA",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nba_fta_fta_under_4_0|NBA|brandon_miller|FTA_UNDER_4_0|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6718,
-   "outcome": {
-    "stat": "fta",
-    "actual": 9,
-    "line": 4.0,
-    "side": "UNDER",
-    "verify": "brandon miller \u2014 fta = 9 (line 4.0, bet under) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nba_fta_fta_under_2.5",
-   "sport": "NBA",
-   "player_or_matchup": "lamelo ball",
-   "market": "FTA_UNDER_2.5",
-   "prob": 0.665,
-   "fair_american": -199,
-   "p_predicted": 0.665,
-   "matchup": "MIN @ GSW",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nba_fta_fta_under_2_5|NBA|lamelo_ball|FTA_UNDER_2_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5025,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6439,
-   "outcome": {
-    "stat": "fta",
-    "actual": 1,
-    "line": 2.5,
-    "side": "UNDER",
-    "verify": "lamelo ball \u2014 fta = 1 (line 2.5, bet under) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_pl_home_plus_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "Philadelphia Flyers @ Chicago Blackhawks",
-   "market": "HOME_PLUS_1.5",
-   "prob": 0.683,
-   "fair_american": -216,
-   "p_predicted": 0.683,
-   "matchup": "Philadelphia Flyers @ Chicago Blackhawks",
-   "book_status": "priced",
-   "book_american": -218,
-   "book_source": "DraftKings via ESPN scoreboard",
-   "book_captured_at": "2026-12-27T15:58:01Z",
-   "book_line": 1.5,
-   "book_kind": "spread",
-   "book_selection": "home",
-   "book_event_id": "401893005",
-   "book_start": "2026-12-27T20:00Z",
-   "book_ev_pct": -0.37,
-   "price_provenance": {
-    "inferred": false,
-    "class": "A",
-    "kind": "book_snapshot",
-    "book": "draftkings",
-    "observed_at": "2026-12-27T15:58:01",
-    "snapshot_id": "espn_odds@2026-12-27T15:58:01#401893005",
-    "event_id": "401893005"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_pl_home_plus_1_5|NHL|Philadelphia_Flyers___Chicago_Blackhawks|HOME_PLUS_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4587,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.623,
-   "book_close_at": "2026-12-27T20:06:40Z",
-   "book_close_status": "closed",
-   "book_close_american": -218,
-   "book_clv_pp": 0.0,
-   "outcome": {
-    "final_score": "PHI 1 @ CHI 3",
-    "side": "home",
-    "line": 1.5,
-    "market": "HOME_PLUS_1.5",
-    "verify": "PHI 1 @ CHI 3: home +1.5 \u2014 HOME_PLUS_1.5"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_pl_away_plus_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "New York Rangers @ St. Louis Blues",
-   "market": "AWAY_PLUS_1.5",
-   "prob": 0.7,
-   "fair_american": -233,
-   "p_predicted": 0.7,
-   "matchup": "New York Rangers @ St. Louis Blues",
-   "book_status": "priced",
-   "book_american": -225,
-   "book_source": "DraftKings via ESPN scoreboard",
-   "book_captured_at": "2026-12-27T15:58:01Z",
-   "book_line": 1.5,
-   "book_kind": "spread",
-   "book_selection": "away",
-   "book_event_id": "401893007",
-   "book_start": "2026-12-27T22:00Z",
-   "book_ev_pct": 1.11,
-   "price_provenance": {
-    "inferred": false,
-    "class": "A",
-    "kind": "book_snapshot",
-    "book": "draftkings",
-    "observed_at": "2026-12-27T15:58:01",
-    "snapshot_id": "espn_odds@2026-12-27T15:58:01#401893007",
-    "event_id": "401893007"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_pl_away_plus_1_5|NHL|New_York_Rangers___St__Louis_Blues|AWAY_PLUS_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4444,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6852,
-   "book_close_at": "2026-12-27T22:06:40Z",
-   "book_close_status": "closed",
-   "book_close_american": -225,
-   "book_clv_pp": 0.0,
-   "outcome": {
-    "final_score": "NYR 4 @ STL 2",
-    "side": "away",
-    "line": 1.5,
-    "market": "AWAY_PLUS_1.5",
-    "verify": "NYR 4 @ STL 2: away +1.5 \u2014 AWAY_PLUS_1.5"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_pl_home_plus_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "Edmonton Oilers @ Columbus Blue Jackets",
-   "market": "HOME_PLUS_1.5",
-   "prob": 0.692,
-   "fair_american": -224,
-   "p_predicted": 0.692,
-   "matchup": "Edmonton Oilers @ Columbus Blue Jackets",
-   "book_status": "priced",
-   "book_american": -180,
-   "book_source": "DraftKings via ESPN scoreboard",
-   "book_captured_at": "2026-12-27T15:58:01Z",
-   "book_line": 1.5,
-   "book_kind": "spread",
-   "book_selection": "home",
-   "book_event_id": "401893006",
-   "book_start": "2026-12-27T23:00Z",
-   "book_ev_pct": 7.65,
-   "price_provenance": {
-    "inferred": false,
-    "class": "A",
-    "kind": "book_snapshot",
-    "book": "draftkings",
-    "observed_at": "2026-12-27T15:58:01",
-    "snapshot_id": "espn_odds@2026-12-27T15:58:01#401893006",
-    "event_id": "401893006"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_pl_home_plus_1_5|NHL|Edmonton_Oilers___Columbus_Blue_Jackets|HOME_PLUS_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5556,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.671,
-   "book_close_at": "2026-12-27T23:06:48Z",
-   "book_close_status": "closed",
-   "book_close_american": -175,
-   "book_clv_pp": -0.65,
-   "outcome": {
-    "final_score": "EDM 4 @ CBJ 3",
-    "side": "home",
-    "line": 1.5,
-    "market": "HOME_PLUS_1.5",
-    "verify": "EDM 4 @ CBJ 3: home +1.5 \u2014 HOME_PLUS_1.5"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_pl_home_plus_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "Dallas Stars @ Montreal Canadiens",
-   "market": "HOME_PLUS_1.5",
-   "prob": 0.673,
-   "fair_american": -206,
-   "p_predicted": 0.673,
-   "matchup": "Dallas Stars @ Montreal Canadiens",
-   "book_status": "priced",
-   "book_american": -270,
-   "book_source": "DraftKings via ESPN scoreboard",
-   "book_captured_at": "2026-12-27T15:58:01Z",
-   "book_line": 1.5,
-   "book_kind": "spread",
-   "book_selection": "home",
-   "book_event_id": "401893008",
-   "book_start": "2026-12-28T00:00Z",
-   "book_ev_pct": -7.77,
-   "price_provenance": {
-    "inferred": false,
-    "class": "A",
-    "kind": "book_snapshot",
-    "book": "draftkings",
-    "observed_at": "2026-12-27T15:58:01",
-    "snapshot_id": "espn_odds@2026-12-27T15:58:01#401893008",
-    "event_id": "401893008"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_pl_home_plus_1_5|NHL|Dallas_Stars___Montreal_Canadiens|HOME_PLUS_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.3704,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.5575,
-   "book_close_at": "2026-12-28T00:06:08Z",
-   "book_close_status": "closed",
-   "book_close_american": -230,
-   "book_clv_pp": -3.28,
-   "outcome": {
-    "final_score": "DAL 2 @ MTL 3",
-    "side": "home",
-    "line": 1.5,
-    "market": "HOME_PLUS_1.5",
-    "verify": "DAL 2 @ MTL 3: home +1.5 \u2014 HOME_PLUS_1.5"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_pl_away_plus_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "Boston Bruins @ New Jersey Devils",
-   "market": "AWAY_PLUS_1.5",
-   "prob": 0.693,
-   "fair_american": -226,
-   "p_predicted": 0.693,
-   "matchup": "Boston Bruins @ New Jersey Devils",
-   "book_status": "priced",
-   "book_american": -148,
-   "book_source": "DraftKings via ESPN scoreboard",
-   "book_captured_at": "2026-12-27T15:58:01Z",
-   "book_line": 1.5,
-   "book_kind": "spread",
-   "book_selection": "away",
-   "book_event_id": "401893009",
-   "book_start": "2026-12-28T00:00Z",
-   "book_ev_pct": 16.13,
-   "price_provenance": {
-    "inferred": false,
-    "class": "A",
-    "kind": "book_snapshot",
-    "book": "draftkings",
-    "observed_at": "2026-12-27T15:58:01",
-    "snapshot_id": "espn_odds@2026-12-27T15:58:01#401893009",
-    "event_id": "401893009"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_pl_away_plus_1_5|NHL|Boston_Bruins___New_Jersey_Devils|AWAY_PLUS_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.6757,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6541,
-   "book_close_at": "2026-12-28T00:06:08Z",
-   "book_close_status": "closed",
-   "book_close_american": -148,
-   "book_clv_pp": 0.0,
-   "outcome": {
-    "final_score": "BOS 4 @ NJ 1",
-    "side": "away",
-    "line": 1.5,
-    "market": "AWAY_PLUS_1.5",
-    "verify": "BOS 4 @ NJ 1: away +1.5 \u2014 AWAY_PLUS_1.5"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_pl_home_plus_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "Ottawa Senators @ New York Islanders",
-   "market": "HOME_PLUS_1.5",
-   "prob": 0.676,
-   "fair_american": -208,
-   "p_predicted": 0.676,
-   "matchup": "Ottawa Senators @ New York Islanders",
-   "book_status": "priced",
-   "book_american": -170,
-   "book_source": "DraftKings via ESPN scoreboard",
-   "book_captured_at": "2026-12-27T15:58:01Z",
-   "book_line": 1.5,
-   "book_kind": "spread",
-   "book_selection": "home",
-   "book_event_id": "401893010",
-   "book_start": "2026-12-28T00:00Z",
-   "book_ev_pct": 7.36,
-   "price_provenance": {
-    "inferred": false,
-    "class": "A",
-    "kind": "book_snapshot",
-    "book": "draftkings",
-    "observed_at": "2026-12-27T15:58:01",
-    "snapshot_id": "espn_odds@2026-12-27T15:58:01#401893010",
-    "event_id": "401893010"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_pl_home_plus_1_5|NHL|Ottawa_Senators___New_York_Islanders|HOME_PLUS_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5882,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.5771,
-   "book_close_at": "2026-12-28T00:06:08Z",
-   "book_close_status": "closed",
-   "book_close_american": -162,
-   "book_clv_pp": -1.13,
-   "outcome": {
-    "final_score": "OTT 1 @ NYI 2",
-    "side": "home",
-    "line": 1.5,
-    "market": "HOME_PLUS_1.5",
-    "verify": "OTT 1 @ NYI 2: home +1.5 \u2014 HOME_PLUS_1.5"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_pl_home_plus_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "Colorado Avalanche @ Anaheim Ducks",
-   "market": "HOME_PLUS_1.5",
-   "prob": 0.682,
-   "fair_american": -214,
-   "p_predicted": 0.682,
-   "matchup": "Colorado Avalanche @ Anaheim Ducks",
-   "book_status": "priced",
-   "book_american": -162,
-   "book_source": "DraftKings via ESPN scoreboard",
-   "book_captured_at": "2026-12-27T15:58:01Z",
-   "book_line": 1.5,
-   "book_kind": "spread",
-   "book_selection": "home",
-   "book_event_id": "401893011",
-   "book_start": "2026-12-28T01:00Z",
-   "book_ev_pct": 10.3,
-   "price_provenance": {
-    "inferred": false,
-    "class": "A",
-    "kind": "book_snapshot",
-    "book": "draftkings",
-    "observed_at": "2026-12-27T15:58:01",
-    "snapshot_id": "espn_odds@2026-12-27T15:58:01#401893011",
-    "event_id": "401893011"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_pl_home_plus_1_5|NHL|Colorado_Avalanche___Anaheim_Ducks|HOME_PLUS_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.6173,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6164,
-   "book_close_at": "2026-12-28T01:00:25Z",
-   "book_close_status": "closed",
-   "book_close_american": -162,
-   "book_clv_pp": 0.0,
-   "outcome": {
-    "final_score": "COL 3 @ ANA 4",
-    "side": "home",
-    "line": 1.5,
-    "market": "HOME_PLUS_1.5",
-    "verify": "COL 3 @ ANA 4: home +1.5 \u2014 HOME_PLUS_1.5"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nba_td_triple_double_yes",
-   "sport": "NBA",
-   "player_or_matchup": "nikola jokic",
-   "market": "TRIPLE_DOUBLE_YES",
-   "prob": 0.422,
-   "fair_american": 137,
-   "p_predicted": 0.422,
-   "matchup": "IND @ DEN",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nba_td_triple_double_yes|NBA|nikola_jokic|TRIPLE_DOUBLE_YES|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.422,
-   "outcome": {
-    "stat": "td",
-    "actual": 0.0,
-    "line": 0.5,
-    "side": "OVER",
-    "verify": "nikola jokic \u2014 td = 0.0 (line 0.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_period_p3_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "PHI @ CHI",
-   "market": "P3_OVER_1.5",
-   "prob": 0.636,
-   "fair_american": -174,
-   "p_predicted": 0.636,
-   "matchup": "PHI @ CHI",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_period_p3_over_1_5|NHL|PHI___CHI|P3_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5747,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6233,
-   "outcome": {
-    "period": 3,
-    "period_goals": 4,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "PHI @ CHI: period 3 goals = 4 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_period_p3_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "NYR @ STL",
-   "market": "P3_OVER_1.5",
-   "prob": 0.636,
-   "fair_american": -174,
-   "p_predicted": 0.636,
-   "matchup": "NYR @ STL",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_period_p3_over_1_5|NHL|NYR___STL|P3_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5747,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6233,
-   "outcome": {
-    "period": 3,
-    "period_goals": 2,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "NYR @ STL: period 3 goals = 2 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_period_p3_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "EDM @ CBJ",
-   "market": "P3_OVER_1.5",
-   "prob": 0.636,
-   "fair_american": -174,
-   "p_predicted": 0.636,
-   "matchup": "EDM @ CBJ",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_period_p3_over_1_5|NHL|EDM___CBJ|P3_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5747,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6233,
-   "outcome": {
-    "period": 3,
-    "period_goals": 4,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "EDM @ CBJ: period 3 goals = 4 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_period_p3_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "DAL @ MTL",
-   "market": "P3_OVER_1.5",
-   "prob": 0.636,
-   "fair_american": -174,
-   "p_predicted": 0.636,
-   "matchup": "DAL @ MTL",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_period_p3_over_1_5|NHL|DAL___MTL|P3_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6233,
-   "outcome": {
-    "period": 3,
-    "period_goals": 1,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "DAL @ MTL: period 3 goals = 1 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_period_p3_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "BOS @ NJD",
-   "market": "P3_OVER_1.5",
-   "prob": 0.636,
-   "fair_american": -174,
-   "p_predicted": 0.636,
-   "matchup": "BOS @ NJD",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_period_p3_over_1_5|NHL|BOS___NJD|P3_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6233,
-   "outcome": {
-    "period": 3,
-    "period_goals": 0,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "BOS @ NJ: period 3 goals = 0 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_period_p3_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "OTT @ NYI",
-   "market": "P3_OVER_1.5",
-   "prob": 0.636,
-   "fair_american": -174,
-   "p_predicted": 0.636,
-   "matchup": "OTT @ NYI",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_period_p3_over_1_5|NHL|OTT___NYI|P3_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6233,
-   "outcome": {
-    "period": 3,
-    "period_goals": 0,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "OTT @ NYI: period 3 goals = 0 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_period_p3_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "COL @ ANA",
-   "market": "P3_OVER_1.5",
-   "prob": 0.636,
-   "fair_american": -174,
-   "p_predicted": 0.636,
-   "matchup": "COL @ ANA",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_period_p3_over_1_5|NHL|COL___ANA|P3_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5747,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6233,
-   "outcome": {
-    "period": 3,
-    "period_goals": 3,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "COL @ ANA: period 3 goals = 3 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_2.5",
-   "sport": "NHL",
-   "player_or_matchup": "arber xhekaj",
-   "market": "HITS_OVER_2.5",
-   "prob": 0.687,
-   "fair_american": -220,
-   "p_predicted": 0.687,
-   "matchup": "DAL @ MTL",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_2_5|NHL|arber_xhekaj|HITS_OVER_2_5|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.7557,
-   "outcome": {
-    "stat": "hits",
-    "actual": 1,
-    "line": 2.5,
-    "side": "OVER",
-    "verify": "arber xhekaj \u2014 hits = 1 (line 2.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_2.5",
-   "sport": "NHL",
-   "player_or_matchup": "will cuylle",
-   "market": "HITS_OVER_2.5",
-   "prob": 0.647,
-   "fair_american": -183,
-   "p_predicted": 0.647,
-   "matchup": "NYR @ STL",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_2_5|NHL|will_cuylle|HITS_OVER_2_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5464,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6162,
-   "outcome": {
-    "stat": "hits",
-    "actual": 6,
-    "line": 2.5,
-    "side": "OVER",
-    "verify": "will cuylle \u2014 hits = 6 (line 2.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_2.5",
-   "sport": "NHL",
-   "player_or_matchup": "colton dach",
-   "market": "HITS_OVER_2.5",
-   "prob": 0.624,
-   "fair_american": -166,
-   "p_predicted": 0.624,
-   "matchup": "EDM @ CBJ",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_2_5|NHL|colton_dach|HITS_OVER_2_5|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.5879,
-   "outcome": {
-    "stat": "hits",
-    "actual": 1,
-    "line": 2.5,
-    "side": "OVER",
-    "verify": "colton dach \u2014 hits = 1 (line 2.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "simon benoit",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.707,
-   "fair_american": -241,
-   "p_predicted": 0.707,
-   "matchup": "PHI @ CHI",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|simon_benoit|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4149,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.7261,
-   "outcome": {
-    "stat": "hits",
-    "actual": 3,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "simon benoit \u2014 hits = 3 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "anton silaev",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.633,
-   "fair_american": -173,
-   "p_predicted": 0.633,
-   "matchup": "BOS @ NJD",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|anton_silaev|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.578,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6603,
-   "outcome": {
-    "stat": "hits",
-    "actual": 5,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "anton silaev \u2014 hits = 5 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_blocks_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "connor murphy",
-   "market": "BLOCKS_OVER_1.5",
-   "prob": 0.608,
-   "fair_american": -155,
-   "p_predicted": 0.608,
-   "matchup": "EDM @ CBJ",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_blocks_over_1_5|NHL|connor_murphy|BLOCKS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.5576,
-   "outcome": {
-    "stat": "blocks",
-    "actual": 1,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "connor murphy \u2014 blocks = 1 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "emil heineman",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.739,
-   "fair_american": -283,
-   "p_predicted": 0.739,
-   "matchup": "OTT @ NYI",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|emil_heineman|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.3534,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.7918,
-   "outcome": {
-    "stat": "hits",
-    "actual": 4,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "emil heineman \u2014 hits = 4 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "alexey toropchenko",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.722,
-   "fair_american": -260,
-   "p_predicted": 0.722,
-   "matchup": "NYR @ STL",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|alexey_toropchenko|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.3846,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.7434,
-   "outcome": {
-    "stat": "hits",
-    "actual": 3,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "alexey toropchenko \u2014 hits = 3 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "judd caulfield",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.748,
-   "fair_american": -297,
-   "p_predicted": 0.748,
-   "matchup": "COL @ ANA",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|judd_caulfield|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.7918,
-   "outcome": {
-    "stat": "hits",
-    "actual": 1,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "judd caulfield \u2014 hits = 1 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "victor eklund",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.692,
-   "fair_american": -225,
-   "p_predicted": 0.692,
-   "matchup": "OTT @ NYI",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|victor_eklund|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.4444,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.7261,
-   "outcome": {
-    "stat": "hits",
-    "actual": 3,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "victor eklund \u2014 hits = 3 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "brenden dillon",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.676,
-   "fair_american": -208,
-   "p_predicted": 0.676,
-   "matchup": "BOS @ NJD",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|brenden_dillon|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.7261,
-   "outcome": {
-    "stat": "hits",
-    "actual": 0,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "brenden dillon \u2014 hits = 0 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "mark kastelic",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.634,
-   "fair_american": -174,
-   "p_predicted": 0.634,
-   "matchup": "BOS @ NJD",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|mark_kastelic|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5747,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6604,
-   "outcome": {
-    "stat": "hits",
-    "actual": 2,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "mark kastelic \u2014 hits = 2 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "tanner jeannot",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.699,
-   "fair_american": -232,
-   "p_predicted": 0.699,
-   "matchup": "BOS @ NJD",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|tanner_jeannot|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.7261,
-   "outcome": {
-    "stat": "hits",
-    "actual": 0,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "tanner jeannot \u2014 hits = 0 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "vasily podkolzin",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.709,
-   "fair_american": -244,
-   "p_predicted": 0.709,
-   "matchup": "EDM @ CBJ",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|vasily_podkolzin|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.7261,
-   "outcome": {
-    "stat": "hits",
-    "actual": 1,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "vasily podkolzin \u2014 hits = 1 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "jake neighbours",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.647,
-   "fair_american": -183,
-   "p_predicted": 0.647,
-   "matchup": "NYR @ STL",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|jake_neighbours|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6836,
-   "outcome": {
-    "stat": "hits",
-    "actual": 0,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "jake neighbours \u2014 hits = 0 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "jaroslav chmelar",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.646,
-   "fair_american": -182,
-   "p_predicted": 0.646,
-   "matchup": "NYR @ STL",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|jaroslav_chmelar|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6805,
-   "outcome": {
-    "stat": "hits",
-    "actual": 1,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "jaroslav chmelar \u2014 hits = 1 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "zachary l'heureux",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.661,
-   "fair_american": -195,
-   "p_predicted": 0.661,
-   "matchup": "COL @ ANA",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|zachary_l_heureux|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.7154,
-   "outcome": {
-    "stat": "hits",
-    "actual": 1,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "zachary l'heureux \u2014 hits = 1 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "kyle maclean",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.622,
-   "fair_american": -165,
-   "p_predicted": 0.622,
-   "matchup": "OTT @ NYI",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|kyle_maclean|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.6061,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6596,
-   "outcome": {
-    "stat": "hits",
-    "actual": 3,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "kyle maclean \u2014 hits = 3 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "ross johnston",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.666,
-   "fair_american": -199,
-   "p_predicted": 0.666,
-   "matchup": "NYR @ STL",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|ross_johnston|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5025,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.7224,
-   "outcome": {
-    "stat": "hits",
-    "actual": 3,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "ross johnston \u2014 hits = 3 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "travis konecny",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.651,
-   "fair_american": -187,
-   "p_predicted": 0.651,
-   "matchup": "PHI @ CHI",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|travis_konecny|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5348,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6962,
-   "outcome": {
-    "stat": "hits",
-    "actual": 2,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "travis konecny \u2014 hits = 2 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "alex formenton",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.638,
-   "fair_american": -176,
-   "p_predicted": 0.638,
-   "matchup": "EDM @ CBJ",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|alex_formenton|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6608,
-   "outcome": {
-    "stat": "hits",
-    "actual": 1,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "alex formenton \u2014 hits = 1 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "nikita nesterenko",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.627,
-   "fair_american": -168,
-   "p_predicted": 0.627,
-   "matchup": "COL @ ANA",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|nikita_nesterenko|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "won",
-   "payout_units": 0.5952,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6597,
-   "outcome": {
-    "stat": "hits",
-    "actual": 3,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "nikita nesterenko \u2014 hits = 3 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
-  {
-   "source": "nhl_skater_hits_over_1.5",
-   "sport": "NHL",
-   "player_or_matchup": "mathieu joseph",
-   "market": "HITS_OVER_1.5",
-   "prob": 0.624,
-   "fair_american": -166,
-   "p_predicted": 0.624,
-   "matchup": "EDM @ CBJ",
-   "book_status": "no_free_feed",
-   "price_provenance": {
-    "inferred": false,
-    "class": "C",
-    "kind": "model_fair"
-   },
-   "date": "2026-12-27",
-   "pick_id": "nhl_skater_hits_over_1_5|NHL|mathieu_joseph|HITS_OVER_1_5|2026-12-27",
-   "settled": true,
-   "result": "lost",
-   "payout_units": -1.0,
-   "recorded_at": "2026-12-27T16:01:20",
-   "p_calibrated": 0.6596,
-   "outcome": {
-    "stat": "hits",
-    "actual": 1,
-    "line": 1.5,
-    "side": "OVER",
-    "verify": "mathieu joseph \u2014 hits = 1 (line 1.5, bet over) on 2026-12-27"
-   },
-   "settled_at": "2026-12-28T04:07:50"
-  },
   {
    "source": "nba_ast_ast_under_3.0",
    "sport": "NBA",
@@ -23487,6 +22066,1448 @@
     "verify": "PSU @ UK: final 27-20 on 2026-12-30 (ESPN event 401874428)"
    },
    "settled_at": "2026-12-31T03:07:44"
+  },
+  {
+   "source": "soccer_cards_cards_under_5.0",
+   "sport": "EPL",
+   "player_or_matchup": "Sunderland @ Manchester United",
+   "market": "CARDS_UNDER_5.0",
+   "prob": 0.665,
+   "fair_american": -199,
+   "p_predicted": 0.665,
+   "matchup": "Sunderland @ Manchester United",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_cards_cards_under_5_0|EPL|Sunderland___Manchester_United|CARDS_UNDER_5_0|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.6033,
+   "outcome": {
+    "final_score": "Sunderland 0-2 Manchester United",
+    "total_cards": 7,
+    "total_goals": 2,
+    "scorers": [
+     "marcus rashford",
+     "bruno fernandes"
+    ],
+    "market": "CARDS_UNDER_5.0",
+    "verify": "Sunderland 0-2 Manchester United: 7 cards (line 5.0) \u2014 CARDS_UNDER_5.0"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_cards_cards_under_5.0",
+   "sport": "EPL",
+   "player_or_matchup": "AFC Bournemouth @ Crystal Palace",
+   "market": "CARDS_UNDER_5.0",
+   "prob": 0.68,
+   "fair_american": -212,
+   "p_predicted": 0.68,
+   "matchup": "AFC Bournemouth @ Crystal Palace",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_cards_cards_under_5_0|EPL|AFC_Bournemouth___Crystal_Palace|CARDS_UNDER_5_0|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.6033,
+   "outcome": {
+    "final_score": "AFC Bournemouth 2-0 Crystal Palace",
+    "total_cards": 6,
+    "total_goals": 2,
+    "scorers": [
+     "david brooks",
+     "justin kluivert"
+    ],
+    "market": "CARDS_UNDER_5.0",
+    "verify": "AFC Bournemouth 2-0 Crystal Palace: 6 cards (line 5.0) \u2014 CARDS_UNDER_5.0"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_cards_cards_under_5.0",
+   "sport": "EPL",
+   "player_or_matchup": "Liverpool @ Aston Villa",
+   "market": "CARDS_UNDER_5.0",
+   "prob": 0.68,
+   "fair_american": -212,
+   "p_predicted": 0.68,
+   "matchup": "Liverpool @ Aston Villa",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_cards_cards_under_5_0|EPL|Liverpool___Aston_Villa|CARDS_UNDER_5_0|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.6033,
+   "outcome": {
+    "final_score": "Liverpool 5-2 Aston Villa",
+    "total_cards": 5,
+    "total_goals": 7,
+    "scorers": [
+     "pau torres",
+     "john mcginn",
+     "trey nyoni",
+     "alexis mac allister",
+     "federico chiesa",
+     "lewis koumas",
+     "florian wirtz"
+    ],
+    "market": "CARDS_UNDER_5.0",
+    "verify": "Liverpool 5-2 Aston Villa: 5 cards (line 5.0) \u2014 CARDS_UNDER_5.0"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_btts_btts_yes",
+   "sport": "EPL",
+   "player_or_matchup": "Arsenal @ Fulham",
+   "market": "BTTS_YES",
+   "prob": 0.626,
+   "fair_american": -168,
+   "p_predicted": 0.626,
+   "matchup": "Arsenal @ Fulham",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_btts_btts_yes|EPL|Arsenal___Fulham|BTTS_YES|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.5952,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.5691,
+   "outcome": {
+    "final_score": "Arsenal 2-1 Fulham",
+    "total_cards": 2,
+    "total_goals": 3,
+    "scorers": [
+     "calvin bassey",
+     "piero hincapi\u00e9",
+     "christos tzolis"
+    ],
+    "market": "BTTS_YES",
+    "verify": "Arsenal 2-1 Fulham: both scored = True \u2014 BTTS_YES"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_btts_btts_yes",
+   "sport": "EPL",
+   "player_or_matchup": "Chelsea @ Ipswich Town",
+   "market": "BTTS_YES",
+   "prob": 0.625,
+   "fair_american": -167,
+   "p_predicted": 0.625,
+   "matchup": "Chelsea @ Ipswich Town",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_btts_btts_yes|EPL|Chelsea___Ipswich_Town|BTTS_YES|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.5691,
+   "outcome": {
+    "final_score": "Chelsea 4-0 Ipswich Town",
+    "total_cards": 4,
+    "total_goals": 4,
+    "scorers": [
+     "mois\u00e9s caicedo",
+     "mois\u00e9s caicedo",
+     "morgan rogers",
+     "jo\u00e3o pedro"
+    ],
+    "market": "BTTS_YES",
+    "verify": "Chelsea 4-0 Ipswich Town: both scored = False \u2014 BTTS_YES"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_btts_btts_yes",
+   "sport": "EPL",
+   "player_or_matchup": "AFC Bournemouth @ Crystal Palace",
+   "market": "BTTS_YES",
+   "prob": 0.623,
+   "fair_american": -166,
+   "p_predicted": 0.623,
+   "matchup": "AFC Bournemouth @ Crystal Palace",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_btts_btts_yes|EPL|AFC_Bournemouth___Crystal_Palace|BTTS_YES|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.5691,
+   "outcome": {
+    "final_score": "AFC Bournemouth 2-0 Crystal Palace",
+    "total_cards": 6,
+    "total_goals": 2,
+    "scorers": [
+     "david brooks",
+     "justin kluivert"
+    ],
+    "market": "BTTS_YES",
+    "verify": "AFC Bournemouth 2-0 Crystal Palace: both scored = False \u2014 BTTS_YES"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_btts_btts_yes",
+   "sport": "EPL",
+   "player_or_matchup": "Sunderland @ Manchester United",
+   "market": "BTTS_YES",
+   "prob": 0.623,
+   "fair_american": -165,
+   "p_predicted": 0.623,
+   "matchup": "Sunderland @ Manchester United",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_btts_btts_yes|EPL|Sunderland___Manchester_United|BTTS_YES|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.5691,
+   "outcome": {
+    "final_score": "Sunderland 0-2 Manchester United",
+    "total_cards": 7,
+    "total_goals": 2,
+    "scorers": [
+     "marcus rashford",
+     "bruno fernandes"
+    ],
+    "market": "BTTS_YES",
+    "verify": "Sunderland 0-2 Manchester United: both scored = False \u2014 BTTS_YES"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_btts_btts_yes",
+   "sport": "EPL",
+   "player_or_matchup": "Liverpool @ Aston Villa",
+   "market": "BTTS_YES",
+   "prob": 0.623,
+   "fair_american": -166,
+   "p_predicted": 0.623,
+   "matchup": "Liverpool @ Aston Villa",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_btts_btts_yes|EPL|Liverpool___Aston_Villa|BTTS_YES|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.6024,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.5691,
+   "outcome": {
+    "final_score": "Liverpool 5-2 Aston Villa",
+    "total_cards": 5,
+    "total_goals": 7,
+    "scorers": [
+     "pau torres",
+     "john mcginn",
+     "trey nyoni",
+     "alexis mac allister",
+     "federico chiesa",
+     "lewis koumas",
+     "florian wirtz"
+    ],
+    "market": "BTTS_YES",
+    "verify": "Liverpool 5-2 Aston Villa: both scored = True \u2014 BTTS_YES"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_total_total_under_3.5",
+   "sport": "EPL",
+   "player_or_matchup": "Brentford @ Coventry City",
+   "market": "TOTAL_UNDER_3.5",
+   "prob": 0.614,
+   "fair_american": -159,
+   "p_predicted": 0.614,
+   "matchup": "Brentford @ Coventry City",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_total_total_under_3_5|EPL|Brentford___Coventry_City|TOTAL_UNDER_3_5|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.5505,
+   "outcome": {
+    "final_score": "Brentford 3-1 Coventry City",
+    "total_cards": 4,
+    "total_goals": 4,
+    "scorers": [
+     "jaidon anthony",
+     "jack rudoni",
+     "igor thiago",
+     "f\u00e1bio carvalho"
+    ],
+    "market": "TOTAL_UNDER_3.5",
+    "verify": "Brentford 3-1 Coventry City: 4 goals (line 3.5) \u2014 TOTAL_UNDER_3.5"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_total_total_under_3.5",
+   "sport": "EPL",
+   "player_or_matchup": "Arsenal @ Fulham",
+   "market": "TOTAL_UNDER_3.5",
+   "prob": 0.614,
+   "fair_american": -159,
+   "p_predicted": 0.614,
+   "matchup": "Arsenal @ Fulham",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_total_total_under_3_5|EPL|Arsenal___Fulham|TOTAL_UNDER_3_5|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.6289,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.5505,
+   "outcome": {
+    "final_score": "Arsenal 2-1 Fulham",
+    "total_cards": 2,
+    "total_goals": 3,
+    "scorers": [
+     "calvin bassey",
+     "piero hincapi\u00e9",
+     "christos tzolis"
+    ],
+    "market": "TOTAL_UNDER_3.5",
+    "verify": "Arsenal 2-1 Fulham: 3 goals (line 3.5) \u2014 TOTAL_UNDER_3.5"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_total_total_under_3.5",
+   "sport": "EPL",
+   "player_or_matchup": "Nottingham Forest @ Newcastle United",
+   "market": "TOTAL_UNDER_3.5",
+   "prob": 0.614,
+   "fair_american": -159,
+   "p_predicted": 0.614,
+   "matchup": "Nottingham Forest @ Newcastle United",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_total_total_under_3_5|EPL|Nottingham_Forest___Newcastle_United|TOTAL_UNDER_3_5|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.5505,
+   "outcome": {
+    "final_score": "Nottingham Forest 2-2 Newcastle United",
+    "total_cards": 5,
+    "total_goals": 4,
+    "scorers": [
+     "harvey barnes",
+     "harvey barnes",
+     "liam delap",
+     "morgan gibbs-white"
+    ],
+    "market": "TOTAL_UNDER_3.5",
+    "verify": "Nottingham Forest 2-2 Newcastle United: 4 goals (line 3.5) \u2014 TOTAL_UNDER_3.5"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_total_total_under_3.5",
+   "sport": "EPL",
+   "player_or_matchup": "Chelsea @ Ipswich Town",
+   "market": "TOTAL_UNDER_3.5",
+   "prob": 0.614,
+   "fair_american": -159,
+   "p_predicted": 0.614,
+   "matchup": "Chelsea @ Ipswich Town",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_total_total_under_3_5|EPL|Chelsea___Ipswich_Town|TOTAL_UNDER_3_5|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.5505,
+   "outcome": {
+    "final_score": "Chelsea 4-0 Ipswich Town",
+    "total_cards": 4,
+    "total_goals": 4,
+    "scorers": [
+     "mois\u00e9s caicedo",
+     "mois\u00e9s caicedo",
+     "morgan rogers",
+     "jo\u00e3o pedro"
+    ],
+    "market": "TOTAL_UNDER_3.5",
+    "verify": "Chelsea 4-0 Ipswich Town: 4 goals (line 3.5) \u2014 TOTAL_UNDER_3.5"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_clean_sheet_home_clean_sheet_no",
+   "sport": "EPL",
+   "player_or_matchup": "Brentford @ Coventry City",
+   "market": "HOME_CLEAN_SHEET_NO",
+   "prob": 0.747,
+   "fair_american": -295,
+   "p_predicted": 0.747,
+   "matchup": "Brentford @ Coventry City",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_clean_sheet_home_clean_sheet_no|EPL|Brentford___Coventry_City|HOME_CLEAN_SHEET_NO|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.339,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.738,
+   "outcome": {
+    "final_score": "Brentford 3-1 Coventry City",
+    "total_cards": 4,
+    "total_goals": 4,
+    "scorers": [
+     "jaidon anthony",
+     "jack rudoni",
+     "igor thiago",
+     "f\u00e1bio carvalho"
+    ],
+    "market": "HOME_CLEAN_SHEET_NO",
+    "verify": "Brentford 3-1 Coventry City: home clean sheet = False \u2014 HOME_CLEAN_SHEET_NO"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_clean_sheet_home_clean_sheet_no",
+   "sport": "EPL",
+   "player_or_matchup": "AFC Bournemouth @ Crystal Palace",
+   "market": "HOME_CLEAN_SHEET_NO",
+   "prob": 0.762,
+   "fair_american": -320,
+   "p_predicted": 0.762,
+   "matchup": "AFC Bournemouth @ Crystal Palace",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_clean_sheet_home_clean_sheet_no|EPL|AFC_Bournemouth___Crystal_Palace|HOME_CLEAN_SHEET_NO|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3125,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.738,
+   "outcome": {
+    "final_score": "AFC Bournemouth 2-0 Crystal Palace",
+    "total_cards": 6,
+    "total_goals": 2,
+    "scorers": [
+     "david brooks",
+     "justin kluivert"
+    ],
+    "market": "HOME_CLEAN_SHEET_NO",
+    "verify": "AFC Bournemouth 2-0 Crystal Palace: home clean sheet = False \u2014 HOME_CLEAN_SHEET_NO"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_clean_sheet_home_clean_sheet_no",
+   "sport": "EPL",
+   "player_or_matchup": "Arsenal @ Fulham",
+   "market": "HOME_CLEAN_SHEET_NO",
+   "prob": 0.779,
+   "fair_american": -352,
+   "p_predicted": 0.779,
+   "matchup": "Arsenal @ Fulham",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_clean_sheet_home_clean_sheet_no|EPL|Arsenal___Fulham|HOME_CLEAN_SHEET_NO|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.2841,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.738,
+   "outcome": {
+    "final_score": "Arsenal 2-1 Fulham",
+    "total_cards": 2,
+    "total_goals": 3,
+    "scorers": [
+     "calvin bassey",
+     "piero hincapi\u00e9",
+     "christos tzolis"
+    ],
+    "market": "HOME_CLEAN_SHEET_NO",
+    "verify": "Arsenal 2-1 Fulham: home clean sheet = False \u2014 HOME_CLEAN_SHEET_NO"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_clean_sheet_home_clean_sheet_no",
+   "sport": "EPL",
+   "player_or_matchup": "Sunderland @ Manchester United",
+   "market": "HOME_CLEAN_SHEET_NO",
+   "prob": 0.76,
+   "fair_american": -317,
+   "p_predicted": 0.76,
+   "matchup": "Sunderland @ Manchester United",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_clean_sheet_home_clean_sheet_no|EPL|Sunderland___Manchester_United|HOME_CLEAN_SHEET_NO|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.738,
+   "outcome": {
+    "final_score": "Sunderland 0-2 Manchester United",
+    "total_cards": 7,
+    "total_goals": 2,
+    "scorers": [
+     "marcus rashford",
+     "bruno fernandes"
+    ],
+    "market": "HOME_CLEAN_SHEET_NO",
+    "verify": "Sunderland 0-2 Manchester United: home clean sheet = True \u2014 HOME_CLEAN_SHEET_NO"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_clean_sheet_home_clean_sheet_no",
+   "sport": "EPL",
+   "player_or_matchup": "Nottingham Forest @ Newcastle United",
+   "market": "HOME_CLEAN_SHEET_NO",
+   "prob": 0.749,
+   "fair_american": -298,
+   "p_predicted": 0.749,
+   "matchup": "Nottingham Forest @ Newcastle United",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_clean_sheet_home_clean_sheet_no|EPL|Nottingham_Forest___Newcastle_United|HOME_CLEAN_SHEET_NO|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3356,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.738,
+   "outcome": {
+    "final_score": "Nottingham Forest 2-2 Newcastle United",
+    "total_cards": 5,
+    "total_goals": 4,
+    "scorers": [
+     "harvey barnes",
+     "harvey barnes",
+     "liam delap",
+     "morgan gibbs-white"
+    ],
+    "market": "HOME_CLEAN_SHEET_NO",
+    "verify": "Nottingham Forest 2-2 Newcastle United: home clean sheet = False \u2014 HOME_CLEAN_SHEET_NO"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_clean_sheet_home_clean_sheet_no",
+   "sport": "EPL",
+   "player_or_matchup": "Liverpool @ Aston Villa",
+   "market": "HOME_CLEAN_SHEET_NO",
+   "prob": 0.762,
+   "fair_american": -320,
+   "p_predicted": 0.762,
+   "matchup": "Liverpool @ Aston Villa",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_clean_sheet_home_clean_sheet_no|EPL|Liverpool___Aston_Villa|HOME_CLEAN_SHEET_NO|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3125,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.738,
+   "outcome": {
+    "final_score": "Liverpool 5-2 Aston Villa",
+    "total_cards": 5,
+    "total_goals": 7,
+    "scorers": [
+     "pau torres",
+     "john mcginn",
+     "trey nyoni",
+     "alexis mac allister",
+     "federico chiesa",
+     "lewis koumas",
+     "florian wirtz"
+    ],
+    "market": "HOME_CLEAN_SHEET_NO",
+    "verify": "Liverpool 5-2 Aston Villa: home clean sheet = False \u2014 HOME_CLEAN_SHEET_NO"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "soccer_clean_sheet_home_clean_sheet_no",
+   "sport": "EPL",
+   "player_or_matchup": "Chelsea @ Ipswich Town",
+   "market": "HOME_CLEAN_SHEET_NO",
+   "prob": 0.771,
+   "fair_american": -337,
+   "p_predicted": 0.771,
+   "matchup": "Chelsea @ Ipswich Town",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "soccer_clean_sheet_home_clean_sheet_no|EPL|Chelsea___Ipswich_Town|HOME_CLEAN_SHEET_NO|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.2967,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.738,
+   "outcome": {
+    "final_score": "Chelsea 4-0 Ipswich Town",
+    "total_cards": 4,
+    "total_goals": 4,
+    "scorers": [
+     "mois\u00e9s caicedo",
+     "mois\u00e9s caicedo",
+     "morgan rogers",
+     "jo\u00e3o pedro"
+    ],
+    "market": "HOME_CLEAN_SHEET_NO",
+    "verify": "Chelsea 4-0 Ipswich Town: home clean sheet = False \u2014 HOME_CLEAN_SHEET_NO"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_pl_home_plus_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "Washington Capitals @ New York Islanders",
+   "market": "HOME_PLUS_1.5",
+   "prob": 0.687,
+   "fair_american": -220,
+   "p_predicted": 0.687,
+   "matchup": "Washington Capitals @ New York Islanders",
+   "book_status": "priced",
+   "book_american": -218,
+   "book_source": "DraftKings via ESPN scoreboard",
+   "book_captured_at": "2026-12-30T16:47:50Z",
+   "book_line": 1.5,
+   "book_kind": "spread",
+   "book_selection": "home",
+   "book_event_id": "401893030",
+   "book_start": "2026-12-30T21:00Z",
+   "book_ev_pct": 0.21,
+   "price_provenance": {
+    "inferred": false,
+    "class": "A",
+    "kind": "book_snapshot",
+    "book": "draftkings",
+    "observed_at": "2026-12-30T16:47:50",
+    "snapshot_id": "espn_odds@2026-12-30T16:47:50#401893030",
+    "event_id": "401893030"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_pl_home_plus_1_5|NHL|Washington_Capitals___New_York_Islanders|HOME_PLUS_1_5|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.6452,
+   "book_close_at": "2026-12-30T21:06:12Z",
+   "book_close_status": "closed",
+   "book_close_american": -205,
+   "book_clv_pp": -1.34,
+   "outcome": {
+    "final_score": "WSH 4 @ NYI 2",
+    "side": "home",
+    "line": 1.5,
+    "market": "HOME_PLUS_1.5",
+    "verify": "WSH 4 @ NYI 2: home +1.5 \u2014 HOME_PLUS_1.5"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_pl_home_plus_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "Edmonton Oilers @ Boston Bruins",
+   "market": "HOME_PLUS_1.5",
+   "prob": 0.722,
+   "fair_american": -259,
+   "p_predicted": 0.722,
+   "matchup": "Edmonton Oilers @ Boston Bruins",
+   "book_status": "priced",
+   "book_american": -225,
+   "book_source": "DraftKings via ESPN scoreboard",
+   "book_captured_at": "2026-12-30T16:47:50Z",
+   "book_line": 1.5,
+   "book_kind": "spread",
+   "book_selection": "home",
+   "book_event_id": "401893032",
+   "book_start": "2026-12-31T00:30Z",
+   "book_ev_pct": 4.29,
+   "price_provenance": {
+    "inferred": false,
+    "class": "A",
+    "kind": "book_snapshot",
+    "book": "draftkings",
+    "observed_at": "2026-12-30T16:47:50",
+    "snapshot_id": "espn_odds@2026-12-30T16:47:50#401893032",
+    "event_id": "401893032"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_pl_home_plus_1_5|NHL|Edmonton_Oilers___Boston_Bruins|HOME_PLUS_1_5|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.7311,
+   "book_close_at": "2026-12-31T00:40:33Z",
+   "book_close_status": "closed",
+   "book_close_american": -225,
+   "book_clv_pp": 0.0,
+   "outcome": {
+    "final_score": "EDM 4 @ BOS 1",
+    "side": "home",
+    "line": 1.5,
+    "market": "HOME_PLUS_1.5",
+    "verify": "EDM 4 @ BOS 1: home +1.5 \u2014 HOME_PLUS_1.5"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_pl_home_plus_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "Seattle Kraken @ Vancouver Canucks",
+   "market": "HOME_PLUS_1.5",
+   "prob": 0.73,
+   "fair_american": -270,
+   "p_predicted": 0.73,
+   "matchup": "Seattle Kraken @ Vancouver Canucks",
+   "book_status": "priced",
+   "book_american": -278,
+   "book_source": "DraftKings via ESPN scoreboard",
+   "book_captured_at": "2026-12-30T16:47:50Z",
+   "book_line": 1.5,
+   "book_kind": "spread",
+   "book_selection": "home",
+   "book_event_id": "401893033",
+   "book_start": "2026-12-31T02:30Z",
+   "book_ev_pct": -0.74,
+   "price_provenance": {
+    "inferred": false,
+    "class": "A",
+    "kind": "book_snapshot",
+    "book": "draftkings",
+    "observed_at": "2026-12-30T16:47:50",
+    "snapshot_id": "espn_odds@2026-12-30T16:47:50#401893033",
+    "event_id": "401893033"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_pl_home_plus_1_5|NHL|Seattle_Kraken___Vancouver_Canucks|HOME_PLUS_1_5|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3597,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.7931,
+   "book_close_at": "2026-12-31T02:23:54Z",
+   "book_close_status": "closed",
+   "book_close_american": -258,
+   "book_clv_pp": -1.48,
+   "outcome": {
+    "final_score": "SEA 1 @ VAN 3",
+    "side": "home",
+    "line": 1.5,
+    "market": "HOME_PLUS_1.5",
+    "verify": "SEA 1 @ VAN 3: home +1.5 \u2014 HOME_PLUS_1.5"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_period_p3_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "WSH @ NYI",
+   "market": "P3_OVER_1.5",
+   "prob": 0.636,
+   "fair_american": -174,
+   "p_predicted": 0.636,
+   "matchup": "WSH @ NYI",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_period_p3_over_1_5|NHL|WSH___NYI|P3_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.5747,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.6233,
+   "outcome": {
+    "period": 3,
+    "period_goals": 3,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "WSH @ NYI: period 3 goals = 3 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_period_p3_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "BUF @ FLA",
+   "market": "P3_OVER_1.5",
+   "prob": 0.636,
+   "fair_american": -174,
+   "p_predicted": 0.636,
+   "matchup": "BUF @ FLA",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_period_p3_over_1_5|NHL|BUF___FLA|P3_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.6233,
+   "outcome": {
+    "period": 3,
+    "period_goals": 0,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "BUF @ FLA: period 3 goals = 0 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_period_p3_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "EDM @ BOS",
+   "market": "P3_OVER_1.5",
+   "prob": 0.636,
+   "fair_american": -174,
+   "p_predicted": 0.636,
+   "matchup": "EDM @ BOS",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_period_p3_over_1_5|NHL|EDM___BOS|P3_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.5747,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.6233,
+   "outcome": {
+    "period": 3,
+    "period_goals": 2,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "EDM @ BOS: period 3 goals = 2 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_period_p3_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "SEA @ VAN",
+   "market": "P3_OVER_1.5",
+   "prob": 0.636,
+   "fair_american": -174,
+   "p_predicted": 0.636,
+   "matchup": "SEA @ VAN",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_period_p3_over_1_5|NHL|SEA___VAN|P3_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.6233,
+   "outcome": {
+    "period": 3,
+    "period_goals": 1,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "SEA @ VAN: period 3 goals = 1 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_2.5",
+   "sport": "NHL",
+   "player_or_matchup": "connor clifton",
+   "market": "HITS_OVER_2.5",
+   "prob": 0.624,
+   "fair_american": -166,
+   "p_predicted": 0.624,
+   "matchup": "EDM @ BOS",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_2_5|NHL|connor_clifton|HITS_OVER_2_5|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.5879,
+   "outcome": {
+    "stat": "hits",
+    "actual": 0,
+    "line": 2.5,
+    "side": "OVER",
+    "verify": "connor clifton \u2014 hits = 0 (line 2.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_2.5",
+   "sport": "NHL",
+   "player_or_matchup": "garnet hathaway",
+   "market": "HITS_OVER_2.5",
+   "prob": 0.708,
+   "fair_american": -242,
+   "p_predicted": 0.708,
+   "matchup": "BUF @ FLA",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_2_5|NHL|garnet_hathaway|HITS_OVER_2_5|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.7624,
+   "outcome": {
+    "stat": "hits",
+    "actual": 2,
+    "line": 2.5,
+    "side": "OVER",
+    "verify": "garnet hathaway \u2014 hits = 2 (line 2.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "braden schneider",
+   "market": "HITS_OVER_1.5",
+   "prob": 0.697,
+   "fair_american": -230,
+   "p_predicted": 0.697,
+   "matchup": "BUF @ FLA",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_1_5|NHL|braden_schneider|HITS_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.7261,
+   "outcome": {
+    "stat": "hits",
+    "actual": 1,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "braden schneider \u2014 hits = 1 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_2.5",
+   "sport": "NHL",
+   "player_or_matchup": "colton dach",
+   "market": "HITS_OVER_2.5",
+   "prob": 0.621,
+   "fair_american": -164,
+   "p_predicted": 0.621,
+   "matchup": "EDM @ BOS",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_2_5|NHL|colton_dach|HITS_OVER_2_5|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.6098,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.5879,
+   "outcome": {
+    "stat": "hits",
+    "actual": 6,
+    "line": 2.5,
+    "side": "OVER",
+    "verify": "colton dach \u2014 hits = 6 (line 2.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_2.5",
+   "sport": "NHL",
+   "player_or_matchup": "brady tkachuk",
+   "market": "HITS_OVER_2.5",
+   "prob": 0.663,
+   "fair_american": -197,
+   "p_predicted": 0.663,
+   "matchup": "BUF @ FLA",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_2_5|NHL|brady_tkachuk|HITS_OVER_2_5|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.5076,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.6162,
+   "outcome": {
+    "stat": "hits",
+    "actual": 5,
+    "line": 2.5,
+    "side": "OVER",
+    "verify": "brady tkachuk \u2014 hits = 5 (line 2.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "emil heineman",
+   "market": "HITS_OVER_1.5",
+   "prob": 0.75,
+   "fair_american": -299,
+   "p_predicted": 0.75,
+   "matchup": "WSH @ NYI",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_1_5|NHL|emil_heineman|HITS_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.7918,
+   "outcome": {
+    "stat": "hits",
+    "actual": 1,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "emil heineman \u2014 hits = 1 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "beck malenstyn",
+   "market": "HITS_OVER_1.5",
+   "prob": 0.726,
+   "fair_american": -265,
+   "p_predicted": 0.726,
+   "matchup": "BUF @ FLA",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_1_5|NHL|beck_malenstyn|HITS_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3774,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.7562,
+   "outcome": {
+    "stat": "hits",
+    "actual": 5,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "beck malenstyn \u2014 hits = 5 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "victor eklund",
+   "market": "HITS_OVER_1.5",
+   "prob": 0.695,
+   "fair_american": -228,
+   "p_predicted": 0.695,
+   "matchup": "WSH @ NYI",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_1_5|NHL|victor_eklund|HITS_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.7261,
+   "outcome": {
+    "stat": "hits",
+    "actual": 0,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "victor eklund \u2014 hits = 0 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "mark kastelic",
+   "market": "HITS_OVER_1.5",
+   "prob": 0.644,
+   "fair_american": -181,
+   "p_predicted": 0.644,
+   "matchup": "EDM @ BOS",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_1_5|NHL|mark_kastelic|HITS_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.5525,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.6742,
+   "outcome": {
+    "stat": "hits",
+    "actual": 4,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "mark kastelic \u2014 hits = 4 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "paul cotter",
+   "market": "HITS_OVER_1.5",
+   "prob": 0.736,
+   "fair_american": -279,
+   "p_predicted": 0.736,
+   "matchup": "SEA @ VAN",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_1_5|NHL|paul_cotter|HITS_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.3584,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.7883,
+   "outcome": {
+    "stat": "hits",
+    "actual": 3,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "paul cotter \u2014 hits = 3 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "tanner jeannot",
+   "market": "HITS_OVER_1.5",
+   "prob": 0.678,
+   "fair_american": -211,
+   "p_predicted": 0.678,
+   "matchup": "EDM @ BOS",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_1_5|NHL|tanner_jeannot|HITS_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.4739,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.7261,
+   "outcome": {
+    "stat": "hits",
+    "actual": 5,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "tanner jeannot \u2014 hits = 5 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "mathieu joseph",
+   "market": "HITS_OVER_1.5",
+   "prob": 0.671,
+   "fair_american": -204,
+   "p_predicted": 0.671,
+   "matchup": "EDM @ BOS",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_1_5|NHL|mathieu_joseph|HITS_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "lost",
+   "payout_units": -1.0,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.7261,
+   "outcome": {
+    "stat": "hits",
+    "actual": 0,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "mathieu joseph \u2014 hits = 0 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "vasily podkolzin",
+   "market": "HITS_OVER_1.5",
+   "prob": 0.676,
+   "fair_american": -209,
+   "p_predicted": 0.676,
+   "matchup": "EDM @ BOS",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_1_5|NHL|vasily_podkolzin|HITS_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.4785,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.7261,
+   "outcome": {
+    "stat": "hits",
+    "actual": 3,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "vasily podkolzin \u2014 hits = 3 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "kyle maclean",
+   "market": "HITS_OVER_1.5",
+   "prob": 0.632,
+   "fair_american": -172,
+   "p_predicted": 0.632,
+   "matchup": "WSH @ NYI",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_1_5|NHL|kyle_maclean|HITS_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.5814,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.6602,
+   "outcome": {
+    "stat": "hits",
+    "actual": 3,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "kyle maclean \u2014 hits = 3 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "sam bennett",
+   "market": "HITS_OVER_1.5",
+   "prob": 0.663,
+   "fair_american": -197,
+   "p_predicted": 0.663,
+   "matchup": "BUF @ FLA",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_1_5|NHL|sam_bennett|HITS_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.5076,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.7182,
+   "outcome": {
+    "stat": "hits",
+    "actual": 2,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "sam bennett \u2014 hits = 2 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
+  },
+  {
+   "source": "nhl_skater_hits_over_1.5",
+   "sport": "NHL",
+   "player_or_matchup": "alex formenton",
+   "market": "HITS_OVER_1.5",
+   "prob": 0.626,
+   "fair_american": -167,
+   "p_predicted": 0.626,
+   "matchup": "EDM @ BOS",
+   "book_status": "no_free_feed",
+   "price_provenance": {
+    "inferred": false,
+    "class": "C",
+    "kind": "model_fair"
+   },
+   "date": "2026-12-30",
+   "pick_id": "nhl_skater_hits_over_1_5|NHL|alex_formenton|HITS_OVER_1_5|2026-12-30",
+   "settled": true,
+   "result": "won",
+   "payout_units": 0.5988,
+   "recorded_at": "2026-12-30T16:49:42",
+   "p_calibrated": 0.6596,
+   "outcome": {
+    "stat": "hits",
+    "actual": 4,
+    "line": 1.5,
+    "side": "OVER",
+    "verify": "alex formenton \u2014 hits = 4 (line 1.5, bet over) on 2026-12-30"
+   },
+   "settled_at": "2026-12-31T05:06:46"
   }
  ],
  "recent_window": 200,
@@ -23494,5 +23515,5 @@
   "2026-05-19",
   "2026-12-30"
  ],
- "digest_generated_at": "2026-12-31T04:06:58"
+ "digest_generated_at": "2026-12-31T05:06:51"
 }
