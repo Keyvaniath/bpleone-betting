@@ -1,22 +1,22 @@
-# Tonight's Slate Brief — 2026-12-31
+# Tonight's Slate Brief — 2027-01-01
 
 ## Slate
 - **0 games** scheduled
-- **No best bet today:** a best bet needs a real sportsbook price — 18 model-only projections excluded (LOL 6, NHL 4, UCL 3, NCAAF 3, NBA 1, NFL 1)
+- **No best bet today:** a best bet needs a real sportsbook price — 11 model-only projections excluded (LOL 6, UCL 3, NFL 1, NCAAF 1)
 
 ## NBA -- REGULAR
 - 12/31 01:00 PM ET: San Antonio Spurs @ Charlotte Hornets (30-6 vs 14-19) 115-93 | no DK price | no validated model probability | Final
-- 12/31 03:00 PM ET: Milwaukee Bucks @ Atlanta Hawks (5-29 vs 19-13) 37-47 | no DK price | no validated model probability | In Progress
-- 12/31 03:00 PM ET: LA Clippers @ Cleveland Cavaliers (6-26 vs 15-18) 42-43 | no DK price | no validated model probability | In Progress
-- 12/31 03:00 PM ET: Orlando Magic @ Indiana Pacers (17-15 vs 15-18) 51-34 | no DK price | no validated model probability | In Progress
-- 12/31 04:00 PM ET: Denver Nuggets @ Minnesota Timberwolves (18-13 vs 22-12)  | DK -125/+105 | desk P(home) 47.1% (UNPROVEN) | Scheduled
+- 12/31 03:00 PM ET: Milwaukee Bucks @ Atlanta Hawks (5-30 vs 20-13) 111-128 | no DK price | no validated model probability | Final
+- 12/31 03:00 PM ET: LA Clippers @ Cleveland Cavaliers (6-27 vs 16-18) 123-135 | no DK price | no validated model probability | Final
+- 12/31 03:00 PM ET: Orlando Magic @ Indiana Pacers (18-15 vs 15-19) 135-110 | no DK price | no validated model probability | Final
+- 12/31 04:00 PM ET: Denver Nuggets @ Minnesota Timberwolves (19-13 vs 22-13) 123-114 | no DK price | no validated model probability | Final
 
 ## NHL -- REGULAR
-- 12/31 02:00 PM ET: Pittsburgh Penguins @ Ottawa Senators (15-21-3 vs 24-11-5) 0-5 | no DK price | no validated model probability | End of Period
-- 12/31 02:00 PM ET: Carolina Hurricanes @ Detroit Red Wings (30-6-3 vs 15-20-5) 3-2 | no DK price | no validated model probability | End of Period
-- 12/31 02:00 PM ET: Montreal Canadiens @ Tampa Bay Lightning (20-13-8 vs 20-14-6) 3-1 | no DK price | no validated model probability | End of Period
-- 12/31 02:00 PM ET: Washington Capitals @ Columbus Blue Jackets (22-15-0 vs 19-18-2) 6-3 | no DK price | no validated model probability | End of Period
-- 12/31 03:00 PM ET: St. Louis Blues @ Vegas Golden Knights (21-16-4 vs 21-9-11) 1-2 | no DK price | no validated model probability | End of Period
+- 12/31 02:00 PM ET: Pittsburgh Penguins @ Ottawa Senators (0-0-0 vs 0-0-0) 3-6 | no DK price | no validated model probability | Final
+- 12/31 02:00 PM ET: Carolina Hurricanes @ Detroit Red Wings (0-0-0 vs 0-0-0) 5-3 | no DK price | no validated model probability | Final
+- 12/31 02:00 PM ET: Montreal Canadiens @ Tampa Bay Lightning (0-0-0 vs 0-0-0) 4-1 | no DK price | no validated model probability | Final
+- 12/31 02:00 PM ET: Washington Capitals @ Columbus Blue Jackets (0-0-0 vs 0-0-0) 8-3 | no DK price | no validated model probability | Final
+- 12/31 03:00 PM ET: St. Louis Blues @ Vegas Golden Knights (0-0-0 vs 0-0-0) 4-2 | no DK price | no validated model probability | Final
 
 ## LoL Esports -- 0 live, 29 upcoming — model projection — unvalidated, no sportsbook price, not a recommendation
 - [LEC] 01/15 11:00 AM ET: Team Vitality vs GIANTX BO3 | model P(A) 58.5%
