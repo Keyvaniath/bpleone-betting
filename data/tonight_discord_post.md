@@ -1,9 +1,5 @@
 **EdgeStat -- Tonight's Slate**
-_NO_ACTION_NIGHT_ | L:0 S:5 F:79
-
-:dart: **Top Picks:**
-1. [GOLF] Rico Hoey -- Rico Hoey (PLAYER_STRONG)
-2. [GOLF] Thomas Ponder -- Thomas Ponder (PLAYER_STRONG)
+_NO_ACTION_NIGHT_ | L:0 S:0 F:41
 
 :coin: Bankroll Advisory: STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 
