@@ -1,27 +1,27 @@
 # EdgeStat — Tonight's Master Brief
-_Generated 2026-12-31T20:59:10 UTC_
+_Generated 2027-01-01T02:34:22 UTC_
 
 ## Slate Quality
 - **Tier:** NO_ACTION_NIGHT
-- **Score:** -44
+- **Score:** -3
 - **Advisory:** STAND DOWN. Slate has no aligned conviction. Skip betting tonight or watch only.
 - **Total LOCKs:** 0
 - **Total STRONG:** 5
-- **Total FADES:** 64
+- **Total FADES:** 23
 
 ## Top 5 Curated Picks
-1. **GOLF / Matthew Watkins** (GOLF_PLAYER, score=219.29)
-   - Play: Matthew Watkins (PLAYER_STRONG)
-   - Rationale: Cross-sport top pick (GOLF_PLAYER)
-2. **GOLF / Greyson Sigg** (GOLF_PLAYER, score=219.29)
+1. **GOLF / Greyson Sigg** (GOLF_PLAYER, score=219.29)
    - Play: Greyson Sigg (PLAYER_STRONG)
+   - Rationale: Cross-sport top pick (GOLF_PLAYER)
+2. **GOLF / Rico Hoey** (GOLF_PLAYER, score=219.29)
+   - Play: Rico Hoey (PLAYER_STRONG)
    - Rationale: Cross-sport top pick (GOLF_PLAYER)
 
 ## Top Events Board
 - **GOLF** / ? (TOURNAMENT_STRONG)
-  - Matthew Watkins top 10 finish
   - Greyson Sigg top 10 finish
-  - Thomas Ponder top 10 finish
+  - Rico Hoey top 10 finish
+  - Matthew Watkins top 10 finish
 
 ## Slate ROI Projection
 - **Picks:** 0
@@ -32,11 +32,11 @@ _Generated 2026-12-31T20:59:10 UTC_
 ## Top Fades
 - **NBA** / MIA (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / LAC (TEAM_FADE)
+- **NBA** / NYK (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / DEN (TEAM_FADE)
+- **NBA** / OKC (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / CLE (TEAM_FADE)
+- **NBA** / LAL (TEAM_FADE)
   - Fade angle: team total UNDER
-- **NBA** / ORL (TEAM_FADE)
+- **NBA** / PHX (TEAM_FADE)
   - Fade angle: team total UNDER
