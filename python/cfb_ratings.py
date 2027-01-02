@@ -386,7 +386,7 @@ def run() -> Dict[str, Any]:
     """Fit current-season ratings on top of last season's carried-over ratings
     and publish them with the honest backtest attached."""
     today = dt.date.today()
-    season = today.year
+    season = crc.current_season(today)
     fbs_prev = crc.fbs_team_ids(season - 1)
     prev_games = _load_season(season - 1, fbs_prev)
     prev_ratings = fit(prev_games)

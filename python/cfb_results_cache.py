@@ -45,6 +45,14 @@ HEADERS = {
 }
 
 
+
+def current_season(today=None) -> int:
+    """College football season label. ESPN files bowls and the playoff played in
+    January under the season that kicked off the previous August, so Jan-Jul
+    belongs to last year's season (Jan 2027 games are the 2026 season)."""
+    today = today or dt.date.today()
+    return today.year if today.month >= 8 else today.year - 1
+
 def _get(url: str) -> Optional[Dict[str, Any]]:
     try:
         req = urllib.request.Request(url, headers=HEADERS)
@@ -124,7 +132,7 @@ def fbs_team_ids(season: Optional[int] = None) -> set:
     Empty set on failure -- callers must treat is_fbs_matchup=None as
     'unknown' and never as False."""
     import re
-    season = season or dt.date.today().year
+    season = season or current_season()
     out = set()
     d = _get(f"{CORE_BASE}/{season}/types/2/groups/{FBS_GROUP}/teams?limit=400")
     if not d:
@@ -183,7 +191,7 @@ def run(season: int, force: bool = False) -> Dict[str, Any]:
     prev_games = prev.get("games") or []
     if prev_games and not force:
         # A completed past season never changes; only top up the live one.
-        if season < dt.date.today().year:
+        if season < current_season():
             return prev
     games = fetch_season(season)
     if len(games) < len(prev_games):
@@ -205,7 +213,7 @@ def run(season: int, force: bool = False) -> Dict[str, Any]:
 
 if __name__ == "__main__":
     import sys
-    yr = int(sys.argv[1]) if len(sys.argv) > 1 else dt.date.today().year
+    yr = int(sys.argv[1]) if len(sys.argv) > 1 else current_season()
     force = "--force" in sys.argv
     p = run(yr, force=force)
     n_fbs = sum(1 for g in p.get("games") or [] if g.get("is_fbs_matchup"))
